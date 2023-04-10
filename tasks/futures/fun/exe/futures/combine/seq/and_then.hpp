@@ -2,6 +2,10 @@
 
 #include <exe/futures/syntax/pipe.hpp>
 
+#include <exe/result/traits/value_of.hpp>
+
+#include <type_traits>
+
 namespace exe::futures {
 
 namespace pipe {
@@ -14,12 +18,11 @@ struct [[nodiscard]] AndThen {
       : fun(std::move(f)) {
   }
 
-  // Result<U>
-  template <typename T>
-  using R = std::invoke_result_t<F, T>;
+  // Non-copyable
+  AndThen(AndThen&) = delete;
 
   template <typename T>
-  using U = typename R<T>::value_type;
+  using U = result::traits::ValueOf<std::invoke_result_t<F,T>>;
 
   template <typename T>
   Future<U<T>> Pipe(Future<T>) {

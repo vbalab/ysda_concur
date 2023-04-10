@@ -1,11 +1,10 @@
 #pragma once
 
 #include <exe/result/types/result.hpp>
-
-#include <wheels/core/unit.hpp>
+#include <exe/result/types/unit.hpp>
 
 namespace exe {
 
-using Status = Result<wheels::Unit>;
+using Status = Result<Unit>;
 
 }  // namespace exe

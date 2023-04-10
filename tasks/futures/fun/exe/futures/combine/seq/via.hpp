@@ -9,7 +9,7 @@ namespace exe::futures {
 namespace pipe {
 
 struct [[nodiscard]] Via {
-  executors::IExecutor* executor;
+  executors::IExecutor& executor;
 
   template <typename T>
   Future<T> Pipe(Future<T>) {
@@ -22,7 +22,7 @@ struct [[nodiscard]] Via {
 // Future<T> -> Executor -> Future<T>
 
 inline auto Via(executors::IExecutor& executor) {
-  return pipe::Via{&executor};
+  return pipe::Via{executor};
 }
 
 }  // namespace exe::futures

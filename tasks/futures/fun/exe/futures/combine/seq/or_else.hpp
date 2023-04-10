@@ -14,22 +14,15 @@ struct [[nodiscard]] OrElse {
       : fun(std::move(f)) {
   }
 
-  // Result<U>
   template <typename T>
-  using R = std::invoke_result_t<F, Error>;
-
-  template <typename T>
-  using U = typename R<T>::value_type;
-
-  template <typename T>
-  Future<U<T>> Pipe(Future<T>) {
+  Future<T> Pipe(Future<T>) {
     std::abort();  // Not implemented
   }
 };
 
 }  // namespace pipe
 
-// Future<T> -> Result<U>(Error) -> Future<U>
+// Future<T> -> Result<T>(Error) -> Future<T>
 
 template <typename F>
 auto OrElse(F fun) {

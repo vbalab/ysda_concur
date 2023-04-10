@@ -1,6 +1,7 @@
 #pragma once
 
 #include <exe/result/types/result.hpp>
+#include <exe/result/types/status.hpp>
 
 namespace exe::result {
 
@@ -16,6 +17,19 @@ namespace exe::result {
 template <typename T>
 Result<T> Ok(T value) {
   return {std::move(value)};
+}
+
+/*
+ * Usage:
+ *
+ * futures::Just() | futures::AndThen([](Unit) {
+ *   return result::Ok();
+ * });
+ *
+ */
+
+Status Ok() {
+  return {Unit{}};
 }
 
 }  // namespace exe::result

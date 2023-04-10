@@ -11,6 +11,4 @@ Future<std::tuple<X, Y>> Both(Future<X>, Future<Y>) {
   std::abort();  // Not implemented
 }
 
-// + variadic All(Futures)
-
 }  // namespace exe::futures

@@ -5,6 +5,7 @@
 namespace exe::result {
 
 /*
+ *
  * Usage:
  *
  * futures::Just() | futures::AndThen([](Unit) -> Result<int> {
@@ -13,8 +14,8 @@ namespace exe::result {
  *
  */
 
-inline auto Err(std::error_code ec) {
-  return tl::unexpected(ec);
+inline auto Err(Error error) {
+  return tl::unexpected(error);
 }
 
 }  // namespace exe::result

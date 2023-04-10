@@ -2,6 +2,8 @@
 
 #include <exe/futures/syntax/pipe.hpp>
 
+#include <type_traits>
+
 namespace exe::futures {
 
 namespace pipe {

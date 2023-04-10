@@ -1,7 +1,6 @@
 #pragma once
 
 #include <exe/futures/types/future.hpp>
-
 #include <exe/result/types/result.hpp>
 
 #include <tuple>
@@ -11,17 +10,20 @@ namespace exe::futures {
 template <typename T>
 class Promise {
  public:
-  void Set(Result<T>) {
+  void Set(Result<T>) && {
     // Not implemented
   }
 
-  void SetValue(T) {
+  void SetValue(T) && {
     // Not implemented
   }
 
-  void SetError(Error) {
+  void SetError(Error) && {
     // Not implemented
   }
+
+ private:
+  // ???
 };
 
 template <typename T>
