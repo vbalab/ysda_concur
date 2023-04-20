@@ -108,9 +108,7 @@
 
 Под интрузивной мы понимаем задачу, которая сама управляет временем своей жизни и которая умеет встраиваться во внутренние структуры данных планировщика.
 
-Интрузивная задача реализует интерфейс [`ITask`](exe/executors/task.hpp) с двумя методами:
-- `Run` – выполнить задачу
-- `Discard` – задача выброшена экзекутором (вспомним метод `Stop` у `ThreadPool`)
+Интрузивная задача реализует интерфейс [`ITask`](exe/executors/task.hpp) с единственным методом `Run` – выполнить задачу.
 
 Интрузивная задача наследуется от `TaskBase`, в который дополнительно помещается указатель
 для связывания задач в очереди.
@@ -166,7 +164,7 @@
 
 #### Подсказки
 
-Дайте пользователю (например, файберам) возможность управлять планированием: поддержите в методе `Execute` (и в `FiberHandle::Schedule`) дополнительный параметр `Hint` – подсказку планировщику.
+Дайте пользователю (например, файберам) возможность управлять планированием: поддержите в методе `Submit` (и в `FiberHandle::Schedule`) дополнительный параметр `SchedulerHint` – подсказку планировщику.
 
 Подсказки недирективны: корректность кода, который дает подсказку планировщику, не должна зависеть от того, была ли эта подсказка учтена при планировании.
 
@@ -174,7 +172,7 @@
 
 По умолчанию `fast::ThreadPool` должен использовать FIFO-планирование. 
 
-Пользователь, который ставит в приоритет производительность, должен переходить на LIFO-планирование явно, указывая `Hint::Next`.
+Пользователь, который ставит в приоритет производительность, должен переходить на LIFO-планирование явно, указывая `SchedulerHint::Next`.
 
 ### `Yield`
 
@@ -258,5 +256,5 @@
 ### Реализации
 
 - [Golang](https://github.com/golang/go/blob/master/src/runtime/proc.go)
-- [Tokio (Rust)](https://github.com/tokio-rs/tokio/tree/master/tokio/src/runtime/thread_pool)
-- [Kotlin Coroutines](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/src/scheduling/CoroutineScheduler.kt)
+- [Tokio (Rust)](https://github.com/tokio-rs/tokio/tree/master/tokio/src/runtime/scheduler/multi_thread)
+- [Kotlin](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/src/scheduling/CoroutineScheduler.kt)
