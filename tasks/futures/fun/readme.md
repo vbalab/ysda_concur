@@ -1,4 +1,4 @@
-# Futures
+# (Functional) Future
 
 ## Пререквизиты
 
@@ -7,400 +7,471 @@
 
 ---
 
-## Канал
+До этого момента мы писали concurrency в императивном стиле, думая про конкурентные активности как про серии мутаций разделяемого состояния и представляя их файберами. 
 
-В первом и очень грубом приближении `Future` / `Promise` реализуют канал для возврата результата из асинхронной операции.
+В этой задаче предлагается [функциональная](http://learnyouahaskell.com/chapters) модель для concurrency на основе фьюч и комбинаторов, в которой конкурентные активности
+представлены как графы трансформаций иммутабельных значений.
 
-- `Promise<T>` – конец канала для записи, через него поток-_продьюсер_ отправляет результат,
-- `Future<T>` – конец канала для чтения, через него поток-_консьюмер_ поглощает асинхронный результат.
-- `Result<T>` – контейнер, содержащий либо значение типа `T`, либо ошибку.
+## `Future`
 
-### Пример
-```cpp
-executors::ThreadPool pool{4};
+В основе модели лежит понятие _future_ (далее - просто _фьюча_) и класс `Future<T>`.
 
-// Разворачиваем канал, создаем "контракт" на передачу результата
-auto [f, p] = futures::MakeContract<int>();
+`Future<T>` представляет будущий, еще не готовый, результат асинхронной операции.
 
-// Запускаем асинхронную операцию
-executors::Execute(pool, [p = std::move(p)]() {
-  // Отправляем значение
-  // В общем случае – отправляем результат через Set(Result<T>)
-  std::move(p).SetValue(7);
-});
+За фьючей может стоять
+- [вычисление в пуле потоков](exe/futures/make/submit.hpp),
+- [RPC](https://capnproto.org/cxxrpc.html),  
+- [IO](https://tokio.rs/tokio/tutorial/io),
+- [ожидание на семафоре](https://github.com/twitter/util/blob/143adbdf5bc6dc55eddb9248c597eeb11a799094/util-core/src/main/scala/com/twitter/concurrent/AsyncSemaphore.scala#L141),
+- [таймаут](https://gitlab.com/Lipovsky/await/-/blob/c506831d7cce2099ceff5a433e100f460fabf542/examples/futures/main.cpp#L456) и т.д.
 
-// "Распаковываем" фьючу, "поглощаем" ее результат 
-// Обратите внимание: GetResult – не метод Future, а внешняя функция
-wheels::Result<int> result = futures::GetResult(std::move(f));
+## `Result`
 
-fmt::println("Value = {}", result.ValueOrThrow());
-```
+Фьюча может представлять вызов метода на удаленном сервере или чтение с диска,
+и нужно учитывать, что подобная операция может завершиться ошибкой.
 
-### `Result`
+Поэтому непосредственно результат асинхронной операции в нашей модели будет представлен контейнером `Result<T>`, который содержит либо значение типа `T`, либо ошибку.
 
-Результат асинхронной операции передается в виде [`wheels::Result<T>`](https://gitlab.com/Lipovsky/wheels/-/blob/master/wheels/support/result.hpp).
+## Комбинаторы
 
-Экземпляр `Result<T>` гарантированно содержит _либо_ значение типа `T`, _либо_ ошибку.
-
-Пустой `Result` сконструировать невозможно. 
-
-Конструировать экземпляры `Result` нужно либо с помощью статических конструкторов, либо с помощью свободных функций из пространства имен [`make_result`](https://gitlab.com/Lipovsky/wheels/-/blob/master/wheels/result/make.hpp).
-
-[The Error Model](http://joeduffyblog.com/2016/02/07/the-error-model/)
-
-### One-shot
-
-Отправить результат через `Promise` / распаковать `Future` можно _только один раз_.
-
-Чтобы подчеркнуть это ограничение, привяжем к _rvalue_ все методы `Future` / `Promise`, которые приводят к поглощению / отправке результата:
+Фьючи, т.е. стоящие за ними асинхронные операции, мы будем комбинировать в функциональном стиле:
 
 ```cpp
-// После этого вызова работать с Promise-ом `p` больше нельзя
-std::move(p).Set(std::move(result));
-```
+futures::Future<Response> Hedge(Request request) {
+  // primary – фьюча, представляющая удаленный вызов
+  auto primary = Rpc(request);
 
-### `Execute`
+  auto backup = futures::After(1s) | futures::FlatMap([request](Unit) {
+    return Rpc(request);
+  });
+  
+  return futures::First(std::move(primary), std::move(backup));
+}
+``` 
 
-С помощью `Future` / `Promise` легко реализовать поверх экзекуторов функциональность возврата значения / ошибки из задачи:
+На этом небольшом примере с хэджирование запросов (См. [Tail at Scale](https://www.barroso.org/publications/TheTailAtScale.pdf)) хорошо видны преимущества функционального подхода над императивным в приложении к concurrency:
 
-```cpp
-executors::ThreadPool pool{4};
+Разработчик пишет _что_ и _когда_ он хочет сделать, а за реализацию этого плана, за всю сопряженную с ним синхронизацию отвечают комбинаторы.
 
-// Запускаем вычисление в пуле потоков, 
-// получаем экземпляр Future, представляющий результат вычисления
-auto f = futures::Execute(pool, []() -> int {
-  return 42;
-});
+Меняется ментальная модель concurrency: разработчик думает не про чередование обращений к разделяемому состоянию, т.е. не про control flow, а про трансформацию иммутабельных значений, которые "текут" от продьюсеров к консьюмерам, т.е. про data flow.
 
-// Блокируем поток до завершения вычисления
-fmt::println("Value = {}", futures::GetValue(std::move(f)));
-```
+См. 🔥 [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf).
 
-## Будущий результат
+## Модель
 
-В этой задаче мы перейдем к функциональной трактовке понятия `Future`:
+Фьючи – значения, которые представляют цепочки задач или, в общем случае, произвольные конкурентные активности.
 
-`Future<T>` – _представление_ будущего, еще не готового, результата асинхронной операции.
+Операции:
 
-`Future` может представлять:
-* Таймаут
-* Вычисление в пуле потоков
-* [Remote Procedure Call](http://dist-prog-book.com/chapter/1/rpc.html)
-* IO
+- _конструкторы_ (`Contract`, `Submit`, `Value`, ...) строят фьючи / открывают цепочки,
+- _комбинаторы_ (`Map`, `AndThen`, `OrElse`, ...) получают фьючи на вход, поглощают их и строят новые фьючи / продолжают цепочки,
+- _терминаторы_ (`Get`, `Detach`) поглощают фьючи / завершают цепочки.
 
-Такой взгляд на фьючи открывает дорогу к декларативной композиции асинхронных операций: теперь мы
-можем оперировать асинхронными операциями как значениями с помощью специальных функций-_комбинаторов_.
+_Конструкторы_ моделируют продьюсеров, _терминаторы_ – консьюмеров.
 
-## Композиция
+Фьючи – _линейные_:
+- фьюча не может быть скопирована,
+- каждая фьюча должна быть поглощена ровно один раз комбинатором или терминатором.
 
-### Последовательная композиция
-
-#### `Then`
-
-Будущий результат можно передать в следующую (по цепочке вызовов) функцию, не дожидаясь его готовности:
+## Пример
 
 ```cpp
-// Запускаем вычисление в пуле потоков
-futures::Future<int> f = futures::Execute(pool, []() -> int {
-  return 7;
-});
-
-// Асинхронно "передаем" будущий результат `f` в продолжение (continuation)
-// Продолжение ожидает значения типа T, а не Future<T>
-// Связывание происходит внутри комбинатора `Then`
-// Then: Future<T> → U(T) → Future<U>
-auto g = std::move(f).Then([](int value) {
-  return value + 1;
-});
-```
-
-Переданная в `Then` функция называется _продолжением_ (_continuation_). 
-
-Продолжение получает единственным аргументом значение типа `T` и возвращает новое значение (тип которого будем обозначать через `U`).
-
-Продолжение "поглощает" будущий результат, который представляет фьюча, после вызова `Then` обращаться к исходной фьюче нельзя.
-
-Вызов `Then` – неблокирующий, он не приводит к синхронному ожиданию значения и синхронному вызову продолжения, он _планирует_ вызов продолжения после появления результата в исходной фьюче.
-
-#### Chaining
-
-С помощью `Then` можно [fluently](https://en.wikipedia.org/wiki/Fluent_interface) выстраивать цепочки продолжений произвольной длины:
-
-```cpp
-// Стартуем асинхронный конвейер
-futures::Execute(pool, []() -> int {
-  return 7;
-}).Then([](int value) {
-  return value + 1;
-}).Then([](int value) {
-  return value * 2;
-}).Subscribe([](wheels::Result<int> result) {
-  fmt::println("Value = {}", *result);
-});
-```
-
-#### Асинхронные продолжения
-
-Продолжение, переданное в `Then`, может быть асинхронным, т.е. возвращать `Future<U>`.
-
-Этот случай требуется обработать отдельно: продолжение, следующее в цепочке за асинхронным продолжением, должно получить на вход не `Future<U>`, а "распакованное" значение типа `U`.
-
-#### Обработка ошибок
-
-Подобно исключениям, ошибка, возникшая на одном из шагов асинхронного конвейера, будет "пролетать" вперед _без вызова_ продолжений:
-
-```cpp
-futures::Execute(pool, []() -> int {
-  throw std::runtime_error("Fail");
-}).Then([](int value) {
-  return value + 1;  // Не будет вызван
-}).Then([](int value) {
-  return value * 2;  // Не будет вызван
-}).Subscribe([](wheels::Result<int> result) {
-  // result.HasError() == true
-});
-```
-
-Восстановиться после ошибки можно с помощью комбинатора `Recover`:
-
-```cpp
-// Recover: Error → Result<T>
-
-futures::Execute(pool, []() -> int {
-  throw std::runtime_error("Fail");
-}).Then([](int value) {
-  return value + 1;  // Не будет вызван
-}).Recover([](wheels::Error /*error*/) {
-  // Аналог catch-блока для исключений
-  return wheels::make_result::Ok(7); 
-}).Subscribe([](wheels::Result<int> result) {
-  // result.IsOk() == true
-});
-```
-
-В отличие от продолжений, которые не вызываются на ошибках, обработчики ошибок симметрично не вызывается на значениях.
-
-#### Функторы и монады
-
-Вариации `Then` связывают вычисления в цепочки: вычисление, представленное в виде `Future<T>`, связывается с продолжением, которое ожидает на вход "распакованное" значение типа `T`.
-
-В обоих случаях у нас есть 
-- _контейнер_ для значения и 
-- правило _связывания_ вычислений.
-
-Эти точки кастомизации образуют понятие _функтора_ и _монады_, см. [Functors, Applicatives, And Monads In Pictures](https://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html).
-
-### Параллельная композиция
-
-#### `FirstOf`
-```cpp
-// std::vector<Future<T>> → Future<T>
-// Дожидаемся первого из двух результатов
-auto first_of = FirstOf(std::move(f1), std::move(f2))
-```
-
-#### `All`
-
-```cpp
-// std::vector<Future<T>> → Future<std::vector<T>>
-// Параллельно дожидаемся завершения всех асинхронных операций
-auto all = All(std::move(f1), std::move(f2), std::move(f3));
-```
-
-### Your Server as a Function
-
-- _Фьючи_ + язык _комбинаторов_, 
-- _сервисы_ (функции, порождающие фьючи, например, RPC), и 
-- _декораторы_ (например, _timeouts_, _retries_, _circuit breakers_, etc)
-
-составляют модель программирования, в которой можно _декларативно_ описывать
-целые графы обработки пользовательских запросов, которые будут конкурентно исполняться в общем пуле потоков.
-
-Декларативный стиль скрывает от пользователя всю внутреннюю машинерию, все `Promise`-ы, всю синхронизацию, переводя фокус с _control flow_ на _data flow_.
-
-- [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf)
-- [Finagle – Concurrent Programming with Futures](https://twitter.github.io/finagle/guide/Futures.html)
-
-### Файберы и фьючи
-
-Фьючи позволяют декларативно описывать цепочки асинхронных операций с помощью `Then` и обрабатывать в них ошибки с помощью `Recover`.
-
-Но легко заметить, что с последовательной композицией асинхронных операций гораздо лучше справляются файберы:
-- Последовательные шаги гораздо проще описывать не на языке комбинаторов, а непосредственно на языке программирования, используя обычные синхронные вызовы и исключения.
-- Кроме того, декларативность языка комбинаторов становится препятствием, когда требуется выразить простые императивные конструкции: циклы и ветвления.
-
-С другой стороны, файберы плохо справляются с параллельной композицией, и тут декларативный язык комбинаторов `All` и `FirstOf` оказывается более выразительным.
-
-Делаем вывод: файберы и фьючи – не исключающие друг друга альтернативы, а равноправные инструменты, которые следует комбинировать друг с другом для максимальной выразительности кода.
-
-## Реализация
-
-### `Subscribe`
-
-Внутренняя механика любых комбинаторов – _коллбэки_:
-
-```cpp
-futures::Future<int> f = futures::Execute(pool, []() -> int {
-  return 7;
-});
-
-// Подписываемся на результат фьючи, асинхронно "поглощаем" результат
-// Вызов `Subscribe` завершается без блокировки, не дожидаясь вызова коллбэка
-std::move(f).Subscribe([](wheels::Result<int> result) {
-  if (result.IsOk()) {
-    fmt::println("Value = {}", *result);
-  } else {
-    fmt::println("Computation failed");
-  }
+void FuturesExample() {
+  using namespace exe;
+  
+  executors::ThreadPool pool{4};
+  pool.Start();
+  
+  Result<T> r = futures::Value(1)  // <- конструктор, начинает цепочку
+      | futures::Via(pool) 
+      | futures::AndThen([](int v) {  // <- комбинатор
+          fmt::println("{}", v);
+          return result::Ok(v + 1);
+        }) 
+      | futures::AndThen([](int v) -> Result<int> {
+          return v * 2;
+        })
+      | futures::OrElse([](Error) {
+          return 7;  // fallback
+        })  
+      | futures::Get();  // <- терминатор, завершает цепочку
+  
+  fmt::println("{}", *r);  // Печатает 2
+  
+  pool.Stop();
 }
 ```
 
-### Примеры коллбэков
+Больше примеров – в [play/main.cpp](play/main.cpp)
 
-Как правило, пользователи фьюч не вызывают `Subscribe` напрямую, а используют более высокоуровневые операции, которые уже в своей реализации подвешивают к фьючам служебные коллбэки:
 
-#### `Then`
+## Структура `exe/futures`
+
+- `types` – типы
+- `make` – конструкторы
+- `combine` – комбинаторы
+  - `seq` – последовательная композиция
+  - `par` – параллельная композиция
+- `terminate` – терминаторы
+- `syntax` – операторы
+
+## Конструкторы
+
+Конструкторы – функции, конструирующие новые фьючи.
+
+Каталог базовых конструкторов: [`futures/make`](exe/futures/make)
+
+Фреймворк RPC расширит этот базовый набор конструктором удаленного вызова, библиотека IO – операциями асинхронного чтения / записи и т.д. 
+
+### `Contract`
+
+Заголовок: [`make/contract.hpp`](exe/futures/make/contract.hpp)
+
+Асинхронный контракт между продьюсером и консьюмером:
 
 ```cpp
-// Подписываемся на результат, в коллбэке запускаем функцию-продолжение
-// и пробрасываем новый результат вперед по цепочке
-auto g = std::move(f).Then([](Widget widget) {
-  // ...
+auto [f, p] = futures::Contract<int>();
+
+// Producer
+std::move(p).SetValue(7);
+
+// Consumer
+auto r = std::move(f) | futures::Get();
+```
+
+Обязанности сторон:
+
+- Продьюсер должен выполнить фьючу с помощью `Set` / `SetValue` / `SetError`
+- Консьюмер должен потребить фьючу с помощью комбинатора или терминатора
+
+### `Submit`
+
+Заголовок: [`make/submit.hpp`](exe/futures/make/submit.hpp)
+
+Фьюча, представляющая вычисление в пуле потоков.
+
+Лямбда, переданная в `Submit`, должна возвращать `Result<T>`
+
+```cpp
+auto f = futures::Submit(pool, [] {
+  return result::Ok(7);  // Упаковываем значение в Result
+);
+```
+
+### `Value`
+
+Заголовок: [`make/value.hpp`](exe/futures/make/value.hpp)
+
+Фьюча, представляющая готовое значение.
+
+```cpp
+auto f = futures::Value(7);
+```
+
+### `Failure`
+
+Заголовок: [`make/failure.hpp`](exe/futures/make/fail.hpp)
+
+Фьюча, представляющая готовую ошибку.
+
+```cpp
+auto f = futures::Failure<int>(TimeoutError());
+```
+
+### `Just`
+
+Заголовок: [`make/just.hpp`](exe/futures/make/just.hpp)
+
+Фьюча, представляющая готовое значение типа [`Unit`](exe/result/types/unit.hpp).
+
+```cpp
+auto f = futures::Just()
+    | futures::Via(pool) 
+    | futures::Map([] {
+        return 42;
+      });
+```
+
+Асинхронные операции, которые не возвращают значения, мы будем моделировать с помощью `Future<Unit>`:
+
+Фьючи – это будущие значения, а значений типа `void` не бывает, значит не должно быть и будущих `void`-ов.
+
+## Комбинаторы
+
+Комбинаторы – функции, которые получают фьючи на вход (потребляют их) и строят новые фьючи.
+
+### Последовательная композиция
+
+Каталог: [`futures/combine/seq`](exe/futures/combine/seq)
+
+#### Pipeline operator
+
+Последовательная композиция фьюч выполняется через оператор `|` (_pipeline operator_). 
+
+Оператор не имеет прямого отношения к фьючам и решает более общую задачу: упростить описание цепочек вызовов функций, где последующий вызов получает на вход выход предыдущего. 
+
+Выражение `f(a) | h(x, y)` переписывается оператором `|` в `h(f(a), x, y)`
+
+См. [Pipelining in OCaml](https://cs3110.github.io/textbook/chapters/hop/pipelining.html), там этот оператор имеет форму `|>`.
+
+Пример применения в С++ – [`ranges`](https://en.cppreference.com/w/cpp/ranges)
+
+Поддержка `|` для фьюч: [futures/syntax/pipe.hpp](exe/futures/syntax/pipe.hpp)
+
+#### `Map` 
+
+Заголовок: [`combine/seq/map.hpp`](exe/futures/combine/seq/map.hpp)
+
+Сигнатура: `Future<T>` → (`T` → `U`) → `Future<U>` ([нотация](https://www.haskell.org/tutorial/functions.html) заимствована из функциональных языков)
+
+Комбинатор `Map`:
+- применяет функцию пользователя (_мэппер_) к значению входной фьючи, если та выполняется успешно, и
+- пробрасывает ошибку, не вызывая функцию пользователя, если входная фьюча выполняется с ошибкой.
+
+```cpp
+auto f = futures::Value(1) | futures::Map([](int v) {
+  return v + 1;
 });
 ```
 
-#### Синхронное ожидание
+Комбинатор `Map` (как и любой другой комбинатор) применяется к фьюче без ожидания будущего результата, он лишь планирует вызов продолжения через подписку на результат входной фьючи и строит новую (выходную) фьючу. 
+
+#### `AndThen` / `OrElse`
+
+Заголовки:
+- [`combine/seq/and_then.hpp`](exe/futures/combine/seq/and_then.hpp)
+- [`combine/seq/or_else.hpp`](exe/futures/combine/seq/or_else.hpp)  
+
+Сигнатура:
+- `AndThen`: `Future<T>`  → (`T` → `Result<U>`) → `Future<U>`
+- `OrElse`: `Future<T>` → (`Error` → `Result<T>`) → `Future<T>`
+
+Комбинаторы `AndThen` / `OrElse` разделяют успешный путь / fallback в цепочке: 
+- `AndThen` вызывается только на значениях, 
+- `OrElse` – только на ошибках.
 
 ```cpp
-// Распаковываем фьючу в файбере:
-// 1) Останавливаем текущий файбер и 
-// 2) подписываемся на готовность фьючи, в коллбэке возобновляем остановленный файбер
-auto result = fibers::Await(std::move(future));
+auto f = futures::Failure<int>(TimeoutError()) | 
+    | futures::AndThen([](int v) {
+        return result::Ok(v + 1);
+      })
+    | futures::OrElse([](Error) {
+        return result::Ok(7);  // Fallback
+      });
 ```
 
-Аналогично для stackless корутин: `co_await std::move(future)`
+Нетрудно заметить, что `AndThen` / `OrElse` – это асинхронный аналог для блоков `try` / `catch`.
 
-### Non-blocking
+#### `Via`
 
-Обратите внимание: у `Future` нет методов, которые блокировали бы поток!
-
-Фьючи – _неблокирующие_, они реагируют на события: при получении результата фьюча запускает коллбэк, т.е. следующий шаг в цепочке вычислений / следующую асинхронную операцию / возобновляет ждущий ее файбер или корутину.
-
-Поэтому в реализации `Future` / `Promise` не должно быть блокирующих поток примитивов синхронизации, не должно быть взаимного исключения. 
-
-Для синхронизации продьюсера и консьюмера (такой сценарий синхронизации называется _рандеву_) можно реализовать
-простой wait-free автомат. См. [автомат в фьючах из `folly`](https://github.com/facebook/folly/blob/e9a24429e17e85539143fb4192d22ac89f012906/folly/futures/detail/Core.h#L247).
-
-Если пользователю все же потребовалось дождаться фьючи с блокировкой потока, то он может воспользоваться внешней функцией [`GetResult`](exe/futures/util/get.hpp), которая реализуется через `Subscribe`.
-
-## Исполнение
-
-### Гонка
-
-Рассмотрим пример:
+Комбинаторы `Map`, `AndThen` и `OrElse` планируют исполнение код пользователя, что требует контроля над 
+экзекутором:
 
 ```cpp
-executors::ThreadPool pool{4};
+auto f = futures::Value(7)
+    | futures::Via(pool)  // <- Устанавливаем экзекутор для продолжения
+    | futures::AndThen([](int value) {
+        // Исполняется в пуле потоков `pool`
+        fmt::println("{}", value);
+        return result::Ok()
+      });
+```
 
-auto [f, p] = futures::MakeContract<int>();
+Установленный через `Via` экзекутор **наследуется** по цепочке (пока не встретит параллельный комбинатор или новый `Via`).
 
-executors::Execute(pool, [p = std::move(p)]() mutable {
-  std::move(p).SetValue(42);  // <-- Поток T': отправляем значение
+#### `Flatten`
+
+Заголовок: [`combine/seq/flatten.hpp`](exe/futures/combine/seq/flatten.hpp)
+
+Сигнатура: `Future<Future<T>>` → `Future<T>`
+
+"Уплощает" вложенную асинхронность:
+
+```cpp
+futures::Future<int> f = futures::Submit(pool, [&pool]() -> Result<Future<int>> {
+  return futures::Submit(pool, [] {
+    return result::Ok(7);
+  })
+}) | futures::Flatten();
+```
+
+#### `FlatMap`
+
+Заголовок: [`combine/seq/flat_map.hpp`](exe/futures/combine/seq/flat_map.hpp)
+
+Сигнатура: `Future<T>` → (`T` → `Future<U>`) → `Future<U>`
+
+Комбинация `Map` + `Flatten`. Планирует асинхронное продолжение цепочки задач.
+
+```cpp
+futures::Future<int> f = futures::Submit(pool, [] {
+    return Ok(1);
+}) | futures::FlatMap([&pool](int v) {
+  return futures::Submit(pool, [v] {
+    return result::Ok(v + 1);
+  });
+});   
+```
+
+Фьючи с конструктором `Value` и комбинатором `FlatMap` образуют [монаду](https://wiki.haskell.org/All_About_Monads#The_Monad_class).
+
+### Параллельная композиция
+
+Каталог: [`combine/par`](exe/futures/combine/par)
+
+#### `First`
+
+Заголовок: [`combine/par/first.hpp`](exe/futures/combine/par/first.hpp)
+
+Фьюча, представляющая первое значение / последнюю ошибку двух фьюч.
+
+```cpp
+auto timeout = futures::After(1s) 
+    | futures::Map([](Unit) -> Result<int> {
+        return result::Err(TimeoutError());
+      });
+
+auto compute = futures::Submit(pool, [] {
+  return result::Ok(7);
+})
+
+// Вычисление с таймаутом, можно посахарить комбинатором `WithTimeout`
+auto first = futures::First(std::move(compute), std::move(timeout));
+```
+
+#### `Both` / `All`
+
+Заголовок: [`combine/par/all.hpp`](exe/futures/combine/par/all.hpp)
+
+Фьюча, представляющая оба (все) значения / первую ошибку фьюч, поданных на вход:
+
+```cpp
+auto f = futures::Submit(pool, [] { return result::Ok(1); });
+auto g = futures::Submit(pool, [] { return result::Ok(2); });
+
+auto both = futures::Both(std::move(f), std::move(g));
+
+// Синхронно ожидаем двух результатов
+auto r = std::move(both) | futures::Get();
+// Распаковываем значение (`std::tuple`)
+auto [x, y] = r.value();
+```
+
+Синхронная распаковка фьючи `both` не эквивалентна последовательной синхронной распаковке
+двух фьюч `f` и `g`: если любая из фьюч завершилась ошибкой, то ожидание второй будет прервано.
+
+#### Экзекуторы
+
+Параллельные комбинаторы **сбрасывают** экзекутор до `Inline`, так что пользователь должен явно установить его после объединения цепочек.
+
+## Терминаторы
+
+_Терминаторы_ завершают асинхронные цепочки / графы.
+
+Каталог: [`futures/terminate`](exe/futures/terminate)
+
+### `Get`
+
+Терминатор `Get` блокирует текущий поток до готовности результата:
+
+```cpp
+// Планируем задачу в пул потоков и дожидаемся результата
+Result<int> r = futures::Submit(pool, [] {
+  return result::Ok(7);
+}) | futures::Get();
+```
+
+Иначе говоря, `Get` синхронно "распаковывает" `Future` в `Result`.
+
+### `Detach`
+
+`Future` аннотирована `[[nodiscard]]` и должна быть явно поглощена консьюмером. 
+
+Терминатор `Detach` поглощает фьючу и игнорирует ее результат.
+
+```cpp
+// Завершение задачи в пуле нас не интересует
+futures::Submit(pool, [] {
+  /* ... */
+}) | futures::Detach();
+```
+
+### Операторы
+
+В [`futures/syntax`](exe/futures/syntax) собраны перегрузки операторов для фьюч:
+
+- `f | c` означает `c.Pipe(f)` (_pipeline_)
+- `f or g` означает `First(f, g)`
+- `f + g` означает `Both(f, g)`
+
+```cpp
+// Синхронно дожидаемся первого результата
+auto r = (std::move(compute) or std::move(timeout)) | futures::Get();
+```
+
+## `Result`
+
+`Result<T>` – это alias для `tl::expected<T, E>`, в котором `E` = `std::error_code`.
+
+См. https://github.com/TartanLlama/expected.
+
+Мы фиксируем тип ошибки для простоты, в хорошем фреймворке у пользователя должна быть свобода в выборе типа `E`.
+
+### Конструкторы
+
+#### `Ok`
+
+Позволяет не указывать в сигнатуре лямбды возвращаемый тип:
+
+```cpp
+futures::Value(7) | futures::AndThen([](int v) {
+  return result::Ok(v + 1);
+);
+```
+
+Альтернативный вариант:
+
+```cpp
+futures::Value(7) | futures::AndThen([](int v) -> Result<int> {
+  return v + 1;   // Автоматическая упаковка
+);
+```
+
+#### `Err`
+
+```cpp
+// Status – это alias для Result<Unit>
+futures::Just() | futures::AndThen([](Unit) -> Status {
+  return result::Err(TimeoutError());  // Тип значения выводится автоматически
 });
-
-std::move(f).Subscribe([](wheels::Result<T> result) {  // <-- Поток T: подвешиваем коллбэк
-  fmt::println("Value = {}", *result);
-});
 ```
 
-Вызовы `Subscribe` и `SetValue` "гоняются" друг с другом: неизвестно, что случится раньше – установка коллбэка в потоке _T_ или отправка значения в потоке _T'_. 
 
-От порядка этих вызовов зависит в каком из двух потоков будет вызван подвешенный через `Subscribe` коллбэк.
+## Файберы и фьючи
 
-### Экзекуторы и `Via`
+Функциональные фьючи позволяют декларативно описывать серии асинхронных операций с помощью комбинаторов `FlatMap` и обрабатывать ошибки с помощью комбинатора `OrElse`.
 
-Пользователь, планирующий с помощью фьюч цепочку асинхронных действий, должен иметь контроль на тем, в каких потоках будут выполняться все шаги этой цепочки. И здесь ему на помощь приходят _экзекуторы_.
+Но совершенно очевидно, что с последовательной композицией асинхронных операций гораздо лучше справятся императивные файберы: 
 
-Продолжение (или коллбэк) можно запланировать на запуск в конкретном экзекуторе с помощью метода `Via`:
+Серию асинхронных шагов гораздо удобнее описывать не на языке комбинаторов, а непосредственно на языке программирования, с помощью последовательных синхронных вызовов, а для обработки ошибок использовать исключения.
 
-```cpp
-std::move(f).Via(pool).Subscribe([](wheels::Result<Widget> result) {
-  // Обработчик будет вызван в пуле потоков `pool`
-});
-```
+С другой стороны, файберам с их синхронностью неудобна параллельная композиция, и тут декларативный язык комбинаторов `All` и `First` оказывается более выразительным.
 
-Установленный через `Via` экзекутор наследуется по всей цепочке продолжений:
-```cpp
-// Вызовы `a` → `b` → `c` будут исполняться экзекутором `e1`
-// Вызовы `d` → `last` будут выполнены в экзекуторе `e2`
-std::move(f)
-  .Via(e1).Then(a).Then(b).Then(c)
-  .Via(e2).Then(d).Subsribe(last);
-```
-
-#### Typestate Correctness
-
-API фьюч можно усовершенствовать: статически запретить "передавать" фьючу в следующей по цепочке вызов без явного указания экзекутора.
-
-В [Folly/Futures](https://github.com/facebook/folly/blob/master/folly/docs/Futures.md) фьюча может принимать две формы:
-
-* `Future<T>` – фьюча, которая уже ассоциирована с экзекутором, ее можно связать с продолжением
-* `SemiFuture<T>` – фьюча, с которой можно работать только синхронно _либо_ трансформировать ее в `Future<T>` с помощью `Via`
-
-[Future vs. SemiFuture](https://github.com/facebook/folly/blob/e270048526d5c65f6dcba13c6e1d5045398847de/folly/futures/Future.h#L466)
-
-## Интрузивность
-
-Поддержите в `Future` интрузивные коллбэки:
-
-```cpp
-template <typename T>
-struct ICallback {
-  virtual void Invoke(wheels::Result<T>) noexcept = 0;
-};
-```
-
-С помощью интрузивности можно избежать дополнительных аллокаций памяти при синхронной распаковке `Future` в потоках / файберах / корутинах:
-- `futures::GetResult(std::move(f))`
-- `fibers::Await(std::move(f))`
-- `co_await std::move(f)`
+Вывод: императивные файберы и функциональные фьючи – это инструменты со своими сильными и слабыми сторонами, которые следует комбинировать для достижения максимальной выразительности конкурентного кода.
 
 ## References
 
-### _Finagle_
+### Futures
 
-- [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf)
-- [Finagle – Concurrent Programming with Futures](https://twitter.github.io/finagle/guide/Futures.html)
-- [Futures: Twitter vs Scala](https://www.youtube.com/watch?v=jiYe-LdPrS0)
+- [Twitter Futures](https://twitter.github.io/finagle/guide/Futures.html), [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf)
+- [Futures for C++11 at Facebook](https://engineering.fb.com/2015/06/19/developer-tools/futures-for-c-11-at-facebook/), [Folly Futures](https://github.com/facebook/folly/blob/main/folly/docs/Futures.md)
 
-### Scala Futures
+### Errors
 
-- [Scala Futures](https://docs.scala-lang.org/overviews/scala-book/futures.html)
-- [`scala.concurrent.Future`](https://www.scala-lang.org/api/current/scala/concurrent/Future.html)
+- [The Error Model](https://joeduffyblog.com/2016/02/07/the-error-model/)
 
-### _Folly_
+### Monads
 
-- [Futures for C++11 at Facebook](https://engineering.fb.com/developer-tools/futures-for-c-11-at-facebook/)
-- [Folly Futures](https://github.com/facebook/folly/blob/master/folly/docs/Futures.md)
-
-## Задание
-
-1) Реализуйте неблокирующие методы у `Future` / `Promise`
-2) Реализуйте [`Execute`](exe/futures/util/execute.hpp)
-3) Реализуйте `Subscribe`
-4) Реализуйте комбинаторы `Then` и `Recover`
-5) Реализуйте комбинаторы [`All`](exe/futures/combine/all.hpp) и [`FirstOf`](exe/futures/combine/first_of.hpp)
-
-## Замечания по реализации
-
-Вместо специализации для `void` предлагается работать с `Future<Unit>`. Тип `void` не подходит для функциональной композиции и нарушает регулярность интерфейсов.
-
-В реализации будет много служебных лямбд-замыканий, которые захватывают `Promise`-ы. Маркируйте такие лямбды как `mutable`.
-
-Перемещайте, а не копируйте `Result<T>` в шаблонном коде, тип `T` может не поддерживать копирование.
-
-Если вам нужно вызвать функцию и завернуть ее возвращаемое значение / исключение в `Result`, то используйте `wheels::make_result::Invoke`.
-
-Избегайте дублирования кода в комбинаторах: общую логику поместите в функцию [`Combine`](exe/futures/combine/detail/combine.hpp), специфичную для комбинатора – в соответствующий класс-комбинатор.
-
-Не пишите в заголовочных файлах (не важно, `.hpp` или `.ipp`) глобальные `using`-и.
+- [All About Monads](https://wiki.haskell.org/All_About_Monads)
+- [A Fistful of Monads](http://learnyouahaskell.com/a-fistful-of-monads)
+- [Functors, Applicatives, And Monads In Pictures](https://www.adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html)
