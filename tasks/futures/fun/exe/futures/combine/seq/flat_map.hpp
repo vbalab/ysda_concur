@@ -32,7 +32,7 @@ struct [[nodiscard]] FlatMap {
 // Future<T> -> (T -> Future<U>) -> Future<U>
 
 template <typename F>
-inline auto FlatMap(F fun) {
+auto FlatMap(F fun) {
   return pipe::FlatMap{std::move(fun)};
 }
 

@@ -22,7 +22,7 @@ struct [[nodiscard]] OrElse {
 
 }  // namespace pipe
 
-// Future<T> -> Result<T>(Error) -> Future<T>
+// Future<T> -> (Error -> Result<T>) -> Future<T>
 
 template <typename F>
 auto OrElse(F fun) {

@@ -27,7 +27,7 @@ struct [[nodiscard]] Map {
 
 }  // namespace pipe
 
-// Future<T> -> U(T) -> Future<U>
+// Future<T> -> (T -> U) -> Future<U>
 
 template <typename F>
 auto Map(F fun) {

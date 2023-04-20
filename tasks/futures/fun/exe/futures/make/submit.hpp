@@ -1,5 +1,8 @@
 #pragma once
 
+#include <exe/futures/types/future.hpp>
+#include <exe/executors/executor.hpp>
+
 #include <exe/result/traits/value_of.hpp>
 
 #include <type_traits>

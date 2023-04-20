@@ -32,7 +32,7 @@ struct [[nodiscard]] AndThen {
 
 }  // namespace pipe
 
-// Future<T> -> Result<U>(T) -> Future<U>
+// Future<T> -> (T -> Result<U>) -> Future<U>
 
 template <typename F>
 auto AndThen(F fun) {
