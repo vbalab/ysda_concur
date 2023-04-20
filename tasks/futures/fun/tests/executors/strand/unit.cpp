@@ -1,30 +1,32 @@
 #include <exe/executors/thread_pool.hpp>
 #include <exe/executors/strand.hpp>
 #include <exe/executors/manual.hpp>
-#include <exe/executors/execute.hpp>
+#include <exe/executors/submit.hpp>
 
 #include <wheels/test/framework.hpp>
-#include <wheels/support/stop_watch.hpp>
+#include <wheels/core/stop_watch.hpp>
 
 #include <thread>
 #include <deque>
 #include <atomic>
 
-using namespace exe::executors;
+using namespace exe;
 using namespace std::chrono_literals;
 
-void ExpectThreadPool(ThreadPool& pool) {
-  ASSERT_EQ(ThreadPool::Current(), &pool);
+void AssertRunningOn(executors::ThreadPool& pool) {
+  ASSERT_TRUE(executors::ThreadPool::Current() == &pool);
 }
 
 TEST_SUITE(Strand) {
   SIMPLE_TEST(JustWorks) {
-    ThreadPool pool{4};
-    Strand strand{pool};
+    executors::ThreadPool pool{4};
+    pool.Start();
+
+    executors::Strand strand{pool};
 
     bool done = false;
 
-    Execute(strand, [&]() {
+    executors::Submit(strand, [&] {
       done = true;
     });
 
@@ -36,14 +38,16 @@ TEST_SUITE(Strand) {
   }
 
   SIMPLE_TEST(Decorator) {
-    ThreadPool pool{4};
-    Strand strand(pool);
+    executors::ThreadPool pool{4};
+    pool.Start();
+
+    executors::Strand strand{pool};
 
     bool done{false};
 
     for (size_t i = 0; i < 128; ++i) {
-      Execute(strand, [&]() {
-        ExpectThreadPool(pool);
+      executors::Submit(strand, [&] {
+        AssertRunningOn(pool);
         done = true;
       });
     }
@@ -56,17 +60,18 @@ TEST_SUITE(Strand) {
   }
 
   SIMPLE_TEST(Counter) {
-    ThreadPool pool{13};
+    executors::ThreadPool pool{13};
+    pool.Start();
 
     size_t counter = 0;
 
-    Strand strand(pool);
+    executors::Strand strand{pool};
 
     static const size_t kIncrements = 1234;
 
     for (size_t i = 0; i < kIncrements; ++i) {
-      Execute(strand, [&]() {
-        ExpectThreadPool(pool);
+      executors::Submit(strand, [&] {
+        AssertRunningOn(pool);
         ++counter;
       });
     };
@@ -79,35 +84,37 @@ TEST_SUITE(Strand) {
   }
 
   SIMPLE_TEST(Fifo) {
-    ThreadPool pool{13};
-    Strand strand(pool);
+    executors::ThreadPool pool{13};
+    pool.Start();
 
-    size_t next_index = 0;
+    executors::Strand strand{pool};
+
+    size_t done = 0;
 
     static const size_t kTasks = 12345;
 
     for (size_t i = 0; i < kTasks; ++i) {
-      Execute(strand, [&, i]() {
-        ExpectThreadPool(pool);
-        ASSERT_EQ(next_index, i);
-        ++next_index;
+      executors::Submit(strand, [&, i] {
+        AssertRunningOn(pool);
+        ASSERT_EQ(done++, i);
       });
     };
 
     pool.WaitIdle();
 
-    ASSERT_EQ(next_index, kTasks);
+    ASSERT_EQ(done, kTasks);
 
     pool.Stop();
   }
 
   class Robot {
    public:
-    explicit Robot(IExecutor& executor) : strand_(executor) {
+    explicit Robot(executors::IExecutor& executor)
+        : strand_(executor) {
     }
 
-    void Kick() {
-      Execute(strand_, [this]() {
+    void Push() {
+      executors::Submit(strand_, [this] {
         ++steps_;
       });
     }
@@ -117,12 +124,13 @@ TEST_SUITE(Strand) {
     }
 
    private:
-    Strand strand_;
+    executors::Strand strand_;
     size_t steps_{0};
   };
 
   SIMPLE_TEST(ConcurrentStrands) {
-    ThreadPool pool{16};
+    executors::ThreadPool pool{16};
+    pool.Start();
 
     static const size_t kStrands = 50;
 
@@ -131,13 +139,13 @@ TEST_SUITE(Strand) {
       robots.emplace_back(pool);
     }
 
-    static const size_t kKicks = 25;
+    static const size_t kPushes = 25;
     static const size_t kIterations = 25;
 
     for (size_t i = 0; i < kIterations; ++i) {
       for (size_t j = 0; j < kStrands; ++j) {
-        for (size_t k = 0; k < kKicks; ++k) {
-          robots[j].Kick();
+        for (size_t k = 0; k < kPushes; ++k) {
+          robots[j].Push();
         }
       }
     }
@@ -145,27 +153,29 @@ TEST_SUITE(Strand) {
     pool.WaitIdle();
 
     for (size_t i = 0; i < kStrands; ++i) {
-      ASSERT_EQ(robots[i].Steps(), kKicks * kIterations);
+      ASSERT_EQ(robots[i].Steps(), kPushes * kIterations);
     }
 
     pool.Stop();
   }
 
-  SIMPLE_TEST(ConcurrentExecutes) {
-    ThreadPool workers{2};
-    Strand strand{workers};
+  SIMPLE_TEST(ConcurrentSubmits) {
+    executors::ThreadPool workers{2};
+    executors::Strand strand{workers};
 
-    ThreadPool clients{4};
+    executors::ThreadPool clients{4};
+
+    workers.Start();
+    clients.Start();
 
     static const size_t kTasks = 1024;
 
     size_t task_count{0};
 
     for (size_t i = 0; i < kTasks; ++i) {
-      Execute(clients, [&]() {
-        Execute(strand, [&]() {
-          ExpectThreadPool(workers);
-          std::cout << "Task executed!" << std::endl;
+      executors::Submit(clients, [&] {
+        executors::Submit(strand, [&] {
+          AssertRunningOn(workers);
           ++task_count;
         });
       });
@@ -181,15 +191,15 @@ TEST_SUITE(Strand) {
   }
 
   SIMPLE_TEST(StrandOverManual) {
-    ManualExecutor manual;
-    Strand strand{manual};
+    executors::ManualExecutor manual;
+    executors::Strand strand{manual};
 
     static const size_t kTasks = 117;
 
     size_t tasks = 0;
 
     for (size_t i = 0; i < kTasks; ++i) {
-      Execute(strand, [&]() {
+      executors::Submit(strand, [&] {
         ++tasks;
       });
     }
@@ -200,14 +210,14 @@ TEST_SUITE(Strand) {
   }
 
   SIMPLE_TEST(Batching) {
-    ManualExecutor manual;
-    Strand strand{manual};
+    executors::ManualExecutor manual;
+    executors::Strand strand{manual};
 
     static const size_t kTasks = 100;
 
     size_t completed = 0;
     for (size_t i = 0; i < kTasks; ++i) {
-      Execute(strand, [&completed]() {
+      executors::Submit(strand, [&completed] {
         ++completed;
       });
     };
@@ -217,17 +227,18 @@ TEST_SUITE(Strand) {
   }
 
   SIMPLE_TEST(StrandOverStrand) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
+    pool.Start();
 
-    Strand strand_1(pool);
-    Strand strand_2((IExecutor&)strand_1);
+    executors::Strand strand_1{pool};
+    executors::Strand strand_2{(executors::IExecutor&)strand_1};
 
     static const size_t kTasks = 17;
 
     size_t tasks = 0;
 
     for (size_t i = 0; i < kTasks; ++i) {
-      Execute(strand_2, [&tasks]() {
+      executors::Submit(strand_2, [&tasks] {
         ++tasks;
       });
     }
@@ -240,10 +251,12 @@ TEST_SUITE(Strand) {
   }
 
   SIMPLE_TEST(DoNotOccupyThread) {
-    ThreadPool pool{1};
-    Strand strand{pool};
+    executors::ThreadPool pool{1};
+    pool.Start();
 
-    Execute(pool, []() {
+    executors::Strand strand{pool};
+
+    executors::Submit(pool, [] {
       std::this_thread::sleep_for(1s);
     });
 
@@ -254,15 +267,15 @@ TEST_SUITE(Strand) {
     };
 
     for (size_t i = 0; i < 100; ++i) {
-      Execute(strand, snooze);
+      executors::Submit(strand, snooze);
     }
 
-    Execute(pool, [&stop_requested]() {
+    executors::Submit(pool, [&stop_requested] {
       stop_requested.store(true);
     });
 
     while (!stop_requested.load()) {
-      Execute(strand, snooze);
+      executors::Submit(strand, snooze);
       std::this_thread::sleep_for(10ms);
     }
 
@@ -270,11 +283,13 @@ TEST_SUITE(Strand) {
     pool.Stop();
   }
 
-  SIMPLE_TEST(NonBlockingExecute) {
-    ThreadPool pool{1};
-    Strand strand{pool};
+  SIMPLE_TEST(NonBlockingSubmit) {
+    executors::ThreadPool pool{1};
+    executors::Strand strand{pool};
 
-    Execute(strand, [&]() {
+    pool.Start();
+
+    executors::Submit(strand, [&] {
       // Bubble
       std::this_thread::sleep_for(3s);
     });
@@ -283,7 +298,7 @@ TEST_SUITE(Strand) {
 
     {
       wheels::StopWatch stop_watch;
-      Execute(strand, [&]() {
+      executors::Submit(strand, [&] {
         // Do nothing
       });
 

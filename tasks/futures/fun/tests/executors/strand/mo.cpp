@@ -1,15 +1,14 @@
 #include <exe/executors/thread_pool.hpp>
 #include <exe/executors/strand.hpp>
-#include <exe/executors/execute.hpp>
+#include <exe/executors/submit.hpp>
 
 #include <twist/test/with/wheels/stress.hpp>
 
-#include <wheels/test/framework.hpp>
-#include <twist/test/budget.hpp>
+#include <twist/test/repeat.hpp>
 
 #include <thread>
 
-using namespace exe::executors;
+using namespace exe;
 using namespace std::chrono_literals;
 
 /////////////////////////////////////////////////////////////////////
@@ -19,7 +18,7 @@ class OnePassBarrier {
   explicit OnePassBarrier(size_t threads) : total_(threads) {
   }
 
-  void PassThrough() {
+  void Pass() {
     arrived_.fetch_add(1);
     while (arrived_.load() < total_) {
       std::this_thread::yield();
@@ -27,27 +26,28 @@ class OnePassBarrier {
   }
 
  private:
-  size_t total_{0};
+  const size_t total_{0};
   std::atomic<size_t> arrived_{0};
 };
 
-void ScheduleExecuteRace() {
-  ThreadPool pool{1};
+void MaybeAnomaly() {
+  executors::ThreadPool pool{1};
+  pool.Start();
 
-  while (twist::test::KeepRunning()) {
-    Strand strand(pool);
+  for (twist::test::Repeat repeat; repeat.Test(); ) {
+    executors::Strand strand{pool};
     OnePassBarrier barrier{2};
 
     size_t done = 0;
 
-    Execute(strand, [&done, &barrier] {
+    executors::Submit(strand, [&done, &barrier] {
       ++done;
-      barrier.PassThrough();
+      barrier.Pass();
     });
 
-    barrier.PassThrough();
+    barrier.Pass();
 
-    Execute(strand, [&done] {
+    executors::Submit(strand, [&done] {
       ++done;
     });
 
@@ -61,9 +61,9 @@ void ScheduleExecuteRace() {
 
 //////////////////////////////////////////////////////////////////////
 
-TEST_SUITE(StrandMemoryOrderings) {
-  TWIST_TEST(ScheduleExecuteRace, 5s) {
-    ScheduleExecuteRace();
+TEST_SUITE(Strand) {
+  TWIST_TEST(MemoryOrder, 5s) {
+    MaybeAnomaly();
   }
 }
 
