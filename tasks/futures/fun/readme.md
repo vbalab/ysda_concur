@@ -341,7 +341,7 @@ futures::Future<int> f = futures::Submit(pool, [&pool]() -> Result<Future<int>> 
 
 ```cpp
 futures::Future<int> f = futures::Submit(pool, [] {
-    return Ok(1);
+  return Ok(1);
 }) | futures::FlatMap([&pool](int v) {
   return futures::Submit(pool, [v] {
     return result::Ok(v + 1);
@@ -416,6 +416,8 @@ _Терминаторы_ завершают асинхронные цепочк�
 
 ### 👉 `Get`
 
+Заголовок: [`terminate/get.hpp`](exe/futures/terminate/get.hpp)
+
 Терминатор `Get` блокирует текущий поток до готовности результата:
 
 ```cpp
@@ -430,6 +432,8 @@ Result<int> r = futures::Submit(pool, [] {
 ---
 
 ### 👉 `Detach`
+
+Заголовок: [`terminate/detach.hpp`](exe/futures/terminate/detach.hpp)
 
 `Future` аннотирована `[[nodiscard]]` и должна быть явно поглощена консьюмером. 
 
