@@ -3,10 +3,9 @@
 #include <twist/rt/layer/fault/adversary/lockfree.hpp>
 
 #include <twist/test/with/wheels/stress.hpp>
+
 #include <twist/test/race.hpp>
 #include <twist/test/lockfree.hpp>
-
-#include <wheels/test/framework.hpp>
 #include <twist/test/budget.hpp>
 
 #include <array>
