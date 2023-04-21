@@ -10,4 +10,5 @@ add_subdirectory(coro)
 add_subdirectory(lockfree)
 add_subdirectory(mm)
 
-add_subdirectory(exe)
+# my exe
+add_subdirectory(my)

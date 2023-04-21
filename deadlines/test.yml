@@ -103,5 +103,5 @@
   start:    01-01-2021 12:00
   deadline: 01-01-2031 23:59
   tasks:
-    - task: exe/my
+    - task: my/exe
       score: 10
