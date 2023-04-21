@@ -104,6 +104,4 @@
   deadline: 01-01-2031 23:59
   tasks:
     - task: exe/my
-      score: 200
-    - task: tasks/scheduler
-      score: 600
+      score: 10

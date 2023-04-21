@@ -97,3 +97,26 @@
   tasks:
     - task: tasks/executors
       score: 400
+
+- group:    Futures / Functional
+  start:    21-04-2023 12:00
+  deadline: 08-05-2023 23:59
+  tasks:
+    - task: futures/fun
+      score: 500
+
+- group:    Tasks / Part III / Scheduler
+  start:    21-04-2023 12:00
+  deadline: 15-05-2023 23:59
+  tasks:
+    - task: lockfree/steal
+      score: 200
+    - task: tasks/scheduler
+      score: 600
+
+- group:    My Exe
+  start:    21-04-2023 12:00
+  deadline: 01-06-2023 23:59
+  tasks:
+    - task: exe/my
+      score: 10
