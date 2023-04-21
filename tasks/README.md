@@ -7,3 +7,5 @@
 - [`fibers`](fibers) – синхронность / stackful файберы
 - [`coro`](coro) – синхронность / stackless сопрограммы (корутины)
 - [`futures`](futures) – асинхронность / фьючи
+
+Финальная задача: [`my/exe`](my/exe) 🚀
