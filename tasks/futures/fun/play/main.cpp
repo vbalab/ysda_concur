@@ -91,7 +91,7 @@ int main() {
     auto r = futures::Failure<int>(/*with=*/Timeout()) | futures::Get();
 
     if (!r) {
-      fmt::println("Fail -> {}", r.error());
+      fmt::println("Failure -> {}", r.error());
     }
   }
 
