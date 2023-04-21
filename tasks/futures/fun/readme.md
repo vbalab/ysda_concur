@@ -49,7 +49,7 @@ futures::Future<Response> Hedge(Request request) {
 }
 ``` 
 
-На этом небольшом примере с хэджирование запросов (см. [Tail at Scale](https://www.barroso.org/publications/TheTailAtScale.pdf)) хорошо видны преимущества функционального подхода в приложении к concurrency:
+На этом небольшом примере с хэджированием запросов (см. [Tail at Scale](https://www.barroso.org/publications/TheTailAtScale.pdf)) хорошо видны преимущества функционального подхода в приложении к concurrency:
 
 Разработчик пишет _что_ и _когда_ он хочет сделать, а за реализацию этого плана, за всю сопряженную с ним синхронизацию отвечают комбинаторы.
 
