@@ -529,6 +529,8 @@ TEST_SUITE(Futures) {
 
     ASSERT_FALSE(r);
     ASSERT_EQ(r.error(), TimeoutError());
+
+    std::move(p2).SetValue(7);
   }
 
   SIMPLE_TEST(BothFailure2) {
@@ -543,6 +545,8 @@ TEST_SUITE(Futures) {
 
     ASSERT_FALSE(r);
     ASSERT_EQ(r.error(), TimeoutError());
+
+    std::move(p1).SetValue(4);
   }
 
   SIMPLE_TEST(DoNotWait1) {
