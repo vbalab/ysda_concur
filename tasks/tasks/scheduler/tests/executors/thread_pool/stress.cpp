@@ -18,6 +18,8 @@
 
 using namespace exe;
 
+namespace tests {
+
 ////////////////////////////////////////////////////////////////////////////////
 
 void TestOneTask() {
@@ -25,7 +27,7 @@ void TestOneTask() {
 
   pool.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
+  for (twist::test::Repeat repeat; repeat.Test();) {
     size_t completed = 0;
 
     executors::Submit(pool, [&] {
@@ -47,7 +49,7 @@ void TestSeries() {
 
   pool.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
+  for (twist::test::Repeat repeat; repeat.Test();) {
     const size_t tasks = 1 + repeat.Iter() % 3;
 
     size_t completed = 0;
@@ -72,7 +74,7 @@ void TestCurrent() {
 
   pool.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
+  for (twist::test::Repeat repeat; repeat.Test();) {
     bool done = false;
 
     executors::Submit(pool, [&] {
@@ -148,23 +150,25 @@ void TestSpawners() {
   pool.Stop();
 }
 
+}  // namespace tests
+
 ////////////////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(WaitIdle) {
   TWIST_TEST(OneTask, 5s) {
-    TestOneTask();
+    tests::TestOneTask();
   }
 
   TWIST_TEST(Series, 5s) {
-    TestSeries();
+    tests::TestSeries();
   }
 
   TWIST_TEST(Current, 5s) {
-    TestCurrent();
+    tests::TestCurrent();
   }
 
   TWIST_TEST(Spawn, 10s) {
-    TestSpawners();
+    tests::TestSpawners();
   }
 }
 
