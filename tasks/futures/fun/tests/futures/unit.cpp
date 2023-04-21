@@ -24,6 +24,7 @@
 #include <exe/result/make/err.hpp>
 
 #include <wheels/test/framework.hpp>
+#include <wheels/test/util/cpu_timer.hpp>
 
 #include <thread>
 #include <chrono>
@@ -174,7 +175,11 @@ TEST_SUITE(Futures) {
       return result::Ok(11);
     });
 
+    wheels::ProcessCPUTimer timer;
+
     auto r = std::move(f) | futures::Get();
+
+    ASSERT_TRUE(timer.Spent() < 100ms);
 
     pool.Stop();
 
