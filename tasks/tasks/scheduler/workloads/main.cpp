@@ -1,13 +1,37 @@
 #include <exe/executors/tp/compute/thread_pool.hpp>
 #include <exe/executors/tp/fast/thread_pool.hpp>
 
-#include <exe/fibers/core/api.hpp>
+#include <exe/fibers/sched/go.hpp>
+#include <exe/fibers/sched/yield.hpp>
+
 #include <exe/fibers/sync/mutex.hpp>
 #include <exe/fibers/sync/wait_group.hpp>
 
-#include <wheels/support/stop_watch.hpp>
+#include <wheels/core/stop_watch.hpp>
+
+#include <iostream>
 
 using namespace exe;
+
+//////////////////////////////////////////////////////////////////////
+
+void WorkLoadYield() {
+  fibers::WaitGroup wg;
+
+  std::atomic<size_t> tasks = 0;
+
+  wg.Add(100'000);
+  for (size_t i = 0; i < 100'000; ++i) {
+    fibers::Go([&]() {
+      for (size_t j = 0; j < 10; ++j) {
+        fibers::Yield();
+      }
+      wg.Done();
+    });
+  }
+
+  wg.Wait();
+}
 
 //////////////////////////////////////////////////////////////////////
 
@@ -32,7 +56,7 @@ void WorkLoadMutex() {
               ++cs1;
             }
             if (j % 17 == 0) {
-              fibers::self::Yield();
+              fibers::Yield();
             }
             {
               std::lock_guard g(mutex2);
@@ -47,6 +71,12 @@ void WorkLoadMutex() {
       wg.Wait();
     });
   }
+}
+
+//////////////////////////////////////////////////////////////////////
+
+void WorkLoadChannels() {
+  // Not implemented
 }
 
 //////////////////////////////////////////////////////////////////////

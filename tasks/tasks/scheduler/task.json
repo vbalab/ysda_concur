@@ -1,40 +1,49 @@
 {
   "tests": [
     {
-      "targets": ["thread_pool_unit_tests"],
+      "targets": ["tp_unit_tests"],
       "profiles": [
         "DebugASan"
       ]
     },
     {
-      "targets": ["thread_pool_stress_tests"],
+      "targets": ["tp_stress_tests"],
       "profiles": [
-        "Debug",
         "FaultyFibers",
-        "FaultyThreadsASan",
-        "FaultyThreadsTSan"
-      ]
-    },
-    {
-      "targets": ["fibers_core_tests"],
-      "profiles": [
         "Debug",
         "FaultyThreadsASan",
         "FaultyThreadsTSan"
       ]
     },
     {
-      "targets": ["fibers_racy_tests"],
-      "profiles": ["Debug"]
+      "targets": [
+        "fibers_sched_unit_tests"
+      ],
+      "profiles": ["DebugASan"]
     },
     {
-      "targets": ["fibers_mutex_unit_tests"],
+      "targets": [
+        "fibers_sched_stress_tests"
+      ],
       "profiles": [
+        "Debug",
+        "FaultyThreadsTSan",
+        "FaultyThreadsASan"
+      ]
+    },
+    {
+      "targets": [
+        "fibers_event_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
         "DebugASan"
       ]
     },
     {
-      "targets": ["fibers_mutex_stress_tests"],
+      "targets": [
+        "fibers_event_stress_tests"
+      ],
       "profiles": [
         "FaultyFibers",
         "FaultyThreadsASan",
@@ -42,13 +51,24 @@
       ]
     },
     {
-      "targets": ["fibers_condvar_unit_tests"],
+      "targets": [
+        "fibers_event_storage_tests"
+      ],
+      "profiles": ["FaultyFibersASan"]
+    },
+    {
+      "targets": [
+        "fibers_mutex_unit_tests"
+      ],
       "profiles": [
+        "Debug",
         "DebugASan"
       ]
     },
     {
-      "targets": ["fibers_condvar_stress_tests"],
+      "targets": [
+        "fibers_mutex_stress_tests"
+      ],
       "profiles": [
         "FaultyFibers",
         "FaultyThreadsASan",
@@ -56,19 +76,30 @@
       ]
     },
     {
-      "targets": ["fibers_wait_group_unit_tests"],
+      "targets": [
+        "fibers_wg_unit_tests"
+      ],
       "profiles": [
+        "Debug",
         "DebugASan"
       ]
     },
     {
-      "targets": ["fibers_wait_group_stress_tests"],
+      "targets": [
+        "fibers_wg_stress_tests"
+      ],
       "profiles": [
         "FaultyFibers",
         "FaultyFibersASan",
         "FaultyThreadsASan",
         "FaultyThreadsTSan"
       ]
+    },
+    {
+      "targets": [
+        "fibers_wg_storage_tests"
+      ],
+      "profiles": ["FaultyFibersASan"]
     }
   ],
   "lint_files": ["exe"],

@@ -5,6 +5,7 @@
 - [fibers/mutex](/tasks/fibers/mutex)
 - [tasks/executors](/tasks/tasks/executors)
 - [lockfree/steal](/tasks/lockfree/steal)
+- [fibers/chan](/tasks/fibers/chan) – рекомендуется
 
 ----
 
@@ -226,6 +227,8 @@
 Профилируйте вашу реализацию на [`workloads`](workloads/main.cpp) чтобы понять, на что вы расходуете время при планировании.
 
 [Flame Graphs](https://www.brendangregg.com/flamegraphs.html)
+
+В релизной сброке код будет собираться с хорошим аллокатором: https://github.com/microsoft/mimalloc 
 
 ## Задание
 
