@@ -1,7 +1,9 @@
 #pragma once
 
+#include <variant>
+
 namespace exe {
 
-struct Unit {};
+using Unit = std::monostate;
 
 }  // namespace exe

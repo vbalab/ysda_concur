@@ -1,16 +1,16 @@
 {
   "tests": [
     {
-      "targets": ["thread_pool_unit_tests"],
+      "targets": ["tp_unit_tests"],
       "profiles": [
         "DebugASan"
       ]
     },
     {
-      "targets": ["thread_pool_stress_tests"],
+      "targets": ["tp_stress_tests"],
       "profiles": [
-        "Debug",
         "FaultyFibers",
+        "Debug",
         "FaultyThreadsASan",
         "FaultyThreadsTSan"
       ]
@@ -30,8 +30,8 @@
     {
       "targets": ["strand_stress_tests"],
       "profiles": [
-        "Debug",
         "FaultyFibers",
+        "Debug",
         "FaultyThreadsASan",
         "FaultyThreadsTSan"
       ]
@@ -43,16 +43,23 @@
       ]
     },
     {
+      "targets": ["strand_lifetime_tests"],
+      "profiles": [
+        "FaultyFibersASan"
+      ]
+    },
+    {
       "targets": ["futures_unit_tests"],
       "profiles": [
+        "Debug",
         "DebugASan"
       ]
     },
     {
       "targets": ["futures_stress_tests"],
       "profiles": [
-        "Debug",
         "FaultyFibers",
+        "Debug",
         "FaultyThreadsASan",
         "FaultyThreadsTSan"
       ]
