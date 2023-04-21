@@ -24,6 +24,8 @@
 
 #include <exe/result/make/ok.hpp>
 
+#include <twist/ed/stdlike/thread.hpp>
+
 #include <fmt/core.h>
 
 #include <atomic>
