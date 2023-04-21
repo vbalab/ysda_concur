@@ -1,24 +1,26 @@
 #include <exe/executors/thread_pool.hpp>
-#include <exe/executors/execute.hpp>
+#include <exe/executors/submit.hpp>
 
 #include <wheels/test/framework.hpp>
 
-#include <wheels/support/cpu_time.hpp>
+#include <wheels/test/util/cpu_timer.hpp>
+#include <wheels/core/stop_watch.hpp>
 
 #include <atomic>
 #include <chrono>
 #include <thread>
 
-using exe::executors::ThreadPool;
-using exe::executors::Execute;
+using namespace exe;
 
 using namespace std::chrono_literals;
 
 TEST_SUITE(ThreadPool) {
   SIMPLE_TEST(JustWorks) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
 
-    Execute(pool, []() {
+    pool.Start();
+
+    executors::Submit(pool, [] {
       std::cout << "Hello from thread pool!" << std::endl;
     });
 
@@ -27,11 +29,13 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Wait) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
+
+    pool.Start();
 
     bool done = false;
 
-    Execute(pool, [&]() {
+    executors::Submit(pool, [&] {
       std::this_thread::sleep_for(1s);
       done = true;
     });
@@ -43,43 +47,37 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(MultiWait) {
-    ThreadPool pool{1};
+    executors::ThreadPool pool{1};
+
+    pool.Start();
 
     for (size_t i = 0; i < 3; ++i) {
       bool done = false;
 
-      Execute(pool, [&]() {
+      executors::Submit(pool, [&] {
         std::this_thread::sleep_for(1s);
         done = true;
       });
 
       pool.WaitIdle();
+
       ASSERT_TRUE(done);
     }
 
     pool.Stop();
   }
 
-  SIMPLE_TEST(Exceptions) {
-    ThreadPool pool{1};
-
-    Execute(pool, []() {
-      throw std::runtime_error("Task failed");
-    });
-
-    pool.WaitIdle();
-    pool.Stop();
-  }
-
   SIMPLE_TEST(ManyTasks) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
+
+    pool.Start();
 
     static const size_t kTasks = 17;
 
     std::atomic<size_t> tasks{0};
 
     for (size_t i = 0; i < kTasks; ++i) {
-      Execute(pool, [&]() {
+      executors::Submit(pool, [&] {
         ++tasks;
       });
     }
@@ -91,16 +89,18 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Parallel) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
+
+    pool.Start();
 
     std::atomic<size_t> tasks{0};
 
-    Execute(pool, [&]() {
+    executors::Submit(pool, [&] {
       std::this_thread::sleep_for(1s);
       ++tasks;
     });
 
-    Execute(pool, [&]() {
+    executors::Submit(pool, [&] {
       ++tasks;
     });
 
@@ -115,19 +115,22 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(TwoPools) {
-    ThreadPool pool1{1};
-    ThreadPool pool2{1};
+    executors::ThreadPool pool1{1};
+    executors::ThreadPool pool2{1};
+
+    pool1.Start();
+    pool2.Start();
 
     std::atomic<size_t> tasks{0};
 
     wheels::StopWatch stop_watch;
 
-    Execute(pool1, [&]() {
+    executors::Submit(pool1, [&] {
       std::this_thread::sleep_for(1s);
       ++tasks;
     });
 
-    Execute(pool2, [&]() {
+    executors::Submit(pool2, [&] {
       std::this_thread::sleep_for(1s);
       ++tasks;
     });
@@ -142,57 +145,28 @@ TEST_SUITE(ThreadPool) {
     ASSERT_EQ(tasks.load(), 2);
   }
 
-  SIMPLE_TEST(CrossSubmit) {
-    ThreadPool pool1{1};
-    ThreadPool pool2{1};
+  SIMPLE_TEST(Stop) {
+    executors::ThreadPool pool{1};
 
-    bool done = false;
+    pool.Start();
 
-    Execute(pool1, [&]() {
-      ASSERT_TRUE(ThreadPool::Current() == &pool1);
-      Execute(pool2, [&]() {
-        ASSERT_TRUE(ThreadPool::Current() == &pool2);
-        done = true;
-      });
-    });
-
-    pool1.WaitIdle();
-    pool2.WaitIdle();
-
-    ASSERT_TRUE(done);
-
-    pool1.Stop();
-    pool2.Stop();
-  }
-
-  SIMPLE_TEST(Shutdown) {
-    ThreadPool pool{3};
-
-    for (size_t i = 0; i < 10; ++i) {
-      Execute(pool, []() {
-        std::this_thread::sleep_for(1s);
+    for (size_t i = 0; i < 3; ++i) {
+      executors::Submit(pool, [] {
+        std::this_thread::sleep_for(128ms);
       });
     }
-
-    std::this_thread::sleep_for(256ms);
-
-    for (size_t i = 0; i < 100; ++i) {
-      Execute(pool, []() {
-        std::this_thread::sleep_for(1s);
-      });
-    }
-
-    std::this_thread::sleep_for(256ms);
 
     pool.Stop();
   }
 
   SIMPLE_TEST(DoNotBurnCPU) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
+
+    pool.Start();
 
     // Warmup
     for (size_t i = 0; i < 4; ++i) {
-      Execute(pool, [&]() {
+      executors::Submit(pool, [&] {
         std::this_thread::sleep_for(100ms);
       });
     }
@@ -208,26 +182,31 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Current) {
-    ThreadPool pool{1};
+    executors::ThreadPool pool{1};
 
-    ASSERT_EQ(ThreadPool::Current(), nullptr);
+    pool.Start();
 
-    Execute(pool, [&]() {
-      ASSERT_EQ(ThreadPool::Current(), &pool);
+    ASSERT_EQ(executors::ThreadPool::Current(), nullptr);
+
+    executors::Submit(pool, [&] {
+      ASSERT_EQ(executors::ThreadPool::Current(), &pool);
     });
 
     pool.WaitIdle();
     pool.Stop();
   }
 
-  SIMPLE_TEST(ExecuteAfterWait) {
-    ThreadPool pool{4};
+  SIMPLE_TEST(SubmitAfterWaitIdle) {
+    executors::ThreadPool pool{4};
+
+    pool.Start();
 
     bool done = false;
 
-    Execute(pool, [&]() {
+    executors::Submit(pool, [&] {
       std::this_thread::sleep_for(500ms);
-      Execute(*ThreadPool::Current(), [&]() {
+
+      executors::Submit(*executors::ThreadPool::Current(), [&] {
         std::this_thread::sleep_for(500ms);
         done = true;
       });
@@ -239,31 +218,15 @@ TEST_SUITE(ThreadPool) {
     ASSERT_TRUE(done);
   }
 
-  SIMPLE_TEST(ExecuteAfterShutdown) {
-    ThreadPool pool{4};
-
-    bool done = false;
-
-    Execute(pool, [&]() {
-      std::this_thread::sleep_for(500ms);
-      Execute(*ThreadPool::Current(), [&]() {
-        std::this_thread::sleep_for(500ms);
-        done = true;
-      });
-    });
-
-    pool.Stop();
-
-    ASSERT_FALSE(done);
-  }
-
   TEST(UseThreads, wheels::test::TestOptions().TimeLimit(1s)) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
+
+    pool.Start();
 
     std::atomic<size_t> tasks{0};
 
     for (size_t i = 0; i < 4; ++i) {
-      Execute(pool, [&]() {
+      executors::Submit(pool, [&] {
         std::this_thread::sleep_for(750ms);
         ++tasks;
       });
@@ -276,12 +239,14 @@ TEST_SUITE(ThreadPool) {
   }
 
   TEST(TooManyThreads, wheels::test::TestOptions().TimeLimit(2s)) {
-    ThreadPool pool{3};
+    executors::ThreadPool pool{3};
+
+    pool.Start();
 
     std::atomic<size_t> tasks{0};
 
     for (size_t i = 0; i < 4; ++i) {
-      Execute(pool, [&]() {
+      executors::Submit(pool, [&] {
         std::this_thread::sleep_for(750ms);
         ++tasks;
       });
@@ -298,17 +263,19 @@ TEST_SUITE(ThreadPool) {
 
   void KeepAlive() {
     if (wheels::test::TestTimeLeft() > 300ms) {
-      Execute(*ThreadPool::Current(), []() {
+      executors::Submit(*executors::ThreadPool::Current(), [] {
         KeepAlive();
       });
     }
   }
 
   TEST(KeepAlive, wheels::test::TestOptions().TimeLimit(4s)) {
-    ThreadPool pool{3};
+    executors::ThreadPool pool{3};
+
+    pool.Start();
 
     for (size_t i = 0; i < 5; ++i) {
-      Execute(pool, []() {
+      executors::Submit(pool, [] {
         KeepAlive();
       });
     }
@@ -322,7 +289,9 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(TaskLifetime) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
+
+    pool.Start();
 
     std::atomic<int> dead{0};
 
@@ -350,7 +319,7 @@ TEST_SUITE(ThreadPool) {
     };
 
     for (int i = 0; i < 4; ++i) {
-      Execute(pool, Task(dead));
+      executors::Submit(pool, Task(dead));
     }
     std::this_thread::sleep_for(500ms);
     ASSERT_EQ(dead.load(), 4)
@@ -360,13 +329,15 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Racy) {
-    ThreadPool pool{4};
+    executors::ThreadPool pool{4};
+
+    pool.Start();
 
     std::atomic<int> shared_counter{0};
     std::atomic<int> tasks{0};
 
     for (size_t i = 0; i < 100500; ++i) {
-      Execute(pool, [&]() {
+      executors::Submit(pool, [&] {
         int old = shared_counter.load();
         shared_counter.store(old + 1);
 

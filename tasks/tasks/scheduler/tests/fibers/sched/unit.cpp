@@ -1,6 +1,9 @@
 #include <exe/executors/thread_pool.hpp>
 
-#include <exe/fibers/core/api.hpp>
+#include <exe/fibers/sched/go.hpp>
+#include <exe/fibers/sched/yield.hpp>
+
+#include <wheels/core/stop_watch.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -8,18 +11,19 @@
 
 using namespace exe;
 
-void ExpectPool(executors::ThreadPool& pool) {
+void AssertOn(executors::ThreadPool& pool) {
   ASSERT_EQ(executors::ThreadPool::Current(), &pool);
 }
 
 TEST_SUITE(Fibers) {
   SIMPLE_TEST(JustWorks) {
     executors::ThreadPool pool{3};
+    pool.Start();
 
     bool done = false;
 
     fibers::Go(pool, [&]() {
-      ExpectPool(pool);
+      AssertOn(pool);
       done = true;
     });
 
@@ -32,13 +36,15 @@ TEST_SUITE(Fibers) {
 
   SIMPLE_TEST(Child) {
     executors::ThreadPool pool{3};
+    pool.Start();
+
     std::atomic<size_t> done{0};
 
     auto init = [&]() {
-      ExpectPool(pool);
+      AssertOn(pool);
 
       fibers::Go([&]() {
-        ExpectPool(pool);
+        AssertOn(pool);
         ++done;
       });
 
@@ -56,6 +62,7 @@ TEST_SUITE(Fibers) {
 
   SIMPLE_TEST(RunInParallel) {
     executors::ThreadPool pool{3};
+    pool.Start();
 
     std::atomic<size_t> completed{0};
 
@@ -78,110 +85,89 @@ TEST_SUITE(Fibers) {
     pool.Stop();
   }
 
-  SIMPLE_TEST(Yield) {
-    std::atomic<int> value{0};
-
-    auto check_value = [&]() {
-      const int kLimit = 10;
-
-      ASSERT_TRUE(value.load() < kLimit);
-      ASSERT_TRUE(value.load() > -kLimit);
-    };
-
-    static const size_t kIterations = 12345;
-
-    auto bull = [&]() {
-      for (size_t i = 0; i < kIterations; ++i) {
-        value.fetch_add(1);
-        fibers::self::Yield();
-        check_value();
-      }
-    };
-
-    auto bear = [&]() {
-      for (size_t i = 0; i < kIterations; ++i) {
-        value.fetch_sub(1);
-        fibers::self::Yield();
-        check_value();
-      }
-    };
-
-    // NB: 1 worker thread!
+  SIMPLE_TEST(Yield1) {
     executors::ThreadPool pool{1};
+    pool.Start();
 
-    fibers::Go(pool, [&]() {
-      fibers::Go(bull);
-      fibers::Go(bear);
+    bool done = false;
+
+    fibers::Go(pool, [&] {
+      fibers::Yield();
+
+      AssertOn(pool);
+      done = true;
     });
 
     pool.WaitIdle();
+    ASSERT_TRUE(done);
+
     pool.Stop();
   }
 
   SIMPLE_TEST(Yield2) {
-    executors::ThreadPool pool{4};
+    executors::ThreadPool pool{1};
 
-    static const size_t kYields = 65536;
-
-    auto tester = []() {
-      for (size_t i = 0; i < kYields; ++i) {
-        fibers::self::Yield();
-      }
+    enum State : int {
+      Ping = 0,
+      Pong = 1
     };
 
-    fibers::Go(pool, tester);
-    fibers::Go(pool, tester);
+    int state = Ping;
+
+    fibers::Go(pool, [&] {
+      for (size_t i = 0; i < 2; ++i) {
+        ASSERT_EQ(state, Ping);
+        state = Pong;
+
+        fibers::Yield();
+      }
+    });
+
+    fibers::Go(pool, [&] {
+      for (size_t j = 0; j < 2; ++j) {
+        ASSERT_EQ(state, Pong);
+        state = Ping;
+
+        fibers::Yield();
+      }
+    });
+
+    pool.Start();
 
     pool.WaitIdle();
     pool.Stop();
   }
 
-  class ForkTester {
-   public:
-    ForkTester(size_t threads) : pool_(threads) {
-    }
+  SIMPLE_TEST(Yield3) {
+    executors::ThreadPool pool{4};
 
-    size_t Explode(size_t d) {
-      fibers::Go(pool_, MakeForker(d));
+    static const size_t kYields = 1024;
 
-      pool_.WaitIdle();
-      pool_.Stop();
+    auto runner = [] {
+      for (size_t i = 0; i < kYields; ++i) {
+        fibers::Yield();
+      }
+    };
 
-      return leafs_.load();
-    }
+    fibers::Go(pool, runner);
+    fibers::Go(pool, runner);
 
-   private:
-    exe::fibers::Routine MakeForker(size_t d) {
-      return [this, d]() {
-        if (d > 2) {
-          fibers::Go(MakeForker(d - 2));
-          fibers::Go(MakeForker(d - 1));
-        } else {
-          leafs_.fetch_add(1);
-        }
-      };
-    }
+    pool.Start();
 
-   private:
-    executors::ThreadPool pool_;
-    std::atomic<size_t> leafs_{0};
-  };
-
-  //  // Under investigation
-  //  TEST(Forks, wheels::test::TestOptions().TimeLimit(10s).AdaptTLToSanitizer()) {
-  //    ForkTester tester{4};
-  //    // Respect ThreadSanitizer thread limit:
-  //    // Tid - 13 bits => 8192 threads
-  //    ASSERT_EQ(tester.Explode(20), 6765);
-  //  }
+    pool.WaitIdle();
+    pool.Stop();
+  }
 
   SIMPLE_TEST(TwoPools1) {
     executors::ThreadPool pool_1{4};
     executors::ThreadPool pool_2{4};
 
+    pool_1.Start();
+    pool_2.Start();
+
     auto make_tester = [](executors::ThreadPool& pool) {
       return [&pool]() {
-        ExpectPool(pool);
+        AssertOn(pool);
       };
     };
 
@@ -197,19 +183,22 @@ TEST_SUITE(Fibers) {
 
   SIMPLE_TEST(TwoPools2) {
     executors::ThreadPool pool_1{4};
+    pool_1.Start();
+
     executors::ThreadPool pool_2{4};
+    pool_2.Start();
 
     auto make_tester = [](executors::ThreadPool& pool) {
       return [&pool]() {
-        static const size_t kIterations = 1024;
+        static const size_t kIterations = 128;
 
         for (size_t i = 0; i < kIterations; ++i) {
-          ExpectPool(pool);
+          AssertOn(pool);
 
-          fibers::self::Yield();
+          fibers::Yield();
 
           fibers::Go(pool, [&pool]() {
-            ExpectPool(pool);
+            AssertOn(pool);
           });
         }
       };

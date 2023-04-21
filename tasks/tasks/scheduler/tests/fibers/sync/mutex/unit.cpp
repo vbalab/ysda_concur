@@ -1,11 +1,12 @@
-#include <exe/executors/thread_pool.hpp>
-
-#include <exe/fibers/core/api.hpp>
-#include <exe/fibers/sync/mutex.hpp>
-
 #include <wheels/test/framework.hpp>
 
-#include <wheels/support/cpu_time.hpp>
+#include <exe/executors/thread_pool.hpp>
+
+#include <exe/fibers/sched/go.hpp>
+#include <exe/fibers/sched/yield.hpp>
+#include <exe/fibers/sync/mutex.hpp>
+
+#include <wheels/test/util/cpu_timer.hpp>
 
 #include <atomic>
 #include <chrono>
@@ -18,11 +19,12 @@ using namespace std::chrono_literals;
 TEST_SUITE(Mutex) {
   SIMPLE_TEST(JustWorks) {
     executors::ThreadPool scheduler{4};
+    scheduler.Start();
 
     fibers::Mutex mutex;
     size_t cs = 0;
 
-    fibers::Go(scheduler, [&]() {
+    fibers::Go(scheduler, [&] {
       for (size_t j = 0; j < 11; ++j) {
         std::lock_guard guard(mutex);
         ++cs;
@@ -38,13 +40,17 @@ TEST_SUITE(Mutex) {
 
   SIMPLE_TEST(Counter) {
     executors::ThreadPool scheduler{4};
+    scheduler.Start();
 
     fibers::Mutex mutex;
     size_t cs = 0;
 
-    for (size_t i = 0; i < 10; ++i) {
-      fibers::Go(scheduler, [&]() {
-        for (size_t j = 0; j < 1024; ++j) {
+    static const size_t kFibers = 10;
+    static const size_t kSectionsPerFiber = 1024;
+
+    for (size_t i = 0; i < kFibers; ++i) {
+      fibers::Go(scheduler, [&] {
+        for (size_t j = 0; j < kSectionsPerFiber; ++j) {
           std::lock_guard guard(mutex);
           ++cs;
         }
@@ -53,25 +59,30 @@ TEST_SUITE(Mutex) {
 
     scheduler.WaitIdle();
 
-    ASSERT_EQ(cs, 1024 * 10);
+    std::cout << "# cs = " << cs
+              << " (expected = " << kFibers * kSectionsPerFiber << ")"
+              << std::endl;
+
+    ASSERT_EQ(cs, kFibers * kSectionsPerFiber);
 
     scheduler.Stop();
   }
 
-  SIMPLE_TEST(Blocking) {
+  SIMPLE_TEST(DoNotWasteCpu) {
     executors::ThreadPool scheduler{4};
+    scheduler.Start();
 
     fibers::Mutex mutex;
 
     wheels::ProcessCPUTimer cpu_timer;
 
-    fibers::Go(scheduler, [&]() {
+    fibers::Go(scheduler, [&] {
       mutex.Lock();
       std::this_thread::sleep_for(1s);
       mutex.Unlock();
     });
 
-    fibers::Go(scheduler, [&]() {
+    fibers::Go(scheduler, [&] {
       mutex.Lock();
       mutex.Unlock();
     });
