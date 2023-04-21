@@ -6,7 +6,8 @@
 namespace exe::executors::tp::fast {
 
 Worker::Worker(ThreadPool& host, size_t index)
-    : host_(host), index_(index) {
+    : host_(host),
+      index_(index) {
 }
 
 void Worker::Start() {

@@ -20,7 +20,6 @@ class ThreadPool;
 
 class Worker {
  private:
-
 #if !defined(TWIST_FAULTY)
   static const size_t kLocalQueueCapacity = 256;
 #else
