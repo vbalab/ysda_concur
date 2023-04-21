@@ -37,8 +37,7 @@ add_task_test(fibers_wg_unit_tests tests/fibers/sync/wait_group/unit.cpp)
 add_task_test(fibers_wg_stress_tests tests/fibers/sync/wait_group/stress.cpp)
 add_task_test(fibers_wg_storage_tests tests/fibers/sync/wait_group/storage.cpp)
 
-# Combo
-add_task_test(combo_stress_tests tests/combo/stress.cpp)
+# Mixed
+add_task_test(mixed_stress_tests tests/mixed/stress.cpp)
 
 end_task()
-
