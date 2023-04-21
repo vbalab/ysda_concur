@@ -82,7 +82,7 @@ void FuturesExample() {
   executors::ThreadPool pool{4};
   pool.Start();
   
-  Result<T> r = futures::Value(1)  // <- конструктор, начинает цепочку
+  Result<int> r = futures::Value(1)  // <- конструктор, начинает цепочку
       | futures::Via(pool) 
       | futures::AndThen([](int v) {  // <- комбинатор
           fmt::println("{}", v);
