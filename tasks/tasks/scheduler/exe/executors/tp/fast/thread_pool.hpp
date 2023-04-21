@@ -27,8 +27,10 @@ class ThreadPool : public IExecutor {
   ThreadPool(const ThreadPool&) = delete;
   ThreadPool& operator=(const ThreadPool&) = delete;
 
+  void Start();
+
   // IExecutor
-  void Execute(TaskBase* task) override;
+  void Submit(TaskBase*) override;
 
   void WaitIdle();
 

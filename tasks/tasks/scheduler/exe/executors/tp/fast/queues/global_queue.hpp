@@ -12,7 +12,7 @@ namespace exe::executors::tp::fast {
 
 class GlobalQueue {
  public:
-  void PushOne(TaskBase* /*item*/) {
+  void Push(TaskBase* /*item*/) {
     // Not implemented
   }
 
@@ -21,7 +21,7 @@ class GlobalQueue {
   }
 
   // Returns nullptr if queue is empty
-  TaskBase* TryPopOne() {
+  TaskBase* TryPop() {
     return nullptr;  // Not implemented
   }
 

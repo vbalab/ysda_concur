@@ -11,9 +11,6 @@ class Coordinator {
   // ???
 
  private:
-  twist::ed::stdlike::atomic<size_t> active_{0};
-  twist::ed::stdlike::atomic<size_t> stealing_{0};
-
   // ???
 };
 

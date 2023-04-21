@@ -1,22 +1,20 @@
-#include <exe/executors/tp/compute/thread_pool.hpp>
-#include <exe/executors/tp/fast/thread_pool.hpp>
+#include <exe/executors/thread_pool.hpp>
 
-#include <exe/fibers/core/api.hpp>
+#include <exe/fibers/sched/go.hpp>
+#include <exe/fibers/sched/yield.hpp>
+
 #include <exe/fibers/sync/mutex.hpp>
 #include <exe/fibers/sync/wait_group.hpp>
 
 #include <fmt/core.h>
 
-#include <mutex>
-
 using namespace exe;
 
-using Scheduler = executors::tp::fast::ThreadPool;
-
 int main() {
-  Scheduler scheduler{/*threads=*/4};
+  executors::ThreadPool scheduler{/*threads=*/4};
+  scheduler.Start();
 
-  fibers::Go(scheduler, []() {
+  fibers::Go(scheduler, [] {
     fibers::WaitGroup wg;
 
     fibers::Mutex mutex;
@@ -25,7 +23,7 @@ int main() {
     wg.Add(3);
 
     for (size_t i = 0; i < 3; ++i) {
-      fibers::Go([&]() {
+      fibers::Go([&] {
         for (size_t j = 0; j < 1024; ++j) {
           std::lock_guard guard(mutex);
           ++cs;

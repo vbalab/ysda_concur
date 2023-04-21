@@ -8,13 +8,16 @@ ThreadPool::ThreadPool(size_t /*threads*/) {
   // Not implemented
 }
 
+void ThreadPool::Start() {
+  // Not implemented
+}
+
 ThreadPool::~ThreadPool() {
   // Not implemented
 }
 
-void ThreadPool::Execute(TaskBase* /*task*/) {
+void ThreadPool::Submit(TaskBase* /*task*/) {
   // Not implemented
-  // Use Worker::Current()
 }
 
 void ThreadPool::WaitIdle() {
@@ -31,7 +34,6 @@ PoolMetrics ThreadPool::Metrics() const {
 
 ThreadPool* ThreadPool::Current() {
   return nullptr;  // Not implemented
-  // Use Worker::Current()
 }
 
 }  // namespace exe::executors::tp::fast

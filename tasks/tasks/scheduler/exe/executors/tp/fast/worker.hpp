@@ -1,11 +1,13 @@
 #pragma once
 
 #include <exe/executors/task.hpp>
+#include <exe/executors/hint.hpp>
 
-#include <exe/executors/tp/fast/metrics.hpp>
 #include <exe/executors/tp/fast/queues/work_stealing_queue.hpp>
+#include <exe/executors/tp/fast/metrics.hpp>
 
 #include <twist/ed/stdlike/atomic.hpp>
+#include <twist/ed/stdlike/random.hpp>
 #include <twist/ed/stdlike/thread.hpp>
 
 #include <cstdlib>
@@ -27,9 +29,8 @@ class Worker {
   void Start();
   void Join();
 
-  // Submit task
-  void PushToLocalQueue(TaskBase* task);
-  void PushToLifoSlot(TaskBase* task);
+  // Single producer
+  void Push(TaskBase*, SchedulerHint);
 
   // Steal from this worker
   size_t StealTasks(std::span<TaskBase*> out_buffer);
@@ -48,15 +49,21 @@ class Worker {
   }
 
  private:
+  // Use in Push
+  void PushToLifoSlot(TaskBase* task);
+  void PushToLocalQueue(TaskBase* task);
   void OffloadTasksToGlobalQueue(TaskBase* overflow);
 
+  // Use in TryPickTask
+  TaskBase* TryPickTaskFromLifoSlot();
   TaskBase* TryStealTasks(size_t series);
-  TaskBase* GrabTasksFromGlobalQueue();
-  TaskBase* TryPickNextTask();
+  TaskBase* TryGrabTasksFromGlobalQueue();
+
+  TaskBase* TryPickTask();
   TaskBase* TryPickTaskBeforePark();
 
-  // Blocking
-  TaskBase* PickNextTask();
+  // Or park thread
+  TaskBase* PickTask();
 
   // Run Loop
   void Work();
@@ -71,11 +78,11 @@ class Worker {
   // Local queue
   WorkStealingQueue<kLocalQueueCapacity> local_tasks_;
 
-  // For work stealing
-  std::mt19937_64 twister_;
-
   // LIFO slot
-  TaskBase* lifo_slot_;
+  twist::ed::stdlike::atomic<TaskBase*> lifo_slot_{nullptr};
+
+  // Deterministic pseudo-randomness for work stealing
+  std::mt19937_64 twister_;
 
   // Parking lot
   twist::ed::stdlike::atomic<uint32_t> wakeups_{0};

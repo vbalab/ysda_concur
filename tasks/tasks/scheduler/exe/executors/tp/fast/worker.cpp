@@ -19,16 +19,13 @@ void Worker::Join() {
   thread_->join();
 }
 
-void Worker::PushToLocalQueue(TaskBase* /*task*/) {
+void Worker::Push(TaskBase* /*task*/, SchedulerHint /*hint*/) {
   // Not implemented
 }
 
-void Worker::PushToLifoSlot(TaskBase* /*task*/) {
-  // Not implemented
-}
-
-TaskBase* Worker::PickNextTask() {
-  // [Periodically] Global queue
+TaskBase* Worker::PickTask() {
+  // Poll in order:
+  // [Sometimes] Global queue
   // 0) LIFO slot
   // 1) Local queue
   // 2) Global queue
@@ -39,8 +36,9 @@ TaskBase* Worker::PickNextTask() {
 }
 
 void Worker::Work() {
-  // Your code goes here
-  while (TaskBase* next = PickNextTask()) {
+  // Not implemented
+
+  while (TaskBase* next = PickTask()) {
     next->Run();
   }
 }
