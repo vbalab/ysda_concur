@@ -22,7 +22,7 @@ struct [[nodiscard]] AndThen {
   AndThen(AndThen&) = delete;
 
   template <typename T>
-  using U = result::traits::ValueOf<std::invoke_result_t<F,T>>;
+  using U = result::traits::ValueOf<std::invoke_result_t<F, T>>;
 
   template <typename T>
   Future<U<T>> Pipe(Future<T>) {

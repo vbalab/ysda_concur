@@ -7,8 +7,7 @@ namespace exe::futures::traits {
 namespace match {
 
 template <typename T>
-struct ValueOf {
-};
+struct ValueOf {};
 
 template <typename T>
 struct ValueOf<Future<T>> {

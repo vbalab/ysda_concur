@@ -19,7 +19,7 @@ struct [[nodiscard]] FlatMap {
   }
 
   template <typename T>
-  using U = traits::ValueOf<std::invoke_result_t<F,T>>;
+  using U = traits::ValueOf<std::invoke_result_t<F, T>>;
 
   template <typename T>
   Future<U<T>> Pipe(Future<T>) {
