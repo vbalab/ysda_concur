@@ -154,7 +154,7 @@ void TestSpawners() {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-TEST_SUITE(WaitIdle) {
+TEST_SUITE(ThreadPool) {
   TWIST_TEST(OneTask, 5s) {
     tests::TestOneTask();
   }
