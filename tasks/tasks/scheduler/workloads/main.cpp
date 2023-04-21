@@ -82,7 +82,7 @@ void WorkLoadChannels() {
 //////////////////////////////////////////////////////////////////////
 
 void PrintMetrics(executors::tp::fast::PoolMetrics /*metrics*/) {
-  std::cout << "No metrics collected =(" << std::endl;
+  std::cout << "No metrics =(" << std::endl;
 }
 
 void WorkLoad() {

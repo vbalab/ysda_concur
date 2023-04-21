@@ -7,81 +7,18 @@
 #include <twist/test/budget.hpp>
 #include <twist/test/repeat.hpp>
 #include <twist/test/yield.hpp>
+#include <twist/test/random.hpp>
 
 #include <twist/ed/stdlike/atomic.hpp>
 #include <twist/ed/stdlike/thread.hpp>
+
+#include <fmt/core.h>
 
 #include <atomic>
 
 using namespace exe;
 
 ////////////////////////////////////////////////////////////////////////////////
-
-namespace submit {
-
-void KeepAlive() {
-  if (twist::test::KeepRunning()) {
-    executors::Submit(*executors::ThreadPool::Current(), [] {
-      KeepAlive();
-    });
-  }
-}
-
-void StressTest(size_t threads, size_t clients, size_t limit) {
-  executors::ThreadPool pool{threads};
-
-  pool.Start();
-
-  executors::Submit(pool, []() {
-    KeepAlive();
-  });
-
-  std::atomic<size_t> completed{0};
-
-  twist::ed::stdlike::atomic<size_t> queue{0};
-
-  twist::test::Race race;
-
-  for (size_t i = 0; i < clients; ++i) {
-    race.Add([&]() {
-      while (twist::test::KeepRunning()) {
-        // TrySubmit
-        if (++queue <= limit) {
-          executors::Submit(pool, [&]() {
-            --queue;
-            ++completed;
-          });
-        } else {
-          --queue;
-          twist::test::Yield();
-        }
-      }
-    });
-  }
-
-  race.Run();
-
-  pool.WaitIdle();
-  pool.Stop();
-
-  std::cout << "Tasks completed: " << completed.load() << std::endl;
-
-  ASSERT_EQ(queue.load(), 0);
-  ASSERT_GT(completed.load(), 8888);
-}
-
-}  // namespace submit
-
-TWIST_TEST_TEMPLATE(Submit, submit::StressTest)
-  ->TimeLimit(4s)
-  ->Run(3, 5, 111)
-  ->Run(4, 3, 13)
-  ->Run(2, 4, 5)
-  ->Run(9, 10, 33);
-
-////////////////////////////////////////////////////////////////////////////////
-
-namespace wait_idle {
 
 void TestOneTask() {
   executors::ThreadPool pool{4};
@@ -102,6 +39,8 @@ void TestOneTask() {
 
   pool.Stop();
 }
+
+////////////////////////////////////////////////////////////////////////////////
 
 void TestSeries() {
   executors::ThreadPool pool{1};
@@ -126,6 +65,8 @@ void TestSeries() {
   pool.Stop();
 }
 
+////////////////////////////////////////////////////////////////////////////////
+
 void TestCurrent() {
   executors::ThreadPool pool{2};
 
@@ -148,48 +89,82 @@ void TestCurrent() {
   pool.Stop();
 }
 
-void TestConcurrent() {
-  executors::ThreadPool pool{2};
+////////////////////////////////////////////////////////////////////////////////
+
+void TestSpawners() {
+  executors::ThreadPool pool{4};
 
   pool.Start();
 
-  std::atomic<size_t> completed = 0;
+  twist::test::Repeat repeat;
 
-  twist::ed::stdlike::thread t1([&]() {
-    executors::Submit(pool, [&]() {
-      ++completed;
-    });
-  });
+  while (repeat.Test()) {
+    std::atomic<size_t> tasks{0};
+    std::atomic<size_t> done{0};
 
-  twist::ed::stdlike::thread t2([&]() {
+    size_t init = 1 + twist::test::Random(10);
+
+    tasks += init;
+
+    for (size_t i = 0; i < init; ++i) {
+      size_t spawn;
+      if (twist::test::Random2()) {
+        spawn = 1 + twist::test::Random(100);
+      } else {
+        spawn = twist::test::Random(3);
+      }
+
+      tasks += spawn;
+
+      executors::Submit(pool, [&, spawn] {
+        // Spawn tasks
+        for (size_t j = 0; j < spawn; ++j) {
+          executors::Submit(pool, [&done] {
+            ++done;
+          });
+        }
+
+        ++done;
+      });
+    }
+
+    size_t after = twist::test::Random(5);
+
+    tasks += after;
+
+    for (size_t k = 0; k < after; ++k) {
+      executors::Submit(pool, [&done] {
+        ++done;
+      });
+    }
+
     pool.WaitIdle();
-  });
 
-  t1.join();
-  t2.join();
+    ASSERT_EQ(tasks.load(), done.load());
+  }
 
-  ASSERT_TRUE(completed.load() <= 1);
+  fmt::println("Iterations: {}", repeat.Iter());
 
   pool.Stop();
 }
 
-}  // namespace wait_idle
+////////////////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(WaitIdle) {
   TWIST_TEST(OneTask, 5s) {
-    wait_idle::TestOneTask();
+    TestOneTask();
   }
 
   TWIST_TEST(Series, 5s) {
-    wait_idle::TestSeries();
+    TestSeries();
   }
 
   TWIST_TEST(Current, 5s) {
-    wait_idle::TestCurrent();
+    TestCurrent();
   }
 
-  TWIST_TEST_REPEAT(Concurrent, 5s) {
-    wait_idle::TestConcurrent();
+  TWIST_TEST(Spawn, 10s) {
+    TestSpawners();
   }
 }
 
