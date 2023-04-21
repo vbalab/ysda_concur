@@ -107,3 +107,19 @@ FetchContent_MakeAvailable(asio)
 
 add_library(asio INTERFACE)
 target_include_directories(asio INTERFACE ${asio_SOURCE_DIR}/asio/include)
+
+# --------------------------------------------------------------------
+
+# Memory allocation
+
+if((CMAKE_BUILD_TYPE MATCHES Release) AND NOT TWIST_FAULTY)
+    project_log("FetchContent: mimalloc")
+
+    FetchContent_Declare(
+            mimalloc
+            GIT_REPOSITORY https://github.com/microsoft/mimalloc
+            GIT_TAG master
+    )
+    FetchContent_MakeAvailable(mimalloc)
+
+endif()

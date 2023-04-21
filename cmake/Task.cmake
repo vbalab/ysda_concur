@@ -4,6 +4,10 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "bin")
 
 set(LIBS_LIST "wheels;twist;fmt;function2;expected")
 
+if((CMAKE_BUILD_TYPE MATCHES Release) AND NOT TWIST_FAULTY)
+    list(APPEND LIBS_LIST "mimalloc")
+endif()
+
 # --------------------------------------------------------------------
 
 # Helpers
