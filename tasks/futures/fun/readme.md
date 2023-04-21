@@ -197,7 +197,7 @@ auto f = futures::Failure<int>(TimeoutError());
 ```cpp
 auto f = futures::Just()
     | futures::Via(pool) 
-    | futures::Map([] {
+    | futures::Map([](Unit) {
         return 42;
       });
 ```
