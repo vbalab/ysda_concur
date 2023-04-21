@@ -1,7 +1,5 @@
 #include <exe/executors/tp/fast/thread_pool.hpp>
 
-#include <twist/ed/local/ptr.hpp>
-
 namespace exe::executors::tp::fast {
 
 ThreadPool::ThreadPool(size_t /*threads*/) {
@@ -33,6 +31,7 @@ PoolMetrics ThreadPool::Metrics() const {
 }
 
 ThreadPool* ThreadPool::Current() {
+  // Use Worker::Current()
   return nullptr;  // Not implemented
 }
 

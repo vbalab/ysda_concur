@@ -1,6 +1,9 @@
 #include <exe/executors/tp/fast/worker.hpp>
 #include <exe/executors/tp/fast/thread_pool.hpp>
 
+// random_device
+#include <twist/ed/stdlike/random.hpp>
+
 #include <twist/ed/local/ptr.hpp>
 
 namespace exe::executors::tp::fast {
@@ -25,12 +28,13 @@ void Worker::Push(TaskBase* /*task*/, SchedulerHint /*hint*/) {
 
 TaskBase* Worker::PickTask() {
   // Poll in order:
-  // [Sometimes] Global queue
-  // 0) LIFO slot
-  // 1) Local queue
-  // 2) Global queue
-  // 3) Work stealing
-  // 4) Park worker
+  // * [%61] Global queue
+  // * LIFO slot
+  // * Local queue
+  // * Global queue
+  // * Work stealing
+  // Then
+  //   Park worker
 
   return nullptr;  // Not implemented
 }

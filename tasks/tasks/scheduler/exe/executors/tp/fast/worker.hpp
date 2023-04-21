@@ -7,7 +7,6 @@
 #include <exe/executors/tp/fast/metrics.hpp>
 
 #include <twist/ed/stdlike/atomic.hpp>
-#include <twist/ed/stdlike/random.hpp>
 #include <twist/ed/stdlike/thread.hpp>
 
 #include <cstdlib>
@@ -21,7 +20,12 @@ class ThreadPool;
 
 class Worker {
  private:
+
+#if !defined(TWIST_FAULTY)
   static const size_t kLocalQueueCapacity = 256;
+#else
+  static const size_t kLocalQueueCapacity = 17;
+#endif
 
  public:
   Worker(ThreadPool& host, size_t index);
@@ -59,6 +63,7 @@ class Worker {
   TaskBase* TryStealTasks(size_t series);
   TaskBase* TryGrabTasksFromGlobalQueue();
 
+  // Use in PickTask
   TaskBase* TryPickTask();
   TaskBase* TryPickTaskBeforePark();
 
