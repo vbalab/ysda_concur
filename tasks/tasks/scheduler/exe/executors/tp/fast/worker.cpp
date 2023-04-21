@@ -1,9 +1,6 @@
 #include <exe/executors/tp/fast/worker.hpp>
 #include <exe/executors/tp/fast/thread_pool.hpp>
 
-// random_device
-#include <twist/ed/stdlike/random.hpp>
-
 #include <twist/ed/local/ptr.hpp>
 
 namespace exe::executors::tp::fast {

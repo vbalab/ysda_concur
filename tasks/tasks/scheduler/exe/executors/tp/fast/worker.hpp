@@ -80,6 +80,9 @@ class Worker {
   // Worker thread
   std::optional<twist::ed::stdlike::thread> thread_;
 
+  // Scheduling iteration
+  size_t iter_ = 0;
+
   // Local queue
   WorkStealingQueue<kLocalQueueCapacity> local_tasks_;
 

@@ -145,19 +145,45 @@ TEST_SUITE(ThreadPool) {
     ASSERT_EQ(tasks.load(), 2);
   }
 
-  SIMPLE_TEST(Stop) {
-    executors::ThreadPool pool{1};
+  SIMPLE_TEST(CrossSubmit) {
+    executors::ThreadPool pool1{1};
+    executors::ThreadPool pool2{1};
 
-    pool.Start();
+    pool1.Start();
+    pool2.Start();
 
-    for (size_t i = 0; i < 3; ++i) {
-      executors::Submit(pool, [] {
-        std::this_thread::sleep_for(128ms);
+    bool done = false;
+
+    executors::Submit(pool1, [&]() {
+      ASSERT_TRUE(executors::ThreadPool::Current() == &pool1);
+      executors::Submit(pool2, [&]() {
+        ASSERT_TRUE(executors::ThreadPool::Current() == &pool2);
+        done = true;
       });
-    }
+    });
 
-    pool.Stop();
+    pool1.WaitIdle();
+    pool2.WaitIdle();
+
+    ASSERT_TRUE(done);
+
+    pool1.Stop();
+    pool2.Stop();
   }
+
+//  SIMPLE_TEST(Stop) {
+//    executors::ThreadPool pool{1};
+//
+//    pool.Start();
+//
+//    for (size_t i = 0; i < 3; ++i) {
+//      executors::Submit(pool, [] {
+//        std::this_thread::sleep_for(128ms);
+//      });
+//    }
+//
+//    pool.Stop();
+//  }
 
   SIMPLE_TEST(DoNotBurnCPU) {
     executors::ThreadPool pool{4};

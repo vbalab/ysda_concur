@@ -2,7 +2,8 @@
 
 namespace exe::executors::tp::fast {
 
-ThreadPool::ThreadPool(size_t /*threads*/) {
+ThreadPool::ThreadPool(size_t threads)
+    : threads_(threads) {
   // Not implemented
 }
 

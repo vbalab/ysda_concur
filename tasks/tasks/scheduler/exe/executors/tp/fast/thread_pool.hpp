@@ -42,9 +42,11 @@ class ThreadPool : public IExecutor {
   static ThreadPool* Current();
 
  private:
+  const size_t threads_;
   std::deque<Worker> workers_;
   Coordinator coordinator_;
   GlobalQueue global_tasks_;
+  twist::ed::stdlike::random_device random_;
   // ???
 };
 
