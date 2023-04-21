@@ -1,3 +1,3 @@
 # Tasks
 
-add_subdirectory(my)
+add_subdirectory(exe)
