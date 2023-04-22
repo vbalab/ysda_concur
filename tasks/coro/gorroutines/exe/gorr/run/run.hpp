@@ -1,8 +1,8 @@
 #pragma once
 
-#include <exe/tasks/core/task.hpp>
+#include <exe/gorr/core/task.hpp>
 
-namespace exe::tasks {
+namespace exe::gorr {
 
 // Blocks current thread
 template <typename T>
@@ -10,4 +10,4 @@ T Run(Task<T>&& /*task*/) {
   std::abort();  // Not implemented
 }
 
-}  // namespace exe::tasks
+}  // namespace exe::gorr

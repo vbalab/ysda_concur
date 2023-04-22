@@ -1,10 +1,10 @@
 #pragma once
 
-#include <exe/tasks/sync/one_shot_event.hpp>
+#include <exe/gorr/sync/event.hpp>
 
 #include <twist/ed/stdlike/atomic.hpp>
 
-namespace exe::tasks {
+namespace exe::gorr {
 
 class WaitGroup {
  public:
@@ -18,11 +18,11 @@ class WaitGroup {
 
   // Asynchronous
   auto Wait() {
-    return std::experimental::suspend_never{};  // Not implemented
+    return std::suspend_never{};  // Not implemented
   }
 
  private:
   // ???
 };
 
-}  // namespace exe::tasks
+}  // namespace exe::gorr

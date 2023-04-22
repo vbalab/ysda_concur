@@ -5,10 +5,10 @@
 
 #include <exe/executors/thread_pool.hpp>
 
-#include <exe/tasks/core/task.hpp>
-#include <exe/tasks/run/fire.hpp>
-#include <exe/tasks/run/teleport.hpp>
-#include <exe/tasks/sync/wait_group.hpp>
+#include <exe/gorr/core/task.hpp>
+#include <exe/gorr/run/fire.hpp>
+#include <exe/gorr/run/teleport.hpp>
+#include <exe/gorr/sync/wait_group.hpp>
 
 #include <atomic>
 #include <chrono>
@@ -26,7 +26,7 @@ void StressTest1(size_t workers, size_t waiters) {
   Scheduler scheduler{/*threads=*/4};
 
   while (twist::test::KeepRunning()) {
-    tasks::WaitGroup wg;
+    gorr::WaitGroup wg;
 
     // Number of completed waiters
     std::atomic<size_t> waiters_done{0};
@@ -36,28 +36,28 @@ void StressTest1(size_t workers, size_t waiters) {
 
     // Waiters
 
-    auto waiter = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto waiter = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       co_await wg.Wait();
       waiters_done.fetch_add(1);
     };
 
     for (size_t i = 0; i < waiters; ++i) {
-      tasks::FireAndForget(waiter());
+      gorr::FireAndForget(waiter());
     }
 
     // Workers
 
-    auto worker = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto worker = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       workers_done.fetch_add(1);
       wg.Done();
     };
 
     for (size_t j = 0; j < workers; ++j) {
-      tasks::FireAndForget(worker());
+      gorr::FireAndForget(worker());
     }
 
     scheduler.WaitIdle();
@@ -73,7 +73,7 @@ void StressTest1(size_t workers, size_t waiters) {
 
 class Goer {
  public:
-  explicit Goer(Scheduler& scheduler, tasks::WaitGroup& wg)
+  explicit Goer(Scheduler& scheduler, gorr::WaitGroup& wg)
       : scheduler_(scheduler), wg_(wg) {
   }
 
@@ -87,8 +87,8 @@ class Goer {
   }
 
  private:
-  tasks::Task<> NextStep() {
-    co_await tasks::TeleportTo(scheduler_);
+  gorr::Task<> NextStep() {
+    co_await gorr::TeleportTo(scheduler_);
 
     Step();
     wg_.Done();
@@ -105,12 +105,12 @@ class Goer {
     --steps_left_;
 
     wg_.Add(1);
-    tasks::FireAndForget(NextStep());
+    gorr::FireAndForget(NextStep());
   }
 
  private:
   Scheduler& scheduler_;
-  tasks::WaitGroup& wg_;
+  gorr::WaitGroup& wg_;
   size_t steps_left_;
   size_t steps_made_ = 0;
 };
@@ -125,13 +125,13 @@ void StressTest2() {
 
     bool done = false;
 
-    auto tester = [&scheduler, &done, iter]() -> tasks::Task<> {
+    auto tester = [&scheduler, &done, iter]() -> gorr::Task<> {
       const size_t steps = 1 + iter % 3;
 
       // Размещаем wg на куче, но только для того, чтобы
       // AddressSanitizer мог обнаружить ошибку
       // Можно считать, что wg находится на стеке
-      auto wg = std::make_unique<tasks::WaitGroup>();
+      auto wg = std::make_unique<gorr::WaitGroup>();
       //fibers::WaitGroup wg;
 
       Goer goer{scheduler, *wg};
@@ -145,7 +145,7 @@ void StressTest2() {
       done = true;
     };
 
-    tasks::FireAndForget(tester());
+    gorr::FireAndForget(tester());
 
     scheduler.WaitIdle();
 

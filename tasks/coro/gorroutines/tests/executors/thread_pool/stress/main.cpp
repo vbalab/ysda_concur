@@ -77,7 +77,7 @@ void Test(size_t threads, size_t clients, size_t limit) {
 
 }  // namespace tasks
 
-TWIST_TEST_TEMPLATE(Submits, tasks::Test)
+TWIST_TEST_TEMPLATE(Submits, gorr::Test)
 ->TimeLimit(4s)
 ->Run(3, 5, 111)
 ->Run(4, 3, 13)

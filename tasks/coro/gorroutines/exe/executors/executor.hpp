@@ -4,10 +4,12 @@
 
 namespace exe::executors {
 
+// Executors are to function execution as allocators are to memory allocation
+
 struct IExecutor {
   virtual ~IExecutor() = default;
 
-  virtual void Execute(TaskBase* task) = 0;
+  virtual void Submit(Task task) = 0;
 };
 
 }  // namespace exe::executors

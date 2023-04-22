@@ -1,11 +1,11 @@
 #pragma once
 
-#include <exe/tasks/core/task.hpp>
+#include <exe/gorr/core/task.hpp>
 
-namespace exe::tasks {
+namespace exe::gorr {
 
 inline void FireAndForget(Task<>&& task) {
   task.ReleaseCoroutine().resume();
 }
 
-}  // namespace exe::tasks
+}  // namespace exe::gorr

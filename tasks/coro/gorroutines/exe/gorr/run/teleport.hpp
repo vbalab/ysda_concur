@@ -2,9 +2,9 @@
 
 #include <exe/executors/executor.hpp>
 
-#include <experimental/coroutine>
+#include <coroutine>
 
-namespace exe::tasks {
+namespace exe::gorr {
 
 namespace detail {
 
@@ -14,7 +14,7 @@ namespace detail {
 
 // Reschedule current coroutine to executor `target`
 inline auto TeleportTo(executors::IExecutor& /*target*/) {
-  return std::experimental::suspend_never{};  // Not implemented
+  return std::suspend_never{};  // Not implemented
 }
 
-}  // namespace exe::tasks
+}  // namespace exe::gorr

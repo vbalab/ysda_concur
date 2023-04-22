@@ -1,12 +1,12 @@
 #include <exe/executors/manual.hpp>
 #include <exe/executors/thread_pool.hpp>
 
-#include <exe/tasks/core/task.hpp>
-#include <exe/tasks/run/fire.hpp>
-#include <exe/tasks/run/teleport.hpp>
-#include <exe/tasks/run/yield.hpp>
+#include <exe/gorr/core/task.hpp>
+#include <exe/gorr/run/fire.hpp>
+#include <exe/gorr/run/teleport.hpp>
+#include <exe/gorr/run/yield.hpp>
 
-#include <exe/tasks/sync/wait_group.hpp>
+#include <exe/gorr/sync/wait_group.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -21,13 +21,13 @@ TEST_SUITE(TaskWaitGroup) {
   SIMPLE_TEST(OneWaiter) {
     executors::ManualExecutor scheduler;
 
-    tasks::WaitGroup wg;
+    gorr::WaitGroup wg;
 
     bool waiter_done = false;
     bool worker_done = false;
 
-    auto waiter = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto waiter = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       co_await wg.Wait();
 
@@ -35,13 +35,13 @@ TEST_SUITE(TaskWaitGroup) {
       waiter_done = true;
     };
 
-    tasks::FireAndForget(waiter());
+    gorr::FireAndForget(waiter());
 
-    auto worker = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto worker = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       for (size_t i = 0; i < 10; ++i) {
-        co_await tasks::Yield(scheduler);
+        co_await gorr::Yield(scheduler);
       }
 
       worker_done = true;
@@ -50,7 +50,7 @@ TEST_SUITE(TaskWaitGroup) {
     };
 
     wg.Add(1);
-    tasks::FireAndForget(worker());
+    gorr::FireAndForget(worker());
 
     scheduler.Drain();
 
@@ -61,7 +61,7 @@ TEST_SUITE(TaskWaitGroup) {
   SIMPLE_TEST(Workers) {
     executors::ManualExecutor scheduler;
 
-    tasks::WaitGroup wg;
+    gorr::WaitGroup wg;
 
     static const size_t kWorkers = 3;
     static const size_t kWaiters = 4;
@@ -70,8 +70,8 @@ TEST_SUITE(TaskWaitGroup) {
     size_t waiters_done = 0;
     size_t workers_done = 0;
 
-    auto waiter = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto waiter = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       co_await wg.Wait();
 
@@ -80,14 +80,14 @@ TEST_SUITE(TaskWaitGroup) {
     };
 
     for (size_t i = 0; i < kWaiters; ++i) {
-      tasks::FireAndForget(waiter());
+      gorr::FireAndForget(waiter());
     }
 
-    auto worker = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto worker = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       for (size_t i = 0; i < kYields; ++i) {
-        co_await tasks::Yield(scheduler);
+        co_await gorr::Yield(scheduler);
       }
 
       ++workers_done;
@@ -97,7 +97,7 @@ TEST_SUITE(TaskWaitGroup) {
 
     wg.Add(kWorkers);
     for (size_t j = 0; j < kWorkers; ++j) {
-      tasks::FireAndForget(worker());
+      gorr::FireAndForget(worker());
     }
 
     size_t steps = scheduler.Drain();
@@ -111,7 +111,7 @@ TEST_SUITE(TaskWaitGroup) {
   SIMPLE_TEST(BlockingWait) {
     executors::ThreadPool scheduler{/*threads=*/4};
 
-    tasks::WaitGroup wg;
+    gorr::WaitGroup wg;
 
     std::atomic<size_t> workers = 0;
 
@@ -119,16 +119,16 @@ TEST_SUITE(TaskWaitGroup) {
 
     wg.Add(kWorkers);
 
-    auto waiter = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto waiter = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       co_await wg.Wait();
       ASSERT_EQ(workers.load(), kWorkers);
       co_return;
     };
 
-    auto worker = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto worker = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       std::this_thread::sleep_for(1s);
       ++workers;
@@ -137,9 +137,9 @@ TEST_SUITE(TaskWaitGroup) {
 
     wheels::ProcessCPUTimer timer;
 
-    tasks::FireAndForget(waiter());
+    gorr::FireAndForget(waiter());
     for (size_t i = 0; i < kWorkers; ++i) {
-      tasks::FireAndForget(worker());
+      gorr::FireAndForget(worker());
     }
 
     scheduler.WaitIdle();

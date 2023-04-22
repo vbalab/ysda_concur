@@ -6,11 +6,11 @@
 
 #include <exe/executors/thread_pool.hpp>
 
-#include <exe/tasks/run/fire.hpp>
-#include <exe/tasks/run/teleport.hpp>
-#include <exe/tasks/run/yield.hpp>
+#include <exe/gorr/run/fire.hpp>
+#include <exe/gorr/run/teleport.hpp>
+#include <exe/gorr/run/yield.hpp>
 
-#include <exe/tasks/sync/mutex.hpp>
+#include <exe/gorr/sync/mutex.hpp>
 
 #include <atomic>
 #include <chrono>
@@ -23,11 +23,11 @@ using namespace std::chrono_literals;
 void StressTest1(size_t fibers) {
   executors::ThreadPool scheduler{4};
 
-  tasks::Mutex mutex;
+  gorr::Mutex mutex;
   twist::test::Plate plate;
 
-  auto contender = [&]() -> tasks::Task<> {
-    co_await tasks::TeleportTo(scheduler);
+  auto contender = [&]() -> gorr::Task<> {
+    co_await gorr::TeleportTo(scheduler);
 
     size_t iter = 0;
     while (twist::test::KeepRunning()) {
@@ -35,13 +35,13 @@ void StressTest1(size_t fibers) {
 
       plate.Access();
       if (++iter % 7 == 0) {
-        co_await tasks::Yield(scheduler);
+        co_await gorr::Yield(scheduler);
       }
     }
   };
 
   for (size_t i = 0; i < fibers; ++i) {
-    tasks::FireAndForget(contender());
+    gorr::FireAndForget(contender());
   }
 
   scheduler.WaitIdle();
@@ -58,11 +58,11 @@ void StressTest2(size_t gorroutines) {
   executors::ThreadPool scheduler{4};
 
   while (twist::test::KeepRunning()) {
-    tasks::Mutex mutex;
+    gorr::Mutex mutex;
     size_t cs = 0;
 
-    auto contender = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto contender = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       {
         auto lock = co_await mutex.ScopedLock();
@@ -71,7 +71,7 @@ void StressTest2(size_t gorroutines) {
     };
 
     for (size_t j = 0; j < gorroutines; ++j) {
-      tasks::FireAndForget(contender());
+      gorr::FireAndForget(contender());
     }
 
     scheduler.WaitIdle();

@@ -1,12 +1,12 @@
 #include <exe/executors/manual.hpp>
 #include <exe/executors/thread_pool.hpp>
 
-#include <exe/tasks/core/task.hpp>
-#include <exe/tasks/run/fire.hpp>
-#include <exe/tasks/run/teleport.hpp>
-#include <exe/tasks/run/yield.hpp>
+#include <exe/gorr/core/task.hpp>
+#include <exe/gorr/run/fire.hpp>
+#include <exe/gorr/run/teleport.hpp>
+#include <exe/gorr/run/yield.hpp>
 
-#include <exe/tasks/sync/mutex.hpp>
+#include <exe/gorr/sync/mutex.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -18,15 +18,15 @@ TEST_SUITE(TaskMutex) {
   SIMPLE_TEST(Yield) {
     executors::ManualExecutor scheduler;
 
-    tasks::Mutex mutex;
+    gorr::Mutex mutex;
     size_t counter = 0;
 
     static const size_t kSections = 3;
     static const size_t kContenders = 4;
     static const size_t kYields = 5;
 
-    auto contender = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto contender = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       for (size_t i = 0; i < kSections; ++i) {
         auto lock = co_await mutex.ScopedLock();
@@ -34,7 +34,7 @@ TEST_SUITE(TaskMutex) {
         ASSERT_TRUE(counter++ == 0);
 
         for (size_t k = 0; k < kYields; ++k) {
-          co_await tasks::Yield(scheduler);
+          co_await gorr::Yield(scheduler);
         }
 
         --counter;
@@ -42,7 +42,7 @@ TEST_SUITE(TaskMutex) {
     };
 
     for (size_t j = 0; j < kContenders; ++j) {
-      tasks::FireAndForget(contender());
+      gorr::FireAndForget(contender());
     }
 
     size_t steps = scheduler.Drain();
@@ -53,14 +53,14 @@ TEST_SUITE(TaskMutex) {
   SIMPLE_TEST(ThreadPool) {
     executors::ThreadPool scheduler{4};
 
-    tasks::Mutex mutex;
+    gorr::Mutex mutex;
     size_t cs = 0;
 
     static const size_t kSections = 123456;
     static const size_t kContenders = 17;
 
-    auto contender = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto contender = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       for (size_t i = 0; i < kSections; ++i) {
         auto lock = co_await mutex.ScopedLock();
@@ -69,7 +69,7 @@ TEST_SUITE(TaskMutex) {
     };
 
     for (size_t j = 0; j < kContenders; ++j) {
-      tasks::FireAndForget(contender());
+      gorr::FireAndForget(contender());
     }
 
     scheduler.WaitIdle();

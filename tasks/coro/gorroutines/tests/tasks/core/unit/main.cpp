@@ -1,10 +1,10 @@
 #include <exe/executors/manual.hpp>
 #include <exe/executors/thread_pool.hpp>
 
-#include <exe/tasks/core/task.hpp>
-#include <exe/tasks/run/fire.hpp>
-#include <exe/tasks/run/teleport.hpp>
-#include <exe/tasks/run/yield.hpp>
+#include <exe/gorr/core/task.hpp>
+#include <exe/gorr/run/fire.hpp>
+#include <exe/gorr/run/teleport.hpp>
+#include <exe/gorr/run/yield.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -16,7 +16,7 @@ TEST_SUITE(GorRoutines) {
   SIMPLE_TEST(Fire) {
     auto done = false;
 
-    auto gorroutine = [&]() -> tasks::Task<> {
+    auto gorroutine = [&]() -> gorr::Task<> {
       std::cout << "Hi" << std::endl;
       done = true;
       co_return;
@@ -26,7 +26,7 @@ TEST_SUITE(GorRoutines) {
 
     ASSERT_FALSE(done);
 
-    tasks::FireAndForget(std::move(task));
+    gorr::FireAndForget(std::move(task));
 
     ASSERT_TRUE(done);
   }
@@ -36,13 +36,13 @@ TEST_SUITE(GorRoutines) {
 
     bool done = false;
 
-    auto gorroutine = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto gorroutine = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       done = true;
     };
 
-    tasks::FireAndForget(gorroutine());
+    gorr::FireAndForget(gorroutine());
 
     ASSERT_FALSE(done);
 
@@ -56,11 +56,11 @@ TEST_SUITE(GorRoutines) {
 
     bool done = false;
 
-    auto gorroutine = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto gorroutine = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
 
       for (size_t i = 0; i < 10; ++i) {
-        co_await tasks::Yield(scheduler);
+        co_await gorr::Yield(scheduler);
       }
 
       done = true;
@@ -68,7 +68,7 @@ TEST_SUITE(GorRoutines) {
 
     auto task = gorroutine();
 
-    tasks::FireAndForget(std::move(task));
+    gorr::FireAndForget(std::move(task));
 
     size_t steps = scheduler.Drain();
     ASSERT_EQ(steps, 1 + 10);

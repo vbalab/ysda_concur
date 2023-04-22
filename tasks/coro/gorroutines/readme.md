@@ -2,9 +2,9 @@
 
 ## Пререквизиты
 
-- [futures/executors](/tasks/futures/executors)
+- [tasks/executors](/tasks/tasks/executors)
 - [fibers/mutex](/tasks/fibers/mutex) – рекомендуется
-- Интрузивные задачи
+- [tasks/scheduler](/tasks/tasks/scheduler) или интрузивные задачи – рекомендуется
 
 ----
 
@@ -36,19 +36,19 @@ void GorRoutinesExample() {
 
   // Лямбда-корутина - это функтор, у которого operator() является корутиной
   
-  auto main = [&]() -> tasks::Task<> {
-    co_await tasks::TeleportTo(scheduler);
+  auto main = [&]() -> gorr::Task<> {
+    co_await gorr::TeleportTo(scheduler);
 
     // Корутинам требуются собственные примитивы синхронизации
-    tasks::Mutex mutex;
+    gorr::Mutex mutex;
     size_t cs = 0;
 
     // Для простоты будем считать, что WaitGroup – одноразовый, 
     // т.е. его счетчик опускается до нуля только один раз
-    tasks::WaitGroup wg;
+    gorr::WaitGroup wg;
 
-    auto contender = [&]() -> tasks::Task<> {
-      co_await tasks::TeleportTo(scheduler);
+    auto contender = [&]() -> gorr::Task<> {
+      co_await gorr::TeleportTo(scheduler);
       // <-- Теперь корутина бежит в виде отдельной задачи в пуле потоков
       
       wheels::Defer defer([&wg]() {
@@ -68,14 +68,14 @@ void GorRoutinesExample() {
     wg.Add(17);
     for (size_t i = 0; i < 17; ++i) {
       // Стартуем корутину
-      tasks::FireAndForget(contender());
+      gorr::FireAndForget(contender());
     }
     
     co_await wg.Wait();
   };
 
   // Стартуем корутину
-  tasks::FireAndForget(main());
+  gorr::FireAndForget(main());
 
   scheduler.WaitIdle();
   scheduler.Stop();
@@ -95,7 +95,7 @@ void GorRoutinesExample() {
 Пусть корутина перепланируется в экзекутор:
 ```cpp
 // Останавливаем корутину и возобновляем в задаче пула потоков
-co_await tasks::TeleportTo(thread_pool);
+co_await gorr::TeleportTo(thread_pool);
 ```
 
 Компилятор перепишет корутину в класс-автомат, который аллоцирует на куче при вызове корутины, а awaiter для `TeleportTo` поместит в поля этого класса.
@@ -114,7 +114,7 @@ Stackless корутины и stackful файберы исполняются н�
 
 ## Примитивы синхронизации
 
-Как и файберы, корутины могут синхронизироваться через известные примитивы синхронизации. В этой задаче мы реализуем для корутин [`Mutex`](exe/tasks/sync/mutex.hpp) и [`WaitGroup`](exe/tasks/sync/wait_group.hpp).
+Как и файберы, корутины могут синхронизироваться через известные примитивы синхронизации. В этой задаче мы реализуем для корутин [`Mutex`](exe/gorr/sync/mutex.hpp) и [`WaitGroup`](exe/gorr/sync/wait_group.hpp).
 
 ### Реализация
 
@@ -161,24 +161,24 @@ Stackless корутины и stackful файберы исполняются н�
 
 Корутина стартует лениво – при вызове она останавливается в точке `co_wait promise_object.initial_suspend()`, непосредственно перед выполнением процедуры пользователя.
 
-Созданная, но еще не стартовавшая корутина (асинхронная задача) представляется экземпляром класса [`Task<T>`](exe/tasks/core/task.hpp).
+Созданная, но еще не стартовавшая корутина (асинхронная задача) представляется экземпляром класса [`Task<T>`](exe/gorr/core/task.hpp).
 
 ```cpp
 // Некая асинхронная корутина
 // Параметр шаблона по умолчанию - Unit
-tasks::Task<> Work(executors::ThreadPool& pool) {
-  co_await tasks::TeleportTo(pool);
+gorr::Task<> Work(executors::ThreadPool& pool) {
+  co_await gorr::TeleportTo(pool);
   // Тут выполняется полезная работа
 }
 
 // Работа пока не запланирована в пул потоков
-tasks::Task<> task = Work();
+gorr::Task<> task = Work();
 ```
 
 Запустить корутину можно разными способами:
 
-1) Вызов `tasks::FireAndForget(std::move(task))` запускает корутину `task` и инвалидирует `task`.
-2) Вызов `tasks::Run(std::move(task))` запускает корутину `task` и блокирует текущий _поток_ до ее завершения, возвращает распакованный результат.
+1) Вызов `gorr::FireAndForget(std::move(task))` запускает корутину `task` и инвалидирует `task`.
+2) Вызов `gorr::Run(std::move(task))` запускает корутину `task` и блокирует текущий _поток_ до ее завершения, возвращает распакованный результат.
 3) `co_await std::move(task)` запускает корутину `task` и останавливает текущую _корутину_ до завершения запущенной, возвращает распакованный результат.  
 
 #### Реализация 
@@ -191,12 +191,12 @@ tasks::Task<> task = Work();
 
 0) Поддержите интрузивные задачи в [futures/executors](/tasks/futures/executors).
 1) Перенесите экзекуторы из [futures/executors](/tasks/futures/executors), корутины не потребуют от них изменений.
-2) Реализуйте [`TeleportTo`](exe/tasks/run/teleport.hpp) и [`Yield`](exe/tasks/run/yield.hpp)
-3) Реализуйте [`Mutex`](exe/tasks/sync/mutex.hpp)
+2) Реализуйте [`TeleportTo`](exe/gorr/run/teleport.hpp) и [`Yield`](exe/gorr/run/yield.hpp)
+3) Реализуйте [`Mutex`](exe/gorr/sync/mutex.hpp)
 4) Реализуйте лок-фри `Mutex`
-5) Реализуйте одноразовый [`WaitGroup`](exe/tasks/sync/wait_group.hpp)
+5) Реализуйте одноразовый [`WaitGroup`](exe/gorr/sync/wait_group.hpp)
 6) [Бонусный уровень] Реализуйте многоразовый `WaitGroup`
-7) [Бонусный уровень] Реализуйте  [`Task<T>`](/exe/tasks/core/task.hpp), который поддерживает `co_await`, `Run` и комбинаторы.
+7) [Бонусный уровень] Реализуйте  [`Task<T>`](/exe/gorr/core/task.hpp), который поддерживает `co_await`, `Run` и комбинаторы.
 
 ## References
 
