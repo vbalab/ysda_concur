@@ -91,6 +91,7 @@ void WorkLoad() {
   using Scheduler = executors::tp::fast::ThreadPool;
 
   Scheduler scheduler{4};
+  scheduler.Start();
 
   fibers::Go(scheduler, []() {
     WorkLoadMutex();
