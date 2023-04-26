@@ -66,7 +66,7 @@ struct Packer {
   }
 
   static StampedPtr<T> Unpack(PackedPtr packed_ptr) {
-    return {GetRawPointer<T>(packed_ptr), GetStamp(packed_ptr)};
+    return {GetRawPointer(packed_ptr), GetStamp(packed_ptr)};
   }
 
  private:

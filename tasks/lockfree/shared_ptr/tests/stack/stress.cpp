@@ -1,4 +1,4 @@
-#include "../lock_free_stack.hpp"
+#include "../../lock_free_stack.hpp"
 
 #include <twist/test/with/wheels/stress.hpp>
 
@@ -33,7 +33,7 @@ struct Counted {
     // No-op
   }
 
-  Counted& operator=(Counted&& that) {
+  Counted& operator=(Counted&&) {
     // No-op
   }
 
@@ -122,7 +122,7 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 
   race.Run();
 
-  std::cout << "Operations #: " << ops.load() << std::endl;
+  std::cout << "Operations: " << ops.load() << std::endl;
   std::cout << "Pushed: " << pushed.load() << std::endl;
   std::cout << "Popped: " << popped.load() << std::endl;
 
