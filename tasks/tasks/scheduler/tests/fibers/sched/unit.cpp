@@ -1,4 +1,5 @@
 #include <exe/executors/thread_pool.hpp>
+#include <exe/executors/manual.hpp>
 
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sched/yield.hpp>
@@ -11,53 +12,41 @@
 
 using namespace exe;
 
-void AssertOn(executors::ThreadPool& pool) {
-  ASSERT_EQ(executors::ThreadPool::Current(), &pool);
-}
-
 TEST_SUITE(Fibers) {
   SIMPLE_TEST(JustWorks) {
-    executors::ThreadPool pool{3};
-    pool.Start();
+    executors::ManualExecutor manual;
 
     bool done = false;
 
-    fibers::Go(pool, [&]() {
-      AssertOn(pool);
+    fibers::Go(manual, [&] {
       done = true;
     });
 
-    pool.WaitIdle();
+    ASSERT_FALSE(done);
 
+    size_t tasks = manual.Drain();
+
+    ASSERT_EQ(tasks, 1);
     ASSERT_TRUE(done);
-
-    pool.Stop();
   }
 
   SIMPLE_TEST(Child) {
-    executors::ThreadPool pool{3};
-    pool.Start();
+    executors::ManualExecutor manual;
 
-    std::atomic<size_t> done{0};
+    size_t done = 0;
 
-    auto init = [&]() {
-      AssertOn(pool);
-
-      fibers::Go([&]() {
-        AssertOn(pool);
+    fibers::Go(manual, [&] {
+      fibers::Go([&] {
         ++done;
       });
 
       ++done;
-    };
+    });
 
-    fibers::Go(pool, init);
+    size_t tasks = manual.Drain();
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(done.load(), 2);
-
-    pool.Stop();
+    ASSERT_EQ(tasks, 2);
+    ASSERT_EQ(done, 2);
   }
 
   SIMPLE_TEST(RunInParallel) {
@@ -86,26 +75,29 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(Yield1) {
-    executors::ThreadPool pool{1};
-    pool.Start();
+    executors::ManualExecutor manual;
 
     bool done = false;
 
-    fibers::Go(pool, [&] {
+    fibers::Go(manual, [&] {
       fibers::Yield();
-
-      AssertOn(pool);
       done = true;
     });
 
-    pool.WaitIdle();
-    ASSERT_TRUE(done);
+    ASSERT_FALSE(done);
 
-    pool.Stop();
+    manual.RunNext();
+
+    ASSERT_FALSE(done);
+
+    manual.RunNext();
+
+    ASSERT_TRUE(done);
+    ASSERT_FALSE(manual.RunNext());
   }
 
   SIMPLE_TEST(Yield2) {
-    executors::ThreadPool pool{1};
+    executors::ManualExecutor manual;
 
     enum State : int {
       Ping = 0,
@@ -114,7 +106,7 @@ TEST_SUITE(Fibers) {
 
     int state = Ping;
 
-    fibers::Go(pool, [&] {
+    fibers::Go(manual, [&] {
       for (size_t i = 0; i < 2; ++i) {
         ASSERT_EQ(state, Ping);
         state = Pong;
@@ -123,7 +115,7 @@ TEST_SUITE(Fibers) {
       }
     });
 
-    fibers::Go(pool, [&] {
+    fibers::Go(manual, [&] {
       for (size_t j = 0; j < 2; ++j) {
         ASSERT_EQ(state, Pong);
         state = Ping;
@@ -132,10 +124,9 @@ TEST_SUITE(Fibers) {
       }
     });
 
-    pool.Start();
+    size_t tasks = manual.Drain();
 
-    pool.WaitIdle();
-    pool.Stop();
+    ASSERT_EQ(tasks, 6);
   }
 
   SIMPLE_TEST(Yield3) {
@@ -158,60 +149,21 @@ TEST_SUITE(Fibers) {
     pool.Stop();
   }
 
-  SIMPLE_TEST(TwoPools1) {
-    executors::ThreadPool pool_1{4};
-    executors::ThreadPool pool_2{4};
+  SIMPLE_TEST(TwoSchedulers) {
+    executors::ManualExecutor manual_1;
+    executors::ManualExecutor manual_2;
 
-    pool_1.Start();
-    pool_2.Start();
+    fibers::Go(manual_1, []{
+      fibers::Yield();
+    });
 
-    auto make_tester = [](executors::ThreadPool& pool) {
-      return [&pool]() {
-        AssertOn(pool);
-      };
-    };
+    fibers::Go(manual_2, []{
+      fibers::Yield();
+      fibers::Yield();
+    });
 
-    fibers::Go(pool_1, make_tester(pool_1));
-    fibers::Go(pool_2, make_tester(pool_2));
-
-    pool_1.WaitIdle();
-    pool_2.WaitIdle();
-
-    pool_1.Stop();
-    pool_2.Stop();
-  }
-
-  SIMPLE_TEST(TwoPools2) {
-    executors::ThreadPool pool_1{4};
-    pool_1.Start();
-
-    executors::ThreadPool pool_2{4};
-    pool_2.Start();
-
-    auto make_tester = [](executors::ThreadPool& pool) {
-      return [&pool]() {
-        static const size_t kIterations = 128;
-
-        for (size_t i = 0; i < kIterations; ++i) {
-          AssertOn(pool);
-
-          fibers::Yield();
-
-          fibers::Go(pool, [&pool]() {
-            AssertOn(pool);
-          });
-        }
-      };
-    };
-
-    fibers::Go(pool_1, make_tester(pool_1));
-    fibers::Go(pool_2, make_tester(pool_2));
-
-    pool_1.WaitIdle();
-    pool_2.WaitIdle();
-
-    pool_1.Stop();
-    pool_2.Stop();
+    ASSERT_EQ(manual_1.Drain(), 2);
+    ASSERT_EQ(manual_2.Drain(), 3);
   }
 }
 
