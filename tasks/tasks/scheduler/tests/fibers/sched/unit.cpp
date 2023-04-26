@@ -3,6 +3,7 @@
 
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sched/yield.hpp>
+#include <exe/threads/wait_group.hpp>
 
 #include <wheels/core/stop_watch.hpp>
 
@@ -53,22 +54,23 @@ TEST_SUITE(Fibers) {
     executors::ThreadPool pool{3};
     pool.Start();
 
-    std::atomic<size_t> completed{0};
+    threads::WaitGroup wg;
 
     auto sleeper = [&]() {
       std::this_thread::sleep_for(3s);
-      completed.fetch_add(1);
+      wg.Done();
     };
 
     wheels::StopWatch stop_watch;
 
+    wg.Add(3);
+
     fibers::Go(pool, sleeper);
     fibers::Go(pool, sleeper);
     fibers::Go(pool, sleeper);
 
-    pool.WaitIdle();
+    wg.Wait();
 
-    ASSERT_EQ(completed.load(), 3);
     ASSERT_TRUE(stop_watch.Elapsed() < 3s + 500ms);
 
     pool.Stop();
@@ -133,10 +135,14 @@ TEST_SUITE(Fibers) {
 
     static const size_t kYields = 1024;
 
-    auto runner = [] {
+    threads::WaitGroup wg;
+    wg.Add(2);
+
+    auto runner = [&wg] {
       for (size_t i = 0; i < kYields; ++i) {
         fibers::Yield();
       }
+      wg.Done();
     };
 
     fibers::Go(pool, runner);
@@ -144,7 +150,8 @@ TEST_SUITE(Fibers) {
 
     pool.Start();
 
-    pool.WaitIdle();
+    wg.Wait();
+
     pool.Stop();
   }
 

@@ -6,6 +6,7 @@
 #include <exe/executors/thread_pool.hpp>
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sync/mutex.hpp>
+#include <exe/threads/wait_group.hpp>
 
 #include <atomic>
 #include <chrono>
@@ -22,6 +23,9 @@ void StressTest1(size_t fibers) {
   fibers::Mutex mutex;
   twist::test::Plate plate;
 
+  threads::WaitGroup wg;
+  wg.Add(fibers);
+
   for (size_t i = 0; i < fibers; ++i) {
     fibers::Go(scheduler, [&] {
       for (twist::test::TimeBudget budget; budget; ) {
@@ -29,10 +33,12 @@ void StressTest1(size_t fibers) {
         plate.Access();
         mutex.Unlock();
       }
+
+      wg.Done();
     });
   }
 
-  scheduler.WaitIdle();
+  wg.Wait();
 
   std::cout << "# critical sections: " << plate.AccessCount() << std::endl;
 
@@ -48,6 +54,9 @@ void StressTest2() {
   for (twist::test::Repeat repeat; repeat(); ) {
     size_t fibers = 2 + repeat.Iter() % 5;
 
+    threads::WaitGroup iter;
+    iter.Add(fibers);
+
     fibers::Mutex mutex;
     std::atomic<size_t> cs{0};
 
@@ -56,10 +65,12 @@ void StressTest2() {
         mutex.Lock();
         ++cs;
         mutex.Unlock();
+
+        iter.Done();
       });
     }
 
-    scheduler.WaitIdle();
+    iter.Wait();
 
     ASSERT_EQ(cs, fibers);
   }

@@ -4,8 +4,9 @@
 
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sched/yield.hpp>
-
 #include <exe/fibers/sync/event.hpp>
+
+#include <exe/threads/wait_group.hpp>
 
 #include <twist/test/repeat.hpp>
 
@@ -20,6 +21,9 @@ void StressTest() {
   for (twist::test::Repeat repeat; repeat(); ) {
     const size_t waiters = 1 + repeat.Iter() % 4;
 
+    threads::WaitGroup iter;
+    iter.Add(waiters);
+
     fibers::Event event;
     bool work = false;
     std::atomic<size_t> acks{0};
@@ -29,6 +33,8 @@ void StressTest() {
         event.Wait();
         ASSERT_TRUE(work);
         ++acks;
+
+        iter.Done();
       });
     }
 
@@ -37,7 +43,7 @@ void StressTest() {
       event.Fire();
     });
 
-    scheduler.WaitIdle();
+    iter.Wait();
 
     ASSERT_EQ(acks.load(), waiters);
   }

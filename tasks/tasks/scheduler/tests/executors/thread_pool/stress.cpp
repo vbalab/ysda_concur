@@ -1,6 +1,8 @@
 #include <exe/executors/thread_pool.hpp>
 #include <exe/executors/submit.hpp>
 
+#include <exe/threads/wait_group.hpp>
+
 #include <twist/test/with/wheels/stress.hpp>
 
 #include <twist/test/race.hpp>
@@ -28,15 +30,14 @@ void TestOneTask() {
   pool.Start();
 
   for (twist::test::Repeat repeat; repeat.Test();) {
-    size_t completed = 0;
+    threads::WaitGroup wg;
+    wg.Add(1);
 
     executors::Submit(pool, [&] {
-      ++completed;
+      wg.Done();
     });
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(completed, 1);
+    wg.Wait();
   }
 
   pool.Stop();
@@ -52,16 +53,16 @@ void TestSeries() {
   for (twist::test::Repeat repeat; repeat.Test();) {
     const size_t tasks = 1 + repeat.Iter() % 3;
 
-    size_t completed = 0;
+    threads::WaitGroup wg;
+    wg.Add(tasks);
+
     for (size_t i = 0; i < tasks; ++i) {
       executors::Submit(pool, [&] {
-        ++completed;
+        wg.Done();
       });
     }
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(completed, tasks);
+    wg.Wait();
   }
 
   pool.Stop();
@@ -75,17 +76,16 @@ void TestCurrent() {
   pool.Start();
 
   for (twist::test::Repeat repeat; repeat.Test();) {
-    bool done = false;
+    threads::WaitGroup wg;
+    wg.Add(1);
 
     executors::Submit(pool, [&] {
       executors::Submit(*executors::ThreadPool::Current(), [&] {
-        done = true;
+        wg.Done();
       });
     });
 
-    pool.WaitIdle();
-
-    ASSERT_TRUE(done);
+    wg.Wait();
   }
 
   pool.Stop();
@@ -101,12 +101,11 @@ void TestSpawners() {
   twist::test::Repeat repeat;
 
   while (repeat.Test()) {
-    std::atomic<size_t> tasks{0};
-    std::atomic<size_t> done{0};
+    threads::WaitGroup wg;
 
     size_t init = 1 + twist::test::Random(10);
 
-    tasks += init;
+    wg.Add(init);
 
     for (size_t i = 0; i < init; ++i) {
       size_t spawn;
@@ -116,33 +115,31 @@ void TestSpawners() {
         spawn = twist::test::Random(3);
       }
 
-      tasks += spawn;
+      wg.Add(spawn);
 
       executors::Submit(pool, [&, spawn] {
         // Spawn tasks
         for (size_t j = 0; j < spawn; ++j) {
-          executors::Submit(pool, [&done] {
-            ++done;
+          executors::Submit(pool, [&wg] {
+            wg.Done();
           });
         }
 
-        ++done;
+        wg.Done();
       });
     }
 
     size_t after = twist::test::Random(5);
 
-    tasks += after;
+    wg.Add(after);
 
     for (size_t k = 0; k < after; ++k) {
-      executors::Submit(pool, [&done] {
-        ++done;
+      executors::Submit(pool, [&wg] {
+        wg.Done();
       });
     }
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(tasks.load(), done.load());
+    wg.Wait();
   }
 
   fmt::println("Iterations: {}", repeat.Iter());

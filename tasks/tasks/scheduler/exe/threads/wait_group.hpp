@@ -1,0 +1,25 @@
+#pragma once
+
+#include <twist/ed/stdlike/atomic.hpp>
+#include <twist/ed/wait/futex.hpp>
+
+namespace exe::threads {
+
+struct WaitGroup {
+  // += count
+  void Add(size_t /*count*/) {
+    // Not implemented
+  }
+
+  // -= 1
+  void Done() {
+    // Not implemented
+  }
+
+  // == 0
+  void Wait() {
+    // Not implemented
+  }
+};
+
+}  // namespace exe::threads

@@ -6,6 +6,7 @@
 #include <exe/executors/thread_pool.hpp>
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sync/wait_group.hpp>
+#include <exe/threads/wait_group.hpp>
 
 #include <atomic>
 #include <chrono>
@@ -23,6 +24,9 @@ void StressTest() {
     const size_t workers = 1 + twist::test::Random(3);
     const size_t waiters = 1 + twist::test::Random(3);
 
+    threads::WaitGroup iter;
+    iter.Add(workers + waiters);
+
     fibers::WaitGroup wg;
 
     std::atomic<size_t> work{0};
@@ -37,6 +41,8 @@ void StressTest() {
         wg.Wait();
         ASSERT_EQ(work.load(), workers);
         ++acks;
+
+        iter.Done();
       });
     }
 
@@ -46,10 +52,12 @@ void StressTest() {
       fibers::Go(scheduler, [&] {
         ++work;
         wg.Done();
+
+        iter.Done();
       });
     }
 
-    scheduler.WaitIdle();
+    iter.Wait();
 
     ASSERT_EQ(acks.load(), waiters);
   }
