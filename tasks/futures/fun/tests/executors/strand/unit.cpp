@@ -3,6 +3,8 @@
 #include <exe/executors/manual.hpp>
 #include <exe/executors/submit.hpp>
 
+#include <exe/threads/wait_group.hpp>
+
 #include <wheels/test/framework.hpp>
 #include <wheels/core/stop_watch.hpp>
 
@@ -24,15 +26,14 @@ TEST_SUITE(Strand) {
 
     executors::Strand strand{pool};
 
-    bool done = false;
+    threads::WaitGroup wg;
+    wg.Add(1);
 
     executors::Submit(strand, [&] {
-      done = true;
+      wg.Done();
     });
 
-    pool.WaitIdle();
-
-    ASSERT_TRUE(done);
+    wg.Wait();
 
     pool.Stop();
   }
@@ -43,18 +44,19 @@ TEST_SUITE(Strand) {
 
     executors::Strand strand{pool};
 
-    bool done{false};
+    static const size_t kTasks = 128;
 
-    for (size_t i = 0; i < 128; ++i) {
+    threads::WaitGroup wg;
+    wg.Add(kTasks);
+
+    for (size_t i = 0; i < kTasks; ++i) {
       executors::Submit(strand, [&] {
         AssertRunningOn(pool);
-        done = true;
+        wg.Done();
       });
     }
 
-    pool.WaitIdle();
-
-    ASSERT_TRUE(done);
+    wg.Wait();
 
     pool.Stop();
   }
@@ -63,22 +65,21 @@ TEST_SUITE(Strand) {
     executors::ThreadPool pool{13};
     pool.Start();
 
-    size_t counter = 0;
-
     executors::Strand strand{pool};
 
     static const size_t kIncrements = 1234;
 
+    threads::WaitGroup wg;
+    wg.Add(kIncrements);
+
     for (size_t i = 0; i < kIncrements; ++i) {
       executors::Submit(strand, [&] {
         AssertRunningOn(pool);
-        ++counter;
+        wg.Done();
       });
     };
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(counter, kIncrements);
+    wg.Wait();
 
     pool.Stop();
   }
@@ -89,44 +90,25 @@ TEST_SUITE(Strand) {
 
     executors::Strand strand{pool};
 
-    size_t done = 0;
-
     static const size_t kTasks = 12345;
 
+    size_t index = 0;
+
+    threads::WaitGroup wg;
+    wg.Add(kTasks);
+
     for (size_t i = 0; i < kTasks; ++i) {
-      executors::Submit(strand, [&, i] {
+      executors::Submit(strand, [&, me = i] {
         AssertRunningOn(pool);
-        ASSERT_EQ(done++, i);
+        ASSERT_EQ(index++, me);
+        wg.Done();
       });
     };
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(done, kTasks);
+    wg.Wait();
 
     pool.Stop();
   }
-
-  class Robot {
-   public:
-    explicit Robot(executors::IExecutor& executor)
-        : strand_(executor) {
-    }
-
-    void Push() {
-      executors::Submit(strand_, [this] {
-        ++steps_;
-      });
-    }
-
-    size_t Steps() const {
-      return steps_;
-    }
-
-   private:
-    executors::Strand strand_;
-    size_t steps_{0};
-  };
 
   SIMPLE_TEST(ConcurrentStrands) {
     executors::ThreadPool pool{16};
@@ -134,27 +116,28 @@ TEST_SUITE(Strand) {
 
     static const size_t kStrands = 50;
 
-    std::deque<Robot> robots;
+    std::deque<executors::Strand> strands;
     for (size_t i = 0; i < kStrands; ++i) {
-      robots.emplace_back(pool);
+      strands.emplace_back(pool);
     }
 
     static const size_t kPushes = 25;
     static const size_t kIterations = 25;
 
+    threads::WaitGroup wg;
+    wg.Add(kStrands * kPushes * kIterations);
+
     for (size_t i = 0; i < kIterations; ++i) {
       for (size_t j = 0; j < kStrands; ++j) {
         for (size_t k = 0; k < kPushes; ++k) {
-          robots[j].Push();
+          executors::Submit(strands[j], [&] {
+            wg.Done();
+          });
         }
       }
     }
 
-    pool.WaitIdle();
-
-    for (size_t i = 0; i < kStrands; ++i) {
-      ASSERT_EQ(robots[i].Steps(), kPushes * kIterations);
-    }
+    wg.Wait();
 
     pool.Stop();
   }
@@ -170,21 +153,19 @@ TEST_SUITE(Strand) {
 
     static const size_t kTasks = 1024;
 
-    size_t task_count{0};
+    threads::WaitGroup wg;
+    wg.Add(kTasks);
 
     for (size_t i = 0; i < kTasks; ++i) {
       executors::Submit(clients, [&] {
         executors::Submit(strand, [&] {
           AssertRunningOn(workers);
-          ++task_count;
+          wg.Done();
         });
       });
     }
 
-    clients.WaitIdle();
-    workers.WaitIdle();
-
-    ASSERT_EQ(task_count, kTasks);
+    wg.Wait();
 
     workers.Stop();
     clients.Stop();
@@ -235,17 +216,16 @@ TEST_SUITE(Strand) {
 
     static const size_t kTasks = 17;
 
-    size_t tasks = 0;
+    threads::WaitGroup wg;
+    wg.Add(kTasks);
 
     for (size_t i = 0; i < kTasks; ++i) {
-      executors::Submit(strand_2, [&tasks] {
-        ++tasks;
+      executors::Submit(strand_2, [&wg] {
+        wg.Done();
       });
     }
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(tasks, kTasks);
+    wg.Wait();
 
     pool.Stop();
   }
@@ -256,17 +236,24 @@ TEST_SUITE(Strand) {
 
     executors::Strand strand{pool};
 
-    executors::Submit(pool, [] {
+    std::atomic<size_t> tasks{0};
+
+    ++tasks;
+
+    executors::Submit(pool, [&] {
       std::this_thread::sleep_for(1s);
+      --tasks;
     });
 
     std::atomic<bool> stop_requested{false};
 
-    auto snooze = []() {
+    auto snooze = [&tasks] {
       std::this_thread::sleep_for(10ms);
+      --tasks;
     };
 
     for (size_t i = 0; i < 100; ++i) {
+      ++tasks;
       executors::Submit(strand, snooze);
     }
 
@@ -275,11 +262,16 @@ TEST_SUITE(Strand) {
     });
 
     while (!stop_requested.load()) {
+      ++tasks;
       executors::Submit(strand, snooze);
       std::this_thread::sleep_for(10ms);
     }
 
-    pool.WaitIdle();
+    // Wait idle
+    while (tasks.load() > 0) {
+      std::this_thread::sleep_for(1ms);
+    }
+
     pool.Stop();
   }
 
@@ -289,9 +281,13 @@ TEST_SUITE(Strand) {
 
     pool.Start();
 
+    threads::WaitGroup wg;
+    wg.Add(2);
+
     executors::Submit(strand, [&] {
       // Bubble
       std::this_thread::sleep_for(3s);
+      wg.Done();
     });
 
     std::this_thread::sleep_for(256ms);
@@ -300,12 +296,14 @@ TEST_SUITE(Strand) {
       wheels::StopWatch stop_watch;
       executors::Submit(strand, [&] {
         // Do nothing
+        wg.Done();
       });
 
       ASSERT_LE(stop_watch.Elapsed(), 100ms);
     }
 
-    pool.WaitIdle();
+    wg.Wait();
+
     pool.Stop();
   }
 }

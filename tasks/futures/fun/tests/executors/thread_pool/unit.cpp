@@ -1,6 +1,8 @@
 #include <exe/executors/thread_pool.hpp>
 #include <exe/executors/submit.hpp>
 
+#include <exe/threads/wait_group.hpp>
+
 #include <wheels/test/framework.hpp>
 
 #include <wheels/test/util/cpu_timer.hpp>
@@ -20,11 +22,16 @@ TEST_SUITE(ThreadPool) {
 
     pool.Start();
 
-    executors::Submit(pool, [] {
+    threads::WaitGroup wg;
+    wg.Add(1);
+
+    executors::Submit(pool, [&wg] {
       std::cout << "Hello from thread pool!" << std::endl;
+      wg.Done();
     });
 
-    pool.WaitIdle();
+    wg.Wait();
+
     pool.Stop();
   }
 
@@ -33,17 +40,17 @@ TEST_SUITE(ThreadPool) {
 
     pool.Start();
 
-    bool done = false;
+    threads::WaitGroup wg;
+    wg.Add(1);
 
     executors::Submit(pool, [&] {
       std::this_thread::sleep_for(1s);
-      done = true;
+      wg.Done();
     });
 
-    pool.WaitIdle();
-    pool.Stop();
+    wg.Wait();
 
-    ASSERT_TRUE(done);
+    pool.Stop();
   }
 
   SIMPLE_TEST(MultiWait) {
@@ -52,16 +59,15 @@ TEST_SUITE(ThreadPool) {
     pool.Start();
 
     for (size_t i = 0; i < 3; ++i) {
-      bool done = false;
+      threads::WaitGroup wg;
+      wg.Add(1);
 
       executors::Submit(pool, [&] {
         std::this_thread::sleep_for(1s);
-        done = true;
+        wg.Done();
       });
 
-      pool.WaitIdle();
-
-      ASSERT_TRUE(done);
+      wg.Wait();
     }
 
     pool.Stop();
@@ -74,44 +80,62 @@ TEST_SUITE(ThreadPool) {
 
     static const size_t kTasks = 17;
 
-    std::atomic<size_t> tasks{0};
+    threads::WaitGroup wg;
+    wg.Add(kTasks);
 
     for (size_t i = 0; i < kTasks; ++i) {
       executors::Submit(pool, [&] {
-        ++tasks;
+        wg.Done();
       });
     }
 
-    pool.WaitIdle();
-    pool.Stop();
+    wg.Wait();
 
-    ASSERT_EQ(tasks.load(), kTasks);
+    pool.Stop();
   }
 
-  SIMPLE_TEST(Parallel) {
+  TEST(UseThreads, wheels::test::TestOptions().TimeLimit(1s)) {
     executors::ThreadPool pool{4};
 
     pool.Start();
 
-    std::atomic<size_t> tasks{0};
+    threads::WaitGroup wg;
+    wg.Add(4);
 
-    executors::Submit(pool, [&] {
-      std::this_thread::sleep_for(1s);
-      ++tasks;
-    });
+    for (size_t i = 0; i < 4; ++i) {
+      executors::Submit(pool, [&] {
+        std::this_thread::sleep_for(750ms);
+        wg.Done();
+      });
+    }
 
-    executors::Submit(pool, [&] {
-      ++tasks;
-    });
+    wg.Wait();
 
-    std::this_thread::sleep_for(100ms);
-
-    ASSERT_EQ(tasks.load(), 1);
-
-    pool.WaitIdle();
     pool.Stop();
+  }
 
-    ASSERT_EQ(tasks.load(), 2);
+  TEST(TooManyThreads, wheels::test::TestOptions().TimeLimit(2s)) {
+    executors::ThreadPool pool{3};
+
+    pool.Start();
+
+    threads::WaitGroup wg;
+    wg.Add(4);
+
+    for (size_t i = 0; i < 4; ++i) {
+      executors::Submit(pool, [&] {
+        std::this_thread::sleep_for(750ms);
+        wg.Done();
+      });
+    }
+
+    wheels::StopWatch stop_watch;
+
+    wg.Wait();
+
+    ASSERT_TRUE(stop_watch.Elapsed() > 1s);
+
+    pool.Stop();
   }
 
   SIMPLE_TEST(TwoPools) {
@@ -121,42 +145,51 @@ TEST_SUITE(ThreadPool) {
     pool1.Start();
     pool2.Start();
 
-    std::atomic<size_t> tasks{0};
+    threads::WaitGroup wg;
+    wg.Add(2);
 
     wheels::StopWatch stop_watch;
 
     executors::Submit(pool1, [&] {
       std::this_thread::sleep_for(1s);
-      ++tasks;
+      wg.Done();
     });
 
     executors::Submit(pool2, [&] {
       std::this_thread::sleep_for(1s);
-      ++tasks;
+      wg.Done();
     });
 
-    pool2.WaitIdle();
-    pool2.Stop();
-
-    pool1.WaitIdle();
-    pool1.Stop();
+    wg.Wait();
 
     ASSERT_TRUE(stop_watch.Elapsed() < 1500ms);
-    ASSERT_EQ(tasks.load(), 2);
+
+    pool2.Stop();
+    pool1.Stop();
   }
 
-  SIMPLE_TEST(Stop) {
-    executors::ThreadPool pool{1};
+  SIMPLE_TEST(CrossSubmit) {
+    executors::ThreadPool pool1{1};
+    executors::ThreadPool pool2{1};
 
-    pool.Start();
+    pool1.Start();
+    pool2.Start();
 
-    for (size_t i = 0; i < 3; ++i) {
-      executors::Submit(pool, [] {
-        std::this_thread::sleep_for(128ms);
+    threads::WaitGroup wg;
+    wg.Add(1);
+
+    executors::Submit(pool1, [&]() {
+      ASSERT_TRUE(executors::ThreadPool::Current() == &pool1);
+      executors::Submit(pool2, [&]() {
+        ASSERT_TRUE(executors::ThreadPool::Current() == &pool2);
+        wg.Done();
       });
-    }
+    });
 
-    pool.Stop();
+    wg.Wait();
+
+    pool1.Stop();
+    pool2.Stop();
   }
 
   SIMPLE_TEST(DoNotBurnCPU) {
@@ -164,18 +197,21 @@ TEST_SUITE(ThreadPool) {
 
     pool.Start();
 
+    threads::WaitGroup wg;
+    wg.Add(4);
+
+    wheels::ProcessCPUTimer cpu_timer;
+
     // Warmup
     for (size_t i = 0; i < 4; ++i) {
       executors::Submit(pool, [&] {
         std::this_thread::sleep_for(100ms);
+        wg.Done();
       });
     }
 
-    wheels::ProcessCPUTimer cpu_timer;
+    wg.Wait();
 
-    std::this_thread::sleep_for(1s);
-
-    pool.WaitIdle();
     pool.Stop();
 
     ASSERT_TRUE(cpu_timer.Spent() < 100ms);
@@ -188,104 +224,39 @@ TEST_SUITE(ThreadPool) {
 
     ASSERT_EQ(executors::ThreadPool::Current(), nullptr);
 
+    threads::WaitGroup wg;
+    wg.Add(1);
+
     executors::Submit(pool, [&] {
       ASSERT_EQ(executors::ThreadPool::Current(), &pool);
+      wg.Done();
     });
 
-    pool.WaitIdle();
+    wg.Wait();
+
     pool.Stop();
   }
 
-  SIMPLE_TEST(SubmitAfterWaitIdle) {
+  SIMPLE_TEST(SubmitAfterWait) {
     executors::ThreadPool pool{4};
 
     pool.Start();
 
-    bool done = false;
+    threads::WaitGroup wg;
+    wg.Add(1);
 
     executors::Submit(pool, [&] {
       std::this_thread::sleep_for(500ms);
 
       executors::Submit(*executors::ThreadPool::Current(), [&] {
         std::this_thread::sleep_for(500ms);
-        done = true;
+        wg.Done();
       });
     });
 
-    pool.WaitIdle();
+    wg.Wait();
+
     pool.Stop();
-
-    ASSERT_TRUE(done);
-  }
-
-  TEST(UseThreads, wheels::test::TestOptions().TimeLimit(1s)) {
-    executors::ThreadPool pool{4};
-
-    pool.Start();
-
-    std::atomic<size_t> tasks{0};
-
-    for (size_t i = 0; i < 4; ++i) {
-      executors::Submit(pool, [&] {
-        std::this_thread::sleep_for(750ms);
-        ++tasks;
-      });
-    }
-
-    pool.WaitIdle();
-    pool.Stop();
-
-    ASSERT_EQ(tasks.load(), 4);
-  }
-
-  TEST(TooManyThreads, wheels::test::TestOptions().TimeLimit(2s)) {
-    executors::ThreadPool pool{3};
-
-    pool.Start();
-
-    std::atomic<size_t> tasks{0};
-
-    for (size_t i = 0; i < 4; ++i) {
-      executors::Submit(pool, [&] {
-        std::this_thread::sleep_for(750ms);
-        ++tasks;
-      });
-    }
-
-    wheels::StopWatch stop_watch;
-
-    pool.WaitIdle();
-    pool.Stop();
-
-    ASSERT_TRUE(stop_watch.Elapsed() > 1s);
-    ASSERT_EQ(tasks.load(), 4);
-  }
-
-  void KeepAlive() {
-    if (wheels::test::TestTimeLeft() > 300ms) {
-      executors::Submit(*executors::ThreadPool::Current(), [] {
-        KeepAlive();
-      });
-    }
-  }
-
-  TEST(KeepAlive, wheels::test::TestOptions().TimeLimit(4s)) {
-    executors::ThreadPool pool{3};
-
-    pool.Start();
-
-    for (size_t i = 0; i < 5; ++i) {
-      executors::Submit(pool, [] {
-        KeepAlive();
-      });
-    }
-
-    wheels::StopWatch stop_watch;
-
-    pool.WaitIdle();
-    pool.Stop();
-
-    ASSERT_TRUE(stop_watch.Elapsed() > 3s);
   }
 
   SIMPLE_TEST(TaskLifetime) {
@@ -321,37 +292,39 @@ TEST_SUITE(ThreadPool) {
     for (int i = 0; i < 4; ++i) {
       executors::Submit(pool, Task(dead));
     }
-    std::this_thread::sleep_for(500ms);
+    std::this_thread::sleep_for(1s);
     ASSERT_EQ(dead.load(), 4)
 
-    pool.WaitIdle();
     pool.Stop();
   }
 
   SIMPLE_TEST(Racy) {
     executors::ThreadPool pool{4};
-
     pool.Start();
 
-    std::atomic<int> shared_counter{0};
-    std::atomic<int> tasks{0};
+    static const size_t kTasks = 100500;
 
-    for (size_t i = 0; i < 100500; ++i) {
+    std::atomic<size_t> shared_counter{0};
+
+    threads::WaitGroup wg;
+    wg.Add(kTasks);
+
+    for (size_t i = 0; i < kTasks; ++i) {
       executors::Submit(pool, [&] {
         int old = shared_counter.load();
         shared_counter.store(old + 1);
 
-        ++tasks;
+        wg.Done();
       });
     }
 
-    pool.WaitIdle();
-    pool.Stop();
+    wg.Wait();
 
     std::cout << "Racy counter value: " << shared_counter << std::endl;
 
-    ASSERT_EQ(tasks.load(), 100500);
-    ASSERT_LE(shared_counter.load(), 100500);
+    ASSERT_LE(shared_counter.load(), kTasks);
+
+    pool.Stop();
   }
 }
 

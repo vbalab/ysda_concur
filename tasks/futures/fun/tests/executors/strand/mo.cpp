@@ -2,6 +2,8 @@
 #include <exe/executors/strand.hpp>
 #include <exe/executors/submit.hpp>
 
+#include <exe/threads/wait_group.hpp>
+
 #include <twist/test/with/wheels/stress.hpp>
 
 #include <twist/test/repeat.hpp>
@@ -34,26 +36,27 @@ void MaybeAnomaly() {
   executors::ThreadPool pool{1};
   pool.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
+  twist::test::Repeat repeat;
+
+  while (repeat()) {
     executors::Strand strand{pool};
     OnePassBarrier barrier{2};
 
-    size_t done = 0;
+    threads::WaitGroup wg;
+    wg.Add(2);
 
-    executors::Submit(strand, [&done, &barrier] {
-      ++done;
+    executors::Submit(strand, [&wg, &barrier] {
+      wg.Done();
       barrier.Pass();
     });
 
     barrier.Pass();
 
-    executors::Submit(strand, [&done] {
-      ++done;
+    executors::Submit(strand, [&wg] {
+      wg.Done();
     });
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(done, 2);
+    wg.Wait();
   }
 
   pool.Stop();

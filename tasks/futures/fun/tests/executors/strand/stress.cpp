@@ -2,6 +2,8 @@
 #include <exe/executors/strand.hpp>
 #include <exe/executors/submit.hpp>
 
+#include <exe/threads/wait_group.hpp>
+
 #include <twist/test/with/wheels/stress.hpp>
 
 #include <twist/test/repeat.hpp>
@@ -13,61 +15,33 @@ using namespace std::chrono_literals;
 
 /////////////////////////////////////////////////////////////////////
 
-class Robot {
- public:
-  explicit Robot(executors::IExecutor& executor)
-      : strand_(executor) {
-  }
-
-  void Push() {
-    executors::Submit(strand_, [this]() {
-      Step();
-    });
-  }
-
-  size_t StepCount() const {
-    return steps_;
-  }
-
- private:
-  void Step() {
-    ++steps_;
-  }
-
- private:
-  executors::Strand strand_;
-  size_t steps_{0};
-};
-
-void Robots(size_t strands, size_t pushes) {
+void ConcurrentStrands(size_t mutexes, size_t pushes) {
   executors::ThreadPool workers{4};
   workers.Start();
 
-  std::list<Robot> robots;
-  for (size_t i = 0; i < strands; ++i) {
-    robots.emplace_back(workers);
+  std::list<executors::Strand> strands;
+  for (size_t i = 0; i < mutexes; ++i) {
+    strands.emplace_back(workers);
   }
 
-  executors::ThreadPool clients{strands};
+  executors::ThreadPool clients{mutexes};
   clients.Start();
 
-  twist::test::Repeat repeat;
+  for (twist::test::Repeat repeat; repeat(); ) {
+    threads::WaitGroup wg;
+    wg.Add(mutexes * pushes);
 
-  while (repeat.Test()) {
-    for (auto& robot : robots) {
-      Submit(clients, [&robot, pushes] {
+    for (auto& strand : strands) {
+      Submit(clients, [&strand, &wg, pushes] {
         for (size_t j = 0; j < pushes; ++j) {
-          robot.Push();
+          Submit(strand, [&wg] {
+            wg.Done();
+          });
         }
       });
     }
 
-    clients.WaitIdle();
-    workers.WaitIdle();
-  }
-
-  for (auto& robot : robots) {
-    ASSERT_EQ(robot.StepCount(), repeat.Iter() * pushes);
+    wg.Wait();
   }
 
   clients.Stop();
@@ -80,22 +54,21 @@ void MissingTasks() {
   executors::ThreadPool pool{4};
   pool.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
-    executors::Strand strand{pool};
+  executors::Strand strand{pool};
 
-    size_t todo = 2 + repeat.Iter() % 5;
+  for (twist::test::Repeat repeat; repeat(); ) {
+    const size_t todo = 2 + repeat.Iter() % 5;
 
-    size_t done = 0;
+    threads::WaitGroup wg;
+    wg.Add(todo);
 
     for (size_t i = 0; i < todo; ++i) {
-      executors::Submit(strand, [&done] {
-        ++done;
+      executors::Submit(strand, [&wg] {
+        wg.Done();
       });
     }
 
-    pool.WaitIdle();
-
-    ASSERT_EQ(done, todo);
+    wg.Wait();
   }
 
   pool.Stop();
@@ -104,12 +77,12 @@ void MissingTasks() {
 //////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(Strand) {
-  TWIST_TEST(Robots_1, 5s) {
-    Robots(30, 30);
+  TWIST_TEST(ConcurrentStrands_1, 5s) {
+    ConcurrentStrands(30, 30);
   }
 
-  TWIST_TEST(Robots_2, 5s) {
-    Robots(50, 20);
+  TWIST_TEST(ConcurrentStrands_2, 5s) {
+    ConcurrentStrands(50, 20);
   }
 
   TWIST_TEST(MissingTasks, 5s) {
