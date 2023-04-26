@@ -3,6 +3,8 @@
 #include <twist/ed/stdlike/atomic.hpp>
 #include <twist/ed/wait/futex.hpp>
 
+#include <cstdlib>
+
 namespace exe::threads {
 
 struct WaitGroup {
@@ -18,7 +20,7 @@ struct WaitGroup {
 
   // == 0
   void Wait() {
-    // Not implemented
+    std::abort();  // Not implemented
   }
 };
 
