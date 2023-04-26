@@ -27,8 +27,6 @@ class ThreadPool : public IExecutor {
 
   static ThreadPool* Current();
 
-  void WaitIdle();
-
   void Stop();
 
  private:

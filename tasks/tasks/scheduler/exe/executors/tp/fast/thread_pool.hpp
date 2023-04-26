@@ -32,8 +32,6 @@ class ThreadPool : public IExecutor {
   // IExecutor
   void Submit(TaskBase*) override;
 
-  void WaitIdle();
-
   void Stop();
 
   // After Stop
