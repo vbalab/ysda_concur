@@ -7,7 +7,8 @@
 
 namespace exe::threads {
 
-struct WaitGroup {
+class WaitGroup {
+ public:
   // += count
   void Add(size_t /*count*/) {
     // Not implemented
