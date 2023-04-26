@@ -1,12 +1,10 @@
 #include <wheels/test/framework.hpp>
 
-#include <exe/executors/thread_pool.hpp>
+#include <exe/executors/manual.hpp>
 
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sched/yield.hpp>
 #include <exe/fibers/sync/mutex.hpp>
-
-#include <wheels/test/util/cpu_timer.hpp>
 
 #include <atomic>
 #include <chrono>
@@ -18,8 +16,7 @@ using namespace std::chrono_literals;
 
 TEST_SUITE(Mutex) {
   SIMPLE_TEST(JustWorks) {
-    executors::ThreadPool scheduler{4};
-    scheduler.Start();
+    executors::ManualExecutor scheduler;
 
     fibers::Mutex mutex;
     size_t cs = 0;
@@ -31,16 +28,13 @@ TEST_SUITE(Mutex) {
       }
     });
 
-    scheduler.WaitIdle();
+    scheduler.Drain();
 
     ASSERT_EQ(cs, 11);
-
-    scheduler.Stop();
   }
 
   SIMPLE_TEST(Counter) {
-    executors::ThreadPool scheduler{4};
-    scheduler.Start();
+    executors::ManualExecutor scheduler;
 
     fibers::Mutex mutex;
     size_t cs = 0;
@@ -52,46 +46,53 @@ TEST_SUITE(Mutex) {
       fibers::Go(scheduler, [&] {
         for (size_t j = 0; j < kSectionsPerFiber; ++j) {
           std::lock_guard guard(mutex);
+
           ++cs;
+          fibers::Yield();
         }
       });
     }
 
-    scheduler.WaitIdle();
+    scheduler.Drain();
 
     std::cout << "# cs = " << cs
               << " (expected = " << kFibers * kSectionsPerFiber << ")"
               << std::endl;
 
     ASSERT_EQ(cs, kFibers * kSectionsPerFiber);
-
-    scheduler.Stop();
   }
 
-  SIMPLE_TEST(DoNotWasteCpu) {
-    executors::ThreadPool scheduler{4};
-    scheduler.Start();
+  SIMPLE_TEST(SuspendFiber) {
+    executors::ManualExecutor scheduler;
 
     fibers::Mutex mutex;
 
-    wheels::ProcessCPUTimer cpu_timer;
-
     fibers::Go(scheduler, [&] {
       mutex.Lock();
-      std::this_thread::sleep_for(1s);
+      for (size_t i = 0; i < 11; ++i) {
+        fibers::Yield();
+      }
       mutex.Unlock();
     });
 
+    bool cs = false;
+
     fibers::Go(scheduler, [&] {
       mutex.Lock();
+      cs = true;
       mutex.Unlock();
     });
 
-    scheduler.WaitIdle();
+    {
+      size_t tasks = scheduler.RunAtMost(5);
+      ASSERT_EQ(tasks, 5);
 
-    ASSERT_TRUE(cpu_timer.Spent() < 100ms);
+      ASSERT_FALSE(cs);
+    }
 
-    scheduler.Stop();
+    scheduler.Drain();
+
+    ASSERT_TRUE(cs);
   }
 }
 

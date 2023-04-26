@@ -24,7 +24,7 @@ void StressTest1(size_t fibers) {
 
   for (size_t i = 0; i < fibers; ++i) {
     fibers::Go(scheduler, [&] {
-      for (twist::test::TimeBudget budget; budget.Withdraw(); ) {
+      for (twist::test::TimeBudget budget; budget; ) {
         mutex.Lock();
         plate.Access();
         mutex.Unlock();
@@ -45,7 +45,7 @@ void StressTest2() {
   executors::ThreadPool scheduler{4};
   scheduler.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
+  for (twist::test::Repeat repeat; repeat(); ) {
     size_t fibers = 2 + repeat.Iter() % 5;
 
     fibers::Mutex mutex;
