@@ -1,4 +1,4 @@
-#include "../lock_free_stack.hpp"
+#include "../../lock_free_stack.hpp"
 
 #include <wheels/test/framework.hpp>
 
