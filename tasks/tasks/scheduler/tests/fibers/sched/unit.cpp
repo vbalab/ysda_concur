@@ -13,29 +13,29 @@
 using namespace exe;
 
 TEST_SUITE(Fibers) {
-  SIMPLE_TEST(JustWorks) {
-    executors::ManualExecutor manual;
+  SIMPLE_TEST(Go) {
+    executors::ManualExecutor scheduler;
 
     bool done = false;
 
-    fibers::Go(manual, [&] {
+    fibers::Go(scheduler, [&] {
       done = true;
     });
 
     ASSERT_FALSE(done);
 
-    size_t tasks = manual.Drain();
+    size_t tasks = scheduler.Drain();
 
     ASSERT_EQ(tasks, 1);
     ASSERT_TRUE(done);
   }
 
   SIMPLE_TEST(Child) {
-    executors::ManualExecutor manual;
+    executors::ManualExecutor scheduler;
 
     size_t done = 0;
 
-    fibers::Go(manual, [&] {
+    fibers::Go(scheduler, [&] {
       fibers::Go([&] {
         ++done;
       });
@@ -43,7 +43,7 @@ TEST_SUITE(Fibers) {
       ++done;
     });
 
-    size_t tasks = manual.Drain();
+    size_t tasks = scheduler.Drain();
 
     ASSERT_EQ(tasks, 2);
     ASSERT_EQ(done, 2);
@@ -75,29 +75,28 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(Yield1) {
-    executors::ManualExecutor manual;
+    executors::ManualExecutor scheduler;
 
     bool done = false;
 
-    fibers::Go(manual, [&] {
+    fibers::Go(scheduler, [&] {
       fibers::Yield();
       done = true;
     });
 
     ASSERT_FALSE(done);
 
-    manual.RunNext();
-
+    scheduler.RunNext();
     ASSERT_FALSE(done);
 
-    manual.RunNext();
-
+    scheduler.RunNext();
     ASSERT_TRUE(done);
-    ASSERT_FALSE(manual.RunNext());
+
+    ASSERT_FALSE(scheduler.RunNext());
   }
 
   SIMPLE_TEST(Yield2) {
-    executors::ManualExecutor manual;
+    executors::ManualExecutor scheduler;
 
     enum State : int {
       Ping = 0,
@@ -106,7 +105,7 @@ TEST_SUITE(Fibers) {
 
     int state = Ping;
 
-    fibers::Go(manual, [&] {
+    fibers::Go(scheduler, [&] {
       for (size_t i = 0; i < 2; ++i) {
         ASSERT_EQ(state, Ping);
         state = Pong;
@@ -115,7 +114,7 @@ TEST_SUITE(Fibers) {
       }
     });
 
-    fibers::Go(manual, [&] {
+    fibers::Go(scheduler, [&] {
       for (size_t j = 0; j < 2; ++j) {
         ASSERT_EQ(state, Pong);
         state = Ping;
@@ -124,7 +123,7 @@ TEST_SUITE(Fibers) {
       }
     });
 
-    size_t tasks = manual.Drain();
+    size_t tasks = scheduler.Drain();
 
     ASSERT_EQ(tasks, 6);
   }
@@ -150,20 +149,20 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(TwoSchedulers) {
-    executors::ManualExecutor manual_1;
-    executors::ManualExecutor manual_2;
+    executors::ManualExecutor scheduler_1;
+    executors::ManualExecutor scheduler_2;
 
-    fibers::Go(manual_1, []{
+    fibers::Go(scheduler_1, []{
       fibers::Yield();
     });
 
-    fibers::Go(manual_2, []{
+    fibers::Go(scheduler_2, []{
       fibers::Yield();
       fibers::Yield();
     });
 
-    ASSERT_EQ(manual_1.Drain(), 2);
-    ASSERT_EQ(manual_2.Drain(), 3);
+    ASSERT_EQ(scheduler_1.Drain(), 2);
+    ASSERT_EQ(scheduler_2.Drain(), 3);
   }
 }
 
