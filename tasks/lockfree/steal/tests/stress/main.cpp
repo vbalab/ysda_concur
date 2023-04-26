@@ -15,7 +15,7 @@
 
 void SetupAdversary() {
 #if !__has_feature(thread_sanitizer)
-  twist::rt::fault::SetAdversary(twist::rt::fault::CreateLockFreeAdversary());
+  twist::test::SetLockFreeAdversary();
 #endif
 }
 
