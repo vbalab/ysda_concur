@@ -15,7 +15,7 @@ void StorageTest() {
   executors::ThreadPool scheduler{5};
   scheduler.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
+  for (twist::test::Repeat repeat; repeat(); ) {
     fibers::Go(scheduler, [] {
       auto* event = new fibers::Event{};
 

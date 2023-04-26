@@ -17,8 +17,8 @@ void StressTest() {
   executors::ThreadPool scheduler{5};
   scheduler.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
-    size_t waiters = 1 + repeat.Iter() % 4;
+  for (twist::test::Repeat repeat; repeat(); ) {
+    const size_t waiters = 1 + repeat.Iter() % 4;
 
     fibers::Event event;
     bool work = false;
@@ -48,7 +48,7 @@ void StressTest() {
 //////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(Event) {
-  TWIST_TEST(Event, 5s) {
+  TWIST_TEST(Stress, 5s) {
     StressTest();
   }
 }

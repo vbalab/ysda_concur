@@ -19,9 +19,9 @@ void StressTest() {
   executors::ThreadPool scheduler{/*threads=*/4};
   scheduler.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
-    size_t workers = 1 + twist::test::Random(3);
-    size_t waiters = 1 + twist::test::Random(3);
+  for (twist::test::Repeat repeat; repeat(); ) {
+    const size_t workers = 1 + twist::test::Random(3);
+    const size_t waiters = 1 + twist::test::Random(3);
 
     fibers::WaitGroup wg;
 
@@ -36,7 +36,7 @@ void StressTest() {
       fibers::Go(scheduler, [&] {
         wg.Wait();
         ASSERT_EQ(work.load(), workers);
-        acks.fetch_add(1);
+        ++acks;
       });
     }
 
@@ -44,7 +44,7 @@ void StressTest() {
 
     for (size_t j = 0; j < workers; ++j) {
       fibers::Go(scheduler, [&] {
-        work.fetch_add(1);
+        ++work;
         wg.Done();
       });
     }
