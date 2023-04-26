@@ -17,8 +17,8 @@ class LockFreeStack {
   };
 
  public:
-  void Push(T /*value*/) {
-    std::abort();  // Not implemented
+  void Push(T /*item*/) {
+    // Not implemented
   }
 
   std::optional<T> TryPop() {
