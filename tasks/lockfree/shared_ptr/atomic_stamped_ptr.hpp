@@ -49,6 +49,7 @@ struct StampedPtr {
 
 namespace detail {
 
+template <typename T>
 struct Packer {
   static const size_t kFreeBits = 16;
   static const size_t kFreeBitsShift = 64 - kFreeBits;
@@ -57,13 +58,13 @@ struct Packer {
 
   using PackedPtr = uintptr_t;
 
-  template <typename T>
+  static const size_t kMaxStamp = (1 << kFreeBits) - 1;
+
   static PackedPtr Pack(StampedPtr<T> stamped_ptr) {
     return ClearFreeBits((uintptr_t)stamped_ptr.raw_ptr) |
            (stamped_ptr.stamp << kFreeBitsShift);
   }
 
-  template <typename T>
   static StampedPtr<T> Unpack(PackedPtr packed_ptr) {
     return {GetRawPointer<T>(packed_ptr), GetStamp(packed_ptr)};
   }
@@ -94,7 +95,6 @@ struct Packer {
     return packed_ptr >> kFreeBitsShift;
   }
 
-  template <typename T>
   static T* GetRawPointer(PackedPtr packed_ptr) {
     return (T*)ToCanonicalForm(packed_ptr);
   }
@@ -104,9 +104,10 @@ struct Packer {
 
 //////////////////////////////////////////////////////////////////////
 
-// 48-bit pointer + 16-bit stamp packed in 64-bit word
+// 48-bit pointer + 16-bit stamp packed into single 64-bit word
 
 // Usage:
+
 // asp.Store({raw_ptr, 42});
 // auto ptr = asp.Load();
 // if (asp) { ... }
@@ -115,15 +116,13 @@ struct Packer {
 
 template <typename T>
 class AtomicStampedPtr {
-  using PackedPtr = detail::Packer::PackedPtr;
+  using Packer = detail::Packer<T>;
+  using PackedPtr = typename Packer::PackedPtr;
 
  public:
-  static const size_t kMaxStamp = (1 << detail::Packer::kFreeBits) - 1;
+  static const size_t kMaxStamp = Packer::kMaxStamp;
 
  public:
-  explicit AtomicStampedPtr(T* raw_ptr) : AtomicStampedPtr({raw_ptr, 0}) {
-  }
-
   explicit AtomicStampedPtr(StampedPtr<T> stamped_ptr)
       : packed_ptr_(Pack(stamped_ptr)) {
   }
@@ -153,11 +152,11 @@ class AtomicStampedPtr {
 
  private:
   static PackedPtr Pack(StampedPtr<T> stamped_ptr) {
-    return detail::Packer::Pack(stamped_ptr);
+    return Packer::Pack(stamped_ptr);
   }
 
   static StampedPtr<T> Unpack(PackedPtr packed_ptr) {
-    return detail::Packer::Unpack<T>(packed_ptr);
+    return Packer::Unpack(packed_ptr);
   }
 
  private:

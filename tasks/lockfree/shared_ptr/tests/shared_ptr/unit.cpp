@@ -2,73 +2,73 @@
 
 #include <wheels/test/framework.hpp>
 
-struct TestObject {
-  TestObject(int v) : value(v) {}
+struct Widget {
+  Widget(int v) : data(v) {}
 
-  int value;
+  int data;
 };
 
 TEST_SUITE(SharedPtr) {
   SIMPLE_TEST(Basics) {
-    auto sp = MakeShared<TestObject>(7);
+    auto sp = MakeShared<Widget>(7);
 
     ASSERT_TRUE(sp);
     // Access data
-    ASSERT_EQ((*sp).value, 7);
-    ASSERT_EQ(sp->value, 7);
+    ASSERT_EQ((*sp).data, 7);
+    ASSERT_EQ(sp->data, 7);
 
     sp.Reset();
     ASSERT_FALSE(sp);
   }
 
   SIMPLE_TEST(Copy) {
-    auto sp1 = MakeShared<TestObject>(3);
+    auto sp1 = MakeShared<Widget>(3);
     auto sp2 = sp1;
 
     ASSERT_TRUE(sp2);
-    ASSERT_EQ(sp2->value, 3);
+    ASSERT_EQ(sp2->data, 3);
 
-    SharedPtr<TestObject> sp3(sp2);
+    SharedPtr<Widget> sp3(sp2);
 
     ASSERT_TRUE(sp3);
-    ASSERT_EQ(sp3->value, 3);
+    ASSERT_EQ(sp3->data, 3);
   }
 
   SIMPLE_TEST(Move) {
-    auto sp1 = MakeShared<TestObject>(2);
+    auto sp1 = MakeShared<Widget>(2);
     auto sp2 = std::move(sp1);
     ASSERT_FALSE(sp1);
     ASSERT_TRUE(sp2);
-    ASSERT_EQ(sp2->value, 2);
+    ASSERT_EQ(sp2->data, 2);
   }
 
   SIMPLE_TEST(Share) {
-    auto sp1 = MakeShared<TestObject>(3);
+    auto sp1 = MakeShared<Widget>(3);
     auto sp2 = sp1;
 
     ASSERT_TRUE(sp2);
-    ASSERT_EQ(sp2->value, 3);
+    ASSERT_EQ(sp2->data, 3);
 
     auto sp3 = std::move(sp1);
 
     ASSERT_TRUE(sp3);
     ASSERT_FALSE(sp1);
 
-    ASSERT_EQ(sp3->value, 3);
+    ASSERT_EQ(sp3->data, 3);
 
     auto sp4 = sp3;
     sp3.Reset();
 
     ASSERT_TRUE(sp4);
-    ASSERT_EQ(sp4->value, 3);
+    ASSERT_EQ(sp4->data, 3);
   }
 
   SIMPLE_TEST(NullPtrs) {
-    SharedPtr<TestObject> sp0;
+    SharedPtr<Widget> sp0;
     ASSERT_FALSE(sp0);
     auto sp1 = sp0;
-    SharedPtr<TestObject> sp2(sp0);
-    SharedPtr<TestObject> sp3(std::move(sp0));
+    SharedPtr<Widget> sp2(sp0);
+    SharedPtr<Widget> sp3(std::move(sp0));
 
     ASSERT_FALSE(sp1);
     ASSERT_FALSE(sp2);
@@ -108,12 +108,12 @@ TEST_SUITE(SharedPtr) {
 
 TEST_SUITE(AtomicSharedPtr) {
   SIMPLE_TEST(JustWorks) {
-    AtomicSharedPtr<TestObject> asp;
+    AtomicSharedPtr<Widget> asp;
 
     auto sp0 = asp.Load();
     ASSERT_FALSE(sp0);
 
-    auto sp1 = MakeShared<TestObject>(8);
+    auto sp1 = MakeShared<Widget>(8);
 
     asp.Store(sp1);
 
@@ -122,38 +122,38 @@ TEST_SUITE(AtomicSharedPtr) {
     ASSERT_TRUE(sp1);
     ASSERT_TRUE(sp2);
 
-    ASSERT_EQ(sp2->value, 8);
+    ASSERT_EQ(sp2->data, 8);
 
-    auto sp3 = MakeShared<TestObject>(9);
+    auto sp3 = MakeShared<Widget>(9);
 
     bool success = asp.CompareExchangeWeak(sp1, sp3);
     ASSERT_TRUE(success);
 
     auto sp4 = asp.Load();
-    ASSERT_EQ(sp4->value, sp3->value);
+    ASSERT_EQ(sp4->data, sp3->data);
 
-    auto sp5 = MakeShared<TestObject>(7);
+    auto sp5 = MakeShared<Widget>(7);
     bool failure = asp.CompareExchangeWeak(sp1, sp5);
     ASSERT_FALSE(failure);
 
     auto sp6 = asp.Load();
-    ASSERT_EQ(sp6->value, sp3->value);
+    ASSERT_EQ(sp6->data, sp3->data);
   }
 
   SIMPLE_TEST(Dtor) {
-    auto sp = MakeShared<TestObject>(5);
-    AtomicSharedPtr<TestObject> asp;
+    auto sp = MakeShared<Widget>(5);
+    AtomicSharedPtr<Widget> asp;
     asp.Store(sp);
     sp.Reset();
     ASSERT_FALSE(sp);
   }
 
   SIMPLE_TEST(TwoAsps) {
-    AtomicSharedPtr<TestObject> asp1;
-    AtomicSharedPtr<TestObject> asp2;
+    AtomicSharedPtr<Widget> asp1;
+    AtomicSharedPtr<Widget> asp2;
 
-    SharedPtr<TestObject> sp0;
-    auto sp1 = MakeShared<TestObject>(1);
+    SharedPtr<Widget> sp0;
+    auto sp1 = MakeShared<Widget>(1);
 
     asp1.Store(sp1);
     asp2.CompareExchangeWeak(sp0, sp1);
@@ -161,19 +161,21 @@ TEST_SUITE(AtomicSharedPtr) {
     auto sp2 = asp1.Load();
     auto sp3 = asp2.Load();
 
-    ASSERT_EQ(sp2->value, sp1->value);
-    ASSERT_EQ(sp3->value, sp2->value);
+    ASSERT_EQ(sp2->data, sp1->data);
+    ASSERT_EQ(sp3->data, sp2->data);
   }
 
   TEST(OverflowStamp, wheels::test::TestOptions().AdaptTLToSanitizer()) {
-    auto sp = MakeShared<TestObject>(11);
-    AtomicSharedPtr<TestObject> asp;
+    auto sp = MakeShared<Widget>(11);
+    AtomicSharedPtr<Widget> asp;
     asp.Store(sp);
 
-    std::vector<SharedPtr<TestObject>> sps;
+    std::vector<SharedPtr<Widget>> sps;
 
     for (size_t i = 0; i < 1'000'000; ++i) {
       sps.push_back(asp.Load());
     }
   }
 }
+
+RUN_ALL_TESTS()

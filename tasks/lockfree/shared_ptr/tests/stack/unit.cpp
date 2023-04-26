@@ -1,4 +1,4 @@
-#include "../../lock_free_stack.hpp"
+#include "../lock_free_stack.hpp"
 
 #include <wheels/test/framework.hpp>
 
@@ -8,10 +8,10 @@ TEST_SUITE(LockFreeStack) {
   SIMPLE_TEST(JustWorks) {
     LockFreeStack<std::string> stack;
 
-    stack.Push("Hello");
-    auto value = stack.TryPop();
-    ASSERT_TRUE(value);
-    ASSERT_EQ(*value, "Hello");
+    stack.Push("Data");
+    auto item = stack.TryPop();
+    ASSERT_TRUE(item);
+    ASSERT_EQ(*item, "Data");
 
     auto empty = stack.TryPop();
     ASSERT_FALSE(empty);
@@ -38,7 +38,7 @@ TEST_SUITE(LockFreeStack) {
   }
 
   struct MoveOnly {
-    explicit MoveOnly(int _value) : value(_value) {
+    explicit MoveOnly(int v) : value(v) {
     }
 
     // Non-movable
@@ -68,3 +68,5 @@ TEST_SUITE(LockFreeStack) {
     ASSERT_EQ(*stack_2.TryPop(), 11);
   }
 }
+
+RUN_ALL_TESTS()

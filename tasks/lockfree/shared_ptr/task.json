@@ -2,7 +2,7 @@
   "tests": [
     {
       "targets": [
-        "unit_tests"
+        "shared_ptr_unit_tests"
       ],
       "profiles": [
         "DebugASan"
@@ -10,7 +10,25 @@
     },
     {
       "targets": [
-        "stress_tests"
+        "shared_ptr_stress_tests"
+      ],
+      "profiles": [
+        "FaultyFibers",
+        "FaultyThreadsASan",
+        "FaultyThreadsTSan"
+      ]
+    },
+    {
+      "targets": [
+        "stack_unit_tests"
+      ],
+      "profiles": [
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "stack_stress_tests"
       ],
       "profiles": [
         "FaultyFibers",

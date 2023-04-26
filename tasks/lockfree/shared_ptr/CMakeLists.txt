@@ -5,10 +5,14 @@ set_task_sources(
         shared_ptr.hpp
         lock_free_stack.hpp)
 
-# Unit tests
-add_task_test_dir(tests/unit unit_tests)
+# Tests
 
-# Stress tests
-add_task_test_dir(tests/stress stress_tests)
+# Shared ptr
+add_task_test(shared_ptr_unit_tests tests/shared_ptr/unit.cpp)
+add_task_test(shared_ptr_stress_tests tests/shared_ptr/stress.cpp)
+
+# Stack
+add_task_test(stack_unit_tests tests/stack/unit.cpp)
+add_task_test(stack_stress_tests tests/stack/stress.cpp)
 
 end_task()

@@ -12,7 +12,7 @@
 template <typename T>
 class LockFreeStack {
   struct Node {
-    explicit Node(T _value) : value(std::move(_value)) {
+    explicit Node(T v) : value(std::move(v)) {
     }
 
     T value;

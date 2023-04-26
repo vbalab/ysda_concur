@@ -1,19 +1,25 @@
 # `AtomicSharedPtr`
 
-В задаче [stack](/tasks/lockfree/stack) подсчет ссылок был встроен прямо в реализацию лок-фри контейнера.
+## Пререквизиты
 
-Было бы гораздо удобнее иметь неинвазивный механизм подсчета ссылок.
+- [lockfree/steal](/tasks/lockfree/stack)
+
+----
+
+В задаче [lockfree/stack](/tasks/lockfree/stack) подсчет ссылок был встроен прямо в реализацию лок-фри контейнера.
+
+В этой задаче мы разделим реализацию лок-фри стека и механизм подсчета ссылок.
 
 ## `shared_ptr`
 
-Несмотря на то, что `std::shared_ptr` использует атомарный подсчет ссылок, он не поддерживает конкурентные конфликтующие операции:
+`std::shared_ptr` использует атомарный счетчик ссылок, но не поддерживает при этом конкурентные конфликтующие операции:
 
 ```cpp
-void MaybeRace() {
+void Racy() {
   // Разделяемый между потоками std::shared_ptr
-  auto sp = std::make_shared<std::string>("Init");
+  auto sp = std::make_shared<int>(7);
 
-  std::thread reader([&sp]() {
+  std::thread reader([&sp] {
     // 1) Сначала читаем указатель на control block shared_ptr-а
     //    из поля объекта `sp`
     // 2) Переходим по указателю и увеличиваем счетчик сильных ссылок
@@ -21,10 +27,10 @@ void MaybeRace() {
     auto sp1 = sp;  // <-- heap-use-after-free
   });
 
-  std::thread writer([&sp]() {
+  std::thread writer([&sp] {
     // Уменьшаем счетчик `sp` до нуля и разрушаем control block
     // между шагами 1) и 2) потока `reader`
-    auto sp2 = std::make_shared<std::string>("Writer");
+    auto sp2 = std::make_shared<int>(11);
     sp = sp2;
   });
 
@@ -33,7 +39,7 @@ void MaybeRace() {
 }
 ```
 
-По сути, это та же гонка, что и в наивной реализации лок-фри стека:
+По сути, это тот же race condition, что и в наивной реализации лок-фри стека:
 
 ```cpp
 std::optional<T> TryPop() {
@@ -47,7 +53,7 @@ std::optional<T> TryPop() {
     // 2) чтением curr_top->next
     // конкурирующий вызов `TryPop` мог извлечь из стека и удалить узел,
     // на который указывает curr_top текущего вызова.
-    if (top_.compare_exchange_weak(curr_top, curr_top->next)) {  // <-- heap-use-after-free
+    if (top_.compare_exchange_weak(curr_top, /* heap-use-after-free -> */ curr_top->next)) {
       T value = std::move(curr_top->value);
       delete curr_top;
       return value;
