@@ -451,7 +451,7 @@ futures::Submit(pool, [] {
 
 В [`futures/syntax`](exe/futures/syntax) собраны перегрузки операторов для фьюч:
 
-- `f | c` означает `c.Pipe(f)` (_pipeline_)
+- `f | c` означает `c.Pipe(f)`
 - `f or g` означает `First(f, g)`
 - `f + g` означает `Both(f, g)`
 
