@@ -34,7 +34,7 @@ struct ITask {
 ```cpp
 // exe/executors/task.hpp
 
-struct TaskBase : ITask, wheels::IntrusiveListNode<TaskBase> {
+struct TaskBase : ITask, wheels::IntrusiveForwardListNode<TaskBase> {
   //
 };
 ```
