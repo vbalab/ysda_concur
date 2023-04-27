@@ -6,6 +6,8 @@
 #include <exe/fibers/sync/mutex.hpp>
 #include <exe/fibers/sync/wait_group.hpp>
 
+#include <exe/threads/wait_group.hpp>
+
 #include <fmt/core.h>
 
 using namespace exe;
@@ -14,7 +16,10 @@ int main() {
   executors::ThreadPool scheduler{/*threads=*/4};
   scheduler.Start();
 
-  fibers::Go(scheduler, [] {
+  threads::WaitGroup main;
+  main.Add(1);
+
+  fibers::Go(scheduler, [&main] {
     fibers::WaitGroup wg;
 
     fibers::Mutex mutex;
@@ -35,9 +40,12 @@ int main() {
     wg.Wait();
 
     fmt::println("# critical sections: {}", cs);
+
+    main.Done();
   });
 
-  scheduler.WaitIdle();
+  main.Wait();
+
   scheduler.Stop();
 
   return 0;
