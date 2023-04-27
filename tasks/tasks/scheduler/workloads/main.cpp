@@ -7,6 +7,8 @@
 #include <exe/fibers/sync/mutex.hpp>
 #include <exe/fibers/sync/wait_group.hpp>
 
+#include <exe/threads/wait_group.hpp>
+
 #include <wheels/core/stop_watch.hpp>
 
 #include <iostream>
@@ -17,8 +19,6 @@ using namespace exe;
 
 void WorkLoadYield() {
   fibers::WaitGroup wg;
-
-  std::atomic<size_t> tasks = 0;
 
   wg.Add(100'000);
   for (size_t i = 0; i < 100'000; ++i) {
@@ -36,8 +36,12 @@ void WorkLoadYield() {
 //////////////////////////////////////////////////////////////////////
 
 void WorkLoadMutex() {
+  fibers::WaitGroup clusters;
+
+  clusters.Add(13);
+
   for (size_t k = 0; k < 13; ++k) {
-    fibers::Go([&]() {
+    fibers::Go([&] {
       fibers::WaitGroup wg;
 
       size_t cs1 = 0;
@@ -69,8 +73,12 @@ void WorkLoadMutex() {
       }
 
       wg.Wait();
+
+      clusters.Done();
     });
   }
+
+  clusters.Wait();
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -93,11 +101,16 @@ void WorkLoad() {
   Scheduler scheduler{4};
   scheduler.Start();
 
-  fibers::Go(scheduler, []() {
-    WorkLoadMutex();
+  threads::WaitGroup main;
+  main.Add(1);
+
+  fibers::Go(scheduler, [&main]() {
+    WorkLoadYield();
+    main.Done();
   });
 
-  scheduler.WaitIdle();
+  main.Wait();
+
   scheduler.Stop();
 
   const auto elapsed = sw.Elapsed();
