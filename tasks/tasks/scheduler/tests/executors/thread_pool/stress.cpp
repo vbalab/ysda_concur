@@ -29,7 +29,7 @@ void TestOneTask() {
 
   pool.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test();) {
+  for (twist::test::Repeat repeat; repeat(); ) {
     threads::WaitGroup wg;
     wg.Add(1);
 
@@ -50,7 +50,7 @@ void TestSeries() {
 
   pool.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test();) {
+  for (twist::test::Repeat repeat; repeat(); ) {
     const size_t tasks = 1 + repeat.Iter() % 3;
 
     threads::WaitGroup wg;
@@ -75,7 +75,7 @@ void TestCurrent() {
 
   pool.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test();) {
+  for (twist::test::Repeat repeat; repeat(); ) {
     threads::WaitGroup wg;
     wg.Add(1);
 
@@ -100,7 +100,7 @@ void TestSpawners() {
 
   twist::test::Repeat repeat;
 
-  while (repeat.Test()) {
+  while (repeat()) {
     threads::WaitGroup wg;
 
     size_t init = 1 + twist::test::Random(10);
