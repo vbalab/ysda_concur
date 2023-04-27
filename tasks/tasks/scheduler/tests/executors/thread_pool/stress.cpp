@@ -105,7 +105,9 @@ void TestSpawners() {
 
     size_t init = 1 + twist::test::Random(10);
 
-    wg.Add(init);
+    size_t after = twist::test::Random(5);
+
+    wg.Add(init + after);
 
     for (size_t i = 0; i < init; ++i) {
       size_t spawn;
@@ -128,10 +130,6 @@ void TestSpawners() {
         wg.Done();
       });
     }
-
-    size_t after = twist::test::Random(5);
-
-    wg.Add(after);
 
     for (size_t k = 0; k < after; ++k) {
       executors::Submit(pool, [&wg] {
