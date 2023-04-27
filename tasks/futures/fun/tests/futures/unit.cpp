@@ -37,6 +37,10 @@ std::error_code TimeoutError() {
   return std::make_error_code(std::errc::timed_out);
 }
 
+std::error_code IoError() {
+  return std::make_error_code(std::errc::io_error);
+}
+
 struct MoveOnly {
   MoveOnly() = default;
   MoveOnly(const MoveOnly&) = delete;
@@ -165,13 +169,13 @@ TEST_SUITE(Futures) {
     pool.Start();
 
     auto f = futures::Submit(pool, []() -> Result<int> {
-      return result::Err(TimeoutError());
+      return result::Err(IoError());
     });
 
     auto r = std::move(f) | futures::Get();
 
     ASSERT_TRUE(!r);
-    ASSERT_EQ(r.error(), TimeoutError());
+    ASSERT_EQ(r.error(), IoError());
 
     pool.Stop();
   }
@@ -238,9 +242,9 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(OrElse) {
-    auto f = futures::Failure<std::string>(TimeoutError())
+    auto f = futures::Failure<std::string>(IoError())
              | futures::OrElse([](Error e) {
-                 ASSERT_EQ(e, TimeoutError());
+                 ASSERT_EQ(e, IoError());
                  return result::Ok("fallback");
                });
 
@@ -421,7 +425,7 @@ TEST_SUITE(Futures) {
           })
         | futures::Detach();
 
-    std::move(p2).SetError(TimeoutError());
+    std::move(p2).SetError(IoError());
     std::move(p1).SetValue(31);
 
     ASSERT_TRUE(ok);
@@ -506,13 +510,13 @@ TEST_SUITE(Futures) {
 
     std::move(both)
         | futures::OrElse([&fail](Error e) -> Result<std::tuple<int, int>> {
-            ASSERT_EQ(e, TimeoutError());
+            ASSERT_EQ(e, IoError());
             fail = true;
             return result::Err(e);
           })
         | futures::Detach();
 
-    std::move(p2).SetError(TimeoutError());
+    std::move(p2).SetError(IoError());
 
     ASSERT_TRUE(fail);
 
