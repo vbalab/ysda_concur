@@ -2,6 +2,7 @@
 
 ## Пререквизиты
 
+- [cond/wait_group](/tasks/cond/wait_group)
 - [futures/std](/tasks/futures/std)
 - [tasks/executors](/tasks/tasks/executors)
 

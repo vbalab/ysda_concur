@@ -2,6 +2,7 @@
 
 ## Пререквизиты
 
+- [cond/wait_group](/tasks/cond/wait_group)
 - [fibers/mutex](/tasks/fibers/mutex)
 - [tasks/executors](/tasks/tasks/executors)
 - [lockfree/steal](/tasks/lockfree/steal)
@@ -199,6 +200,14 @@
 
 Непосредственно для парковки воркера используйте отдельный атомик `wakeups`.
 
+### `WaitIdle`
+
+🚨 У планировщика больше не будет метода `WaitIdle`! 
+
+Поддержка этого метода либо добавляет точку контеншена на быстром пути планировщика, либо сильно усложняет реализацию.
+
+Вместо этого мы попросим пользователя пула реализовать ожидание задач своими силами с помощью [`exe::threads::WaitGroup`](exe/threads/wait_group.hpp). 
+
 ### Аллокации
 
 Планировщик не должен аллоцировать динамическую память при планировании / исполнении задач:
@@ -234,6 +243,7 @@
 
 ### Подготовительные шаги
 
+0) Перенесите `WaitGroup` из задачи [cond/wait_group](/tasks/cond/wait_group) в [`exe/threads`](exe/threads/wait_group.hpp)
 1) Реализуйте интрузивные задачи в [tasks/executors](/tasks/tasks/executors), без них хороший планировщик написать не получится.
 2) Перенесите пул потоков из [tasks/executors](/tasks/tasks/executors), он послужит baseline-ом для нового планировщика.
 3) Перенесите файберы из [fibers/mutex](/tasks/fibers/mutex), адаптируйте их для запуска в произвольном экзекуторе.
