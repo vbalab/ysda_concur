@@ -26,6 +26,10 @@ ThreadPool* ThreadPool::Current() {
   return nullptr;  // Not implemented
 }
 
+void ThreadPool::WaitIdle() {
+  // Not implemented
+}
+
 void ThreadPool::Stop() {
   // Not implemented
 }
