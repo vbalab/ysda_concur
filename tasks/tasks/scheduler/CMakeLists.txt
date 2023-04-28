@@ -1,5 +1,10 @@
 begin_task()
 
+# Dependencies
+
+# https://github.com/cameron314/concurrentqueue
+task_link_libraries(concurrentqueue)
+
 # Library
 add_task_library(exe)
 
