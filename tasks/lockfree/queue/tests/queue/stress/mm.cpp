@@ -7,6 +7,7 @@
 #include <twist/test/race.hpp>
 #include <twist/test/random.hpp>
 
+#include <atomic>
 #include <iostream>
 #include <limits>
 
@@ -105,8 +106,8 @@ void StressTest(size_t threads, size_t batch_size_limit) {
           for (size_t j = 0; j < batch_size; ++j) {
             Widget w{twist::test::Random(1000007)};
 
-            queue->Push(std::move(w));
             pushed.fetch_add(w.data);
+            queue->Push(std::move(w));
             ++ops;
           }
 
@@ -147,7 +148,7 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 
 TEST_SUITE(LockFreeQueueWithMemoryManagement) {
   TWIST_TEST(Stress1, 5s) {
-    //StressTest(/*threads=*/2, /*batch_size_limit=*/2);
+    StressTest(/*threads=*/2, /*batch_size_limit=*/2);
   }
 
   TWIST_TEST(Stress2, 5s) {

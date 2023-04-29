@@ -105,8 +105,8 @@ void StressTest(size_t threads, size_t batch_size_limit) {
           for (size_t j = 0; j < batch_size; ++j) {
             Widget w{twist::test::Random(1000007)};
 
-            stack->Push(std::move(w));
             pushed.fetch_add(w.data);
+            stack->Push(std::move(w));
             ++ops;
           }
 
