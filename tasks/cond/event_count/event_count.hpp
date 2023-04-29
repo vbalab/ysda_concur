@@ -23,10 +23,11 @@ class EventCount {
 
   // Producer
 
-  void WakeOne() {
+  void NotifyOne() {
+    // Not implemented
   }
 
-  void WakeAll() {
-
+  void NotifyAll() {
+    // Not implemented
   }
 };
