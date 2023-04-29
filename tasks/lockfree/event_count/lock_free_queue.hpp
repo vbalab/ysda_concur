@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdlib>
+
 // Michael-Scott unbounded MPMC lock-free queue
 
 template <typename T>
@@ -14,7 +16,7 @@ class LockFreeQueue {
   }
 
   T Pop() {
-    // Not implemented
+    std::abort();  // Not implemented
   }
 
   ~LockFreeQueue() {
