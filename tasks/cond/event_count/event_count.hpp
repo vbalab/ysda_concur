@@ -5,5 +5,28 @@
 
 class EventCount {
  public:
-  // ???
+  using WaitKey = uint32_t;
+
+  // Consumer
+
+  WaitKey PrepareWait() {
+    return 0;  // Not implemented
+  }
+
+  void Wait(WaitKey) {
+    // Not implemented
+  }
+
+  void CancelWait(WaitKey) {
+    // Not implemented
+  }
+
+  // Producer
+
+  void WakeOne() {
+  }
+
+  void WakeAll() {
+
+  }
 };

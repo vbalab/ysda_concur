@@ -1,7 +1,8 @@
 #pragma once
 
-#include <twist/ed/stdlike/mutex.hpp>
-#include <twist/ed/stdlike/condition_variable.hpp>
+#include <twist/ed/stdlike/atomic.hpp>
+
+#include "event_count.hpp"
 
 #include <cstdlib>
 
