@@ -55,14 +55,14 @@
     }
   ],
   "lint_files": [
+    "hazard",
     "lock_free_queue.hpp",
-    "hazard.hpp",
-    "hazard.cpp"
+    "lock_free_stack.hpp"
   ],
   "submit_files": [
+    "hazard",
     "lock_free_queue.hpp",
-    "hazard.hpp",
-    "hazard.cpp"
+    "lock_free_stack.hpp"
   ],
   "forbidden_patterns": [
     "mutex"

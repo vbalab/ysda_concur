@@ -4,9 +4,7 @@ add_task_library(hazard)
 
 set_task_sources(
         lock_free_stack.hpp
-        lock_free_queue.hpp
-        hazard.hpp
-        hazard.cpp)
+        lock_free_queue.hpp)
 
 # Hazard
 
