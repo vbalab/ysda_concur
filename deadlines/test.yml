@@ -107,6 +107,8 @@
       score: 100
     - task: lockfree/shared_ptr
       score: 100
+    - task: lockfree/queue
+      score: 100
 
 - group:    My Exe
   start:    01-01-2021 12:00
