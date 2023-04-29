@@ -2,9 +2,11 @@
 
 #include <twist/ed/stdlike/atomic.hpp>
 
+#include <hazard/manager.hpp>
+
 #include <optional>
 
-#include <hazard.hpp>
+// Treiber unbounded MPMC lock-free stack
 
 template <typename T>
 class LockFreeStack {
@@ -12,9 +14,14 @@ class LockFreeStack {
     T item;
     Node* next{nullptr};
   };
+
  public:
+  explicit LockFreeStack(hazard::Manager* gc)
+      : gc_(gc) {
+  }
+
   LockFreeStack()
-      : gc_(hazard::Manager::Get()) {
+      : LockFreeStack(hazard::Manager::Get()) {
   }
 
   void Push(T item) {
@@ -27,13 +34,15 @@ class LockFreeStack {
   }
 
   std::optional<T> TryPop() {
-    auto mutator = gc_->Mutate();
+    auto mutator = gc_->MakeMutator();
 
     while (true) {
       Node* curr_top = mutator.Protect(0, top_);
+
       if (curr_top == nullptr) {
         return std::nullopt;
       }
+
       if (top_.compare_exchange_weak(curr_top, curr_top->next)) {
         T item = std::move(curr_top->item);
         mutator.Retire(curr_top);
