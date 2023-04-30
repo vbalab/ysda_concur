@@ -648,19 +648,36 @@ TEST_SUITE(Futures) {
   SIMPLE_TEST(Inline3) {
     executors::ManualExecutor manual;
 
-    bool ok = false;
+    bool flat_map = false;
+    bool map1 = false;
+    bool map2 = false;
 
     futures::Just()
         | futures::Via(manual)
         | futures::FlatMap([&](Unit) {
-            ok = true;
+            flat_map = true;
             return futures::Value(Unit{});
+          })
+        | futures::Map([&](Unit u) {
+            map1 = true;
+            return u;
+          })
+        | futures::Map([&](Unit u) {
+            map2 = true;
+            return u;
           })
         | futures::Detach();
 
-    size_t tasks = manual.Drain();
-    ASSERT_TRUE(ok);
-    ASSERT_EQ(tasks, 1);
+    ASSERT_TRUE(manual.RunNext());
+    ASSERT_TRUE(flat_map);
+    ASSERT_FALSE(map1);
+
+    ASSERT_TRUE(manual.RunNext());
+    ASSERT_TRUE(map1);
+    ASSERT_FALSE(map2);
+
+    ASSERT_EQ(manual.Drain(), 1);
+    ASSERT_TRUE(map2);
   }
 
   SIMPLE_TEST(Inline4) {
