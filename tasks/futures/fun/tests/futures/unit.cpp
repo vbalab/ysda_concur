@@ -359,6 +359,9 @@ TEST_SUITE(Futures) {
             ++steps;
             return result::Ok();
           })
+        | futures::Map([](Unit) {
+            return Unit{};
+          })
         | futures::Via(manual2)
         | futures::Map([&](Unit) {
             ++steps;
@@ -377,14 +380,23 @@ TEST_SUITE(Futures) {
             ++steps;
             return Unit{};
           })
+        | futures::FlatMap([&](Unit) {
+            ++steps;
+            return futures::Value(1);
+          })
+        | futures::Map([&](int v) {
+            ASSERT_EQ(v, 1);
+            ++steps;
+            return Unit{};
+          })
         | futures::Detach();
 
-    ASSERT_EQ(manual1.Drain(), 2);
+    ASSERT_EQ(manual1.Drain(), 3);
     ASSERT_EQ(steps, 2);
     ASSERT_GE(manual2.Drain(), 2);
     ASSERT_EQ(steps, 4);
-    ASSERT_GE(manual1.Drain(), 1);
-    ASSERT_EQ(steps, 5);
+    ASSERT_GE(manual1.Drain(), 3);
+    ASSERT_EQ(steps, 7);
   }
 
   SIMPLE_TEST(FirstOk1) {
