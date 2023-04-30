@@ -625,6 +625,24 @@ TEST_SUITE(Futures) {
   SIMPLE_TEST(Inline3) {
     executors::ManualExecutor manual;
 
+    bool ok = false;
+
+    futures::Just()
+        | futures::Via(manual)
+        | futures::FlatMap([&](Unit) {
+            ok = true;
+            return futures::Value(Unit{});
+          })
+        | futures::Detach();
+
+    size_t tasks = manual.Drain();
+    ASSERT_TRUE(ok);
+    ASSERT_EQ(tasks, 1);
+  }
+
+  SIMPLE_TEST(Inline4) {
+    executors::ManualExecutor manual;
+
     auto [f1, p1] = futures::Contract<int>();
     auto [f2, p2] = futures::Contract<int>();
 
@@ -646,7 +664,6 @@ TEST_SUITE(Futures) {
     std::move(p1).SetValue(31);
 
     size_t tasks = manual.Drain();
-
     ASSERT_EQ(tasks, 0);
 
     ASSERT_TRUE(ok);
