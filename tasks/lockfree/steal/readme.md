@@ -35,3 +35,8 @@
 - Метод `Grab` используется при _балансировке нагрузки_:
   * другими воркерами для _воровства задач_ (_work-stealing_),
   * самим воркером для выгрузки пачки задач в общую очередь при переполнении локальной.
+
+## Расширяемый дэк
+
+- [Dynamic Circular Work-Stealing Deque](https://www.dre.vanderbilt.edu/~schmidt/PDF/work-stealing-dequeue.pdf)
+- [Correct and Efficient Work-Stealing for Weak Memory Models](https://fzn.fr/readings/ppopp13.pdf)
