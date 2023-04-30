@@ -580,6 +580,65 @@ TEST_SUITE(Futures) {
 
     pool.Stop();
   }
+
+  SIMPLE_TEST(Inline1) {
+    executors::ManualExecutor manual;
+
+    bool ok = false;
+
+    futures::Just()
+        | futures::Via(manual)
+        | futures::Map([&](Unit) {
+            ok = true;
+            return Unit{};
+          })
+        | futures::Detach();
+
+    size_t tasks = manual.Drain();
+    ASSERT_TRUE(ok);
+    ASSERT_EQ(tasks, 1);
+  }
+
+  SIMPLE_TEST(Inline2) {
+    executors::ManualExecutor manual;
+
+    auto r = futures::Value(1)
+             | futures::Via(manual)
+             | futures::Get();
+
+    ASSERT_TRUE(r);
+    ASSERT_EQ(*r, 1);
+  }
+
+  SIMPLE_TEST(Inline3) {
+    executors::ManualExecutor manual;
+
+    auto [f1, p1] = futures::Contract<int>();
+    auto [f2, p2] = futures::Contract<int>();
+
+    auto first = futures::First(
+        std::move(f1) | futures::Via(manual),
+        std::move(f2) | futures::Via(manual));
+
+    bool ok = false;
+
+    std::move(first)
+        | futures::Map([&ok](int v) {
+            ASSERT_EQ(v, 31);
+            ok = true;
+            return Unit{};
+          })
+        | futures::Detach();
+
+    std::move(p2).SetError(IoError());
+    std::move(p1).SetValue(31);
+
+    size_t tasks = manual.Drain();
+
+    ASSERT_EQ(tasks, 0);
+
+    ASSERT_TRUE(ok);
+  }
 }
 
 RUN_ALL_TESTS()
