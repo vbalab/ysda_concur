@@ -409,6 +409,29 @@ TEST_SUITE(Futures) {
 
     std::move(first)
         | futures::Map([&ok](int v) {
+            ASSERT_EQ(v, 2);
+            ok = true;
+            return Unit{};
+          })
+        | futures::Detach();
+
+    std::move(p2).SetValue(2);
+
+    ASSERT_TRUE(ok);
+
+    std::move(p1).SetValue(1);
+  }
+
+  SIMPLE_TEST(FirstOk2) {
+    auto [f1, p1] = futures::Contract<int>();
+    auto [f2, p2] = futures::Contract<int>();
+
+    auto first = futures::First(std::move(f1), std::move(f2));
+
+    bool ok = false;
+
+    std::move(first)
+        | futures::Map([&ok](int v) {
             ASSERT_EQ(v, 29);
             ok = true;
             return Unit{};
@@ -421,7 +444,7 @@ TEST_SUITE(Futures) {
     ASSERT_TRUE(ok);
   }
 
-  SIMPLE_TEST(FirstOk2) {
+  SIMPLE_TEST(FirstOk3) {
     auto [f1, p1] = futures::Contract<int>();
     auto [f2, p2] = futures::Contract<int>();
 
