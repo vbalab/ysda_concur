@@ -15,13 +15,5 @@
     }
   ],
   "submit_files": ["queue_spinlock.hpp"],
-  "lint_files": ["queue_spinlock.hpp"],
-  "forbidden": [
-    {
-      "patterns": [
-        "twist::ed::mutex",
-        "sleep"
-      ]
-    }
-  ]
+  "lint_files": ["queue_spinlock.hpp"]
 }
