@@ -2,7 +2,7 @@
 
 ## Пререквизиты
 
-- [lockfree/steal](/tasks/lockfree/stack)
+- [lockfree/stack](/tasks/lockfree/stack)
 
 ----
 
