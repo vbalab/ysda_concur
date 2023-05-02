@@ -24,14 +24,14 @@ void Spawners() {
     std::atomic<size_t> tasks{0};
     std::atomic<size_t> done{0};
 
-    size_t init = 1 + twist::test::Random(10);
+    size_t init = twist::test::Random(1, 10);
 
     tasks += init;
 
     for (size_t i = 0; i < init; ++i) {
       size_t spawn;
       if (twist::test::Random2()) {
-        spawn = 1 + twist::test::Random(100);
+        spawn = twist::test::Random(1, 100);
       } else {
         spawn = twist::test::Random(3);
       }

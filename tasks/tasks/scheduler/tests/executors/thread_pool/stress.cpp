@@ -103,7 +103,7 @@ void TestSpawners() {
   while (repeat()) {
     threads::WaitGroup wg;
 
-    size_t init = 1 + twist::test::Random(10);
+    size_t init = twist::test::Random(1, 10);
 
     size_t after = twist::test::Random(5);
 
@@ -112,7 +112,7 @@ void TestSpawners() {
     for (size_t i = 0; i < init; ++i) {
       size_t spawn;
       if (twist::test::Random2()) {
-        spawn = 1 + twist::test::Random(100);
+        spawn = twist::test::Random(1, 100);
       } else {
         spawn = twist::test::Random(3);
       }
