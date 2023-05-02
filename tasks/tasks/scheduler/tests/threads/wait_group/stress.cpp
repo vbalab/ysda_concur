@@ -5,15 +5,18 @@
 #include <twist/test/race.hpp>
 #include <twist/test/random.hpp>
 
-using exe::threads::WaitGroup;
+#include <array>
+
+using namespace exe;
 
 void StressTest() {
-  WaitGroup wg;
+  threads::WaitGroup wg;
 
-  size_t workers = 1 + twist::test::Random(4);
-  size_t waiters = 1 + twist::test::Random(4);
+  size_t workers = twist::test::Random(1, 5);
+  size_t waiters = twist::test::Random(1, 5);
 
-  std::atomic<size_t> work{0};
+  std::array<bool, 6> work;
+  work.fill(false);
 
   twist::test::Race race;
 
@@ -22,13 +25,15 @@ void StressTest() {
   for (size_t i = 0; i < waiters; ++i) {
     race.Add([&] {
       wg.Wait();
-      ASSERT_EQ(work.load(), workers);
+      for (size_t k = 0; k < workers; ++k) {
+        ASSERT_TRUE(work[k]);
+      }
     });
   }
 
-  for (size_t i = 1; i <= workers; ++i) {
-    race.Add([&] {
-      ++work;
+  for (size_t k = 0; k < workers; ++k) {
+    race.Add([&, k] {
+      work[k] = true;
       wg.Done();
     });
   }
