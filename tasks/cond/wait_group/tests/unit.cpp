@@ -71,7 +71,7 @@ TEST_SUITE(WaitGroup) {
     }
 
     for (size_t i = 1; i <= kWorkers; ++i) {
-      threads.emplace_back([&] {
+      threads.emplace_back([&, i] {
         std::this_thread::sleep_for(256ms * i);
         ++work;
         wg.Done();
@@ -94,7 +94,7 @@ TEST_SUITE(WaitGroup) {
     wg.Add(kWorkers);
 
     for (size_t i = 0; i < kWorkers; ++i) {
-      workers.emplace_back([&]() {
+      workers.emplace_back([&] {
         std::this_thread::sleep_for(1s);
         ++work;
         wg.Done();
