@@ -42,6 +42,7 @@ add_task_test(fibers_event_storage_tests tests/fibers/sync/event/storage.cpp)
 # Mutex
 add_task_test(fibers_mutex_unit_tests tests/fibers/sync/mutex/unit.cpp)
 add_task_test(fibers_mutex_stress_tests tests/fibers/sync/mutex/stress.cpp)
+add_task_test(fibers_mutex_symm_transfer_tests tests/fibers/sync/mutex/symm_transfer.cpp)
 
 # WaitGroup
 add_task_test(fibers_wg_unit_tests tests/fibers/sync/wait_group/unit.cpp)
