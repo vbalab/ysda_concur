@@ -26,12 +26,15 @@ add_task_test(wg_futex_tests tests/threads/wait_group/futex.cpp)
 
 # Thread Pool
 
-add_task_test(tp_unit_tests tests/executors/thread_pool/unit.cpp)
-add_task_test(tp_stress_tests tests/executors/thread_pool/stress.cpp)
+add_task_test(tp_unit_tests tests/executors/thread_pool/just_works/unit.cpp)
+add_task_test(tp_stress_tests tests/executors/thread_pool/just_works/stress.cpp)
 
 # WaitIdle
 add_task_test(tp_wait_idle_unit_tests tests/executors/thread_pool/wait_idle/unit.cpp)
 add_task_test(tp_wait_idle_stress_tests tests/executors/thread_pool/wait_idle/stress.cpp)
+
+# Parking + Balancing
+add_task_test(tp_balancing_stress_tests tests/executors/thread_pool/balancing/stress.cpp)
 
 # Manual
 add_task_test(manual_unit_tests tests/executors/manual/unit.cpp)
