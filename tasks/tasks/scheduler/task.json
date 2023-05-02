@@ -37,6 +37,12 @@
       ]
     },
     {
+      "targets": ["manual_unit_tests"],
+      "profiles": [
+        "DebugASan"
+      ]
+    },
+    {
       "targets": [
         "fibers_sched_unit_tests"
       ],

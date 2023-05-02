@@ -22,6 +22,8 @@ add_task_test(wg_stress_tests tests/threads/wait_group/stress.cpp)
 add_task_test(wg_storage_tests tests/threads/wait_group/storage.cpp)
 add_task_test(wg_futex_tests tests/threads/wait_group/futex.cpp)
 
+# Executors
+
 # Thread Pool
 
 add_task_test(tp_unit_tests tests/executors/thread_pool/unit.cpp)
@@ -30,6 +32,9 @@ add_task_test(tp_stress_tests tests/executors/thread_pool/stress.cpp)
 # WaitIdle
 add_task_test(tp_wait_idle_unit_tests tests/executors/thread_pool/wait_idle/unit.cpp)
 add_task_test(tp_wait_idle_stress_tests tests/executors/thread_pool/wait_idle/stress.cpp)
+
+# Manual
+add_task_test(manual_unit_tests tests/executors/manual/unit.cpp)
 
 # Fibers
 
