@@ -1,0 +1,15 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "tp_wait_idle_stress_tests"
+      ],
+      "profiles": [
+        "FaultyFibers",
+        "Debug",
+        "FaultyThreadsASan",
+        "FaultyThreadsTSan"
+      ]
+    }
+  ]
+}
