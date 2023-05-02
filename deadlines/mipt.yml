@@ -119,7 +119,7 @@
     - task: tasks/scheduler
       score: 600
 
-- group:    Lock-Free /
+- group:    Lock-Free / Memory Management
   start:    26-04-2023 12:00
   deadline: 01-06-2023 23:59
   tasks:
