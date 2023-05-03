@@ -26,14 +26,11 @@ void StressTest() {
 
     fibers::Event event;
     bool work = false;
-    std::atomic<size_t> acks{0};
 
     for (size_t i = 0; i < waiters; ++i) {
       fibers::Go(scheduler, [&] {
         event.Wait();
         ASSERT_TRUE(work);
-        ++acks;
-
         iter.Done();
       });
     }
@@ -44,8 +41,6 @@ void StressTest() {
     });
 
     iter.Wait();
-
-    ASSERT_EQ(acks.load(), waiters);
   }
 
   scheduler.Stop();
