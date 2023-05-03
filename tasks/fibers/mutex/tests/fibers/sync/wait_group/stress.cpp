@@ -7,6 +7,9 @@
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sync/wait_group.hpp>
 
+#include <fmt/core.h>
+
+#include <array>
 #include <atomic>
 #include <chrono>
 
@@ -19,15 +22,18 @@ void StressTest() {
   executors::ThreadPool scheduler{/*threads=*/4};
   scheduler.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
-    size_t workers = 1 + twist::test::Random(3);
-    size_t waiters = 1 + twist::test::Random(3);
+  twist::test::Repeat repeat;
 
-    fibers::WaitGroup wg;
+  while (repeat()) {
+    size_t workers = twist::test::Random(1, 4);
+    size_t waiters = twist::test::Random(1, 4);
 
-    std::atomic<size_t> work{0};
+    std::array<bool, 5> work;
+    work.fill(false);
+
     std::atomic<size_t> acks{0};
 
+    fibers::WaitGroup wg;
     wg.Add(workers);
 
     // Waiters
@@ -35,7 +41,9 @@ void StressTest() {
     for (size_t i = 0; i < waiters; ++i) {
       fibers::Go(scheduler, [&] {
         wg.Wait();
-        ASSERT_EQ(work.load(), workers);
+        for (size_t j = 0; j < workers; ++j) {
+          ASSERT_TRUE(work[j]);
+        }
         acks.fetch_add(1);
       });
     }
@@ -43,8 +51,8 @@ void StressTest() {
     // Workers
 
     for (size_t j = 0; j < workers; ++j) {
-      fibers::Go(scheduler, [&] {
-        work.fetch_add(1);
+      fibers::Go(scheduler, [&, j] {
+        work[j] = true;
         wg.Done();
       });
     }
@@ -53,6 +61,8 @@ void StressTest() {
 
     ASSERT_EQ(acks.load(), waiters);
   }
+
+  fmt::println("Iterations: {}", repeat.IterCount());
 
   scheduler.Stop();
 }
