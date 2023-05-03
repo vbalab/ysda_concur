@@ -10,6 +10,18 @@
 
 ----
 
+## Пролог
+
+_I suspect that making the scheduler use per-CPU
+queues together with some inter-CPU load balancing
+logic is probably trivial . Patches already exist, and I
+don’t feel that people can screw up the few hundred lines
+too badly._ – Linus Torvalds
+
+Credit: [The Linux Scheduler: a Decade of Wasted Cores](https://people.ece.ubc.ca/sasha/papers/eurosys16-final29.pdf)
+
+----
+
 В этой задаче вы должны реализовать [масштабируемый планировщик](exe/executors/tp/fast) для файберов.
 
 Масштабируемость означает, что с ростом числа ядер планировщик должен выполнять пропорционально больше задач в единицу времени.
@@ -279,8 +291,8 @@
 4) Реализуйте шардированный планировщик с локальными очередями и общей очередью для балансировки нагрузки.
 5) Реализуйте work stealing.
 6) Поддержите подсказки для экзекуторов и LIFO-планирование через выделенный слот.
-7) [Бонусный уровень] Реализуйте парковку потоков планировщика с помощью координатора.
-8) [Бонусный уровень] Поддержите `WaitIdle` без оверхеда на быстром пути `Submit`.
+7) [Бонусный уровень] Реализуйте парковку потоков планировщика с помощью координатора (тесты – [pipelines/thread_pool/balancing.json](pipelines/thread_pool/balancing.json)).
+8) [Бонусный уровень] Поддержите `WaitIdle` без оверхеда на быстром пути `Submit` (тесты – [pipelines/thread_pool/wait_idle.json](pipelines/thread_pool/wait_idle.json)).
 9) [Бонусный уровень] Исключите взаимное исключение из реализации, добейтесь гарантии лок-фри
 
 ## Тесты
