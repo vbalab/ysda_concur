@@ -13,7 +13,7 @@ namespace pipe {
 struct [[nodiscard]] Start {
   template <SomeFuture InputFuture>
   EagerFuture<traits::ValueOf<InputFuture>> Pipe(InputFuture) {
-    traits::ValueOf<InputFuture>
+    std::abort();  // Not implemented
   }
 };
 
