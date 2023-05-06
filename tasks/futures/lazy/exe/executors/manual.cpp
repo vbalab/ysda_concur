@@ -2,7 +2,7 @@
 
 namespace exe::executors {
 
-void ManualExecutor::Submit(Task /*task*/) {
+void ManualExecutor::Submit(TaskBase* /*task*/) {
   // Not implemented
 }
 

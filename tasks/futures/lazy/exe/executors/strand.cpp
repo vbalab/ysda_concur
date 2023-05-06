@@ -5,7 +5,7 @@ namespace exe::executors {
 Strand::Strand(IExecutor& /*underlying*/) {
 }
 
-void Strand::Submit(Task /*task*/) {
+void Strand::Submit(TaskBase* /*task*/) {
   // Not implemented
 }
 

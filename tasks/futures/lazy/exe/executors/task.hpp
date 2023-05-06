@@ -1,10 +1,19 @@
 #pragma once
 
-#include <function2/function2.hpp>
+#include <wheels/intrusive/forward_list.hpp>
 
 namespace exe::executors {
 
-// Consider intrusive tasks
-using Task = fu2::unique_function<void()>;
+struct ITask {
+  virtual ~ITask() = default;
+
+  virtual void Run() noexcept = 0;
+};
+
+// Intrusive task
+struct TaskBase : ITask,
+                  wheels::IntrusiveForwardListNode<TaskBase> {
+  //
+};
 
 }  // namespace exe::executors

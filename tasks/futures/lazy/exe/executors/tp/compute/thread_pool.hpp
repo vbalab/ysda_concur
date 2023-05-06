@@ -23,7 +23,7 @@ class ThreadPool : public IExecutor {
   void Start();
 
   // IExecutor
-  void Submit(Task);
+  void Submit(TaskBase*);
 
   static ThreadPool* Current();
 

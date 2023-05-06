@@ -19,7 +19,7 @@ class Strand : public IExecutor {
   Strand& operator=(Strand&&) = delete;
 
   // IExecutor
-  void Submit(Task cs) override;
+  void Submit(TaskBase* cs) override;
 
  private:
   // ???

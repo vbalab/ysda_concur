@@ -19,7 +19,7 @@ class ManualExecutor : public IExecutor {
   ManualExecutor& operator=(ManualExecutor&&) = delete;
 
   // IExecutor
-  void Submit(Task) override;
+  void Submit(TaskBase*) override;
 
   // Run tasks
 

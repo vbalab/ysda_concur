@@ -18,7 +18,7 @@ ThreadPool::~ThreadPool() {
   // Not implemented
 }
 
-void ThreadPool::Submit(Task /*task*/) {
+void ThreadPool::Submit(TaskBase* /*task*/) {
   // Not implemented
 }
 

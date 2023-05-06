@@ -10,8 +10,8 @@ struct IConsumer {
 
   // Invoked by producer
 
-  void Complete(T v) noexcept {
-    Consume({std::move(v), Context{}});
+  void Complete(Result<T> r) noexcept {
+    Consume({std::move(r), Context{}});
   }
 
   void Complete(Output<T> o) noexcept {
