@@ -7,8 +7,18 @@
 namespace exe::futures::thunks {
 
 template <typename T>
-struct Boxed {
+struct [[nodiscard]] Boxed {
   using ValueType = T;
+
+  Boxed() {
+    // Not implemented
+  }
+
+  // Non-copyable
+  Boxed(const Boxed&) = delete;
+
+  // Movable
+  Boxed(Boxed&&) = default;
 
   void Start(IConsumer<T>*) {
     std::abort();  // Not implemented

@@ -15,6 +15,6 @@
  */
 
 template <exe::futures::SomeFuture InputFuture>
-auto operator !(InputFuture f) {
+auto operator!(InputFuture f) {
   return std::move(f) | exe::futures::Start();
 }

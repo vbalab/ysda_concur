@@ -11,8 +11,11 @@
 namespace exe::futures {
 
 template <SomeFuture LeftFuture, SomeFuture RightFuture>
-Future<std::tuple<traits::ValueOf<LeftFuture>, traits::ValueOf<RightFuture>>> auto Both(LeftFuture, RightFuture) {
-  return thunks::NotImplemented<std::tuple<traits::ValueOf<LeftFuture>, traits::ValueOf<RightFuture>>>{};
+Future<
+    std::tuple<traits::ValueOf<LeftFuture>, traits::ValueOf<RightFuture>>> auto
+Both(LeftFuture, RightFuture) {
+  return thunks::NotImplemented<
+      std::tuple<traits::ValueOf<LeftFuture>, traits::ValueOf<RightFuture>>>{};
 }
 
 // + variadic All

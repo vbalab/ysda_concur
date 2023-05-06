@@ -2,7 +2,7 @@
 
 #include <exe/futures/types/naked.hpp>
 
-#include <exe/futures/thunks/combine/seq/box.hpp>
+#include <exe/futures/thunks/box.hpp>
 
 namespace exe::futures {
 

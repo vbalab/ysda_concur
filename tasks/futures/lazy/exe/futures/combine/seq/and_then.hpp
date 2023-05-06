@@ -2,6 +2,7 @@
 
 #include <exe/futures/syntax/pipe.hpp>
 
+#include <exe/futures/traits/value_of.hpp>
 #include <exe/result/traits/value_of.hpp>
 
 #include <exe/futures/thunks/not_implemented.hpp>

@@ -12,7 +12,8 @@ namespace exe::futures {
 
 template <SomeFuture LeftFuture, SomeFuture RightFuture>
 Future<traits::ValueOf<LeftFuture>> auto First(LeftFuture, RightFuture) {
-  static_assert(std::is_same_v<traits::ValueOf<LeftFuture>, traits::ValueOf<RightFuture>>);
+  static_assert(std::is_same_v<traits::ValueOf<LeftFuture>,
+                               traits::ValueOf<RightFuture>>);
 
   return thunks::NotImplemented<traits::ValueOf<LeftFuture>>{};
 }

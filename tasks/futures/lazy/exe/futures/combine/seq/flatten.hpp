@@ -13,7 +13,8 @@ namespace pipe {
 struct [[nodiscard]] Flatten {
   template <SomeFuture InputFuture>
   Future<traits::ValueOf<traits::ValueOf<InputFuture>>> auto Pipe(InputFuture) {
-    return thunks::NotImplemented<traits::ValueOf<traits::ValueOf<InputFuture>>>{};
+    return thunks::NotImplemented<
+        traits::ValueOf<traits::ValueOf<InputFuture>>>{};
   }
 };
 

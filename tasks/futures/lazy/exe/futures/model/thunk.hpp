@@ -7,7 +7,7 @@ namespace exe::futures {
 // https://wiki.haskell.org/Thunk
 
 template <typename T>
-concept Thunk = requires (T thunk, IConsumer<typename T::ValueType>* consumer) {
+concept Thunk = requires(T thunk, IConsumer<typename T::ValueType>* consumer) {
   typename T::ValueType;
 
   // Start evaluation

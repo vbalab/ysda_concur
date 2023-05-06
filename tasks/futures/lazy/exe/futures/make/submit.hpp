@@ -19,7 +19,8 @@ using SubmitT = result::traits::ValueOf<std::invoke_result_t<F>>;
 }  // namespace traits
 
 template <typename F>
-Future<traits::SubmitT<F>> auto Submit(executors::IExecutor& /*exe*/, F /*fun*/) {
+Future<traits::SubmitT<F>> auto Submit(executors::IExecutor& /*exe*/,
+                                       F /*fun*/) {
   return thunks::NotImplemented<traits::SubmitT<F>>{};
 }
 
