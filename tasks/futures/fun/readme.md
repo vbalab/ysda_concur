@@ -464,7 +464,8 @@ auto r = (std::move(compute) or std::move(timeout)) | futures::Get();
 
 `Result<T>` – это alias для `tl::expected<T, E>`, где `E` = `std::error_code`.
 
-https://github.com/TartanLlama/expected.
+- https://github.com/TartanLlama/expected.
+- [Документация](https://tl.tartanllama.xyz/en/latest/api/expected.html)
 
 Мы фиксируем тип ошибки для простоты, в хорошем фреймворке у пользователя должна быть свобода в выборе типа `E`.
 
