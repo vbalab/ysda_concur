@@ -31,3 +31,5 @@ TEST_SUITE(WaitIdle) {
     pool.Stop();
   }
 }
+
+RUN_ALL_TESTS()
