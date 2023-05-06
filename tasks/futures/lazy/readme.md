@@ -124,17 +124,14 @@ futures::BoxedFuture<int> f = futures::Submit(pool, [] {
 
 Типичное применение `BoxedFuture<T>` – асинхронные интерфейсы:
 
-Пусть мы хотим написать интерфейс с асинхронным методом:
-
 ```cpp
 struct IAsyncReader {
   virtual ~IAsyncReader() = default;
   
-  virtual /* Future<size_t>? */ ReadSome(wheels::MutableMemView buffer) = 0;
+  // Не можем использовать Future<size_t>, нужен конкретный тип
+  virtual exe::futures::BoxedFuture<size_t> ReadSome(wheels::MutableMemView buffer) = 0;
 };
 ```
-
-Метод `ReadSome` должен возвращать конкретный тип, а не концепт, так что `Future<T>` в качестве возвращаемого значения мы не можем.
 
 ---
 
