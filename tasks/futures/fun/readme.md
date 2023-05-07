@@ -10,7 +10,7 @@
 
 До этого момента мы писали concurrency в императивном стиле, думая про конкурентные активности как про серии мутаций разделяемого состояния и представляя их файберами. 
 
-В этой задаче предлагается [функциональная](http://learnyouahaskell.com/chapters) модель для concurrency на основе фьюч и комбинаторов, в которой конкурентные активности
+В этой задаче предлагается [функциональная](https://www.haskell.org/tutorial/) модель для concurrency на основе фьюч и комбинаторов, в которой конкурентные активности
 представлены как графы трансформаций иммутабельных значений.
 
 ## `Future`
@@ -97,7 +97,7 @@ void FuturesExample() {
         })  
       | futures::Get();  // <- терминатор, завершает цепочку
   
-  fmt::println("{}", *r);  // Печатает 2
+  fmt::println("{}", *r);  // Печатает 4
   
   pool.Stop();
 }
@@ -312,6 +312,10 @@ auto f = futures::Submit(pool, [] { return result::Ok(7); })
 
 Установленный через `Via` экзекутор **наследуется** по цепочке (пока не встретит параллельный комбинатор или новый `Via`).
 
+##### State
+
+Можно заметить, что `Via` – это мутация состояния, которая "просочилась" в функциональную модель.
+
 ---
 
 #### 👉 `Flatten`
@@ -506,7 +510,7 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
    1) Конструкторы
    2) Последовательные комбинаторы
    3) Параллельные комбинаторы
-4) [Бонусный уровень] [Изучите Haskell](http://learnyouahaskell.com/chapters), мы к нему еще вернемся
+4) [Бонусный уровень] [Изучите Haskell](https://www.haskell.org/tutorial/), мы к нему еще вернемся
 
 ## Реализация
 
@@ -548,5 +552,5 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
 ### Monads
 
 - [All About Monads](https://wiki.haskell.org/All_About_Monads)
-- [A Fistful of Monads](http://learnyouahaskell.com/a-fistful-of-monads)
+- [Monads for functional programming](https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf)
 - [Functors, Applicatives, And Monads In Pictures](https://www.adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html)
