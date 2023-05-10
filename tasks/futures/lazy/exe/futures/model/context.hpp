@@ -2,6 +2,8 @@
 
 namespace exe::futures {
 
+// Represents mutable future state
+
 struct Context {
   // ???
 };

@@ -4,6 +4,9 @@
 
 namespace exe::futures {
 
+// Represents future combinator / blocked thread / suspended stackful fiber
+// or stackless coroutine
+
 template <typename T>
 struct IConsumer {
   virtual ~IConsumer() = default;

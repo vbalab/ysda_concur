@@ -10,8 +10,6 @@
  * Named after bang patterns in Strict Haskell
  * https://www.fpcomplete.com/haskell/tutorial/all-about-strictness/
  *
- * Turns lazy Future into eager one / starts operation
- *
  */
 
 template <exe::futures::SomeFuture InputFuture>

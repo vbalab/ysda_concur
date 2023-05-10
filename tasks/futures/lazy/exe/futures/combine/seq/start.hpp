@@ -19,9 +19,13 @@ struct [[nodiscard]] Start {
 
 }  // namespace pipe
 
-// Future<T> -> Future<T>
+// Future<T> -> EagerFuture<T>
 
 inline auto Start() {
+  return pipe::Start{};
+}
+
+inline auto Force() {
   return pipe::Start{};
 }
 

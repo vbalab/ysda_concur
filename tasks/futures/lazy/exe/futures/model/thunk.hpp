@@ -5,6 +5,7 @@
 namespace exe::futures {
 
 // https://wiki.haskell.org/Thunk
+// Represents arbitrary (asynchronous) computation
 
 template <typename T>
 concept Thunk = requires(T thunk, IConsumer<typename T::ValueType>* consumer) {

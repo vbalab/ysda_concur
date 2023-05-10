@@ -10,7 +10,9 @@ template <typename T>
 struct [[nodiscard]] Boxed {
   using ValueType = T;
 
-  Boxed() {
+  // Auto-boxing
+  template <Thunk Thunk>
+  Boxed(Thunk) {
     // Not implemented
   }
 
