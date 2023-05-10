@@ -12,7 +12,7 @@ struct [[nodiscard]] Boxed {
 
   // Auto-boxing
   template <Thunk Thunk>
-  Boxed(Thunk) {
+  Boxed(Thunk) {  // NOLINT
     // Not implemented
   }
 

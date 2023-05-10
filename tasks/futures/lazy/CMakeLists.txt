@@ -21,6 +21,12 @@ add_task_test(tp_stress_tests tests/executors/thread_pool/stress.cpp)
 # Executors / Manual
 add_task_test(manual_unit_tests tests/executors/manual/unit.cpp)
 
+# Executors / Strand
+add_task_test(strand_unit_tests tests/executors/strand/unit.cpp)
+add_task_test(strand_stress_tests tests/executors/strand/stress.cpp)
+add_task_test(strand_mo_tests tests/executors/strand/mo.cpp)
+add_task_test(strand_lifetime_tests tests/executors/strand/lifetime.cpp)
+
 # Futures
 add_task_test(futures_unit_tests tests/futures/unit.cpp)
 add_task_test(futures_lazy_tests tests/futures/lazy.cpp)
