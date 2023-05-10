@@ -94,6 +94,7 @@ void StressTestPipeline() {
                         ++counter1;
                         return result::Ok();
                       })
+          | futures::Via(pool)
           | futures::Map([&](Unit) -> Unit {
               ++counter2;
               return {};
