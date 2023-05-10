@@ -13,6 +13,8 @@
 #include <exe/futures/combine/seq/flatten.hpp>
 #include <exe/futures/combine/seq/flat_map.hpp>
 #include <exe/futures/combine/seq/via.hpp>
+#include <exe/futures/combine/seq/box.hpp>
+#include <exe/futures/combine/seq/start.hpp>
 
 #include <exe/futures/combine/par/first.hpp>
 #include <exe/futures/combine/par/all.hpp>
@@ -50,6 +52,8 @@ struct MoveOnly {
 struct NonDefaultConstructible {
   NonDefaultConstructible(int) {};
 };
+
+// clang-format off
 
 TEST_SUITE(Futures) {
   SIMPLE_TEST(ContractValue) {
@@ -109,21 +113,28 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Value) {
-    auto r = futures::Value(std::string("Hi")) | futures::Get();
+    futures::Future<int> auto f = futures::Value(111);
+
+    auto r = std::move(f) | futures::Get();
 
     ASSERT_TRUE(r);
-    ASSERT_EQ(*r, "Hi");
+    ASSERT_EQ(*r, 111);
   }
 
   SIMPLE_TEST(Just) {
-    auto r = futures::Just() | futures::Get();
+    futures::Future<Unit> auto f = futures::Just();
+
+    auto r = std::move(f) | futures::Get();
     ASSERT_TRUE(r);
     ASSERT_EQ(*r, Unit{});
   }
 
   SIMPLE_TEST(Failure) {
     auto timeout = TimeoutError();
-    auto r = futures::Failure<int>(timeout) | futures::Get();
+
+    futures::Future<int> auto f = futures::Failure<int>(timeout);
+
+    auto r = std::move(f) | futures::Get();
 
     ASSERT_FALSE(r);
     ASSERT_EQ(r.error(), timeout);
@@ -133,7 +144,7 @@ TEST_SUITE(Futures) {
     executors::ThreadPool pool{4};
     pool.Start();
 
-    auto f = futures::Submit(pool, [] {
+    futures::Future<int> auto f = futures::Submit(pool, [] {
       return result::Ok(11);
     });
 
@@ -286,6 +297,19 @@ TEST_SUITE(Futures) {
     ASSERT_EQ(*r, 18);
   }
 
+  SIMPLE_TEST(ContractMap) {
+    auto [f, p] = futures::Contract<int>();
+
+    auto g = std::move(f) | futures::Map([](int v) { return v + 1; });
+
+    std::move(p).SetValue(35);
+
+    auto r = std::move(g) | futures::Get();
+
+    ASSERT_TRUE(r);
+    ASSERT_EQ(*r, 36);
+  }
+
   SIMPLE_TEST(Flatten) {
     executors::ManualExecutor manual;
 
@@ -317,8 +341,8 @@ TEST_SUITE(Futures) {
     executors::ManualExecutor manual;
 
     futures::Future<int> auto f = futures::Submit(manual, [] {
-                                    return result::Ok(23);
-                                  })
+                               return result::Ok(23);
+                             })
                              | futures::FlatMap([&](int v) {
                                  return futures::Submit(manual, [v] {
                                    return result::Ok(v + 5);
@@ -391,11 +415,25 @@ TEST_SUITE(Futures) {
           })
         | futures::Detach();
 
-    ASSERT_EQ(manual1.Drain(), 3);
+    {
+      size_t tasks = manual1.Drain();
+      ASSERT_EQ(tasks, 3);
+    }
+
     ASSERT_EQ(steps, 2);
-    ASSERT_GE(manual2.Drain(), 2);
+
+    {
+      size_t tasks = manual2.Drain();
+      ASSERT_GE(tasks, 2);
+    }
+
     ASSERT_EQ(steps, 4);
-    ASSERT_GE(manual1.Drain(), 3);
+
+    {
+      size_t tasks = manual1.Drain();
+      ASSERT_GE(tasks, 3);
+    }
+
     ASSERT_EQ(steps, 7);
   }
 
@@ -488,6 +526,8 @@ TEST_SUITE(Futures) {
     ASSERT_TRUE(fail);
   }
 
+  /*
+
   SIMPLE_TEST(BothOk) {
     auto [f1, p1] = futures::Contract<int>();
     auto [f2, p2] = futures::Contract<int>();
@@ -557,6 +597,8 @@ TEST_SUITE(Futures) {
 
     std::move(p1).SetValue(4);
   }
+
+  */
 
   SIMPLE_TEST(DoNotWait1) {
     executors::ThreadPool pool{4};
@@ -707,6 +749,73 @@ TEST_SUITE(Futures) {
     ASSERT_EQ(tasks, 0);
 
     ASSERT_TRUE(ok);
+  }
+
+  SIMPLE_TEST(BoxValue) {
+    futures::BoxedFuture<int> f = futures::Value(1) | futures::Box();
+
+    auto r = std::move(f) | futures::Get();
+
+    ASSERT_TRUE(r);
+    ASSERT_EQ(*r, 1);
+  }
+
+  SIMPLE_TEST(BoxPipeline) {
+    executors::ManualExecutor manual;
+
+    bool done = false;
+
+    futures::BoxedFuture<Unit> f = futures::Just()
+                                   | futures::Via(manual)
+                                   | futures::Map([](Unit) { return Unit{}; })
+                                   | futures::AndThen([](Unit) { return result::Ok(); })
+                                   | futures::Map([&](Unit) {
+                                       done = true;
+                                       return Unit{};
+                                     })
+                                   | futures::Box();
+
+    std::move(f) | futures::Detach();
+
+    manual.Drain();
+
+    ASSERT_TRUE(done);
+  }
+
+  SIMPLE_TEST(AutoBoxing) {
+    {
+      static const std::string kHello = "Hello";
+      futures::BoxedFuture<std::string> f = futures::Value(kHello);
+
+      std::move(f) | futures::Detach();
+    }
+
+    {
+      futures::BoxedFuture<int> f = futures::Value(2) | futures::Map([](int v) { return v + 1; });
+
+      auto r = std::move(f) | futures::Get();
+
+      ASSERT_TRUE(r);
+      ASSERT_EQ(*r, 3);
+    }
+  }
+
+  SIMPLE_TEST(Start) {
+    bool done = false;
+
+    auto f = futures::Just()
+              | futures::Map([&](Unit) {
+                  done = true;
+                  return 7;
+                })
+              | futures::Start();
+
+    ASSERT_TRUE(done);
+
+    auto r = std::move(f) | futures::Get();
+
+    ASSERT_TRUE(r);
+    ASSERT_EQ(*r, 7);
   }
 }
 

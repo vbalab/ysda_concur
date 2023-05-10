@@ -23,6 +23,8 @@ add_task_test(manual_unit_tests tests/executors/manual/unit.cpp)
 
 # Futures
 add_task_test(futures_unit_tests tests/futures/unit.cpp)
+add_task_test(futures_lazy_tests tests/futures/lazy.cpp)
 add_task_test(futures_stress_tests tests/futures/stress.cpp)
+add_task_test_dir(tests/futures/alloc futures_alloc_tests)
 
 end_task()
