@@ -23,7 +23,7 @@ futures::Future<int> auto f = futures::Submit(pool, [] {
 // <- Пока задача не была отправлена в пул потоков
 
 // Терминатор `Get` форсирует вычисление thunk-а / задача с лямбдой пользователя посылается в пул потоков
-auto r = std::move(f) | futures::Get()
+auto r = std::move(f) | futures::Get();
 ```
 
 ## References
