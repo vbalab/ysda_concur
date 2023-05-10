@@ -36,7 +36,7 @@ auto r = std::move(f) | futures::Get()
 
 - [Lazy evaluation](https://wiki.haskell.org/Lazy_evaluation)
 - [Thunk](https://wiki.haskell.org/Thunk)
-- [How does Lazy Evaluation Work in Haskell?](https://apfelmus.nfshost.com/articles/lazy-eval-intro.html)
+- [The Incomplete Guide to Lazy Evaluation (in Haskell)](https://apfelmus.nfshost.com/articles/lazy-eval.html)
 - [Thunks, Sharing, Laziness: The Haskell Heap Visualized](https://www.youtube.com/watch?v=I4lnCG18TaY)
 
 ##### Semantics
@@ -98,7 +98,7 @@ futures::Future<int> f = futures::Just()
 
 Поэтому в ленивой реализации мы переименуем `exe/futures/terminate` в `exe/futures/run`.
 
-### Сторадж
+### Storage
 
 **Интрузивность** в экзекуторах дает пользователю (в данном контексте – фьючам) возможность управлять стораджем состояния задачи (например, в `Submit` – стораджем лямбды с кодом пользователя).
 
@@ -112,7 +112,7 @@ futures::Future<int> f = futures::Just()
 
 - Для `Detach` придется упаковать санк в самоутилизирующийся "контейнер" на куче: пути текущего вычисления и асинхронного расходятся.
 
-### Рандеву
+### Rendezvous
 
 Запуск асинхронной операции упорядочивается с подпиской на результат этой операции, 
 а значит рандеву между продьюсером и консьюмером в ленивой реализации не нужно.
@@ -224,6 +224,6 @@ auto f = !futures::Submit(pool, [] {
 ## Указания по реализации
 
 - Санки для фьюч поместите в `futures/thunks`.
-- Помечате санки как `[[nodiscard]]`
+- Помечайте санки как `[[nodiscard]]`
 - Запретите санкам копироваться  
 - При реализации `IConsumer` помечайте санки как `final`
