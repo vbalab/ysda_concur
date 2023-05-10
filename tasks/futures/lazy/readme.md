@@ -224,6 +224,6 @@ auto f = !futures::Submit(pool, [] {
 ## Указания по реализации
 
 - Санки для фьюч поместите в `futures/thunks`
-- Помечайте санки как [`[[nodiscard]]`](https://en.cppreference.com/w/cpp/language/attributes/nodiscard)
+- Маркируйте санки [`[[nodiscard]]`](https://en.cppreference.com/w/cpp/language/attributes/nodiscard)
 - Запретите санкам копироваться
 - При реализации `IConsumer` помечайте санки как `final`
