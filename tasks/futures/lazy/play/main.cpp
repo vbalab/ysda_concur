@@ -45,22 +45,22 @@ int main() {
   pool.Start();
 
   {
-    // Contract
+    // Value
 
-    auto [f, p] = futures::Contract<int>();
+    futures::Future<int> auto f = futures::Value(42);
 
-    {
-      // Producer
-      executors::Submit(pool, [p = std::move(p)]() mutable {
-        std::move(p).SetValue(5);
-      });
-    }
+    auto r = std::move(f) | futures::Get();
 
-    {
-      // Consumer
-      auto r = std::move(f) | futures::Get();
+    fmt::println("Value -> {}", *r);
+  }
 
-      fmt::println("Contract -> {}", *r);
+  {
+    // Failure
+
+    auto r = futures::Failure<int>(/*with=*/Timeout()) | futures::Get();
+
+    if (!r) {
+      fmt::println("Failure -> {}", r.error());
     }
   }
 
@@ -76,26 +76,6 @@ int main() {
     auto r = std::move(f) | futures::Get();
 
     fmt::println("Submit -> {}", *r);
-  }
-
-  {
-    // Value
-
-    auto f = futures::Value(42);
-
-    auto r = std::move(f) | futures::Get();
-
-    fmt::println("Value -> {}", *r);
-  }
-
-  {
-    // Failure
-
-    auto r = futures::Failure<int>(/*with=*/Timeout()) | futures::Get();
-
-    if (!r) {
-      fmt::println("Failure -> {}", r.error());
-    }
   }
 
   {
@@ -167,7 +147,7 @@ int main() {
 
   {
     // Boxing
-
+    futures::
   }
 
   {
@@ -243,6 +223,26 @@ int main() {
     auto [x, y] = r.value();
 
     fmt::println("Both -> ({}, {})", x, y);
+  }
+
+  {
+    // Contract
+
+    auto [f, p] = futures::Contract<int>();
+
+    {
+      // Producer
+      executors::Submit(pool, [p = std::move(p)]() mutable {
+        std::move(p).SetValue(5);
+      });
+    }
+
+    {
+      // Consumer
+      auto r = std::move(f) | futures::Get();
+
+      fmt::println("Contract -> {}", *r);
+    }
   }
 
   pool.Stop();
