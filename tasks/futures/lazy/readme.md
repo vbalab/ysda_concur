@@ -73,7 +73,7 @@ auto r = std::move(f) | futures::Get()
 
 ### Фьючи
 
-Фьюча – не конкретный класс, а концепт [`SomeFuture`](exe/futures/types/naked.hpp) (он же [`Thunk`](exe/futures/model/thunk.hpp)) + типизированный `Future<T>`.
+Фьюча – не конкретный класс, а [концепт](https://en.cppreference.com/w/cpp/language/constraints) [`SomeFuture`](exe/futures/types/naked.hpp) (он же [`Thunk`](exe/futures/model/thunk.hpp)) + типизированный `Future<T>`.
 
 Планируя цепочку шагов с помощью API фьюч, пользователь конструирует в compile time конкретный санк:
 
@@ -223,7 +223,7 @@ auto f = !futures::Submit(pool, [] {
 
 ## Указания по реализации
 
-- Санки для фьюч поместите в `futures/thunks`.
-- Помечайте санки как `[[nodiscard]]`
-- Запретите санкам копироваться  
+- Санки для фьюч поместите в `futures/thunks`
+- Помечайте санки как [`[[nodiscard]]`](https://en.cppreference.com/w/cpp/language/attributes/nodiscard)
+- Запретите санкам копироваться
 - При реализации `IConsumer` помечайте санки как `final`
