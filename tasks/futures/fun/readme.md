@@ -223,11 +223,17 @@ auto f = futures::Just()
 
 Выражение `f(a) | h(x, y)` переписывается оператором `|` в `h(f(a), x, y)`
 
-См. [Pipelining in OCaml](https://cs3110.github.io/textbook/chapters/hop/pipelining.html), там этот оператор имеет форму `|>`.
-
 Пример применения в С++ – [`ranges`](https://en.cppreference.com/w/cpp/ranges)
 
 Поддержка `|` для фьюч: [futures/syntax/pipe.hpp](exe/futures/syntax/pipe.hpp)
+
+##### References
+
+С помощью перегрузки оператора `|` мы эмулируем оператор `|>`:
+
+- [OCaml] [Pipelining](https://cs3110.github.io/textbook/chapters/hop/pipelining.html)
+- [JavaScript] [Pipe Operator (|>) for JavaScript](https://github.com/tc39/proposal-pipeline-operator/)
+- [C++] [Exploring the Design Space for a Pipeline Operator](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2672r0.html)
 
 ---
 
