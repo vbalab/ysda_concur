@@ -11,6 +11,7 @@ TEST_SUITE(Manual) {
 
     size_t step = 0;
 
+    ASSERT_TRUE(manual.IsEmpty());
     ASSERT_FALSE(manual.NonEmpty());
 
     ASSERT_FALSE(manual.RunNext());
@@ -20,6 +21,7 @@ TEST_SUITE(Manual) {
       step = 1;
     });
 
+    ASSERT_FALSE(manual.IsEmpty());
     ASSERT_TRUE(manual.NonEmpty());
     ASSERT_EQ(manual.TaskCount(), 1);
 
@@ -37,6 +39,7 @@ TEST_SUITE(Manual) {
 
     ASSERT_EQ(step, 1);
 
+    ASSERT_FALSE(manual.IsEmpty());
     ASSERT_TRUE(manual.NonEmpty());
     ASSERT_EQ(manual.TaskCount(), 1);
 
@@ -49,6 +52,7 @@ TEST_SUITE(Manual) {
     ASSERT_EQ(manual.RunAtMost(99), 2);
     ASSERT_EQ(step, 3);
 
+    ASSERT_TRUE(manual.IsEmpty());
     ASSERT_FALSE(manual.NonEmpty());
     ASSERT_FALSE(manual.RunNext());
   }
