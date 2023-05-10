@@ -111,7 +111,7 @@ void StressTestPipeline() {
     }
 
     ASSERT_EQ(counter1.load(), pipelines);
-    ASSERT_EQ(counter2, pipelines);
+    ASSERT_EQ(counter2.load(), pipelines);
     ASSERT_EQ(counter3.load(), pipelines);
   }
 
