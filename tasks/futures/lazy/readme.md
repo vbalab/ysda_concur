@@ -16,7 +16,7 @@
 
 ```cpp
 // Здесь f – thunk, представляющий запуск лямбды в пуле потоков
-auto f = futures::Submit(pool, [] {
+futures::Future<int> auto f = futures::Submit(pool, [] {
   return result::Ok(42);
 });
 
