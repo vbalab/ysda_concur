@@ -123,8 +123,8 @@ futures::Future<int> f = futures::Just()
 ### Profit
 
 Исполнение цепочки из следующего сниппета не требует
-- синхронизации (за исключением синхронизации в самом планировщике, а в хорошем планировщике ее тоже очень мало)
-- динамических аллокаций памяти
+- синхронизации (за исключением синхронизации в самом планировщике, а в хорошем планировщике ее тоже очень мало),
+- динамических аллокаций памяти.
 
 ```cpp
 auto f = futures::Submit(pool, [] { return result::Ok(7) }) 
@@ -150,15 +150,15 @@ auto r = std::move(f) | futures::Get();
 
 Заголовок: [`combine/seq/box.hpp`](exe/futures/combine/seq/box.hpp)
 
-Стирает конкретный тип санка до `BoxedFuture<T>`
+Стирает конкретный тип санка до `BoxedFuture<T>` / переносит санк на кучу.
 
 ```cpp
-futures::BoxedFuture<int> f = futures::Submit(pool, [] {
+auto f = futures::Submit(pool, [] {
   return result::Ok(42);
 }) | futures::Box();
 ```
 
-Комбинатор `Box` опционален:
+Или
 
 ```cpp
 // Auto-boxing
