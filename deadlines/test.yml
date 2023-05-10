@@ -110,6 +110,13 @@
     - task: lockfree/queue
       score: 100
 
+- group:    Futures / Lazy
+  start:    01-01-2021 12:00
+  deadline: 01-01-2031 23:59
+  tasks:
+    - task: futures/lazy
+      score: 1000
+
 - group:    My Exe
   start:    01-01-2021 12:00
   deadline: 01-01-2031 23:59
