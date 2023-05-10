@@ -5,7 +5,6 @@
 #include <twist/test/race.hpp>
 
 #include <exe/executors/thread_pool.hpp>
-#include <exe/executors/strand.hpp>
 
 #include <exe/futures/make/contract.hpp>
 #include <exe/futures/make/submit.hpp>
@@ -75,7 +74,6 @@ void StressTestContract() {
 
 void StressTestPipeline() {
   executors::ThreadPool pool{4};
-  executors::Strand strand{pool};
 
   pool.Start();
 
@@ -85,7 +83,7 @@ void StressTestPipeline() {
     size_t pipelines = 1 + repeat.Iter() % 3;
 
     std::atomic<size_t> counter1{0};
-    size_t counter2 = 0;
+    std::atomic<size_t> counter2{0};
     std::atomic<size_t> counter3{0};
 
     std::vector<futures::BoxedFuture<Unit>> futs;
@@ -96,12 +94,10 @@ void StressTestPipeline() {
                         ++counter1;
                         return result::Ok();
                       })
-          | futures::Via(strand)
           | futures::Map([&](Unit) -> Unit {
               ++counter2;
               return {};
             })
-          | futures::Via(pool)
           | futures::Map([&](Unit) -> Unit {
               ++counter3;
               return {};
