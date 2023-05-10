@@ -165,10 +165,6 @@ auto f = futures::Submit(pool, [] {
 futures::BoxedFuture<int> f = futures::Value(7);
 ```
 
-#### Управление памятью
-
-Комбинатор `Box` позволяет освобождать память по мере выполнения асинхронного пайплайна.
-
 #### Интерфейсы
 
 Боксинг необходим асинхронным интерфейсам:
@@ -177,10 +173,12 @@ futures::BoxedFuture<int> f = futures::Value(7);
 struct IAsyncReader {
   virtual ~IAsyncReader() = default;
   
-  // Не можем использовать Future<size_t>, нужен конкретный тип
+  // Не можем использовать Future<size_t>, должны указать конкретный тип
   virtual exe::futures::BoxedFuture<size_t> ReadSome(wheels::MutableMemView buffer) = 0;
 };
 ```
+
+См. также [Stabilizing async fn in traits in 2023](https://blog.rust-lang.org/inside-rust/2023/05/03/stabilizing-async-fn-in-trait.html)
 
 ---
 
