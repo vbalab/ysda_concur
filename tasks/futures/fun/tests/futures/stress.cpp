@@ -73,7 +73,6 @@ void StressTestContract() {
 
 void StressTestPipeline() {
   executors::ThreadPool pool{4};
-  executors::Strand strand{pool};
 
   pool.Start();
 
