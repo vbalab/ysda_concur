@@ -1,10 +1,12 @@
 # Treiber Stack
 
-Напишите [лок-фри стек Трайбера](https://en.wikipedia.org/wiki/Treiber_stack), используя [differential reference counting](https://www.1024cores.net/home/lock-free-algorithms/object-life-time-management/differential-reference-counting) для управления памятью / предотвращения ABA.
+Реализуйте [лок-фри MPMC стек Трeйбера](https://en.wikipedia.org/wiki/Treiber_stack).
 
 ## Подсчет ссылок
 
-Воспользуемся подсчетом ссылок: поток, читающий `top_` в `TryPop`, будет получать сильную ссылку на узел, которая будет продлять время его жизни через инкремент счетчика ссылок.
+Для управления памятью будем использовать подсчет ссылок:
+
+Поток, читающий `top_` в `TryPop`, будет получать сильную ссылку на узел, которая будет продлять время его жизни через инкремент счетчика ссылок.
 
 Если хранить счетчик ссылок на узел непосредственно самом узле, то мы столкнемся с проблемой:
 
@@ -17,6 +19,8 @@
 Так что чтение `top_` и инкремент счетчика ссылок нужно выполнять **атомарно**.
 
 ## Дифференцированый подсчет ссылок
+
+[Differential Reference Counting](https://www.1024cores.net/home/lock-free-algorithms/object-life-time-management/differential-reference-counting)
 
 Разделим счетчик ссылок для каждого узла на две компоненты:
 
