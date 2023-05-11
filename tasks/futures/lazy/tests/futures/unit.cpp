@@ -256,7 +256,7 @@ TEST_SUITE(Futures) {
     auto f = futures::Failure<std::string>(IoError())
              | futures::OrElse([](Error e) {
                  ASSERT_EQ(e, IoError());
-                 return result::Ok("fallback");
+                 return result::Ok(std::string("fallback"));
                });
 
     auto r = std::move(f) | futures::Get();
