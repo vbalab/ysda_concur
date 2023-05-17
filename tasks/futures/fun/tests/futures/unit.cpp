@@ -26,7 +26,9 @@
 #include <wheels/test/framework.hpp>
 #include <wheels/test/util/cpu_timer.hpp>
 
+#include <string>
 #include <thread>
+#include <tuple>
 #include <chrono>
 
 using namespace exe;
@@ -286,7 +288,7 @@ TEST_SUITE(Futures) {
     ASSERT_EQ(*r, 18);
   }
 
-  SIMPLE_TEST(Flatten) {
+  SIMPLE_TEST(Flatten1) {
     executors::ManualExecutor manual;
 
     auto ff = futures::Submit(manual, [&manual]() {
@@ -311,6 +313,14 @@ TEST_SUITE(Futures) {
     manual.Drain();
 
     ASSERT_TRUE(ok);
+  }
+
+  SIMPLE_TEST(Flatten2) {
+    auto ff = futures::Failure<futures::Future<int>>(IoError());
+
+    auto r = std::move(ff) | futures::Get();
+
+    ASSERT_FALSE(r);
   }
 
   SIMPLE_TEST(FlatMap) {
@@ -558,6 +568,34 @@ TEST_SUITE(Futures) {
     std::move(p1).SetValue(4);
   }
 
+  SIMPLE_TEST(BothTypes) {
+    auto [f1, p1] = futures::Contract<std::string>();
+    auto [f2, p2] = futures::Contract<std::tuple<int, int>>();
+
+    auto both = futures::Both(std::move(f1), std::move(f2));
+
+    bool ok = false;
+
+    std::move(both)
+        | futures::Map([&ok](auto tuple) {
+            auto [x, y] = tuple;
+
+            ASSERT_EQ(x, "3");
+
+            std::tuple<int, int> t = {1, 2};
+            ASSERT_EQ(y, t);
+
+            ok = true;
+            return Unit{};
+          })
+        | futures::Detach();
+
+    std::move(p2).SetValue({1, 2});
+    std::move(p1).SetValue("3");
+
+    ASSERT_TRUE(ok);
+  }
+
   SIMPLE_TEST(DoNotWait1) {
     executors::ThreadPool pool{4};
     pool.Start();
@@ -681,6 +719,20 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline4) {
+    executors::ManualExecutor manual;
+
+    futures::Submit(manual, [&] {
+      auto g = futures::Submit(manual, [] {
+        return result::Ok(19);
+      });
+      return result::Ok(std::move(g));
+    }) | futures::Flatten() | futures::Detach();
+
+    size_t tasks = manual.Drain();
+    ASSERT_EQ(tasks, 2);
+  }
+
+  SIMPLE_TEST(Inline5) {
     executors::ManualExecutor manual;
 
     auto [f1, p1] = futures::Contract<int>();
