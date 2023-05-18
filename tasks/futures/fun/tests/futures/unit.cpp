@@ -318,7 +318,7 @@ TEST_SUITE(Futures) {
   SIMPLE_TEST(Flatten2) {
     auto ff = futures::Failure<futures::Future<int>>(IoError());
 
-    auto r = std::move(ff) | futures::Get();
+    Result<int> r = std::move(ff) | futures::Flatten() | futures::Get();
 
     ASSERT_FALSE(r);
   }
