@@ -146,11 +146,6 @@ int main() {
   }
 
   {
-    // Boxing
-    futures::
-  }
-
-  {
     // Flatten
 
     // Future<Future<T>> -> Future<T>
@@ -243,6 +238,20 @@ int main() {
 
       fmt::println("Contract -> {}", *r);
     }
+  }
+
+  {
+    // Boxing
+
+    futures::BoxedFuture<int> f = futures::Submit(pool, [] {
+                                    return result::Ok(1);
+                                  }) | futures::Map([](int v) {
+                                    return v + 2;
+                                  });
+
+    auto r = std::move(f) | futures::Get();
+
+    fmt::println("Box -> {}", *r);
   }
 
   pool.Stop();
