@@ -240,11 +240,9 @@ TEST_SUITE(Futures) {
     StressTestFirst();
   }
 
-  /*
   TWIST_TEST(StressBoth, 5s) {
     StressTestAll();
   }
-  */
 }
 
 RUN_ALL_TESTS()
