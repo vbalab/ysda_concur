@@ -6,6 +6,7 @@
 #include <twist/test/with/wheels/stress.hpp>
 
 #include <twist/test/repeat.hpp>
+#include <twist/test/random.hpp>
 
 #include <twist/ed/stdlike/thread.hpp>
 #include <twist/ed/stdlike/chrono.hpp>
@@ -25,7 +26,9 @@ auto SteadyNow() {
 }
 
 void ExternalSubmits() {
-  executors::ThreadPool pool{4};
+  static const size_t kThreads = 4;
+
+  executors::ThreadPool pool{kThreads};
   pool.Start();
 
   twist::test::Repeat repeat;
@@ -33,10 +36,12 @@ void ExternalSubmits() {
   while (repeat()) {
     auto start = SteadyNow();
 
-    threads::WaitGroup wg;
-    wg.Add(3);
+    size_t tasks = 1 + repeat.Iter() % kThreads;
 
-    for (size_t i = 0; i < 3; ++i) {
+    threads::WaitGroup wg;
+    wg.Add(tasks);
+
+    for (size_t i = 0; i < tasks; ++i) {
       executors::Submit(pool, [&] {
         twist::ed::stdlike::this_thread::sleep_for(1s);
         wg.Done();
@@ -46,7 +51,6 @@ void ExternalSubmits() {
     wg.Wait();
 
     auto elapsed = SteadyNow() - start;
-
     ASSERT_TRUE(elapsed < 1500ms);
   }
 
@@ -56,7 +60,9 @@ void ExternalSubmits() {
 }
 
 void InternalSubmits() {
-  executors::ThreadPool pool{4};
+  static const size_t kThreads = 4;
+
+  executors::ThreadPool pool{kThreads};
   pool.Start();
 
   twist::test::Repeat repeat;
@@ -67,10 +73,12 @@ void InternalSubmits() {
     threads::WaitGroup wg;
     wg.Add(1);
 
-    executors::Submit(pool, [&] {
-      wg.Add(3);
+    size_t tasks = 1 + repeat.IterCount() % kThreads;
 
-      for (size_t i = 0; i < 3; ++i) {
+    executors::Submit(pool, [&] {
+      wg.Add(tasks);
+
+      for (size_t i = 0; i < tasks; ++i) {
         executors::Submit(pool, [&] {
           twist::ed::stdlike::this_thread::sleep_for(1s);
           wg.Done();
@@ -92,6 +100,56 @@ void InternalSubmits() {
   pool.Stop();
 }
 
+void MixedSubmits() {
+  executors::ThreadPool pool{6};
+  pool.Start();
+
+  twist::test::Repeat repeat;
+
+  while (repeat()) {
+    auto start = SteadyNow();
+
+    size_t ext_tasks = 1 + repeat.Iter() % 3;
+
+    threads::WaitGroup wg;
+
+    auto job = [&wg] {
+      twist::ed::stdlike::this_thread::sleep_for(1s);
+      wg.Done();
+    };
+
+    wg.Add(ext_tasks);
+
+    for (size_t i = 0; i < ext_tasks; ++i) {
+      bool spawn = twist::test::Random2();
+
+      if (spawn) {
+        wg.Add(1);
+      }
+
+      executors::Submit(pool, [&, spawn] {
+        if (spawn) {
+          executors::Submit(pool, [&] {
+            job();
+          });
+        }
+
+        job();
+      });
+    }
+
+    wg.Wait();
+
+    auto elapsed = SteadyNow() - start;
+
+    ASSERT_TRUE(elapsed < 1500ms);
+  }
+
+  fmt::println("Iterations: {}", repeat.IterCount());
+
+  pool.Stop();
+}
+
 TEST_SUITE(BalanceTasks) {
   TWIST_TEST(ExternalSubmits, 5s) {
     ExternalSubmits();
@@ -99,6 +157,10 @@ TEST_SUITE(BalanceTasks) {
 
   TWIST_TEST(InternalSubmits, 5s) {
     InternalSubmits();
+  }
+
+  TWIST_TEST(MixedSubmits, 5s) {
+    MixedSubmits();
   }
 }
 
