@@ -28,7 +28,7 @@ Result<T> Ok(T value) {
  *
  */
 
-Status Ok() {
+inline Status Ok() {
   return {Unit{}};
 }
 
