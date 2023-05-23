@@ -37,6 +37,12 @@
       ]
     },
     {
+      "targets": ["tp_balancing_stress_tests"],
+      "profiles": [
+        "FaultyFibers"
+      ]
+    },
+    {
       "targets": ["manual_unit_tests"],
       "profiles": [
         "DebugASan"

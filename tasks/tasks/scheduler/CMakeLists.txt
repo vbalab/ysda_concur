@@ -33,8 +33,11 @@ add_task_test(tp_stress_tests tests/executors/thread_pool/just_works/stress.cpp)
 add_task_test(tp_wait_idle_unit_tests tests/executors/thread_pool/wait_idle/unit.cpp)
 add_task_test(tp_wait_idle_stress_tests tests/executors/thread_pool/wait_idle/stress.cpp)
 
-# Parking + Balancing
+# Balancing
 add_task_test(tp_balancing_stress_tests tests/executors/thread_pool/balancing/stress.cpp)
+
+# Parking
+add_task_test(tp_parking_tests tests/executors/thread_pool/parking/futex.cpp)
 
 # Manual
 add_task_test(manual_unit_tests tests/executors/manual/unit.cpp)
