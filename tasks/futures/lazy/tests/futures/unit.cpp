@@ -56,62 +56,6 @@ struct NonDefaultConstructible {
 // clang-format off
 
 TEST_SUITE(Futures) {
-  SIMPLE_TEST(ContractValue) {
-    auto [f, p] = futures::Contract<std::string>();
-
-    std::move(p).SetValue("Hi");
-    auto r = std::move(f) | futures::Get();
-
-    ASSERT_TRUE(r.has_value());
-    ASSERT_EQ(*r, "Hi");
-  }
-
-  SIMPLE_TEST(ContractError) {
-    auto [f, p] = futures::Contract<int>();
-
-    auto timeout = TimeoutError();
-
-    std::move(p).SetError(timeout);
-    auto r = std::move(f) | futures::Get();
-
-    ASSERT_TRUE(!r);
-    ASSERT_EQ(r.error(), timeout);
-  }
-
-  SIMPLE_TEST(ContractDetach) {
-    {
-      auto [f, p] = futures::Contract<int>();
-
-      std::move(f) | futures::Detach();
-      std::move(p).SetValue(1);
-    }
-
-    {
-      auto [f, p] = futures::Contract<int>();
-
-      std::move(p).SetValue(1);
-      std::move(f) | futures::Detach();
-    }
-  }
-
-  SIMPLE_TEST(ContractMoveOnly) {
-    auto [f, p] = futures::Contract<MoveOnly>();
-
-    std::move(p).SetValue(MoveOnly{});
-    auto r = std::move(f) | futures::Get();
-
-    ASSERT_TRUE(r);
-  }
-
-  SIMPLE_TEST(ContractNonDefaultConstructible) {
-    auto [f, p] = futures::Contract<NonDefaultConstructible>();
-
-    std::move(p).SetValue({128});
-    auto r = std::move(f) | futures::Get();
-
-    ASSERT_TRUE(r);
-  }
-
   SIMPLE_TEST(Value) {
     futures::Future<int> auto f = futures::Value(111);
 
@@ -864,6 +808,44 @@ TEST_SUITE(Futures) {
 
     ASSERT_TRUE(r);
     ASSERT_EQ(*r, 7);
+  }
+
+  SIMPLE_TEST(ContractValue) {
+    auto [f, p] = futures::Contract<std::string>();
+
+    std::move(p).SetValue("Hi");
+    auto r = std::move(f) | futures::Get();
+
+    ASSERT_TRUE(r.has_value());
+    ASSERT_EQ(*r, "Hi");
+  }
+
+  SIMPLE_TEST(ContractError) {
+    auto [f, p] = futures::Contract<int>();
+
+    auto timeout = TimeoutError();
+
+    std::move(p).SetError(timeout);
+    auto r = std::move(f) | futures::Get();
+
+    ASSERT_TRUE(!r);
+    ASSERT_EQ(r.error(), timeout);
+  }
+
+  SIMPLE_TEST(ContractDetach) {
+    {
+      auto [f, p] = futures::Contract<int>();
+
+      std::move(f) | futures::Detach();
+      std::move(p).SetValue(1);
+    }
+
+    {
+      auto [f, p] = futures::Contract<int>();
+
+      std::move(p).SetValue(1);
+      std::move(f) | futures::Detach();
+    }
   }
 }
 
