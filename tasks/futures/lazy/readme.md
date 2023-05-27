@@ -80,7 +80,7 @@ auto r = std::move(f) | futures::Get();
 
 ```cpp
 // Здесь f – тип, в котором закодированы все шаги цепочки
-futures::Future<int> f = futures::Just()
+futures::Future<int> auto f = futures::Just()
     | futures::Via(pool)
     | futures::AndThen([] {
          // Some computation goes here...
