@@ -4,37 +4,37 @@
 
 #include <string>
 
-TEST_SUITE(LockFreeStack) {
+TEST_SUITE(LockFreeQueue) {
   SIMPLE_TEST(JustWorks) {
-    LockFreeQueue<std::string> stack;
+    LockFreeQueue<std::string> queue;
 
-    stack.Push("Data");
-    auto item = stack.TryPop();
+    queue.Push("Data");
+    auto item = queue.TryPop();
     ASSERT_TRUE(item);
     ASSERT_EQ(*item, "Data");
 
-    auto empty = stack.TryPop();
+    auto empty = queue.TryPop();
     ASSERT_FALSE(empty);
   }
 
   SIMPLE_TEST(FIFO) {
-    LockFreeQueue<int> stack;
+    LockFreeQueue<int> queue;
 
-    stack.Push(1);
-    stack.Push(2);
-    stack.Push(3);
+    queue.Push(1);
+    queue.Push(2);
+    queue.Push(3);
 
-    ASSERT_EQ(*stack.TryPop(), 1);
-    ASSERT_EQ(*stack.TryPop(), 2);
-    ASSERT_EQ(*stack.TryPop(), 3);
+    ASSERT_EQ(*queue.TryPop(), 1);
+    ASSERT_EQ(*queue.TryPop(), 2);
+    ASSERT_EQ(*queue.TryPop(), 3);
 
-    ASSERT_FALSE(stack.TryPop());
+    ASSERT_FALSE(queue.TryPop());
   }
 
   SIMPLE_TEST(Dtor) {
-    LockFreeQueue<std::string> stack;
-    stack.Push("Hello");
-    stack.Push("World");
+    LockFreeQueue<std::string> queue;
+    queue.Push("Hello");
+    queue.Push("World");
   }
 
   struct MoveOnly {
@@ -53,9 +53,9 @@ TEST_SUITE(LockFreeStack) {
   };
 
   SIMPLE_TEST(MoveOnly) {
-    LockFreeQueue<MoveOnly> stack;
-    stack.Push(MoveOnly(1));
-    ASSERT_TRUE(stack.TryPop());
+    LockFreeQueue<MoveOnly> queue;
+    queue.Push(MoveOnly(1));
+    ASSERT_TRUE(queue.TryPop());
   }
 
   SIMPLE_TEST(TwoQueues) {
