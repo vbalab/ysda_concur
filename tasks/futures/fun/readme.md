@@ -360,6 +360,8 @@ futures::Future<int> f = futures::Submit(pool, [] {
 });   
 ```
 
+##### Монады
+
 Фьючи с конструктором `Value` и комбинатором `FlatMap` образуют [монаду](https://wiki.haskell.org/All_About_Monads#The_Monad_class).
 
 ### Параллельная композиция
@@ -465,6 +467,8 @@ futures::Submit(pool, [] {
 - `f or g` означает `First(f, g)`
 - `f + g` означает `Both(f, g)`
 
+#### Пример
+
 ```cpp
 // Синхронно дожидаемся первого результата
 auto r = (std::move(compute) or std::move(timeout)) | futures::Get();
@@ -511,12 +515,13 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
 ## Задание
 
 1) Реализуйте `futures::Contract` + `futures::Get` с помощью wait-free рандеву и подписки с коллбэком
-2) [Бонусный уровень] Прочтите [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf)   
+2) [Бонусный уровень] Прочтите статью [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf)
 3) Реализуйте функциональные фьючи
    1) Конструкторы
    2) Последовательные комбинаторы
    3) Параллельные комбинаторы
 4) [Бонусный уровень] [Изучите Haskell](https://www.haskell.org/tutorial/), мы к нему еще вернемся
+5) [Бонусный уровень] Поддержите лямбды, получающие на вход / возвращающие `void`
 
 ## Реализация
 
@@ -529,7 +534,7 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
 
 ### Коллбэки
 
-За исключением явного `Get`, в фьючах нигде нет блокирующего ожидания!
+За исключением `Get`, в фьючах нигде нет блокирующего ожидания!
 
 Внутренняя механика всех комбинаторов и терминаторов – подписка на разультат с помощью коллбэка.
 
