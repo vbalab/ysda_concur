@@ -33,7 +33,7 @@
 
 using namespace exe;
 
-Error Timeout() {
+Error TimeoutError() {
   return std::make_error_code(std::errc::timed_out);
 }
 
@@ -88,7 +88,7 @@ int main() {
   {
     // Failure
 
-    auto r = futures::Failure<int>(/*with=*/Timeout()) | futures::Get();
+    auto r = futures::Failure<int>(/*with=*/TimeoutError()) | futures::Get();
 
     if (!r) {
       fmt::println("Failure -> {}", r.error());
@@ -147,7 +147,7 @@ int main() {
 
     auto f = futures::Value(1)
              | futures::AndThen([](int) -> Result<int> {
-                 return result::Err(Timeout());
+                 return result::Err(TimeoutError());
                })
              | futures::AndThen([](int) -> Result<int> {
                  wheels::Panic("Skip");
