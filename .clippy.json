@@ -7,6 +7,16 @@
     "wheels",
     "twist"
   ],
+  "cxx_compiler_binaries": [
+    "clang++-15",
+    "clang++-14",
+    "clang++"
+  ],
+  "c_compiler_binaries": [
+    "clang-15",
+    "clang-14",
+    "clang"
+  ],
   "format_binaries": [
     "clang-format-15",
     "clang-format-14",
