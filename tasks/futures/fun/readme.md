@@ -114,7 +114,7 @@ void FuturesExample() {
   - `seq` – последовательная композиция
   - `par` – параллельная композиция
 - `terminate` – терминаторы
-- `syntax` – операторы
+- `syntax` – перегрузки операторов
 
 ## Конструкторы
 
@@ -198,8 +198,8 @@ auto f = futures::Failure<int>(TimeoutError());
 ```cpp
 auto f = futures::Just()
     | futures::Via(pool) 
-    | futures::Map([](Unit) {
-        return 42;
+    | futures::AndThen([](Unit) {
+        return result::Ok(42);
       });
 ```
 
@@ -559,6 +559,10 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
 ### Errors
 
 - [The Error Model](https://joeduffyblog.com/2016/02/07/the-error-model/)
+
+### Haskell
+
+- [A Gentle Introduction to Haskell](https://www.haskell.org/tutorial/)
 
 ### Monads
 
