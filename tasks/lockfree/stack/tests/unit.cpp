@@ -8,10 +8,10 @@ TEST_SUITE(LockFreeStack) {
   SIMPLE_TEST(JustWorks) {
     LockFreeStack<std::string> stack;
 
-    stack.Push("Data");
+    stack.Push("Payload");
     auto item = stack.TryPop();
     ASSERT_TRUE(item);
-    ASSERT_EQ(*item, "Data");
+    ASSERT_EQ(*item, "Payload");
 
     auto empty = stack.TryPop();
     ASSERT_FALSE(empty);
@@ -32,9 +32,11 @@ TEST_SUITE(LockFreeStack) {
   }
 
   SIMPLE_TEST(Dtor) {
-    LockFreeStack<std::string> stack;
-    stack.Push("Hello");
-    stack.Push("World");
+    {
+      LockFreeStack<std::string> stack;
+      stack.Push("Hello");
+      stack.Push("World");
+    }
   }
 
   struct MoveOnly {

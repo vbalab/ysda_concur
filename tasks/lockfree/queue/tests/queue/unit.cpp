@@ -8,10 +8,10 @@ TEST_SUITE(LockFreeQueue) {
   SIMPLE_TEST(JustWorks) {
     LockFreeQueue<std::string> queue;
 
-    queue.Push("Data");
+    queue.Push("Payload");
     auto item = queue.TryPop();
     ASSERT_TRUE(item);
-    ASSERT_EQ(*item, "Data");
+    ASSERT_EQ(*item, "Payload");
 
     auto empty = queue.TryPop();
     ASSERT_FALSE(empty);
@@ -32,9 +32,11 @@ TEST_SUITE(LockFreeQueue) {
   }
 
   SIMPLE_TEST(Dtor) {
-    LockFreeQueue<std::string> queue;
-    queue.Push("Hello");
-    queue.Push("World");
+    {
+      LockFreeQueue<std::string> queue;
+      queue.Push("Hello");
+      queue.Push("World");
+    }
   }
 
   struct MoveOnly {
