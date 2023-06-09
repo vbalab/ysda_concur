@@ -19,7 +19,7 @@ TEST_SUITE(Mutex) {
 
     for (size_t i = 0; i < threads; ++i) {
       race.Add([&]() {
-        for (twist::test::TimeBudget budget; budget.Withdraw(); ) {
+        for (twist::test::TimeBudget budget; budget; ) {
           mutex.Lock();
           {
             // Critical section
