@@ -97,7 +97,7 @@ void StressTest(size_t threads, size_t batch_size_limit) {
     race.Add([&] {
       twist::test::EnablePark lf_here;
 
-      for (twist::test::TimeBudget budget; budget.Withdraw(); ) {
+      for (twist::test::TimeBudget budget; budget; ) {
         size_t batch_size = twist::test::Random(1, batch_size_limit + 1);
 
         // Push
