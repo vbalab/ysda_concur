@@ -12,6 +12,12 @@
         "FaultyThreadsASan",
         "FaultyThreadsTSan"
       ]
+    },
+    {
+      "targets": ["dont_wait_tests"],
+      "profiles": [
+        "FaultyFibers"
+      ]
     }
   ],
   "lint_files": ["ticket_lock.hpp"],
