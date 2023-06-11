@@ -21,7 +21,7 @@ TEST_SUITE(MutualExclusion) {
 
     for (size_t i = 0; i < threads; ++i) {
       race.Add([&] {
-        for (twist::test::TimeBudget budget; budget.Withdraw(); ) {
+        for (twist::test::TimeBudget budget; budget; ) {
           QueueSpinLock::Guard guard{spinlock};
           {
             // Critical section
@@ -55,7 +55,7 @@ TEST_SUITE(MissedWakeup) {
 
     for (size_t i = 0; i < threads; ++i) {
       race.Add([&] {
-        QueueSpinLock::Guard guard(spinlock);
+        QueueSpinLock::Guard guard{spinlock};
         // Critical section
       });
     };

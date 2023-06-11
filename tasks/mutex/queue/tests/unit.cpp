@@ -10,7 +10,7 @@ TEST_SUITE(QueueSpinLock) {
     QueueSpinLock spinlock;
 
     {
-      QueueSpinLock::Guard guard(spinlock);  // <-- Acquired
+      QueueSpinLock::Guard guard{spinlock};  // <-- Acquired
       // Critical section
     }  // <-- Released
   }
@@ -19,12 +19,12 @@ TEST_SUITE(QueueSpinLock) {
     QueueSpinLock spinlock;
 
     {
-      QueueSpinLock::Guard guard(spinlock);
+      QueueSpinLock::Guard guard{spinlock};
       // Critical section
     }
 
     {
-      QueueSpinLock::Guard guard(spinlock);
+      QueueSpinLock::Guard guard{spinlock};
       // Critical section
     }
   }
@@ -37,7 +37,7 @@ TEST_SUITE(QueueSpinLock) {
 
     auto contender = [&] {
       for (size_t i = 0; i < kIncrementsPerThread; ++i) {
-        QueueSpinLock::Guard guard(spinlock);
+        QueueSpinLock::Guard guard{spinlock};
 
         size_t current = counter;
         std::this_thread::yield();
