@@ -15,6 +15,7 @@ TEST_SUITE(TicketTryLock) {
 
     ticket_lock.Lock();
     ticket_lock.Unlock();
+
     ticket_lock.Lock();
     ticket_lock.Unlock();
   }
@@ -22,13 +23,22 @@ TEST_SUITE(TicketTryLock) {
   SIMPLE_TEST(TryLock) {
     TicketLock ticket_lock;
 
-    ASSERT_TRUE(ticket_lock.TryLock());
-    ASSERT_FALSE(ticket_lock.TryLock());
-    ticket_lock.Unlock();
-    ASSERT_TRUE(ticket_lock.TryLock());
-    ticket_lock.Unlock();
-    ticket_lock.Lock();
-    ASSERT_FALSE(ticket_lock.TryLock());
+    {
+      ASSERT_TRUE(ticket_lock.TryLock());
+      ASSERT_FALSE(ticket_lock.TryLock());
+      ticket_lock.Unlock();
+    }
+
+    {
+      ASSERT_TRUE(ticket_lock.TryLock());
+      ticket_lock.Unlock();
+    }
+
+    {
+      ticket_lock.Lock();
+      ASSERT_FALSE(ticket_lock.TryLock());
+      ticket_lock.Unlock();
+    }
   }
 }
 
