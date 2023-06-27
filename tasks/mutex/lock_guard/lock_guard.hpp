@@ -4,7 +4,7 @@ template <typename Mutex>
 class LockGuard {
  public:
   explicit LockGuard(Mutex&) {
-    // Non implemented
+    // Not implemented
   }
 
   // Non-copyable
