@@ -4,7 +4,7 @@
 #include <wheels/test/framework.hpp>
 #include <twist/test/budget.hpp>
 
-#include <twist/test/with/wheels/stress.hpp>
+#include <course/twist/test.hpp>
 #include <twist/test/runs.hpp>
 #include <twist/test/race.hpp>
 

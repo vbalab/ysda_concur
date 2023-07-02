@@ -3,7 +3,7 @@
 #include <twist/ed/stdlike/atomic.hpp>
 #include <twist/ed/stdlike/thread.hpp>
 
-#include <twist/test/with/wheels/stress.hpp>
+#include <course/twist/test.hpp>
 
 void StressTest() {
   AtomicSharedPtr<std::string> asp;

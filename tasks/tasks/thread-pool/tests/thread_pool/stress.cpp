@@ -1,6 +1,6 @@
 #include <tp/thread_pool.hpp>
 
-#include <twist/test/with/wheels/stress.hpp>
+#include <course/twist/test.hpp>
 
 #include <twist/test/race.hpp>
 #include <twist/test/budget.hpp>

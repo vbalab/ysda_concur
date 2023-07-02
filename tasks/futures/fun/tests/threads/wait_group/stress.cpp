@@ -1,6 +1,6 @@
 #include <exe/threads/wait_group.hpp>
 
-#include <twist/test/with/wheels/stress.hpp>
+#include <course/twist/test.hpp>
 
 #include <twist/test/race.hpp>
 #include <twist/test/random.hpp>

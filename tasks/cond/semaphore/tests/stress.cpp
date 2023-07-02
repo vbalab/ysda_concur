@@ -1,7 +1,7 @@
 #include "../semaphore.hpp"
 #include "../queue.hpp"
 
-#include <twist/test/with/wheels/stress.hpp>
+#include <course/twist/test.hpp>
 
 #include <twist/test/inject_fault.hpp>
 #include <twist/test/race.hpp>

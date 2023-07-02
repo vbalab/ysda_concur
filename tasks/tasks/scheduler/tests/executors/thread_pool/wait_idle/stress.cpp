@@ -1,7 +1,7 @@
 #include <exe/executors/thread_pool.hpp>
 #include <exe/executors/submit.hpp>
 
-#include <twist/test/with/wheels/stress.hpp>
+#include <course/twist/test.hpp>
 
 #include <twist/test/repeat.hpp>
 #include <twist/test/random.hpp>

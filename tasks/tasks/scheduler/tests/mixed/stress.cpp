@@ -1,4 +1,4 @@
-#include <twist/test/with/wheels/stress.hpp>
+#include <course/twist/test.hpp>
 
 #include <twist/test/repeat.hpp>
 

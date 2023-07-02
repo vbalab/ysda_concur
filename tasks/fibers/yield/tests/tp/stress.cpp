@@ -1,7 +1,7 @@
 #include <exe/tp/thread_pool.hpp>
 #include <exe/tp/submit.hpp>
 
-#include <twist/test/with/wheels/stress.hpp>
+#include <course/twist/test.hpp>
 
 #include <twist/test/race.hpp>
 #include <twist/test/budget.hpp>
