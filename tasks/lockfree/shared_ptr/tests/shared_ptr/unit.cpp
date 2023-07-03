@@ -165,6 +165,17 @@ TEST_SUITE(AtomicSharedPtr) {
     ASSERT_EQ(sp3->data, sp2->data);
   }
 
+  SIMPLE_TEST(CompareExchangeSamePtrs) {
+    AtomicSharedPtr<Widget> asp;
+
+    auto sp1 = MakeShared<Widget>(8);
+    auto sp2 = sp1;
+
+    asp.Store(sp1);
+    while (!asp.CompareExchangeWeak(sp1, sp2)) {
+    }
+  }
+
   TEST(OverflowStamp, wheels::test::TestOptions().AdaptTLToSanitizer()) {
     auto sp = MakeShared<Widget>(11);
     AtomicSharedPtr<Widget> asp;
