@@ -15,7 +15,7 @@
 
 ## `Future`
 
-В основе модели лежит понятие _future_ (далее - просто _фьюча_) и класс `Future<T>`.
+В основе модели лежит понятие _future_ (далее – просто _фьюча_) и класс `Future<T>`.
 
 `Future<T>` представляет будущий, еще не готовый, результат асинхронной операции.
 
@@ -203,6 +203,8 @@ auto f = futures::Just()
       });
 ```
 
+#### Unit
+
 Асинхронные операции, не возвращающие значения, моделируются с помощью `Future<Unit>`:
 
 Фьючи – это будущие значения, но значений типа `void` не бывает, значит не должно быть и будущих `void`-ов.
@@ -320,7 +322,7 @@ auto f = futures::Submit(pool, [] { return result::Ok(7); })
 
 ##### State
 
-Можно заметить, что `Via` – это мутация состояния, которая "просочилась" в функциональную модель.
+Можно заметить, что `Via` – это мутация состояния, которая "просочилась" в _чистую_ (_pure_) функциональную модель.
 
 ---
 
@@ -534,9 +536,9 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
 
 ### Коллбэки
 
-За исключением `Get`, в фьючах нигде нет блокирующего ожидания!
+За исключением `Get`, в реализации фьюч нигде нет блокирующего ожидания!
 
-Внутренняя механика всех комбинаторов и терминаторов – подписка на разультат с помощью коллбэка.
+Внутренняя механика всех комбинаторов и терминаторов – подписка на результат с помощью коллбэка.
 
 Например, 
 - в `Map` коллбэк планирует запуск мэппера в экзекутор,
@@ -566,6 +568,7 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
 
 ### Monads
 
+- [About monads](https://www.haskell.org/tutorial/monads.html)
 - [All About Monads](https://wiki.haskell.org/All_About_Monads)
 - [Monads for functional programming](https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf)
 - [Functors, Applicatives, And Monads In Pictures](https://www.adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html)
