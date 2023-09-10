@@ -10,7 +10,8 @@
 
 В этой задаче мы напишем _ленивую_ (_lazy_) реализацию функциональных фьюч.
 
-Ленивая реализация позволит избавиться от избыточной синхронизации и динамических аллокаций памяти, которые возникают в _энергичной_ (_eager_, _бодрой_, _жадной_) реализации.
+Ленивая реализация – это оптимизация: она избавит фьючи от избыточной синхронизации и динамических аллокаций памяти, которые возникают в _энергичной_ (_eager_, _бодрой_, _жадной_) реализации,
+и при этом [сохранит поведение завершающихся программ, написанных в функциональном стиле](https://en.wikipedia.org/wiki/Church%E2%80%93Rosser_theorem)
 
 ## Пример
 
@@ -32,7 +33,7 @@ auto r = std::move(f) | futures::Get();
 
 #### Haskell
 
-- [A History of Haskell: being lazy with class](https://www.youtube.com/watch?v=06x8Wf2r2Mc) by SPJ
+- [A History of Haskell: being lazy with class](https://www.youtube.com/watch?v=06x8Wf2r2Mc) by [Simon Peyton Jones](https://en.wikipedia.org/wiki/Simon_Peyton_Jones)
 
 ##### Laziness
 
@@ -74,7 +75,7 @@ auto r = std::move(f) | futures::Get();
 
 ### Фьючи
 
-Фьюча – не конкретный класс, а [концепт](https://en.cppreference.com/w/cpp/language/constraints) [`SomeFuture`](exe/futures/types/naked.hpp) (он же [`Thunk`](exe/futures/model/thunk.hpp)) + типизированный `Future<T>`.
+Фьюча – не конкретный класс, а [концепт](https://en.cppreference.com/w/cpp/language/constraints) [`SomeFuture`](exe/futures/types/naked.hpp) (он же [`Thunk`](exe/futures/model/thunk.hpp)) + параметризованный `Future<T>`.
 
 Планируя цепочку шагов с помощью API фьюч, пользователь конструирует в compile time конкретный санк:
 
@@ -111,7 +112,7 @@ futures::Future<int> auto f = futures::Just()
 - Для синхронного терминатора (`Get` для потоков / `Await` для файберов / `co_await` для корутин) достаточно
 положить санк на его стековый фрейм. Таким образом, из исполнения стираются динамические аллокации.
 
-- Для `Detach` придется упаковать санк в самоутилизирующийся "контейнер" на куче: пути текущего исполнения и асинхронного расходятся.
+- Для `Detach` придется упаковать санк в самоуничтожающийся "контейнер" на куче: пути текущего исполнения и асинхронного расходятся.
 
 ### Rendezvous
 
