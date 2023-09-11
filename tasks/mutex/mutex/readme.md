@@ -48,8 +48,6 @@ Futex – ядерная очередь спящих потоков, котор�
 - [API](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/guide.md#futex)
 - [Пример использования](https://gitlab.com/Lipovsky/twist/-/blob/master/examples/futex/main.cpp)
 
-🚧 Для обратной совместимости в шаблонах задач по-прежнему используется заголовок `twist/ed/wait/sys.hpp`. 
-
 ### Отличия от системного вызова `futex`
 
 `futex::Wait` оборачивает вызов `futex` в цикл с перепроверкой условия:
