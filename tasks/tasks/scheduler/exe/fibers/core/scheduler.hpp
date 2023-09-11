@@ -1,9 +1,9 @@
 #pragma once
 
-#include <exe/executors/thread_pool.hpp>
+#include <exe/executors/executor.hpp>
 
 namespace exe::fibers {
 
-using Scheduler = executors::ThreadPool;
+using Scheduler = executors::IExecutor;
 
 }  // namespace exe::fibers
