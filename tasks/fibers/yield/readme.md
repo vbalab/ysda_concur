@@ -2,7 +2,7 @@
 
 ## Пререквизиты
 
-- [tasks/thread-pool](/tasks/tasks/thread-pool)
+- [tasks/thread_pool](/tasks/tasks/thread_pool)
 - [fibers/coro](/tasks/fibers/coro)
 
 ---
@@ -11,7 +11,7 @@
 
 В этой задаче вы должны написать многопоточные файберы.
 
-Планировщик для файберов вами [уже реализован](tasks/tasks/thread-pool), это пул потоков.
+Планировщик для файберов вами [уже реализован](tasks/tasks/thread_pool), это пул потоков.
 
 Механизм остановки / возобновления исполнения – [тоже](tasks/fibers/coro), это stackful корутина.
 
@@ -110,7 +110,7 @@ void FibersExample() {
 
 ## Задание
 
-1) Перенесите в [exe/tp](exe/tp/thread_pool.hpp) реализацию пула потоков из задачи [tasks/thread-pool](/tasks/tasks/thread-pool)
+1) Перенесите в [exe/tp](exe/tp/thread_pool.hpp) реализацию пула потоков из задачи [tasks/thread_pool](/tasks/tasks/thread_pool)
 2) Перенесите в [exe/coro](exe/coro/) реализацию корутины из задачи [fibers/coro](/tasks/fibers/coro) 
 3) Через `ThreadPool` и `Coroutine` выразите [файберы](exe/fibers/)
 

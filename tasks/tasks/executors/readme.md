@@ -2,7 +2,7 @@
 
 ## Пререквизиты
 
-- [tasks/thread-pool](/tasks/tasks/thread-pool)
+- [tasks/thread_pool](/tasks/tasks/thread_pool)
 - [fibers/yield](/tasks/fibers/yield)
 
 ## Декомпозиция
