@@ -5,7 +5,7 @@
 
 // For reference only
 
-class TrickyLock {
+class QuestionableSpinLock {
  public:
   void Lock() {
     while (thread_count_.fetch_add(1) > 0) {

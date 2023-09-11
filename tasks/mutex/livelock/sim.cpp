@@ -13,12 +13,12 @@ void LiveLock() {
 
   size_t cs_count = 0;
 
-  // TrickyLock state
+  // QuestionableSpinLock state
   size_t thread_count = 0;
 
   auto contender = [&] {
     for (size_t i = 0; i < kIterations; ++i) {
-      // TrickyLock::Lock
+      // QuestionableSpinLock::Lock
       while (thread_count++ > 0) {
         --thread_count;
       }
@@ -31,7 +31,7 @@ void LiveLock() {
         // End of critical section
       }
 
-      // TrickyLock::Unlock
+      // QuestionableSpinLock::Unlock
       --thread_count;
       // Spinlock released
     }
