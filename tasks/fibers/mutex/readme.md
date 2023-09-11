@@ -169,7 +169,7 @@ Awaiter работает с остановленным файбером не н�
 
 Реализуйте симметричную передачу управления в файберах, минуя планировщик. Для этого вам еще раз потребуется расширить контракт `AwaitSuspend`.
 
-Пройдите пайплайн [symm_transfer.json](pipelines/symm_transfer.json).
+Пройдите пайплайн [symm_transfer.json](pipelines/fibers/symm_transfer.json).
 
 ## Considered Harmful
 
