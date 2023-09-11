@@ -13,10 +13,10 @@ struct [[nodiscard]] Future {
   Future(const Future&) = delete;
   Future& operator=(const Future&) = delete;
 
-  // Non-copy-assignable
-  Future& operator=(Future&) = delete;
+  // Non-move-assignable
+  Future& operator=(Future&&) = delete;
 
-  // Movable
+  // Move-constructible
   Future(Future&&) {
     // Not implemented
   }
