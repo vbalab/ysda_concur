@@ -239,7 +239,7 @@ Credit: [The Linux Scheduler: a Decade of Wasted Cores](https://people.ece.ubc.c
 
 ### Лок-фри
 
-[Бонусный уровень]
+Бонусный уровень!
 
 Избавьтесь от взаимного исключения в реализации, добейтесь гарантии лок-фри.
 
@@ -275,6 +275,8 @@ Credit: [The Linux Scheduler: a Decade of Wasted Cores](https://people.ece.ubc.c
 ## Профилирование
 
 Профилируйте вашу реализацию на [`workloads`](workloads/main.cpp) чтобы понять, на что вы расходуете время при планировании.
+
+Пишите собственные ворклоады, они помогут вам лучше понять поведение вашего планировщика и лучше оптимизировать его.
 
 [Flame Graphs](https://www.brendangregg.com/flamegraphs.html)
 
