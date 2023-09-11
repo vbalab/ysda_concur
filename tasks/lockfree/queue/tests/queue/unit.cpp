@@ -60,6 +60,16 @@ TEST_SUITE(LockFreeQueue) {
     ASSERT_TRUE(queue.TryPop());
   }
 
+  struct NonDefaultConstructible {
+    NonDefaultConstructible(int) {}
+  };
+
+  SIMPLE_TEST(NonDefaultConstructible) {
+    LockFreeQueue<NonDefaultConstructible> queue;
+    queue.Push(NonDefaultConstructible{7});
+    ASSERT_TRUE(queue.TryPop());
+  }
+
   SIMPLE_TEST(TwoQueues) {
     LockFreeQueue<int> queue_1;
     LockFreeQueue<int> queue_2;
