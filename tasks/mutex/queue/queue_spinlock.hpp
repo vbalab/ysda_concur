@@ -11,9 +11,9 @@
  * QueueSpinLock spinlock;
  *
  * {
- *   QueueSpinLock::Guard guard(spinlock);  // <-- Acquire
+ *   QueueSpinLock::Guard guard(spinlock);  // <-- Acquire spinlock
  *   // <-- Critical section
- * }  // <-- Release
+ * }  // <-- Release spinlock (~Guard)
  *
  */
 
