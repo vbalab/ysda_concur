@@ -105,7 +105,7 @@ void WorkLoad() {
   main.Add(1);
 
   fibers::Go(scheduler, [&main]() {
-    WorkLoadYield();
+    WorkLoadMutex();
     main.Done();
   });
 
