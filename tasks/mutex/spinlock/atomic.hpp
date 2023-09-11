@@ -7,14 +7,14 @@ namespace stdlike {
 // ~ std::atomic<int64_t>
 
 class Atomic {
-  using Impl = AtomicInt64;
+  using Storage = AtomicInt64;
 
  public:
   // Underlying value type
   using Value = Int64;
 
  public:
-  explicit Atomic(Value initial_value = 0) : cell_(initial_value) {
+  explicit Atomic(Value initial_value = 0) : storage_(initial_value) {
   }
 
   // Non-copyable
@@ -26,19 +26,19 @@ class Atomic {
   Atomic& operator=(Atomic&&) = delete;
 
   void Store(Value value) {
-    AtomicStore(&cell_, value);
+    AtomicStore(&storage_, value);
   }
 
   Value Load() {
-    return AtomicLoad(&cell_);
+    return AtomicLoad(&storage_);
   }
 
   Value Exchange(Value new_value) {
-    return AtomicExchange(&cell_, new_value);
+    return AtomicExchange(&storage_, new_value);
   }
 
  private:
-  Impl cell_;
+  Storage storage_;
 };
 
 }  // namespace stdlike
