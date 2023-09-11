@@ -36,7 +36,10 @@ TEST_SUITE(LockGuard) {
     }
 
     {
-      ASSERT_TRUE(mutex.try_lock());
+      while (!mutex.try_lock()) {
+        // try_lock is allowed to fail spuriously:
+        // https://en.cppreference.com/w/cpp/thread/mutex/try_lock
+      }
       mutex.unlock();
     }
   }
