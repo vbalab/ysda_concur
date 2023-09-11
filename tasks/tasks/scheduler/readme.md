@@ -4,7 +4,8 @@
 
 - [cond/wait_group](/tasks/cond/wait_group)
 - [fibers/mutex](/tasks/fibers/mutex)
-- [tasks/executors](/tasks/tasks/executors)
+- [tasks/manual](/tasks/tasks/manual)
+- [tasks/intrusive](/tasks/tasks/manual)
 - [lockfree/steal](/tasks/lockfree/steal)
 - [fibers/chan](/tasks/fibers/chan) – рекомендуется
 
