@@ -3,7 +3,7 @@
 template <typename Mutex>
 class LockGuard {
  public:
-  explicit LockGuard(Mutex&) {
+  explicit LockGuard(Mutex& /*mutex*/) {
     // Not implemented
   }
 
