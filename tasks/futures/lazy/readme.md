@@ -2,9 +2,10 @@
 
 ## Пререквизиты
 
-- [tasks/executors](/tasks/tasks/executors) + интрузивные задачи
+- [tasks/manual](/tasks/tasks/manual)
+- [tasks/intrusive](/tasks/tasks/intrusive)
+- [tasks/scheduler](/tasks/tasks/scheduler) – настоятельно рекомендуется  
 - [futures/fun](/tasks/futures/fun)
-- [tasks/scheduler](/tasks/tasks/scheduler) – рекомендуется
 
 ---
 
