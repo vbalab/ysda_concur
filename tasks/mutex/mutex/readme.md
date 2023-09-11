@@ -45,8 +45,8 @@ Futex – ядерная очередь спящих потоков, котор�
 
 Мы будем работать с системным механизмом ожидания не напрямую через системные вызовы, а через API `twist/ed/wait/futex.hpp`:
 
-- [API](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/guide.md#futexwait)
-- [Пример использования](https://gitlab.com/Lipovsky/twist/-/blob/master/examples/wait/main.cpp)
+- [API](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/guide.md#futex)
+- [Пример использования](https://gitlab.com/Lipovsky/twist/-/blob/master/examples/futex/main.cpp)
 
 🚧 Для обратной совместимости в шаблонах задач по-прежнему используется заголовок `twist/ed/wait/sys.hpp`. 
 
