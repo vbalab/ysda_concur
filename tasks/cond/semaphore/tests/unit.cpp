@@ -16,7 +16,7 @@ using namespace std::chrono_literals;
 
 TEST_SUITE(Semaphore) {
   SIMPLE_TEST(NonBlocking) {
-    Semaphore semaphore(2);
+    Semaphore semaphore{2};
 
     semaphore.Acquire();  // -1
     semaphore.Release();  // +1
@@ -28,11 +28,11 @@ TEST_SUITE(Semaphore) {
   }
 
   SIMPLE_TEST(Blocking) {
-    Semaphore semaphore(0);
+    Semaphore semaphore{0};
 
     bool touched = false;
 
-    std::thread touch([&]() {
+    std::thread touch([&] {
       semaphore.Acquire();
       touched = true;
     });
@@ -53,7 +53,7 @@ TEST_SUITE(Semaphore) {
 
     int step = 0;
 
-    std::thread opponent([&]() {
+    std::thread opponent([&] {
       that.Acquire();
       ASSERT_EQ(step, 1);
       step = 0;
@@ -111,7 +111,7 @@ TEST_SUITE(BoundedBlockingQueue) {
   SIMPLE_TEST(FifoSmall) {
     BoundedBlockingQueue<std::string> queue{2};
 
-    std::thread producer([&queue]() {
+    std::thread producer([&queue] {
       queue.Put("hello");
       queue.Put("world");
       queue.Put("!");
@@ -129,7 +129,7 @@ TEST_SUITE(BoundedBlockingQueue) {
 
     static const int kItems = 1024;
 
-    std::thread producer([&]() {
+    std::thread producer([&] {
       for (int i = 0; i < kItems; ++i) {
         queue.Put(i);
       }
@@ -150,7 +150,7 @@ TEST_SUITE(BoundedBlockingQueue) {
     BoundedBlockingQueue<int> queue{3};
     std::atomic<size_t> send_count{0};
 
-    std::thread producer([&]() {
+    std::thread producer([&] {
       for (size_t i = 0; i < 100; ++i) {
         queue.Put(i);
         send_count.store(i);
@@ -186,7 +186,7 @@ TEST_SUITE(BoundedBlockingQueue) {
     std::mt19937 twister;
 
     for (size_t i = 0; i < kThreads; ++i) {
-      threads.emplace_back([&]() {
+      threads.emplace_back([&] {
         std::this_thread::sleep_for(1ms * (twister() % 1000));
 
         ASSERT_EQ(queue.Take(), -1);
