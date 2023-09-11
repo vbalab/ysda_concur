@@ -3,6 +3,7 @@
 #include <exe/executors/thread_pool.hpp>
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sync/mutex.hpp>
+#include <exe/threads/wait_group.hpp>
 
 #include <chrono>
 #include <thread>
@@ -18,10 +19,15 @@ TEST_SUITE(MutexExtra) {
 
     fibers::Mutex mutex;
 
+    threads::WaitGroup wg;
+    wg.Add(4);
+
     fibers::Go(scheduler, [&] {
       mutex.Lock();
       std::this_thread::sleep_for(1s);
       mutex.Unlock();
+
+      wg.Done();
     });
 
     std::this_thread::sleep_for(128ms);
@@ -31,10 +37,13 @@ TEST_SUITE(MutexExtra) {
         mutex.Lock();
         mutex.Unlock();
         std::this_thread::sleep_for(5s);
+
+        wg.Done();
       });
     }
 
-    scheduler.WaitIdle();
+    wg.Wait();
+
     scheduler.Stop();
   }
 }

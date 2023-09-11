@@ -2,6 +2,7 @@
 
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sched/yield.hpp>
+#include <exe/threads/wait_group.hpp>
 
 #include <twist/ed/stdlike/atomic.hpp>
 
@@ -36,6 +37,9 @@ TEST_SUITE(Fibers) {
     executors::ThreadPool scheduler{kThreads};
     scheduler.Start();
 
+    threads::WaitGroup wg;
+    wg.Add(kFibers);
+
     for (size_t i = 0; i < kFibers; ++i) {
       fibers::Go(scheduler, [&] {
         for (size_t i = 0; twist::test::KeepRunning(); ++i) {
@@ -46,10 +50,12 @@ TEST_SUITE(Fibers) {
             fibers::Yield();
           }
         }
+
+        wg.Done();
       });
     };
 
-    scheduler.WaitIdle();
+    wg.Wait();
 
     std::cout << "Threads: " << kThreads << std::endl
               << "Fibers: " << kFibers << std::endl

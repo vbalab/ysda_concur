@@ -1,10 +1,10 @@
-#include <exe/tp/thread_pool.hpp>
+#include <exe/executors/tp/compute/thread_pool.hpp>
 
 #include <twist/ed/local/ptr.hpp>
 
 #include <wheels/core/panic.hpp>
 
-namespace exe::tp {
+namespace exe::executors::tp::compute {
 
 ThreadPool::ThreadPool(size_t /*threads*/) {
   // Not implemented
@@ -34,4 +34,4 @@ void ThreadPool::Stop() {
   // Not implemented
 }
 
-}  // namespace exe::tp
+}  // namespace exe::executors::tp::compute

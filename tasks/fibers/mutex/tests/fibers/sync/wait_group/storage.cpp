@@ -4,6 +4,7 @@
 
 #include <exe/fibers/sched/go.hpp>
 #include <exe/fibers/sync/wait_group.hpp>
+#include <exe/threads/wait_group.hpp>
 
 #include <twist/test/repeat.hpp>
 
@@ -13,8 +14,11 @@ void StorageTest() {
   executors::ThreadPool scheduler{5};
   scheduler.Start();
 
-  for (twist::test::Repeat repeat; repeat.Test(); ) {
-    fibers::Go(scheduler, [] {
+  for (twist::test::Repeat repeat; repeat(); ) {
+    threads::WaitGroup iter;
+    iter.Add(1);
+
+    fibers::Go(scheduler, [&iter] {
       auto* wg = new fibers::WaitGroup{};
 
       wg->Add(1);
@@ -24,9 +28,11 @@ void StorageTest() {
 
       wg->Wait();
       delete wg;
+
+      iter.Done();
     });
 
-    scheduler.WaitIdle();
+    iter.Wait();
   }
 
   scheduler.Stop();

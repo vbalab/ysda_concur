@@ -1,9 +1,10 @@
 #pragma once
 
-#include <exe/tp/thread_pool.hpp>
+#include <exe/executors/tp/compute/thread_pool.hpp>
 
 namespace exe::executors {
 
-using tp::ThreadPool;
+// Default thread pool implementation
+using ThreadPool = tp::compute::ThreadPool;
 
 }  // namespace exe::executors

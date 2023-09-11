@@ -11,7 +11,7 @@
 using namespace exe;
 
 int main() {
-  tp::ThreadPool scheduler{/*threads=*/4};
+  executors::ThreadPool scheduler{/*threads=*/4};
   scheduler.Start();
 
   fibers::Go(scheduler, [] {

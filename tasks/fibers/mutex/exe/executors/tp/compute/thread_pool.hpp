@@ -1,12 +1,13 @@
 #pragma once
 
-#include <exe/tp/task.hpp>
+#include <exe/executors/executor.hpp>
 
-namespace exe::tp {
+namespace exe::executors::tp::compute {
 
-// Fixed-size pool of worker threads
+// Thread pool for independent CPU-bound tasks
+// Fixed pool of worker threads + shared unbounded blocking queue
 
-class ThreadPool {
+class ThreadPool : public IExecutor {
  public:
   explicit ThreadPool(size_t threads);
   ~ThreadPool();
@@ -19,23 +20,19 @@ class ThreadPool {
   ThreadPool(ThreadPool&&) = delete;
   ThreadPool& operator=(ThreadPool&&) = delete;
 
-  // Launches worker threads
   void Start();
 
-  // Schedules task for execution in one of the worker threads
+  // IExecutor
   void Submit(Task);
 
-  // Locates current thread pool from worker thread
   static ThreadPool* Current();
 
-  // Waits until outstanding work count reaches zero
   void WaitIdle();
 
-  // Stops the worker threads as soon as possible
   void Stop();
 
  private:
   // ???
 };
 
-}  // namespace exe::tp
+}  // namespace exe::executors::tp::compute

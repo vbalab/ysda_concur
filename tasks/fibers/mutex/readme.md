@@ -2,7 +2,7 @@
 
 ## Пререквизиты
 
-- [fibers/yield](/tasks/fibers/coroutine)
+- [fibers/yield](/tasks/fibers/yield)
 - [fibers/sleep_for](/tasks/fibers/sleep_for)
 - [cond/condvar](/tasks/cond/condvar)
 - [mutex/queue](/tasks/mutex/queue)

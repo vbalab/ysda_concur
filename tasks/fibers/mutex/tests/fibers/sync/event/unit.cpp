@@ -1,25 +1,17 @@
 #include <wheels/test/framework.hpp>
 
-#include <exe/executors/thread_pool.hpp>
+#include <exe/executors/manual.hpp>
 
 #include <exe/fibers/sched/go.hpp>
-#include <exe/fibers/sched/yield.hpp>
 #include <exe/fibers/sync/event.hpp>
 
-#include <wheels/test/util/cpu_timer.hpp>
-
 #include <atomic>
-#include <chrono>
-#include <thread>
 
 using namespace exe;
 
-using namespace std::chrono_literals;
-
-TEST_SUITE(Mutex) {
+TEST_SUITE(Event) {
   SIMPLE_TEST(OneWaiter) {
-    executors::ThreadPool scheduler{4};
-    scheduler.Start();
+    executors::ManualExecutor scheduler;
 
     static const std::string kMessage = "Hello";
 
@@ -33,23 +25,45 @@ TEST_SUITE(Mutex) {
       ok = true;
     });
 
-    std::this_thread::sleep_for(1s);
-
     fibers::Go(scheduler, [&] {
       data = kMessage;
       event.Fire();
     });
 
-    scheduler.WaitIdle();
+    scheduler.Drain();
 
     ASSERT_TRUE(ok);
-
-    scheduler.Stop();
   }
 
-  SIMPLE_TEST(DoNotBlockThread) {
-    executors::ThreadPool scheduler{1};
-    scheduler.Start();
+  SIMPLE_TEST(MultipleWaiters) {
+    executors::ManualExecutor scheduler;
+
+    fibers::Event event;
+    int work = 0;
+    size_t waiters = 0;
+
+    static const size_t kWaiters = 7;
+
+    for (size_t i = 0; i < kWaiters; ++i) {
+      fibers::Go(scheduler, [&] {
+        event.Wait();
+        ASSERT_EQ(work, 1);
+        ++waiters;
+      });
+    }
+
+    fibers::Go(scheduler, [&] {
+      ++work;
+      event.Fire();
+    });
+
+    scheduler.Drain();
+
+    ASSERT_EQ(waiters, kWaiters);
+  }
+
+  SIMPLE_TEST(SuspendFiber) {
+    executors::ManualExecutor scheduler;
 
     fibers::Event event;
     bool ok = false;
@@ -59,73 +73,18 @@ TEST_SUITE(Mutex) {
       ok = true;
     });
 
-    fibers::Go(scheduler, [&] {
-      for (size_t i = 0; i < 10; ++i) {
-        std::this_thread::sleep_for(32ms);
-        fibers::Yield();
-      }
-      event.Fire();
-    });
-
-    scheduler.WaitIdle();
-
-    ASSERT_TRUE(ok);
-
-    scheduler.Stop();
-  }
-
-  SIMPLE_TEST(MultipleWaiters) {
-    executors::ThreadPool scheduler{1};
-    scheduler.Start();
-
-    fibers::Event event;
-    std::atomic<size_t> waiters{0};
-
-    static const size_t kWaiters = 7;
-
-    for (size_t i = 0; i < kWaiters; ++i) {
-      fibers::Go(scheduler, [&] {
-        event.Wait();
-        ++waiters;
-      });
+    {
+      size_t tasks = scheduler.Drain();
+      ASSERT_LE(tasks, 7);
     }
 
-    std::this_thread::sleep_for(1s);
-
     fibers::Go(scheduler, [&] {
       event.Fire();
     });
 
-    scheduler.WaitIdle();
+    scheduler.Drain();
 
-    ASSERT_EQ(waiters.load(), kWaiters);
-
-    scheduler.Stop();
-  }
-
-  SIMPLE_TEST(DoNotWasteCpu) {
-    executors::ThreadPool scheduler{4};
-    scheduler.Start();
-
-    wheels::ProcessCPUTimer cpu_timer;
-
-    fibers::Event event;
-
-    fibers::Go(scheduler, [&] {
-      event.Wait();
-    });
-
-    std::this_thread::sleep_for(1s);
-
-    fibers::Go(scheduler, [&] {
-      event.Fire();
-    });
-
-    scheduler.WaitIdle();
-
-    ASSERT_TRUE(cpu_timer.Spent() < 100ms);
-
-    scheduler.Stop();
+    ASSERT_TRUE(ok);
   }
 }
 
