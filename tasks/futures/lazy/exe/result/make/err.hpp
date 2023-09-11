@@ -5,7 +5,6 @@
 namespace exe::result {
 
 /*
- *
  * Usage:
  *
  * futures::Just() | futures::AndThen([](Unit) -> Result<int> {
