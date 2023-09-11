@@ -795,7 +795,8 @@ TEST_SUITE(Futures) {
   SIMPLE_TEST(Start) {
     bool done = false;
 
-    auto f = futures::Just()
+    futures::EagerFuture<int> f =
+              futures::Just()
               | futures::Map([&](Unit) {
                   done = true;
                   return 7;
@@ -808,6 +809,32 @@ TEST_SUITE(Futures) {
 
     ASSERT_TRUE(r);
     ASSERT_EQ(*r, 7);
+  }
+
+  SIMPLE_TEST(LazyAgain) {
+    bool first = false;
+    bool second = false;
+
+    futures::EagerFuture<int> f =
+             futures::Just()
+             | futures::Map([&](Unit) {
+                 first = true;
+                 return 7;
+               })
+             | futures::Start();
+
+    auto g = std::move(f)
+             | futures::Map([&](int v) {
+                 second = true;
+                 return v + 1;
+               });
+
+    ASSERT_TRUE(first);
+    ASSERT_FALSE(second);
+
+    std::move(g) | futures::Start();
+
+    ASSERT_TRUE(second);
   }
 
   SIMPLE_TEST(ContractValue) {
