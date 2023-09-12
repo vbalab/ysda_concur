@@ -54,7 +54,7 @@ futures::Future<Response> Hedge(Request request) {
 
 Разработчик описывает _что_ и _когда_ он хочет сделать, а за реализацию этого плана (и за всю сопряженную с ним синхронизацию) отвечают комбинаторы.
 
-Меняется ментальная модель concurrency: разработчик думает не про чередование обращений к разделяемому состоянию, т.е. не про control flow, а про трансформацию иммутабельных значений, которые "текут" от продьюсеров к консьюмерам, т.е. про data flow.
+**Меняется ментальная модель** concurrency: разработчик думает не про чередование обращений к разделяемому состоянию, т.е. не про control flow, а про трансформацию иммутабельных значений, которые "текут" от продьюсеров к консьюмерам, т.е. про data flow.
 
 См. 🔥 [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf).
 
@@ -554,7 +554,7 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
 
 ### Futures
 
-- [Twitter Futures](https://twitter.github.io/finagle/guide/Futures.html), [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf)
+- [Your Server as a Function](https://monkey.org/~marius/funsrv.pdf), [Twitter Futures](https://twitter.github.io/finagle/guide/Futures.html)
 - [Futures for C++11 at Facebook](https://engineering.fb.com/2015/06/19/developer-tools/futures-for-c-11-at-facebook/), [Folly Futures](https://github.com/facebook/folly/blob/main/folly/docs/Futures.md)
 - [Асинхронность в программировании](https://habr.com/ru/companies/jugru/articles/446562/)
 
