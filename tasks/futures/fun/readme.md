@@ -269,7 +269,7 @@ auto f = futures::Value(1) | futures::Map([](int v) {
 - `AndThen`: `Future<T>`  → (`T` → `Result<U>`) → `Future<U>`
 - `OrElse`: `Future<T>` → (`Error` → `Result<T>`) → `Future<T>`
 
-Комбинаторы `AndThen` / `OrElse` разделяют успешный путь / fallback в цепочке: 
+Комбинаторы `AndThen` / `OrElse` разделяют успешный путь / обработку ошибки в цепочке:
 - `AndThen` вызывается только на значениях, 
 - `OrElse` – только на ошибках.
 
@@ -568,7 +568,9 @@ auto f = futures::Just() | futures::AndThen([](Unit) -> Status {
 
 ### Monads
 
+- [Monads for functional programming](https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf)
 - [About monads](https://www.haskell.org/tutorial/monads.html)
 - [All About Monads](https://wiki.haskell.org/All_About_Monads)
-- [Monads for functional programming](https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf)
-- [Functors, Applicatives, And Monads In Pictures](https://www.adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html)
+- [Typeclassopedia](https://wiki.haskell.org/Typeclassopedia)
+- [Abstraction, intuition, and the “monad tutorial fallacy”](https://byorgey.wordpress.com/2009/01/12/abstraction-intuition-and-the-monad-tutorial-fallacy/)
+  - [Functors, Applicatives, And Monads In Pictures](https://www.adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html)
