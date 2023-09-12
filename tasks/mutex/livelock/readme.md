@@ -6,7 +6,7 @@
 
 ---
 
-Изучите реализацию [`QuestionableSpinLock`](questionable_spinlock.hpp).
+Изучите реализацию [`QuestionableSpinLock`](spinlock.hpp).
 
 Реализация использует RMW (_read_-_modify_-_write_) операции [fetch_add](https://en.cppreference.com/w/cpp/atomic/atomic/fetch_add) и [fetch_sub](https://en.cppreference.com/w/cpp/atomic/atomic/fetch_sub). 
 
@@ -32,7 +32,7 @@
 
 Разрешается вставлять только единичные вызовы `Yield`, писать новые циклы и условную логику нельзя.
 
-Файл [`questionable_spinlock.hpp`](questionable_spinlock.hpp) менять не нужно, он дан лишь для знакомства с алгоритмом.
+Файл [`spinlock.hpp`](spinlock.hpp) менять не нужно, он дан лишь для знакомства с алгоритмом.
 
 ## Тестирование
 

@@ -1,5 +1,5 @@
 begin_task()
 task_link_libraries(tinyfibers)
-set_task_sources(sim.hpp sim.cpp questionable_spinlock.hpp)
+set_task_sources(sim.hpp sim.cpp spinlock.hpp)
 add_task_test(test test.cpp)
 end_task()
