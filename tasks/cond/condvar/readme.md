@@ -51,8 +51,7 @@
 ## References
 
 * [`std::condition_variable`](https://en.cppreference.com/w/cpp/thread/condition_variable)
-* [`pthread_cond_wait`](https://github.com/lattera/glibc/blob/895ef79e04a953cac1493863bcae29ad85657ee1/nptl/pthread_cond_wait.c#L193)
-* [`tf::CondVar`](https://gitlab.com/Lipovsky/tinyfibers/-/blob/master/tf/sync/condvar.hpp)
+* [`tf::CondVar`](https://gitlab.com/Lipovsky/tinyfibers/-/blob/master/tf/sync/condvar.hpp) – реализация для однопоточных кооперативных файберов.
 
 ## Кондвар и фьютекс
 
@@ -75,3 +74,8 @@
 Скорее всего ваша реализация будет подвержена [_A-B-A problem_](https://en.wikipedia.org/wiki/ABA_problem) из-за переполнения 32-битного счетчика.
 
 Попробуйте разобраться как эту проблему пытаются решить в [`pthread_cond_wait`](https://github.com/lattera/glibc/blob/895ef79e04a953cac1493863bcae29ad85657ee1/nptl/pthread_cond_wait.c#L193)
+
+### References
+
+- [`pthread_cond_wait` Implementation](https://github.com/bminor/glibc/blob/bb5bbc20702981c287aa3e44640e7d2f2b9a28cf/nptl/pthread_cond_wait.c#L192)
+- [Rust] [Replace Linux Mutex and Condvar with futex based ones](https://github.com/rust-lang/rust/pull/95035)    
