@@ -181,8 +181,6 @@ struct IAsyncReader {
 };
 ```
 
-См. также [Stabilizing async fn in traits in 2023](https://blog.rust-lang.org/inside-rust/2023/05/03/stabilizing-async-fn-in-trait.html)
-
 ---
 
 ### 👉  `Start`
