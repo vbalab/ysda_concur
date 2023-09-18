@@ -7,12 +7,6 @@ namespace stdlike {
 // ~ std::atomic<int64_t>
 
 class Atomic {
-  using Storage = AtomicInt64;
-
- public:
-  // Underlying value type
-  using Value = Int64;
-
  public:
   explicit Atomic(Value initial_value = 0) : storage_(initial_value) {
   }
@@ -38,7 +32,7 @@ class Atomic {
   }
 
  private:
-  Storage storage_;
+  AtomicStorage storage_;
 };
 
 }  // namespace stdlike

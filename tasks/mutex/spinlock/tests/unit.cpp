@@ -5,20 +5,20 @@
 
 TEST_SUITE(Atomics) {
   SIMPLE_TEST(LoadStore) {
-    AtomicInt64 test = 0;
+    AtomicStorage s = 0;
 
-    ASSERT_EQ(AtomicLoad(&test), 0);
-    AtomicStore(&test, 42);
-    ASSERT_EQ(AtomicLoad(&test), 42);
+    ASSERT_EQ(AtomicLoad(&s), 0);
+    AtomicStore(&s, 42);
+    ASSERT_EQ(AtomicLoad(&s), 42);
   }
 
   SIMPLE_TEST(Exchange) {
-    AtomicInt64 test = 0;
+    AtomicStorage s = 0;
 
-    ASSERT_EQ(AtomicExchange(&test, 7), 0);
-    ASSERT_EQ(AtomicLoad(&test), 7);
-    ASSERT_EQ(AtomicExchange(&test, 11), 7);
-    ASSERT_EQ(AtomicExchange(&test, 42), 11);
+    ASSERT_EQ(AtomicExchange(&s, 7), 0);
+    ASSERT_EQ(AtomicLoad(&s), 7);
+    ASSERT_EQ(AtomicExchange(&s, 11), 7);
+    ASSERT_EQ(AtomicExchange(&s, 42), 11);
   }
 }
 
