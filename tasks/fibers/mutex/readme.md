@@ -5,9 +5,9 @@
 - [fibers/yield](/tasks/fibers/yield)
 - [fibers/sleep_for](/tasks/fibers/sleep_for)
 - [cond/condvar](/tasks/cond/condvar)
-- [mutex/queue](/tasks/mutex/queue)
 - [tasks/manual](/tasks/tasks/manual)
 - [рекомендуется] [tasks/intrusive](/tasks/tasks/intrusive)
+- [полезно] [mutex/queue](/tasks/mutex/queue)
 
 ---
 
@@ -129,11 +129,11 @@ Awaiter работает с остановленным файбером не н�
 
 Подумайте, какая сущность в вашем дизайне лучше всего подходит на роль узла интрузивного списка.
 
-### Задачи
+### Интрузивные задачи
 
 Бонусный уровень!
 
-Реализуйте экзекуторы с интрузивными задачами в [tasks/executors](/tasks/tasks/executors) и перенесите их сюда.
+Реализуйте экзекуторы с интрузивными задачами в [tasks/intrusive](/tasks/tasks/intrusive) и перенесите их сюда.
 
 ### Итого
 
