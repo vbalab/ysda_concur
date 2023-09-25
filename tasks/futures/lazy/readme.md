@@ -224,6 +224,13 @@ auto f = !futures::Submit(pool, [] {
 });
 ```
 
+## Указания по реализации
+
+- Санки для фьюч поместите в `futures/thunks`
+- Маркируйте санки [`[[nodiscard]]`](https://en.cppreference.com/w/cpp/language/attributes/nodiscard)
+- Запретите санкам копироваться
+- При реализации `IConsumer` помечайте санки как `final`
+
 ---
 
 ## Senders
@@ -236,9 +243,15 @@ auto f = !futures::Submit(pool, [] {
 
 Вы получите реализацию, эквивалентную 🔥 [`std::execution`](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/p2300r6.html)
 
-## Указания по реализации
+## Completion / Readiness
 
-- Санки для фьюч поместите в `futures/thunks`
-- Маркируйте санки [`[[nodiscard]]`](https://en.cppreference.com/w/cpp/language/attributes/nodiscard)
-- Запретите санкам копироваться
-- При реализации `IConsumer` помечайте санки как `final`
+Фьючи в Rust построены иначе: они не запускаются, вызывая коллбэк / продолжение при завершении, а _опрашиваются до завершения_.
+
+- [Zero-cost futures in Rust](http://aturon.github.io/blog/2016/08/11/futures/), [Designing futures for Rust](http://aturon.github.io/blog/2016/09/07/futures-design/)
+- [Futures RFC](https://github.com/rust-lang/rfcs/blob/master/text/2592-futures.md)
+
+Первый подход (который мы и реализуем в этой задаче) авторы называют _completion-based_, второй (свой) – _readiness-based_ (_poll-based_, _demand-driven_). 
+
+Обратите внимание на критику completion-based подхода: _It forced allocation almost everywhere_.
+
+Как вы сами сможете убедиться, это некорректное утверждение.
