@@ -252,6 +252,8 @@ auto f = !futures::Submit(pool, [] {
 
 Первый подход (который мы и реализуем в этой задаче) авторы называют _completion-based_, второй (свой) – _readiness-based_ (_poll-based_, _demand-driven_). 
 
-Обратите внимание на критику completion-based подхода: _It forced allocation almost everywhere_.
+Обратите внимание на критику completion-based подхода: 
+
+_Unfortunately, this approach nevertheless forces allocation at almost every point of future composition, and often imposes dynamic dispatch, despite our best efforts to avoid such overhead._ – Designing futures for Rust 
 
 Как вы сами сможете убедиться, это некорректное утверждение.
