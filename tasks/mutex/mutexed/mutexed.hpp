@@ -9,11 +9,11 @@
  *
  * Usage:
  *
- * Mutexed<std::vector<Apple>> apples;
+ * Mutexed<std::vector<int>> vec;
  *
  * {
- *   auto owner_ref = apples->Acquire();
- *   owner_ref->push_back(Apple{});
+ *   auto owner_ref = vec->Acquire();
+ *   owner_ref->push_back(42);
  * }  // <- release ownership
  *
  */
