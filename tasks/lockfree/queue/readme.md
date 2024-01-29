@@ -60,5 +60,5 @@ _Мутатором_ (_mutator_) в алгоритмах [garbage collection](ht
 ### Промышленные реализации
 
 - [Folly](https://github.com/facebook/folly/blob/main/folly/synchronization/Hazptr.h)
-- [YT](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yt/core/misc/hazard_ptr.h)
+- [YTsaurus](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yt/core/misc/hazard_ptr.h)
 - [YDB](https://github.com/ydb-platform/ydb/blob/main/ydb/core/util/hazard.h)
