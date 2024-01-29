@@ -13,7 +13,7 @@ using namespace std::chrono_literals;
 TEST_SUITE(Mutex) {
   void Test(size_t threads) {
     twist::test::Plate plate;  // Guarded by mutex
-    stdlike::Mutex mutex;
+    Mutex mutex;
 
     twist::test::Race race;
 
@@ -48,7 +48,7 @@ TEST_SUITE(Mutex) {
 
 TEST_SUITE(MissedWakeup) {
   void Test(size_t threads) {
-    stdlike::Mutex mutex;
+    Mutex mutex;
 
     twist::test::Race race;
 

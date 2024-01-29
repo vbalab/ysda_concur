@@ -5,8 +5,6 @@
 
 #include <cstdlib>
 
-namespace stdlike {
-
 class Mutex {
  public:
   void Lock() {
@@ -31,5 +29,3 @@ class Mutex {
  private:
   // ???
 };
-
-}  // namespace stdlike

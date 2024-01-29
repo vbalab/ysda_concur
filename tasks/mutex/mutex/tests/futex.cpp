@@ -13,7 +13,7 @@ TEST_SUITE(Futex) {
       auto* scheduler = twist::rt::fiber::Scheduler::Current();
 
       {
-        stdlike::Mutex mutex;
+        Mutex mutex;
 
         mutex.Lock();
         mutex.Unlock();
