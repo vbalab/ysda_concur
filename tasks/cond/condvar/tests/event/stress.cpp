@@ -27,8 +27,8 @@ class OneShotEvent {
 
  private:
   bool fired_{false};
-  stdlike::Mutex mutex_;
-  stdlike::CondVar fired_cond_;
+  Mutex mutex_;
+  CondVar fired_cond_;
 };
 
 //////////////////////////////////////////////////////////////////////

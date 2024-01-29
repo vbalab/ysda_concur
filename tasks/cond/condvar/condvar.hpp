@@ -5,8 +5,6 @@
 
 #include <cstdint>
 
-namespace stdlike {
-
 class CondVar {
  public:
   // Mutex - BasicLockable
@@ -27,5 +25,3 @@ class CondVar {
  private:
   // ???
 };
-
-}  // namespace stdlike

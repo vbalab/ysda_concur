@@ -16,7 +16,7 @@
 
 namespace robot {
 
-void NotifyAtLeastOneThread(stdlike::CondVar& condvar) {
+void NotifyAtLeastOneThread(CondVar& condvar) {
   if (twist::test::Random2()) {
     condvar.NotifyOne();
   } else {
@@ -52,7 +52,7 @@ class Robot {
  private:
   Step step_{Step::Left};
   twist::ed::stdlike::mutex mutex_;
-  stdlike::CondVar switched_;
+  CondVar switched_;
 };
 
 void Test(size_t steps) {
@@ -133,8 +133,8 @@ class BlockingQueue {
   std::deque<int> buffer_;
   size_t capacity_;
   twist::ed::stdlike::mutex mutex_;
-  stdlike::CondVar not_empty_;
-  stdlike::CondVar not_full_;
+  CondVar not_empty_;
+  CondVar not_full_;
 };
 
 void Test(size_t producers, size_t consumers) {

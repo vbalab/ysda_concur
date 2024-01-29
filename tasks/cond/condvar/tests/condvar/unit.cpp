@@ -36,7 +36,7 @@ TEST_SUITE(CondVar) {
    private:
     bool set_{false};
     std::mutex mutex_;
-    stdlike::CondVar set_cond_;
+    CondVar set_cond_;
   };
 
   SIMPLE_TEST(NotifyOne) {
@@ -90,7 +90,7 @@ TEST_SUITE(CondVar) {
    private:
     bool released_{false};
     std::mutex mutex_;
-    stdlike::CondVar released_cond_;
+    CondVar released_cond_;
   };
 
   SIMPLE_TEST(NotifyAll) {
@@ -125,7 +125,7 @@ TEST_SUITE(CondVar) {
   SIMPLE_TEST(NotifyManyTimes) {
     static const size_t kIterations = 1000'000;
 
-    stdlike::CondVar cv;
+    CondVar cv;
     for (size_t i = 0; i < kIterations; ++i) {
       cv.NotifyOne();
     }

@@ -9,8 +9,6 @@
 
 using namespace std::chrono_literals;
 
-using stdlike::Mutex;
-
 TEST_SUITE(UnitTest) {
   SIMPLE_TEST(LockUnlock) {
     Mutex mutex;
