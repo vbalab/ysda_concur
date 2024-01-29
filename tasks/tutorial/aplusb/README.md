@@ -6,7 +6,12 @@
 
 ## Работа с задачей 
 
+[Справочник команд 📎 Clippy](https://gitlab.com/Lipovsky/clippy/-/blob/master/docs/commands.md#%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8)
+
 Для запуска тестов выполните в директории с задачей команду `clippy test`.
+
+По умолчанию команда `test` выполняет команду `censor` перед запуском тестов.
+Шаг `censor` можно отключить с помощью флага `--no-censor`.
 
 Для запуска конкретной тестовой цели CMake выполните в директории с задачей команду `clippy target {target-name} {build-profile-name}`.
 
