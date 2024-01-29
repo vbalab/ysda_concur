@@ -9,7 +9,7 @@ TEST_SUITE(UltimateQuestion) {
     static const int kAnswer = 42;
 
     galaxy::DeepThought deep_thought;
-    int answer = deep_thought.ComputeAnswer({});
+    int answer = deep_thought.ComputeAnswer(galaxy::UltimateQuestion{});
 
     std::cout << "Your answer to the Ultimate Question of Life, the Universe, "
                  "and Everything is: "
