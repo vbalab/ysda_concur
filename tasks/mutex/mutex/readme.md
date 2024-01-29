@@ -55,7 +55,7 @@ Futex – ядерная очередь спящих потоков, котор�
 ```cpp
 void Wait(stdlike::atomic<uint32_t>& atom, uint32_t old) {
   while (atom.load() == old) {
-    SystemWait(Addr(atom), old);
+    SysFutexWait(Addr(atom), old);
   }
 }
 ```
@@ -74,11 +74,11 @@ WakeKey PrepareWake(stdlike::atomic<uint32_t>& atom) {
 
 ```cpp
 void WakeOne(WakeKey key) {
-  SystemWake(key.addr, 1);
+  SysFutexWake(key.addr, 1);
 }
 ```
 
-В этих сниппетах `SystemWait` и `SystemWake` – это условные обозначения системного вызова `futex` в режимах ожидания и пробуждения.
+В этих сниппетах `SysFutexWait` и `SysFutexWake` – это условные обозначения системного вызова `futex` в режимах ожидания и пробуждения.
 
 ### Ограничения
 
