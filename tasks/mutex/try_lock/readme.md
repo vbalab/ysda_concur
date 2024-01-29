@@ -22,3 +22,19 @@
 В решении вы можете использовать любые атомарные RMW-операции, которые есть у [std::atomic](https://en.cppreference.com/w/cpp/atomic/atomic).
 
 Реализацию методов `Lock` и `Unlock` менять нельзя.
+
+## Формализация
+
+Попробуйте описать семантику `TryLock` более формально. 
+
+Что значит "Если спинлок свободен"? Про какой именно момент идет речь? 
+
+## Weak MM
+
+[После формализации семантики `TryLock`]
+
+Может ли `TryLock` соврать пользователю, что спинлок захвачен, хотя на самом деле он свободен?
+
+Какие гарантии дает [`try_lock`](https://en.cppreference.com/w/cpp/thread/mutex/try_lock) у `std::mutex`?
+
+Почему? Ответ – сложный: [Foundations of the C++ Concurrency Memory Model](https://www.hpl.hp.com/techreports/2008/HPL-2008-56.pdf)
