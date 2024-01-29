@@ -4,7 +4,7 @@
 #include <twist/test/budget.hpp>
 
 // SpinLockPause
-#include <wheels/support/cpu.hpp>
+#include <twist/ed/wait/spin.hpp>
 
 #include <twist/test/plate.hpp>
 
@@ -38,7 +38,7 @@ class PetersonMutex {
 
  private:
   void Backoff() {
-    wheels::SpinLockPause();
+    twist::ed::CpuRelax();
   }
 
  private:
