@@ -45,7 +45,7 @@ TEST_SUITE(LockGuard) {
   }
 
   SIMPLE_TEST(BasicLockable) {
-    struct NopMutex {
+    struct MutexStub {
       void lock() {
         // Nop
       }
@@ -55,7 +55,7 @@ TEST_SUITE(LockGuard) {
       }
     };
 
-    NopMutex mutex;
+    MutexStub mutex;
 
     {
       LockGuard guard{mutex};
