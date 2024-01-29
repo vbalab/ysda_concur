@@ -23,5 +23,5 @@ class TASSpinLock {
   }
 
  private:
-  stdlike::Atomic locked_{0};
+  Atomic locked_{0};
 };

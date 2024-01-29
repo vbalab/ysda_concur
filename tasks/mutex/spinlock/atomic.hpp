@@ -2,13 +2,13 @@
 
 #include "atomic_ops.hpp"
 
-namespace stdlike {
-
-// ~ std::atomic<int64_t>
+// ~ std::atomic<std::int64_t>
 
 class Atomic {
  public:
-  explicit Atomic(Value initial_value = 0) : storage_(initial_value) {
+  using Value = std::int64_t;
+
+  explicit Atomic(Value init = 0) : storage_(init) {
   }
 
   // Non-copyable
@@ -34,5 +34,3 @@ class Atomic {
  private:
   AtomicStorage storage_;
 };
-
-}  // namespace stdlike
