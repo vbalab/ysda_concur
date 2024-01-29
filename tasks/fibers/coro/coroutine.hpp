@@ -7,20 +7,36 @@
 
 #include <exception>
 
-// Simple stackful coroutine
+// Toy stackful coroutine
 
 class Coroutine {
  public:
-  using Routine = fu2::unique_function<void()>;
+  class SuspendContext {
+   public:
+    SuspendContext(Coroutine* host)
+      : host_(host) {
+    }
 
-  explicit Coroutine(Routine routine);
+    void Suspend() {
+      host_->Suspend();
+    }
+
+   private:
+    Coroutine* host_;
+  };
+
+  using Body = fu2::unique_function<void(SuspendContext)>;
+
+  explicit Coroutine(Body body);
 
   void Resume();
 
-  // Suspend running coroutine
-  static void Suspend();
-
   bool IsCompleted() const;
+
+ private:
+  friend class Context;
+
+  void Suspend();
 
  private:
   // ???

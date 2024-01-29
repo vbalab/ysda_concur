@@ -3,6 +3,7 @@
 #include <wheels/test/framework.hpp>
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <sstream>
 #include <thread>
@@ -24,7 +25,7 @@ struct TreeNode {
         data(std::move(d)) {
   }
 
-  static TreeNodePtr Fork(std::string data, TreeNodePtr left, TreeNodePtr right) {
+  static TreeNodePtr Branch(std::string data, TreeNodePtr left, TreeNodePtr right) {
     return std::make_shared<TreeNode>(
         std::move(data),
         std::move(left),
@@ -40,71 +41,74 @@ struct TreeNode {
 //////////////////////////////////////////////////////////////////////
 
 class TreeIterator {
+  using SuspendContext = Coroutine::SuspendContext;
+
  public:
   explicit TreeIterator(TreeNodePtr root)
-      : walker_([this, root] {
-          TreeWalk(root);
+      : walker_([this, root](SuspendContext self) {
+          TreeWalk(root, self);
         }) {
   }
 
-  bool MoveNext() {
+  std::optional<std::string_view> Next() {
+    if (walker_.IsCompleted()) {
+      return std::nullopt;
+    }
+    
+    next_.reset();
     walker_.Resume();
-    return !walker_.IsCompleted();
-  }
-
-  std::string_view Data() const {
-    return data_;
+    return next_;
   }
 
  private:
-  void TreeWalk(TreeNodePtr node) {
+  void TreeWalk(SuspendContext self, TreeNodePtr node) {
     if (node->left) {
-      TreeWalk(node->left);
+      TreeWalk(self, node->left);
     }
 
-    data_ = node->data;
-    Coroutine::Suspend();
+    next_ = node->data;
+    self.Suspend();
 
     if (node->right) {
-      TreeWalk(node->right);
+      TreeWalk(self, node->right);
     }
   }
 
  private:
   Coroutine walker_;
-  std::string_view data_;
+  std::optional<std::string_view> next_;
 };
 
 //////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(Coroutine) {
   SIMPLE_TEST(JustWorks) {
-    Coroutine co([] {
-      Coroutine::Suspend();
+    Coroutine coro([](auto self) {
+      self.Suspend();
     });
 
-    ASSERT_FALSE(co.IsCompleted());
-    co.Resume();
-    ASSERT_FALSE(co.IsCompleted());
-    co.Resume();
-    ASSERT_TRUE(co.IsCompleted());
+    ASSERT_FALSE(coro.IsCompleted());
+    coro.Resume();
+    ASSERT_FALSE(coro.IsCompleted());
+    coro.Resume();
+    ASSERT_TRUE(coro.IsCompleted());
   }
 
   SIMPLE_TEST(Interleaving) {
     int step = 0;
 
-    Coroutine a([&] {
+    Coroutine a([&](auto self) {
       ASSERT_EQ(step, 0);
       step = 1;
-      Coroutine::Suspend();
+      self.Suspend();
       ASSERT_EQ(step, 2);
       step = 3;
     });
 
-    Coroutine b([&] {
+    Coroutine b([&](auto self) {
       ASSERT_EQ(step, 1);
       step = 2;
-      Coroutine::Suspend();
+      self.Suspend();
       ASSERT_EQ(step, 3);
       step = 4;
     });
@@ -136,19 +140,19 @@ TEST_SUITE(Coroutine) {
   SIMPLE_TEST(Threads) {
     size_t steps = 0;
 
-    Coroutine co([&steps] {
+    Coroutine coro([&steps](auto self) {
       std::cout << "Step" << std::endl;
       ++steps;
-      Coroutine::Suspend();
+      self.Suspend();
       std::cout << "Step" << std::endl;
       ++steps;
-      Coroutine::Suspend();
+      self.Suspend();
       std::cout << "Step" << std::endl;
       ++steps;
     });
 
-    auto resume = [&co] {
-      co.Resume();
+    auto resume = [&coro] {
+      coro.Resume();
     };
 
     // Simulate fiber running in thread pool
@@ -161,12 +165,12 @@ TEST_SUITE(Coroutine) {
   }
 
   SIMPLE_TEST(TreeWalk) {
-    auto root = TreeNode::Fork(
+    auto root = TreeNode::Branch(
         "B",
         TreeNode::Leaf("A"),
-        TreeNode::Fork(
+        TreeNode::Branch(
             "F",
-            TreeNode::Fork(
+            TreeNode::Branch(
                 "D",
                 TreeNode::Leaf("C"),
                 TreeNode::Leaf("E")),
@@ -175,8 +179,8 @@ TEST_SUITE(Coroutine) {
     std::stringstream traversal;
 
     TreeIterator iter(root);
-    while (iter.MoveNext()) {
-      traversal << iter.Data();
+    while (auto data = iter.Next()) {
+      traversal << *data;
     }
 
     ASSERT_EQ(traversal.str(), "ABCDEFG");
@@ -187,17 +191,17 @@ TEST_SUITE(Coroutine) {
 
     size_t step_count = 0;
 
-    Coroutine a([&] {
-      Coroutine b([&] {
+    Coroutine a([&](auto self) {
+      Coroutine b([&](auto self) {
         for (size_t i = 0; i < kSteps; ++i) {
           ++step_count;
-          Coroutine::Suspend();
+          self.Suspend();
         }
       });
 
       while (!b.IsCompleted()) {
         b.Resume();
-        Coroutine::Suspend();
+        self.Suspend();
       }
     });
 
@@ -211,21 +215,21 @@ TEST_SUITE(Coroutine) {
   struct MyException {};
 
   SIMPLE_TEST(Exception) {
-    Coroutine co([&] {
-      Coroutine::Suspend();
+    Coroutine coro([&](auto self) {
+      self.Suspend();
       throw MyException{};
-      Coroutine::Suspend();
+      self.Suspend();
     });
 
-    ASSERT_FALSE(co.IsCompleted());
-    co.Resume();
-    ASSERT_THROW(co.Resume(), MyException);
-    ASSERT_TRUE(co.IsCompleted());
+    ASSERT_FALSE(coro.IsCompleted());
+    coro.Resume();
+    ASSERT_THROW(coro.Resume(), MyException);
+    ASSERT_TRUE(coro.IsCompleted());
   }
 
   SIMPLE_TEST(NestedException1) {
-    Coroutine a([&] {
-      Coroutine b([] {
+    Coroutine a([](auto /*self*/) {
+      Coroutine b([](auto /*self*/) {
         throw MyException();
       });
       ASSERT_THROW(b.Resume(), MyException);
@@ -235,8 +239,8 @@ TEST_SUITE(Coroutine) {
   }
 
   SIMPLE_TEST(NestedException2) {
-    Coroutine a([&] {
-      Coroutine b([] {
+    Coroutine a([](auto /*self*/) {
+      Coroutine b([](auto /*self*/) {
         throw MyException();
       });
       b.Resume();
@@ -250,8 +254,8 @@ TEST_SUITE(Coroutine) {
   SIMPLE_TEST(ExceptionsHard) {
     int score = 0;
 
-    Coroutine a([&] {
-      Coroutine b([] {
+    Coroutine a([&](auto self) {
+      Coroutine b([](auto /*self*/) {
         throw 1;
       });
       try {
@@ -259,7 +263,7 @@ TEST_SUITE(Coroutine) {
       } catch (int) {
         ++score;
         // Context switch during stack unwinding
-        Coroutine::Suspend();
+        self.Suspend();
         throw;
       }
     });
@@ -283,9 +287,9 @@ TEST_SUITE(Coroutine) {
     std::weak_ptr<int> weak_ptr = shared_ptr;
 
     {
-      auto routine = [ptr = std::move(shared_ptr)] {};
-      Coroutine co(routine);
-      co.Resume();
+      auto routine = [ptr = std::move(shared_ptr)](auto /*self*/) {};
+      Coroutine coro(routine);
+      coro.Resume();
     }
 
     ASSERT_FALSE(weak_ptr.lock());

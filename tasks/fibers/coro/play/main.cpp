@@ -5,12 +5,14 @@
 #include <cassert>
 
 int main() {
-  Coroutine coro([] {
-    Coroutine::Suspend();
+  Coroutine coro([](auto self) {
+    // Step 1
+    self.Suspend();
+    // Step 2
   });
 
-  coro.Resume();
-  coro.Resume();
+  coro.Resume();  // Step 1
+  coro.Resume();  // Step 2
 
   assert(coro.IsCompleted());
 

@@ -1,11 +1,9 @@
 #include "coroutine.hpp"
 
-#include <twist/ed/local/ptr.hpp>
-
 #include <wheels/core/assert.hpp>
 #include <wheels/core/compiler.hpp>
 
-Coroutine::Coroutine(Routine /*routine*/) {
+Coroutine::Coroutine(Body /*body*/) {
   // Not implemented
 }
 
