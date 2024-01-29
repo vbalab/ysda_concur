@@ -27,7 +27,7 @@
 
 Попробуйте описать семантику `TryLock` более формально. 
 
-Что значит "Если спинлок свободен"? Про какой именно момент идет речь? 
+Что значит «Если спинлок свободен»? Про какой именно момент идет речь? 
 
 ## Weak MM
 
@@ -37,4 +37,4 @@
 
 Какие гарантии дает [`try_lock`](https://en.cppreference.com/w/cpp/thread/mutex/try_lock) у `std::mutex`?
 
-Почему? Ответ – сложный: [Foundations of the C++ Concurrency Memory Model](https://www.hpl.hp.com/techreports/2008/HPL-2008-56.pdf)
+Почему так? Ответ – сложный: [Foundations of the C++ Concurrency Memory Model](https://www.hpl.hp.com/techreports/2008/HPL-2008-56.pdf)
