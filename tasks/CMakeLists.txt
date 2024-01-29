@@ -1,8 +1,7 @@
 # Topics
 
 add_subdirectory(tutorial)
-add_subdirectory(mutex)
-add_subdirectory(cond)
+add_subdirectory(sync)
 add_subdirectory(tasks)
 add_subdirectory(fibers)
 add_subdirectory(futures)
