@@ -30,7 +30,7 @@
 
 Обратите внимание: у методов [`std::atomic`](https://en.cppreference.com/w/cpp/atomic/atomic) из стандартной библиотеки есть дополнительный параметр: `enum class` [`std::memory_order`](https://en.cppreference.com/w/cpp/atomic/memory_order).
 
-В `store` разумно передавать лишь некоторые из его значений: `relaxed`, `release` и `seq_cst`.
+В операцию `store` корректно передавать лишь некоторые из его значений, а именно: `relaxed`, `release` и `seq_cst`.
 
 Каждому из этих значений в общем случае может соответствовать собственная реализация метода `store`.
 
