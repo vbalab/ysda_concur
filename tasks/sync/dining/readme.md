@@ -26,7 +26,7 @@
 
 Каждый философ знает свое место за столом (поле `seat_`) и вилки слева (`left_fork_`) и справа (`right_fork_`) от себя. Ничем другим он пользоваться не должен.
 
-Использовать функцию [`std::lock`](https://en.cppreference.com/w/cpp/thread/lock) запрещается (не из вредности, а потому что у этой функции [дурной запах](https://en.wikipedia.org/wiki/Code_smell)).
+Использовать функцию [`std::lock`](https://en.cppreference.com/w/cpp/thread/lock) запрещается (не из вредности, а потому что эта функция просто маскирует [дурной запах](https://en.wikipedia.org/wiki/Code_smell) – неумение безопасно работать с несколькими мьютексами).
 
 ## Deadlock prevention / avoidance
 
