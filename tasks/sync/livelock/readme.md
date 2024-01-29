@@ -2,7 +2,7 @@
 
 ## Пререквизиты
 
-- [mutex/deadlock](/tasks/mutex/deadlock)
+- [sync/deadlock](/tasks/sync/deadlock)
 
 ---
 

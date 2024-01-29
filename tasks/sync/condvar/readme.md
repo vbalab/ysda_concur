@@ -2,7 +2,7 @@
 
 ## Пререквизиты
 
-- [mutex/mutex](/tasks/mutex/mutex)
+- [sync/mutex](/tasks/sync/mutex)
 
 ---
 
@@ -61,7 +61,7 @@
 
 ## Задание
 
-Перенесите реализацию `Mutex` из задачи [mutex/mutex](/tasks/mutex/mutex) в [`mutex.hpp`](mutex.hpp), мьютекс и кондвар будут тестироваться вместе.
+Перенесите реализацию `Mutex` из задачи [sync/mutex](/tasks/sync/mutex) в [`mutex.hpp`](mutex.hpp), мьютекс и кондвар будут тестироваться вместе.
 
 Реализуйте `CondVar` из [`condvar.hpp`](condvar.hpp).
  
