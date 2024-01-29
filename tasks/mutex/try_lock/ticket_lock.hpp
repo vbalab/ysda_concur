@@ -6,7 +6,7 @@
 #include <cstdlib>
 
 class TicketLock {
-  using Ticket = uint64_t;
+  using Ticket = std::uint64_t;
 
  public:
   // Do not change this method
