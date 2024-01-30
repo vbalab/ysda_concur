@@ -1,7 +1,9 @@
 #pragma once
 
 #include <tp/queue.hpp>
-#include <tp/task.hpp>
+
+// https://github.com/Naios/function2
+#include <function2/function2.hpp>
 
 #include <twist/ed/stdlike/thread.hpp>
 
@@ -11,6 +13,8 @@ namespace tp {
 
 class ThreadPool {
  public:
+  using Task = fu2::unique_function<void()>;
+
   explicit ThreadPool(size_t threads);
   ~ThreadPool();
 
