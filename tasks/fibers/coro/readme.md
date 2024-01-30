@@ -32,6 +32,7 @@ void StackfulCoroutineExample() {
     // caller-у, в данном случае – завершает второй внешний
     // вызов coro.Resume()
   });
+  
   // <-- Корутина пока не исполняла свою процедуру
 
   fmt::println("Step 1");
@@ -49,9 +50,6 @@ void StackfulCoroutineExample() {
   // Вызов IsCompleted() возвращает true если корутина уже завершила 
   // свое исполнение (дойдя до конца `routine` или бросив исключение).
   assert(coro.IsCompleted());
-
-  // Попытка вызова Suspend вне корутины - UB
-  // Coroutine::Suspend()
 }
 ```
 

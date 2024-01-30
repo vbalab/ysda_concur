@@ -4,6 +4,7 @@
 
 - [sync/mutex](/tasks/sync/mutex)
 - [sync/condvar](/tasks/sync/condvar)
+- [sync/wait_group](/tasks/sync/wait_group)
 
 ----
 
@@ -33,7 +34,7 @@ pool.Start();
 
 ## `Submit`
 
-Пул потоков исполняет _задачи_ (_tasks_) – функции / лямбды пользователя без аргументов и возвращаемого значения.
+Пул потоков исполняет _задачи_ (_tasks_) – функции / лямбды без аргументов и возвращаемого значения.
 
 Задача планируется на исполнение с помощью метода `Submit`:
 
@@ -171,7 +172,7 @@ pool.WaitIdle();
 
 ### `thread_local`
 
-Задача тестируется под файберами, поэтому реализовать функцию `tp::Current` через [`thread_local`](https://en.cppreference.com/w/cpp/keyword/thread_local) указатель на пул мы не можем.
+Задача тестируется в режиме симуляции, поэтому реализовать `tp::ThreadPool::Current` через [`thread_local`](https://en.cppreference.com/w/cpp/keyword/thread_local) указатель на пул мы не можем.
 
 Вместо `thread_local` мы будем использовать `twist::ed::ThreadLocalPtr`:
 

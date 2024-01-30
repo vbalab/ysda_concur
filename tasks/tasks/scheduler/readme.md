@@ -17,9 +17,9 @@ _I suspect that making the scheduler use per-CPU
 queues together with some inter-CPU load balancing
 logic is probably trivial. Patches already exist, and I
 don’t feel that people can screw up the few hundred lines
-too badly._ – Linus Torvalds
+too badly._ – Linus Torvalds, 15 Dec 2001
 
-Credit: [The Linux Scheduler: a Decade of Wasted Cores](https://people.ece.ubc.ca/sasha/papers/eurosys16-final29.pdf)
+[LKML](https://lkml.org/lkml/2001/12/15/32)
 
 ----
 
@@ -49,7 +49,7 @@ Credit: [The Linux Scheduler: a Decade of Wasted Cores](https://people.ece.ubc.c
 
 ## Дизайн
 
-Центральная идея – _шардирование_.
+Главная идея – _шардирование_.
 
 ### Шардирование
 
@@ -60,7 +60,7 @@ Credit: [The Linux Scheduler: a Decade of Wasted Cores](https://people.ece.ubc.c
 - Кластеризовать коммуницирующие задачи (например, файберы) на одном ядре, что повышает эффективность кэшей.
 
 С другой стороны, шардирование усложняет: 
-1) Балансировку нагрузки между воркерами, так как задачи могут распределиться и генерироваться на воркерах неравномерно. 
+1) Балансировку нагрузки, так как задачи могут распределиться и генерироваться на воркерах неравномерно. 
 2) Парковку воркеров: больше нельзя атомарно проверить пустоту общей очереди и запарковать поток на кондваре.
 
 ### Балансировка нагрузки
