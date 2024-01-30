@@ -1,7 +1,12 @@
 begin_task()
 
-add_task_library(stdlike)
-add_task_library(tp)
+add_task_library(exe)
+
+# WaitGroup
+add_task_test(wg_unit_tests tests/wait_group/unit.cpp)
+add_task_test(wg_stress_tests tests/wait_group/stress.cpp)
+add_task_test(wg_futex_tests tests/wait_group/futex.cpp)
+add_task_test(wg_storage_tests tests/wait_group/storage.cpp)
 
 # Queue
 add_task_test(queue_unit_tests tests/queue/unit.cpp)

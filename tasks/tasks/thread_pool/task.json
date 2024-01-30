@@ -1,6 +1,27 @@
 {
   "tests": [
     {
+      "targets": ["wg_unit_tests"],
+      "profiles": ["Debug"]
+    },
+    {
+      "targets": ["wg_stress_tests"],
+      "profiles": [
+        "FaultyFibers",
+        "Debug",
+        "FaultyThreadsASan",
+        "FaultyThreadsTSan"
+      ]
+    },
+    {
+      "targets": ["wg_futex_tests"],
+      "profiles": ["FaultyFibers"]
+    },
+    {
+      "targets": ["wg_storage_tests"],
+      "profiles": ["FaultyFibersASan"]
+    },
+    {
       "targets": ["queue_unit_tests"],
       "profiles": ["Debug"]
     },
@@ -28,16 +49,14 @@
     }
   ],	  
   "lint_files": [
-    "stdlike",
-    "tp"
+    "exe"
   ],
   "submit_files": [
-    "stdlike",
-    "tp"
+    "exe"
   ],
   "forbidden": [
     {
-      "files": ["tp"],
+      "files": ["exe"],
       "patterns": [
         "yield",
         "sleep_for",
@@ -45,7 +64,7 @@
       ]
     },
     {
-      "files": ["tp"],
+      "files": ["exe"],
       "patterns": [
         "friend"
       ]

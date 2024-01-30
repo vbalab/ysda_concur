@@ -1,13 +1,11 @@
 #pragma once
 
-#include <tp/queue.hpp>
+#include <exe/queue.hpp>
 
 // https://github.com/Naios/function2
 #include <function2/function2.hpp>
 
 #include <twist/ed/stdlike/thread.hpp>
-
-namespace tp {
 
 // Fixed-size pool of worker threads
 
@@ -35,14 +33,9 @@ class ThreadPool {
   // Locates current thread pool from worker thread
   static ThreadPool* Current();
 
-  // Waits until outstanding work count reaches zero
-  void WaitIdle();
-
   // Stops the worker threads as soon as possible
   void Stop();
 
  private:
   // Worker threads, task queue, etc
 };
-
-}  // namespace tp

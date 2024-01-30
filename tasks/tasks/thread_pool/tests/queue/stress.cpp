@@ -1,4 +1,4 @@
-#include <tp/queue.hpp>
+#include <exe/queue.hpp>
 
 #include <course/twist/test.hpp>
 
@@ -45,7 +45,7 @@ class TestedQueue {
 
  private:
   const size_t limit_;
-  tp::UnboundedBlockingQueue<T> impl_;
+  UnboundedBlockingQueue<T> impl_;
   twist::ed::stdlike::atomic<size_t> size_{0};
 };
 
@@ -111,7 +111,7 @@ TWIST_TEST_TEMPLATE(ProducersConsumers, queue::Test)
 namespace close {
 
 void Test1() {
-  tp::UnboundedBlockingQueue<int> queue;
+  UnboundedBlockingQueue<int> queue;
 
   twist::test::Race race;
 
@@ -131,7 +131,7 @@ void Test1() {
 }
 
 void Test2() {
-  tp::UnboundedBlockingQueue<int> queue;
+  UnboundedBlockingQueue<int> queue;
 
   twist::test::Race race;
 

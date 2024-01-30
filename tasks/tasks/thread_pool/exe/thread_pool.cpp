@@ -1,10 +1,8 @@
-#include <tp/thread_pool.hpp>
+#include <exe/thread_pool.hpp>
 
 #include <twist/ed/local/ptr.hpp>
 
 #include <wheels/core/panic.hpp>
-
-namespace tp {
 
 ThreadPool::ThreadPool(size_t /*threads*/) {
   // Not implemented
@@ -26,12 +24,6 @@ ThreadPool* ThreadPool::Current() {
   return nullptr;  // Not implemented
 }
 
-void ThreadPool::WaitIdle() {
-  // Not implemented
-}
-
 void ThreadPool::Stop() {
   // Not implemented
 }
-
-}  // namespace tp

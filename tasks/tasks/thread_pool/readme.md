@@ -24,7 +24,7 @@
 Пул должен быть запущен с помощью явного вызова метода `Start`:
 
 ```cpp
-tp::ThreadPool pool{/*threads=*/4};
+ThreadPool pool{/*threads=*/4};
 
 // Стартуем 4 потока-воркера
 pool.Start();
@@ -39,8 +39,7 @@ pool.Start();
 Задача планируется на исполнение с помощью метода `Submit`:
 
 ```cpp
-tp::ThreadPool pool{4};
-
+ThreadPool pool{4};
 pool.Start();
 
 pool.Submit([] {
@@ -52,6 +51,8 @@ pool.Submit([] {
 
 Метод `Submit` можно вызывать из разных потоков, он не требует внешней синхронизации.
 
+Вызовы `Submit` можно вызывать только после (в смысле причинности) `Start`, в противном случае поведение не определено.
+
 ### `Current`
 
 Исполняемая в пуле потоков задача может получить указатель на текущий пул с помощью статического метода `Current`.
@@ -62,49 +63,45 @@ pool.Submit([] {
 
 ### Пример
 ```cpp
-tp::ThreadPool pool{4};
+ThreadPool pool{4};
 
 pool.Start();
 
 pool.Submit([] {
   // Планируем задачу из задачи
-  tp::ThreadPool::Current()->Submit([] {
+  ThreadPool::Current()->Submit([] {
     fmt::println("Continue");
   });
 });
 ```
 
-## `WaitIdle`
+## `WaitGroup`
 
-Метод `WaitIdle` блокирует вызвавший его поток до тех пор, пока в пуле не останется невыполненных задач.
-
-Метод `WaitIdle` можно вызвать несколько раз, а можно не вызывать ни разу.
-
-Метод не изменяет состояние пула, он только наблюдает за ним.
+Чтобы дождаться задач, запланированных в пул потоков, мы будем использовать уже написанный `WaitGroup`:
 
 ### Пример
 ```cpp
-tp::ThreadPool pool{4};
-
+ThreadPool pool{4};
 pool.Start();
 
-pool.Submit([] {
-  std::this_thread::sleep_for(1s);
-  tp::ThreadPool::Current()->Submit([] {
-    fmt::println("Executed");
+WaitGroup work;
+for (size_t i = 0; i < 42; ++i) {
+  work.Add(1);
+  pool.Submit([&work] {
+    work.Done();
   });
-});
+}
 
-// К моменту вызова WaitIdle вложенная задача скорее всего еще не была запланирована на исполнение.
-// Но вызов WaitIdle дождется ее завершения.
-pool.WaitIdle();
-// <-- На экране напечатано "Executed"
+work.Wait();
+
+pool.Stop();
 ```
 
-## Исключения
+## Обработка ошибок
 
 Пул нечего не знает об исполняемых задачах,
 так что единственной разумной реакцией на необработанное пользовательской задачей исключение для него будет аварийное завершение программы.
+
 
 ## `Stop`
 
@@ -118,7 +115,7 @@ pool.WaitIdle();
 
 ## Управление пулом
 
-Можно считать, что методы `Start`, `WaitIdle` и `Stop` вызываются только одним потоком, т.е. только последовательно.
+Можно считать, что методы `Start` и `Stop` вызываются только одним потоком, т.е. только последовательно.
 
 ## Очередь задач
 
@@ -149,22 +146,17 @@ pool.WaitIdle();
 
 ## Задание
 
-1) Реализуйте блокирующую очередь – [`UnboundedBlockingQueue`](tp/queue.hpp)
-2) Реализуйте пул потоков – [`ThreadPool`](tp/thread_pool.hpp)
+0) Перенесите реализацию [`WaitGroup`](exe/wait_group.hpp) из задачи [sync/wait_group](/tasks/sync/wait_group)
+1) Реализуйте блокирующую очередь – [`UnboundedBlockingQueue`](exe/queue.hpp)
+2) Реализуйте пул потоков – [`ThreadPool`](exe/thread_pool.hpp)
 
 Изучите [юнит-тесты](tests/thread_pool/unit.cpp) очереди и пула потоков чтобы разобраться с их поведением.
 
 ## Замечания по реализации
 
-Вы можете добавлять в библиотеку `tp` новые файлы,
+Вы можете добавлять в `exe/` новые файлы,
 
 Добавлять новые публичные методы в очередь и пул нельзя, API пула и очереди является завершенным.
-
-### `WaitIdle`
-
-Методы `WaitIdle` и `Stop` должны быть ортогональны друг другу.
-
-Изучите [Go by Example: WaitGroups](https://gobyexample.com/waitgroups), вам пригодится подобный примитив.
 
 ### Деструктор
 
@@ -172,13 +164,13 @@ pool.WaitIdle();
 
 ### `thread_local`
 
-Задача тестируется в режиме симуляции, поэтому реализовать `tp::ThreadPool::Current` через [`thread_local`](https://en.cppreference.com/w/cpp/keyword/thread_local) указатель на пул мы не можем.
+Задача тестируется в режиме симуляции, поэтому реализовать `ThreadPool::Current` через [`thread_local`](https://en.cppreference.com/w/cpp/keyword/thread_local) указатель на пул мы не можем.
 
 Вместо `thread_local` мы будем использовать `twist::ed::ThreadLocalPtr`:
 
 - [Документация](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/guide.md#ptr)
 - [Пример](https://gitlab.com/Lipovsky/twist/-/blob/master/examples/local/main.cpp)
 
-### `stdlike`
+### Mutex & Condvar
 
-[Опционально] Поместите в `stdlike` собственную реализацию мьютекса и кондвара и напишите пул потоков через них.
+[Опционально] Перенесите в `exe/` и используйте собственные реализации мьютекса и кондвара из задач `sync/mutex` и `sync/condvar`.

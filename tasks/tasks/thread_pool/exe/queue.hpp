@@ -5,8 +5,6 @@
 
 #include <optional>
 
-namespace tp {
-
 // Unbounded blocking multi-producers/multi-consumers (MPMC) queue
 
 template <typename T>
@@ -27,5 +25,3 @@ class UnboundedBlockingQueue {
  private:
   // Buffer
 };
-
-}  // namespace tp

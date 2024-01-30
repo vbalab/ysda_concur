@@ -1,4 +1,4 @@
-#include <tp/queue.hpp>
+#include <exe/queue.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -11,7 +11,7 @@ using wheels::ProcessCPUTimer;
 using wheels::ThreadCPUTimer;
 
 template <typename T>
-using Queue = tp::UnboundedBlockingQueue<T>;
+using Queue = UnboundedBlockingQueue<T>;
 
 TEST_SUITE(BlockingQueue) {
   SIMPLE_TEST(JustWorks) {
