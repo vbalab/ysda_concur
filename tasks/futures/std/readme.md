@@ -51,7 +51,7 @@ Producer и consumer – это _роли_ потоков, один поток �
 // Пул потоков для вычислений
 ThreadPool pool{/*threads=*/4};
 
-// Создаем "канал" или "контракт"
+// Создаем "канал" / "контракт"
 Promise<int> p;
 auto f = p.MakeFuture();
 
