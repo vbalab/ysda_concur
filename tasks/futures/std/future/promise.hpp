@@ -1,10 +1,8 @@
 #pragma once
 
-#include <stdlike/future.hpp>
+#include <future/future.hpp>
 
 #include <memory>
-
-namespace stdlike {
 
 template <typename T>
 class Promise {
@@ -27,13 +25,11 @@ class Promise {
   }
 
   // One-shot
-  // Fulfill promise with value
   void SetValue(T) {
     // Not implemented
   }
 
   // One-shot
-  // Fulfill promise with exception
   void SetException(std::exception_ptr) {
     // Not implemented
   }
@@ -41,5 +37,3 @@ class Promise {
  private:
   // ???
 };
-
-}  // namespace stdlike

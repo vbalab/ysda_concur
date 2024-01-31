@@ -1,13 +1,10 @@
 #include <wheels/test/framework.hpp>
 
-#include <stdlike/promise.hpp>
+#include <future/promise.hpp>
 
 #include <string>
 #include <thread>
 #include <variant>
-
-using stdlike::Promise;
-using stdlike::Future;
 
 using namespace std::chrono_literals;
 

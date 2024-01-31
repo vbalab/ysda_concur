@@ -18,8 +18,8 @@
       "profiles": ["Debug"]
     }
   ],	  
-  "lint_files": ["stdlike"],
-  "submit_files": ["stdlike"],
+  "lint_files": ["future"],
+  "submit_files": ["future"],
   "forbidden": [
     {
       "patterns": [

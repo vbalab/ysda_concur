@@ -1,4 +1,4 @@
-#include <stdlike/promise.hpp>
+#include <future/promise.hpp>
 
 #include <course/twist/test.hpp>
 #include <twist/test/race.hpp>
@@ -7,9 +7,6 @@
 #include <string>
 
 using namespace std::chrono_literals;
-
-using stdlike::Promise;
-using stdlike::Future;
 
 TEST_SUITE(Future) {
   TWIST_TEST_REPEAT(Rendezvous, 5s) {

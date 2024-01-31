@@ -3,8 +3,6 @@
 #include <memory>
 #include <cassert>
 
-namespace stdlike {
-
 template <typename T>
 class Future {
   template <typename U>
@@ -20,7 +18,6 @@ class Future {
   Future& operator=(Future&&) = default;
 
   // One-shot
-  // Wait for result (value or exception)
   T Get() {
     throw std::runtime_error("Not implemented");
   }
@@ -32,5 +29,3 @@ class Future {
  private:
   // ???
 };
-
-}  // namespace stdlike

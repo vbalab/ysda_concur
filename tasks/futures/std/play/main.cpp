@@ -1,4 +1,4 @@
-#include <stdlike/promise.hpp>
+#include <future/promise.hpp>
 
 #include <fmt/core.h>
 
@@ -7,7 +7,7 @@
 
 int main() {
   // Contract
-  stdlike::Promise<std::string> p;
+  Promise<std::string> p;
   auto f = p.MakeFuture();
 
   // Producer

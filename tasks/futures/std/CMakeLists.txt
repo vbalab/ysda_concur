@@ -1,6 +1,6 @@
 begin_task()
 
-add_task_library(stdlike)
+add_task_library(future)
 
 # Tests
 add_task_test(unit_tests tests/unit.cpp)
