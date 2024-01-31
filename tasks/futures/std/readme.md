@@ -1,8 +1,14 @@
 # (std) Future
 
+## Пререквизиты
+
+- [tasks/thread_pool](/tasks/tasks/thread_pool)
+
+---
+
 В этой задаче мы напишем [`std::future`](https://en.cppreference.com/w/cpp/thread/future).
 
-⚠️ Эта задача – только первый шаг на пути к хорошим фьючам. Сама `std::future` к последним не относится.
+⚠️ Реализация `std::future` – наш первый шаг на пути к [хорошим] фьючам. Сама `std::future` к последним не относится.
 
 ## Sync / Async
 
@@ -43,7 +49,7 @@ Producer и consumer – это _роли_ потоков, один поток �
 
 ```cpp
 // Пул потоков для вычислений
-tp::ThreadPool pool{/*threads=*/4};
+ThreadPool pool{/*threads=*/4};
 
 // Создаем "канал" или "контракт"
 stdlike::Promise<int> p;
