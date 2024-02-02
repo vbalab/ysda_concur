@@ -2,11 +2,11 @@
 
 #include "atomic_ops.hpp"
 
-// ~ std::atomic<std::int64_t>
+// ~ std::atomic<int64_t>
 
 class Atomic {
  public:
-  using Value = std::int64_t;
+  using Value = AtomicValue;
 
   explicit Atomic(Value init = 0) : storage_(init) {
   }
