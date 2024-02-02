@@ -3,18 +3,12 @@
 #include <wheels/test/framework.hpp>
 #include <twist/test/budget.hpp>
 
-// SpinLockPause
-#include <wheels/support/cpu.hpp>
+#include <twist/ed/wait/spin.hpp>
 
 #include <twist/test/plate.hpp>
 
 #include <thread>
 #include <vector>
-
-//////////////////////////////////////////////////////////////////////
-
-using stdlike::Atomic;
-using stdlike::MemoryOrder;
 
 //////////////////////////////////////////////////////////////////////
 
@@ -32,7 +26,7 @@ class SpinLock {
 
  private:
   void Backoff() {
-    wheels::SpinLockPause();
+    twist::ed::CpuRelax();
   }
 
  private:
@@ -46,7 +40,7 @@ void MutualExlusionTest(size_t threads) {
   twist::test::Plate plate;  // guarded by `spinlock`
 
 
-  auto contender_routine = [&]() {
+  auto contender_routine = [&] {
     while (twist::test::KeepRunning()) {
       spinlock.Lock();
 

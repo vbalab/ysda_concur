@@ -3,7 +3,6 @@
 #include <wheels/test/framework.hpp>
 #include <twist/test/budget.hpp>
 
-// SpinLockPause
 #include <twist/ed/wait/spin.hpp>
 
 #include <twist/test/plate.hpp>
@@ -42,8 +41,8 @@ class PetersonMutex {
   }
 
  private:
-  stdlike::Atomic victim_{0};
-  stdlike::Atomic wants_[2];
+  Atomic victim_{0};
+  Atomic wants_[2];
   size_t owner_;
 };
 

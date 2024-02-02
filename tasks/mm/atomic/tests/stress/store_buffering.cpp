@@ -6,11 +6,6 @@
 
 //////////////////////////////////////////////////////////////////////
 
-using stdlike::Atomic;
-using stdlike::MemoryOrder;
-
-//////////////////////////////////////////////////////////////////////
-
 bool MaybeStoreBuffering() {
   // Shared
   Atomic x{0};
@@ -20,12 +15,12 @@ bool MaybeStoreBuffering() {
   int r1;
   int r2;
 
-  std::thread t1([&]() {
+  std::thread t1([&] {
     x.Store(1, MemoryOrder::Release);
     r1 = y.Load(MemoryOrder::Acquire);
   });
 
-  std::thread t2([&]() {
+  std::thread t2([&] {
     y.Store(1, MemoryOrder::Release);
     r2 = x.Load(MemoryOrder::Acquire);
   });

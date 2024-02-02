@@ -2,8 +2,6 @@
 
 #include "atomic_ops.hpp"
 
-namespace stdlike {
-
 //////////////////////////////////////////////////////////////////////
 
 enum class MemoryOrder {
@@ -17,8 +15,10 @@ enum class MemoryOrder {
 
 class Atomic {
  public:
-  explicit Atomic(Value initial_value = 0)
-      : storage_(initial_value) {
+  using Value = AtomicValue;
+
+  explicit Atomic(Value init = 0)
+      : storage_(init) {
   }
 
   // Non-copyable
@@ -47,7 +47,5 @@ class Atomic {
   Value Exchange(Value new_value, MemoryOrder mo = MemoryOrder::SeqCst);
 
  private:
-  Storage storage_;
+  AtomicStorage storage_;
 };
-
-}  // namespace stdlike
