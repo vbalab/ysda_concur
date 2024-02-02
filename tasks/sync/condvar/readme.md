@@ -51,15 +51,16 @@
 
 Найдите сценарий (или сценарии) ложного пробуждения в своей реализации.
 
-Ложные пробуждения можно назвать дефектом реализации, но исправлять его и думать о нем обычно<sup>†</sup> нет необходимости: типичные паттерны корректного использования кондваров автоматически учитывают и ложные пробуждения.
+Ложные пробуждения можно назвать дефектом реализации, но исправлять их и думать о их обычно<sup>†</sup> нет необходимости: типичные паттерны корректного использования кондваров автоматически учитывают и ложные пробуждения.
 
-Можете ли вы придумать реализацию кондвара, которая не будет подвержена ложным пробуждениям?
+Можно ли придумать реализацию, в которой не будет ложных пробуждений?
 
-<sup>†</sup> Пример исключения из этого правила вы можете встретить в одной из задач.
+<sup>†</sup> Пример исключения из этого правила вы встретите в одной из соседних задач.
 
 ## References
 
 * [`std::condition_variable`](https://en.cppreference.com/w/cpp/thread/condition_variable)
+* [`pthread_cond_timedwait`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html)  
 * [`tf::CondVar`](https://gitlab.com/Lipovsky/tinyfibers/-/blob/master/tf/sync/condvar.hpp) – реализация для однопоточных кооперативных файберов.
 
 ## Задание
@@ -78,9 +79,11 @@
 
 Скорее всего ваша реализация будет подвержена [_ABA problem_](https://en.wikipedia.org/wiki/ABA_problem) из-за переполнения 32-битного счетчика.
 
-Посмотрите, как ABA пытаются решить в [`pthread_cond_wait`](https://github.com/lattera/glibc/blob/895ef79e04a953cac1493863bcae29ad85657ee1/nptl/pthread_cond_wait.c#L193)
+Посмотрите, как ABA пытаются решить в [`pthread_cond_wait`](https://github.com/lattera/glibc/blob/895ef79e04a953cac1493863bcae29ad85657ee1/nptl/pthread_cond_wait.c#L193).
+
+Возможны ли ложные пробуждения в этой реализации?
 
 ### References
 
-- [`pthread_cond_wait` Implementation](https://github.com/bminor/glibc/blob/bb5bbc20702981c287aa3e44640e7d2f2b9a28cf/nptl/pthread_cond_wait.c#L192)
+- [C] [`pthread_cond_wait` Implementation](https://github.com/bminor/glibc/blob/bb5bbc20702981c287aa3e44640e7d2f2b9a28cf/nptl/pthread_cond_wait.c#L192)
 - [Rust] [Replace Linux Mutex and Condvar with futex based ones](https://github.com/rust-lang/rust/pull/95035)    
