@@ -16,15 +16,9 @@ enum class MemoryOrder {
 //////////////////////////////////////////////////////////////////////
 
 class Atomic {
-  using Impl = AtomicInt64;
-
- public:
-  // Underlying value type
-  using Value = Int64;
-
  public:
   explicit Atomic(Value initial_value = 0)
-      : cell_(initial_value) {
+      : storage_(initial_value) {
   }
 
   // Non-copyable
@@ -53,7 +47,7 @@ class Atomic {
   Value Exchange(Value new_value, MemoryOrder mo = MemoryOrder::SeqCst);
 
  private:
-  Impl cell_;
+  Storage storage_;
 };
 
 }  // namespace stdlike

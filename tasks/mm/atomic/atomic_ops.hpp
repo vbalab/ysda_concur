@@ -4,8 +4,8 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-using Int64 = std::int64_t;
-using AtomicInt64 = volatile Int64;
+using Value = std::int64_t;
+using Storage = volatile Value;
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -14,20 +14,20 @@ using AtomicInt64 = volatile Int64;
 // Load
 // Atomically loads and returns the current value of the atomic variable
 
-extern "C" Int64 AtomicLoadRelaxed(AtomicInt64* cell);
-extern "C" Int64 AtomicLoadAcquire(AtomicInt64* cell);
-extern "C" Int64 AtomicLoadSeqCst(AtomicInt64* cell);
+extern "C" Value AtomicLoadRelaxed(Storage* loc);
+extern "C" Value AtomicLoadAcquire(Storage* loc);
+extern "C" Value AtomicLoadSeqCst(Storage* loc);
 
 
 // Store
-// Atomically stores 'value' to memory location `cell`
+// Atomically stores 'value' to memory location `loc`
 
-extern "C" void AtomicStoreRelaxed(AtomicInt64* cell, Int64 value);
-extern "C" void AtomicStoreRelease(AtomicInt64* cell, Int64 value);
-extern "C" void AtomicStoreSeqCst(AtomicInt64* cell, Int64 value);
+extern "C" void AtomicStoreRelaxed(Storage* loc, Value value);
+extern "C" void AtomicStoreRelease(Storage* loc, Value value);
+extern "C" void AtomicStoreSeqCst(Storage* loc, Value value);
 
 // Exchange
-// Atomically replaces content of memory location `cell` with `value`,
+// Atomically replaces content of memory location `loc` with `value`,
 // returns content of the location before the call
 
-extern "C" Int64 AtomicExchangeSeqCst(AtomicInt64* cell, Int64 value);
+extern "C" Value AtomicExchangeSeqCst(Storage* loc, Value value);
