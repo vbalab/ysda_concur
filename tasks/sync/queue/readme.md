@@ -88,6 +88,7 @@ QueueSpinLock spinlock;
 * [Memory Barriers: a Hardware View for Software Hackers](http://www.cs.otago.ac.nz/cosc440/readings/HWMB.pdf) – подробный разбор устройства кэшей, протокола MESI, примеры оптимизаций, которые влияют на упорядочивние обращений к памяти
 * [MESI cache coherence protocol simulator](https://www.scss.tcd.ie/~jones/vivio/caches/ALL%20protocols.htm)
 * [Measuring CPU core-to-core latency](https://github.com/nviennot/core-to-core-latency)
+* [Core to Core Latency Data on Large Systems](https://chipsandcheese.com/2023/11/07/core-to-core-latency-data-on-large-systems/)  
 * [Evaluating the Cost of Atomic Operations on Modern Architectures](https://spcl.inf.ethz.ch/Publications/.pdf/atomic-bench.pdf)
 
 ## Linux
