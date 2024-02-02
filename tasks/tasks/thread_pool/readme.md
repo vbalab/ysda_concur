@@ -84,15 +84,15 @@ pool.Submit([] {
 ThreadPool pool{4};
 pool.Start();
 
-WaitGroup work;
-for (size_t i = 0; i < 42; ++i) {
-  work.Add(1);
-  pool.Submit([&work] {
-    work.Done();
+WaitGroup wg;
+for (size_t i = 0; i < 128; ++i) {
+  wg.Add(1);
+  pool.Submit([&wg] {
+    wg.Done();
   });
 }
 
-work.Wait();
+wg.Wait();
 
 pool.Stop();
 ```
