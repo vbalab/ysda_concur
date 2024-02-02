@@ -6,7 +6,7 @@
 
 ---
 
-Изучите реализацию [`QuestionableSpinLock`](spinlock.hpp):
+Дана [реализация спинлока](spinlock.hpp):
 
 ```cpp
 class QuestionableSpinLock {
@@ -36,14 +36,14 @@ class QuestionableSpinLock {
 Но лишь не делать ничего плохого – мало. Помимо взаимного исключения, любой спинлок должен также гарантировать прогресс (*liveness*, ◇, *однажды случится что-то хорошее*<sup>★</sup>):
 если несколько потоков хотят захватить свободный спинлок, то один из них обязательно завершит свой вызов `Lock()`.
 
-### ★ LTL
+### <sup>★</sup> Темпоральная логика
 
 Формальные определения вы можете найти в книге [A Science of Concurrent Programs](https://lamport.azurewebsites.net/tla/science.pdf) [Лесли Лэмпорта](https://en.wikipedia.org/wiki/Leslie_Lamport).
 
-### † Weak MM
+### <sup>†</sup> Weak MM
 
-Определение понятия "взаимное исключение" дано в модели [Sequential Consistency](https://jepsen.io/consistency/models/sequential). После перехода к
-слабым моделям памяти будет полезно вернуться к определению и переформулировать его в терминах частичных порядков С++ MM.
+Определение свойства "взаимное исключение" дано в модели [Sequential Consistency](https://jepsen.io/consistency/models/sequential). После перехода к
+слабым моделям памяти будет полезно вернуться к нему и переформулировать в терминах частичных порядков С++ MM.
 
 ## Livelock
 
