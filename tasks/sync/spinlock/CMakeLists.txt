@@ -3,8 +3,8 @@ enable_language(ASM)
 begin_task()
 
 set_task_sources(
-        atomic_ops.hpp
-        atomic_ops.S
+        atomic.h
+        atomic.S
         atomic.hpp
         spinlock.hpp)
 

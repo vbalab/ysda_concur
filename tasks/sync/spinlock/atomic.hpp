@@ -1,6 +1,6 @@
 #pragma once
 
-#include "atomic_ops.hpp"
+#include "atomic.h"
 
 // ~ std::atomic<int64_t>
 

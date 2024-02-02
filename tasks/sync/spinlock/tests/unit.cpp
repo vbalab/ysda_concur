@@ -1,5 +1,5 @@
 #include "../spinlock.hpp"
-#include "../atomic_ops.hpp"
+#include "../atomic.h"
 
 #include <wheels/test/framework.hpp>
 
