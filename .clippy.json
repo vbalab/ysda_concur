@@ -8,23 +8,19 @@
     "twist"
   ],
   "cxx_compiler_binaries": [
-    "clang++-15",
-    "clang++-14",
+    "clang++-17",
     "clang++"
   ],
   "c_compiler_binaries": [
-    "clang-15",
-    "clang-14",
+    "clang-17",
     "clang"
   ],
   "format_binaries": [
-    "clang-format-15",
-    "clang-format-14",
+    "clang-format-17",
     "clang-format"
   ],
   "tidy_binaries": [
-    "clang-tidy-15",
-    "clang-tidy-14",
+    "clang-tidy-17",
     "clang-tidy"
   ],
   "tidy_compiler_options": [
