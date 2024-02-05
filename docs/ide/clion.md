@@ -14,25 +14,27 @@
 
 Создаём [Docker Toolchain](https://www.jetbrains.com/help/clion/clion-toolchains-in-docker.html#create-docker-toolchain):
 
-В `Preferences` → `Build, Execution, Deployment` → `Toolchains` создайте тулчейн Docker и убедитесь, что поля соотвествуют следующим значениям:
+В `Preferences` → `Build, Execution, Deployment` → `Toolchains` создайте тулчейн Docker и убедитесь, что поля соответствуют следующим значениям:
 
 | Поле | Значение              |
 |---|-----------------------|
+| _CMake_ | `/usr/bin/cmake`       |
 | _Make_ | `/usr/bin/make`       |
-| _C Compiler_ | `/usr/bin/clang-14`   |
-| _C++ Compiler_ | `/usr/bin/clang++-14` |
+| _C Compiler_ | `/usr/bin/clang-17`   |
+| _C++ Compiler_ | `/usr/bin/clang++-17` |
+| _Debugger_ | `/usr/bin/gdb` |
 
-![Toolchain](images/toolchain.png)
+![Docker-Toolchain](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/clion/docker-toolchain.png)
 
-Проверьте, что в поле `Make` содержится путь именно к `make`, а не к `cmake`.
+Проверьте, что в поле `Make` содержится путь именно к `make`, а не к `cmake`. Симметрично с полем `CMake`
 
 ### Шаг 3
 
 В `Preferences` → `Build, Execution, Deployment` → `CMake` добавьте новый профиль сборки и установите в нем созданный шагом ранее тулчейн. 
 
-![Setup remote host](images/profile.png)
+![Cmake-Profile](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/clion/cmake-profile.png)
 
-Загрузка проекта CMake может занять около минуты.
+Загрузка проекта CMake может занять несколько минут.
 
 ### Шаг 4
 
