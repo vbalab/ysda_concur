@@ -6,14 +6,14 @@ _You don't have to be an engineer to be a racing driver, but you do have to have
 
 ## Просьба
 
-При форке репозитория делайте его приватным! Пожалуйста, не выкладывайте решения задач в открытый доступ!
+Пожалуйста, при форке репозитория делайте его приватным. Не выкладывайте решения задач в открытый доступ!
 
 Спасибо ❤️
 
 ## Инструкции
 
-1) 🏃 [Начало работы](docs/setup.md)
-2) 🤖 [Как сдавать задачи (CI)](docs/ci.md)
+1) 👋 [Начало работы](docs/setup.md)
+2) 🤖 [CI](docs/ci.md)
 3) 📎 [Clippy](https://gitlab.com/Lipovsky/clippy/-/blob/master/docs/commands.md)
 4) 🧵 [Twist](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/guide.md)
 
