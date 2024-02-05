@@ -57,7 +57,7 @@
 
 ![Set terminal setting](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/set-terminal-setting.png)
 
-Перезапустите VScode: Ctrl+Shift+p -> Reload Window
+Перезапустите VScode: Ctrl+Shift+p → Reload Window
 
 Если вы зайдете в терминал с помощью `Terminal` → `New Terminal`, то попадете в контейнер в вашего пользователя. Вы можете работать с `clippy` прямо из VScode.
 
@@ -75,7 +75,7 @@
 
 ### Шаг 7
 
-После установки расширения для работы с CMake выберите kit - `Clang 14.0.6 x86-64-pc-linux-gnu`. Это можно сделать сразу после установки расширения либо в нижней панели.
+После установки расширения для работы с CMake выберите kit - `Clang 14.0.6 x86-64-pc-linux-gnu` (🚧 этот шаг устарел, нужно выбрать 17-ую версию). Это можно сделать сразу после установки расширения либо в нижней панели.
 
 ![Setup kit](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/choose-kit.png)
 
