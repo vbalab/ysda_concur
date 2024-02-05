@@ -2,7 +2,7 @@
 
 - [Разворачиваем курс](setup.md)
   - [Докер-контейнер](docker.md)
-  - IDE: [CLion](ide/clion.md), [VS Code](vscode.md)
+  - IDE: [CLion](ide/clion.md), [VS Code](ide/vscode.md)
 - [Автоматическое тестирование (CI)](ci.md)
 - [FAQ](faq.md)
 - [Style Guide](style/examples.hpp)
