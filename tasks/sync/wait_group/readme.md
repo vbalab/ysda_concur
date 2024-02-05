@@ -46,7 +46,7 @@ void ThreadPoolExample() {
 
 ## Go
 
-Имя примитива [заимствована](https://pkg.go.dev/sync#WaitGroup) из языка Go.
+Имя примитива взята из языка Go: [sync.WaitGroup](https://pkg.go.dev/sync#WaitGroup)
 
 В программе на Go группы используются для организации иерархии горутин: [Go by Example: WaitGroups](https://gobyexample.com/waitgroups)
 

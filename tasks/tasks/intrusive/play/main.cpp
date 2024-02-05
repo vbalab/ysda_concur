@@ -4,7 +4,6 @@
 
 using namespace exe;
 
-// Hand-crafted task
 struct HelloTask : executors::TaskBase {
   void Run() noexcept override {
     fmt::println("Hello, world!");
@@ -14,13 +13,11 @@ struct HelloTask : executors::TaskBase {
 int main() {
   // No dynamic memory allocations here!
 
-  executors::ManualExecutor scheduler;
+  executors::ManualExecutor manual;
 
-  {
-    HelloTask hello;
-    scheduler.Submit(&hello);
-    scheduler.Drain();
-  }
+  HelloTask hello;
+  manual.Submit(&hello);
+  manual.Drain();
 
   return 0;
 }

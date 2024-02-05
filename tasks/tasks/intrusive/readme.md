@@ -18,7 +18,9 @@
 
 ## Интрузивные задачи
 
-Избавьтесь от динамических аллокаций памяти в экзекуторах, сделав задачи _интрузивными_:
+Мы избавимся от динамических аллокаций памяти в экзекуторах, сделав задачи _интрузивными_.
+
+Во-первых, спрячем конкретный тип задачи от планировщика за интерфейсом `ITask`:
 
 ```cpp
 // exe/executors/task.hpp
@@ -31,7 +33,7 @@ struct ITask {
 ```
 
 За этим интерфейсом может находиться
-- непосредственно `Fiber`
+- `Fiber`
 - awaiter для stackless корутины
 - служебный контейнер для лямбды пользователя для свободной функции `Submit`
 
@@ -40,7 +42,9 @@ struct ITask {
 ```cpp
 // exe/executors/task.hpp
 
-struct TaskBase : ITask, wheels::IntrusiveForwardListNode<TaskBase> {
+struct TaskBase 
+    : ITask,
+      wheels::IntrusiveForwardListNode<TaskBase> {
   //
 };
 ```
@@ -56,6 +60,31 @@ struct IExecutor {
   virtual void Submit(TaskBase* task) = 0;
 };
 ```
+
+## Пример
+
+В этом примере нет ни одной динамической аллокации памяти:
+
+```cpp
+void IntrusiveTask() {
+  using namespace exe;
+  
+  struct HelloTask : task::TaskBase {
+    void Run() noexcept override {
+      fmt::println("Hello, world!");
+    }
+  };
+  
+  task::ManualExecutor manual;
+  
+  HelloTask hello{};
+  
+  manual.Submit(&hello);
+  manual.Drain();
+}
+```
+
+
 Итого, в памяти выстроится следующая конструкция:
 
 ![Intrusive tasks](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/tasks/executors/intrusive-tasks.png)
