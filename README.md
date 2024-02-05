@@ -22,7 +22,6 @@ _You don't have to be an engineer to be a racing driver, but you do have to have
 - [Задачи](/tasks)
 - [Дедлайны](https://gitlab.com/Lipovsky/concurrency-course-manytask/-/tree/master/deadlines)
 - [Manytask](http://concurrency-course.cc)
-- [Результаты](https://docs.google.com/spreadsheets/d/1F_CGxFqrpg7X9TjBeVUNJTwduNMzd1M-KwNRCys3ZOQ/edit?usp=sharing)
 
 ## Ссылки
 
