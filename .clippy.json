@@ -31,9 +31,9 @@
   "tidy_includes_path": "/tmp/clippy-build/Debug/_deps",
   "tidy_common_includes": [
     "wheels-src",
-    "sure-src",
-    "twist-src",
-    "tinyfiber-src",
+    "sure-src/source",
+    "twist-src/source",
+    "tinyfiber-src/source",
     "fmt-src/include",
     "function2-src/include",
     "expected-src/include",
