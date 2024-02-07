@@ -1,0 +1,18 @@
+{
+    "tests":[
+      {
+        "targets": ["fibers_chan_unit_tests"],
+        "profiles": [
+          "DebugASan"
+        ]
+      },
+      {
+        "targets": ["fibers_chan_stress_tests"],
+        "profiles": [
+          "FaultyFibers",
+          "FaultyThreadsASan",
+          "FaultyThreadsTSan"
+        ]  
+      }
+    ]
+  }
