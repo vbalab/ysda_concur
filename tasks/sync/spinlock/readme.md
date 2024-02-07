@@ -6,7 +6,7 @@
 
 Но этому атомику не хватает реализации атомарных операций – `AtomicLoad`, `AtomicStore` и `AtomicExchange`.
 
-Семантика этих операций точно такая же, как у `load`, `store` и `exchange` в [`std::atomic`]((https://en.cppreference.com/w/cpp/atomic/atomic)).
+Семантика этих операций такая же, как у `load`, `store` и `exchange` в [`std::atomic_int64_t`]((https://en.cppreference.com/w/cpp/atomic/atomic)).
 
 Реализуйте их!
 
@@ -18,17 +18,9 @@
 
 Заготовки для функций вы найдете в файле [atomic.S](atomic.S).
 
-### 101
-
-Вспомните / изучите calling conventions – [System V AMD64 ABI](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI):
-- Функции получают первые два аргумента через регистры `%rdi` и `%rsi`.
-- Возвращают результат (если он есть) через регистр `%rax`.
-
-Для справки по ассемблеру см. [Introduction to X86-64 Assembly for Compiler Writers](https://web.archive.org/web/20160714182232/https://www3.nd.edu/~dthain/courses/cse40243/fall2015/intel-intro.html)
-
 ## Memory Ordering
 
-Обратите внимание: у методов [`std::atomic`](https://en.cppreference.com/w/cpp/atomic/atomic) из стандартной библиотеки есть дополнительный параметр: `enum class` [`std::memory_order`](https://en.cppreference.com/w/cpp/atomic/memory_order).
+Обратите внимание: у методов [`std::atomic`](https://en.cppreference.com/w/cpp/atomic/atomic) из стандартной библиотеки есть дополнительный параметр: [`std::memory_order`](https://en.cppreference.com/w/cpp/atomic/memory_order).
 
 В операцию `store` корректно передавать лишь некоторые из его значений, а именно: `relaxed`, `release` и `seq_cst`.
 
@@ -41,4 +33,6 @@
 
 ## Полезные ссылки
 
+- [System V AMD64 ABI](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI)
+- [Introduction to X86-64 Assembly for Compiler Writers](https://web.archive.org/web/20160714182232/https://www3.nd.edu/~dthain/courses/cse40243/fall2015/intel-intro.html)  
 - https://godbolt.org/ + обязательно установите флаг `-O2`.
