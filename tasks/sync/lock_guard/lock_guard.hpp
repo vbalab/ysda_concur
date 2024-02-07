@@ -15,5 +15,6 @@ class LockGuard {
   LockGuard(LockGuard&&) = delete;
   LockGuard& operator=(LockGuard&&) = delete;
 
-  // Your code goes here
+ private:
+  // ???
 };
