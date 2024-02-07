@@ -11,7 +11,7 @@
   ],
   "lint_files": ["atomic.hpp", "spinlock.hpp"],
   "submit_files": [
-    "atomic_ops.S",
+    "atomic.S",
     "spinlock.hpp"
   ],
   "forbidden": [
