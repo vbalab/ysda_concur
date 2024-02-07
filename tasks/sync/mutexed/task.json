@@ -7,8 +7,9 @@
     {
       "targets": ["stress_tests"],
       "profiles": [
+        "Fiber",
         "Debug",
-        "FaultyThreadsTSan"
+        "FaultyThreadTSan"
       ]
     }
   ],
