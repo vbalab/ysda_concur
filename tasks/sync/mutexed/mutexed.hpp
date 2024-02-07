@@ -4,20 +4,6 @@
 
 //////////////////////////////////////////////////////////////////////
 
-/*
- * Safe API for mutual exclusion
- *
- * Usage:
- *
- * Mutexed<std::vector<int>> vec;
- *
- * {
- *   auto owner_ref = vec->Acquire();
- *   owner_ref->push_back(42);
- * }  // <- Release ownership
- *
- */
-
 template <typename T, class Mutex = twist::ed::std::mutex>
 class Mutexed {
   // Define your own OwnerRef
