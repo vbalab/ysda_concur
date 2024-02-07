@@ -20,21 +20,21 @@
 
 В итоге одна и та же программа с дэдлоком от запуска к запуску может как попадать в этот дэдлок, так и обходить его.
 
-## TinyFibers
+## TinyFiber
 
-Чтобы преодолеть недетерминизм, мы заменим потоки операционной системы *однопоточными кооперативными файберами* – [_TinyFibers_](https://gitlab.com/Lipovsky/tinyfibers):
+Чтобы преодолеть недетерминизм, мы заменим потоки операционной системы *однопоточными кооперативными файберами* – [_TinyFiber_](https://gitlab.com/Lipovsky/tinyfiber):
 
 ```cpp
-tf::rt::RunScheduler([] {
+tf::RunScheduler([] {
   for (size_t i = 0; i < 3; ++i) {
     tf::Yield();
   }
 });
 ```
 
-Планировщик _TinyFibers_ реализован в пространстве пользователя и планирует файберы в единственном потоке операционной системы (прямо внутри вызова функции `RunScheduler`).
+Планировщик _TinyFiber_ реализован в пространстве пользователя и планирует файберы в единственном потоке операционной системы (прямо внутри вызова функции `RunScheduler`).
 
-Файберы в _TinyFibers_ – _кооперативные_: они возвращают управление планировщику только в точках явного обращения / ожидания:
+Файберы в _TinyFiber_ – _кооперативные_: они возвращают управление планировщику только в точках явного обращения / ожидания:
 - добровольно при вызове `Yield()` или `SleepFor(delay)`,
 - при вызове `mutex.Lock()` на [мьютексе](https://en.cppreference.com/w/cpp/thread/mutex), которым в данный момент владеет другой файбер,
 - и т.п.
@@ -52,12 +52,12 @@ tf::rt::RunScheduler([] {
 
 ## Задание
 
-### _TinyFibers_
+### _TinyFiber_
 
-Сначала посмотрите на [_TinyFibers_](https://gitlab.com/Lipovsky/tinyfibers):
-- изучите [примеры](https://gitlab.com/Lipovsky/tinyfibers/-/blob/master/examples/),
-- прочтите [документацию](https://gitlab.com/Lipovsky/tinyfibers/-/blob/master/docs/api.md),
-- напишите и запустите собственный пример в [`play/main.cpp`](https://gitlab.com/Lipovsky/tinyfibers/-/blob/master/play/main.cpp)
+Начните с библиотеки [_TinyFiber_](https://gitlab.com/Lipovsky/tinyfiber):
+- изучите [примеры](https://gitlab.com/Lipovsky/tinyfiber/-/blob/master/examples/),
+- прочтите [документацию](https://gitlab.com/Lipovsky/tinyfiber/-/blob/master/docs/api.md),
+- напишите и запустите собственный пример в [`play/main.cpp`](https://gitlab.com/Lipovsky/tinyfiber/-/blob/master/play/main.cpp)
 - [для любопытных] попробуйте разобраться в реализации `Yield`, `Spawn`, `Mutex`.
 
 ### Дэдлок
