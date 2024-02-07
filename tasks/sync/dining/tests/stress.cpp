@@ -1,22 +1,23 @@
-#include "table.hpp"
-#include "philosopher.hpp"
+#include "../table.hpp"
+#include "../philosopher.hpp"
 
 #include <course/test/twist.hpp>
+#include <course/test/time_budget.hpp>
 
 #include <twist/test/inject_fault.hpp>
 #include <twist/test/wg.hpp>
-#include <twist/test/budget.hpp>
 
 #include <vector>
 
 using namespace dining;
 
-TEST_SUITE(DiningPhilosophers) {
-  TWIST_STRESS_TEST(Stress4, 10s) {
+TEST_SUITE(Stress) {
+  TWIST_STRESS_TEST(Dining5, 10s) {
     static const size_t kSeats = 5;
-    Table table_{kSeats};
-    std::vector<Philosopher> philosophers_;
 
+    Table table_{kSeats};
+
+    std::vector<Philosopher> philosophers_;
     for (size_t seat = 0; seat < kSeats; ++seat) {
       philosophers_.emplace_back(table_, seat);
     }
@@ -27,7 +28,7 @@ TEST_SUITE(DiningPhilosophers) {
       auto& plato = philosophers_.at(seat);
 
       course::test::TimeBudget budget;
-      while (budget()) {
+      while (budget) {
         plato.Eat();
         plato.Think();
       }

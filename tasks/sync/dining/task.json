@@ -3,9 +3,9 @@
     {
       "targets": ["stress_tests"],
       "profiles": [
-        "FaultyFibers",
+        "Fiber",
         "Debug",
-        "FaultyThreadsTSan"
+        "FaultyThreadTSan"
       ]
     }
   ],
