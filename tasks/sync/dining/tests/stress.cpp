@@ -9,23 +9,23 @@
 
 #include <vector>
 
-using namespace dining;
+using namespace dining;  // NOLINT
 
 TEST_SUITE(Dining) {
   TWIST_STRESS_TEST(StressDining5, 10s) {
     static const size_t kSeats = 5;
 
-    Table table_{kSeats};
+    Table table{kSeats};
 
-    std::vector<Philosopher> philosophers_;
+    std::vector<Philosopher> philosophers;
     for (size_t seat = 0; seat < kSeats; ++seat) {
-      philosophers_.emplace_back(table_, seat);
+      philosophers.emplace_back(table, seat);
     }
 
     twist::test::WaitGroup wg;
 
     wg.Add(kSeats, [&](size_t seat) {
-      auto& plato = philosophers_.at(seat);
+      auto& plato = philosophers.at(seat);
 
       course::test::TimeBudget budget;
       while (budget) {
