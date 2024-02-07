@@ -12,10 +12,10 @@ _You don't have to be an engineer to be a racing driver, but you do have to have
 
 ## Инструкции
 
-1) 👋 [Начало работы](docs/setup.md)
+1) 🚀 [Начало работы](docs/setup.md)
 2) 🤖 [CI](docs/ci.md)
 3) 📎 [Clippy](https://gitlab.com/Lipovsky/clippy/-/blob/master/docs/commands.md)
-4) 🧵 [Twist](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/guide.md)
+4) 🧵 [Twist](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/README.md)
 
 ## Навигация
 
