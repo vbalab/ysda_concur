@@ -1,6 +1,6 @@
 #pragma once
 
-#include <twist/ed/stdlike/mutex.hpp>
+#include <twist/ed/std/mutex.hpp>
 
 //////////////////////////////////////////////////////////////////////
 
@@ -14,11 +14,11 @@
  * {
  *   auto owner_ref = vec->Acquire();
  *   owner_ref->push_back(42);
- * }  // <- release ownership
+ * }  // <- Release ownership
  *
  */
 
-template <typename T, class Mutex = twist::ed::stdlike::mutex>
+template <typename T, class Mutex = twist::ed::std::mutex>
 class Mutexed {
   // Define your own OwnerRef
   using OwnerRef = T*;
