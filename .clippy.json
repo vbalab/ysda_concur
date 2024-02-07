@@ -33,7 +33,7 @@
     "wheels-src",
     "sure-src",
     "twist-src",
-    "tinyfibers-src",
+    "tinyfiber-src",
     "fmt-src/include",
     "function2-src/include",
     "expected-src/include",
