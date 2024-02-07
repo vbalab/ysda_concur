@@ -36,10 +36,6 @@ class SpinLock {
 Но лишь не делать ничего плохого – мало. Помимо взаимного исключения, любой спинлок должен также гарантировать прогресс (*liveness*, ◇, *однажды случится что-то хорошее*<sup>★</sup>):
 если несколько потоков хотят захватить свободный спинлок, то один из них обязательно завершит свой вызов `Lock()`.
 
-### <sup>★</sup> Темпоральная логика
-
-Формальные определения _safety_, _liveness_ и _fairness_ вы можете найти в книге [A Science of Concurrent Programs](https://lamport.azurewebsites.net/tla/science.pdf) [Лесли Лэмпорта](https://en.wikipedia.org/wiki/Leslie_Lamport).
-
 ### <sup>†</sup> Weak MM
 
 Определение свойства «взаимное исключение» дано в модели [Sequential Consistency](https://jepsen.io/consistency/models/sequential). После перехода к
@@ -52,6 +48,10 @@ class SpinLock {
 ## Fairness
 
 В этой задаче вы играете за планировщик, и должны делать это _честно_ (свойство _fairness_): в построенном вами бесконечном исполнении каждый поток должен получать управление бесконечно много раз.
+
+## <sup>★</sup> Темпоральная логика
+
+Формальные определения _safety_, _liveness_ и _fairness_ вы можете найти в книге [A Science of Concurrent Programs](https://lamport.azurewebsites.net/tla/science.pdf) [Лесли Лэмпорта](https://en.wikipedia.org/wiki/Leslie_Lamport).
 
 ## Симуляция
 
