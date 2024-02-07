@@ -1,2 +1,2 @@
 add_subdirectory(third_party)
-add_subdirectory(course)
+add_subdirectory(testing)

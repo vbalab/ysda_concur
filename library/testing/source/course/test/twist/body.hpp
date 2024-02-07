@@ -1,9 +1,9 @@
 #pragma once
 
-#include <twist/rt/run/env.hpp>
+#include <functional>
 
 namespace course::twist {
 
-::twist::rt::IEnv* TestEnv();
+using TestBody = std::function<void()>;
 
 }  // namespace course::twist
