@@ -1,6 +1,8 @@
 #pragma once
 
+extern "C" {
 #include "atomic.h"
+}
 
 // ~std::atomic<int64_t>
 
