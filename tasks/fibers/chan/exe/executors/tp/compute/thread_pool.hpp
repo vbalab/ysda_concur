@@ -2,8 +2,6 @@
 
 #include <exe/executors/executor.hpp>
 
-#include <cstdlib>
-
 namespace exe::executors::tp::compute {
 
 // Thread pool for independent CPU-bound tasks
@@ -18,17 +16,21 @@ class ThreadPool : public IExecutor {
   ThreadPool(const ThreadPool&) = delete;
   ThreadPool& operator=(const ThreadPool&) = delete;
 
+  // Non-movable
+  ThreadPool(ThreadPool&&) = delete;
+  ThreadPool& operator=(ThreadPool&&) = delete;
+
+  void Start();
+
   // IExecutor
-  void Execute(TaskBase* task) override;
-
-  void WaitIdle();
-
-  void Stop();
+  void Submit(TaskBase*) override;
 
   static ThreadPool* Current();
 
+  void Stop();
+
  private:
-  // Worker threads, task queue, etc
+  // ???
 };
 
 }  // namespace exe::executors::tp::compute

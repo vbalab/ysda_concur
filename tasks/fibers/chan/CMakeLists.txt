@@ -1,5 +1,10 @@
 begin_task()
 
+# Dependencies
+
+# https://github.com/cameron314/concurrentqueue
+task_link_libraries(concurrentqueue)
+
 # Library
 add_task_library(exe)
 
@@ -11,37 +16,53 @@ add_task_dir_target(workloads workloads)
 
 # Tests
 
-# Coroutine
-add_task_test_dir(tests/coroutine/standalone coroutine_tests)
+# Wait group
+add_task_test(wg_unit_tests tests/threads/wait_group/unit.cpp)
+add_task_test(wg_stress_tests tests/threads/wait_group/stress.cpp)
+add_task_test(wg_storage_tests tests/threads/wait_group/storage.cpp)
+add_task_test(wg_futex_tests tests/threads/wait_group/futex.cpp)
 
 # Executors
 
-# Executors / Thread Pool
-add_task_test_dir(tests/executors/thread_pool/unit thread_pool_unit_tests)
-add_task_test_dir(tests/executors/thread_pool/stress thread_pool_stress_tests)
+# Thread Pool
 
-# Executors / Manual
-add_task_test_dir(tests/executors/manual/unit manual_unit_tests)
+add_task_test(tp_unit_tests tests/executors/thread_pool/unit.cpp)
+add_task_test(tp_stress_tests tests/executors/thread_pool/stress.cpp)
+
+# Manual
+add_task_test(manual_unit_tests tests/executors/manual/unit.cpp)
 
 # Fibers
 
-# Fibers / Core
+# Coro 
+add_task_test(coro_unit_tests tests/coro/unit.cpp)
 
-add_task_test_dir(tests/fibers/core/ fibers_core_tests)
-add_task_test_dir(tests/fibers/racy fibers_racy_tests)
+# Sched
+add_task_test(fibers_sched_unit_tests tests/fibers/sched/unit.cpp)
+add_task_test(fibers_sched_stress_tests tests/fibers/sched/stress.cpp)
 
-# Fibers / Sync
+# Sync
 
-add_task_test_dir(tests/fibers/mutex/unit fibers_mutex_unit_tests)
-add_task_test_dir(tests/fibers/mutex/stress fibers_mutex_stress_tests)
+# Event
+add_task_test(fibers_event_unit_tests tests/fibers/sync/event/unit.cpp)
+add_task_test(fibers_event_stress_tests tests/fibers/sync/event/stress.cpp)
+add_task_test(fibers_event_storage_tests tests/fibers/sync/event/storage.cpp)
 
-add_task_test_dir(tests/fibers/wait_group/unit fibers_wait_group_unit_tests)
-add_task_test_dir(tests/fibers/wait_group/stress fibers_wait_group_stress_tests)
+# Mutex
+add_task_test(fibers_mutex_unit_tests tests/fibers/sync/mutex/unit.cpp)
+add_task_test(fibers_mutex_stress_tests tests/fibers/sync/mutex/stress.cpp)
 
-add_task_test_dir(tests/fibers/channel/unit fibers_channel_unit_tests)
-add_task_test_dir(tests/fibers/channel/stress fibers_channel_stress_tests)
+# WaitGroup
+add_task_test(fibers_wg_unit_tests tests/fibers/sync/wait_group/unit.cpp)
+add_task_test(fibers_wg_stress_tests tests/fibers/sync/wait_group/stress.cpp)
+add_task_test(fibers_wg_storage_tests tests/fibers/sync/wait_group/storage.cpp)
 
-add_task_test_dir(tests/fibers/select/unit fibers_select_unit_tests)
-add_task_test_dir(tests/fibers/select/stress fibers_select_stress_tests)
+# Channel
+add_task_test(fibers_chan_unit_tests tests/fibers/sync/channel/unit.cpp)
+add_task_test(fibers_chan_stress_tests tests/fibers/sync/channel/stress.cpp)
+
+# Select
+add_task_test(fibers_select_unit_tests tests/fibers/sync/select/unit.cpp)
+add_task_test(fibers_select_stress_tests tests/fibers/sync/select/stress.cpp)
 
 end_task()

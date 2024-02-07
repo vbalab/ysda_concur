@@ -9,7 +9,7 @@
 namespace exe::fibers {
 
 Fiber* FiberHandle::Release() {
-  WHEELS_ASSERT(fiber_ != nullptr, "Invalid fiber handle");
+  WHEELS_ASSERT(IsValid(), "Invalid fiber handle");
   return std::exchange(fiber_, nullptr);
 }
 
@@ -17,8 +17,8 @@ void FiberHandle::Schedule() {
   Release()->Schedule();
 }
 
-void FiberHandle::Resume() {
-  // Not implemented
+void FiberHandle::Switch() {
+  Release()->Switch();
 }
 
 }  // namespace exe::fibers

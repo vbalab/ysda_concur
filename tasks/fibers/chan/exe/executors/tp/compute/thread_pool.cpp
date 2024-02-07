@@ -2,15 +2,15 @@
 
 #include <twist/ed/local/ptr.hpp>
 
+#include <wheels/core/panic.hpp>
+
 namespace exe::executors::tp::compute {
 
-////////////////////////////////////////////////////////////////////////////////
-
-static twist::ed::ThreadLocalPtr<ThreadPool> pool;
-
-////////////////////////////////////////////////////////////////////////////////
-
 ThreadPool::ThreadPool(size_t /*threads*/) {
+  // Not implemented
+}
+
+void ThreadPool::Start() {
   // Not implemented
 }
 
@@ -18,20 +18,16 @@ ThreadPool::~ThreadPool() {
   // Not implemented
 }
 
-void ThreadPool::Execute(TaskBase* /*task*/) {
-  // Not implemented
-}
-
-void ThreadPool::WaitIdle() {
-  // Not implemented
-}
-
-void ThreadPool::Stop() {
+void ThreadPool::Submit(TaskBase* /*task*/) {
   // Not implemented
 }
 
 ThreadPool* ThreadPool::Current() {
-  return pool;
+  return nullptr;  // Not implemented
+}
+
+void ThreadPool::Stop() {
+  // Not implemented
 }
 
 }  // namespace exe::executors::tp::compute

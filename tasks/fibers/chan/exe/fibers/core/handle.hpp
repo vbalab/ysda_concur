@@ -1,16 +1,17 @@
 #pragma once
 
+#include <exe/fibers/core/fwd.hpp>
+
 namespace exe::fibers {
 
-class Fiber;
-
-// Lightweight non-owning handle to a _suspended_ fiber object
+// Lightweight non-owning handle to a _suspended_ fiber
 
 class FiberHandle {
   friend class Fiber;
 
  public:
-  FiberHandle() : FiberHandle(nullptr) {
+  FiberHandle()
+      : FiberHandle(nullptr) {
   }
 
   static FiberHandle Invalid() {
@@ -21,14 +22,17 @@ class FiberHandle {
     return fiber_ != nullptr;
   }
 
-  // Schedule to an associated scheduler
+  // Schedule to the associated scheduler
+  // TODO: Support scheduler hints
   void Schedule();
 
-  // Resume immediately in the current thread
-  void Resume();
+  // Switch to this fiber immediately
+  // For symmetric transfer
+  void Switch();
 
  private:
-  explicit FiberHandle(Fiber* fiber) : fiber_(fiber) {
+  explicit FiberHandle(Fiber* fiber)
+      : fiber_(fiber) {
   }
 
   Fiber* Release();
