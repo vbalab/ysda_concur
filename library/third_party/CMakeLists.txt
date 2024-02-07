@@ -20,7 +20,7 @@ project_log("FetchContent: fmt")
 FetchContent_Declare(
         fmt
         GIT_REPOSITORY https://github.com/fmtlib/fmt.git
-        GIT_TAG 87c066a35b7cc70bb7d438a543c8b49b577e61f4
+        GIT_TAG 10.2.1
 )
 FetchContent_MakeAvailable(fmt)
 
@@ -57,7 +57,7 @@ project_log("FetchContent: wheels")
 FetchContent_Declare(
         wheels
         GIT_REPOSITORY https://gitlab.com/Lipovsky/wheels.git
-        GIT_TAG 74ae096b83365f193cb8d8f75dc047fecff4df01
+        GIT_TAG 2aa145331ba280796cbb6d5f8ee47b8f06d96642
 )
 FetchContent_MakeAvailable(wheels)
 
@@ -68,7 +68,7 @@ project_log("FetchContent: sure")
 FetchContent_Declare(
         sure
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure.git
-        GIT_TAG 7288a84642784e1c31401a3835bdc95e9bbf3de7
+        GIT_TAG f9061ebedcd8c6c08e8fd47b80fe3d1ed97094ea
 )
 FetchContent_MakeAvailable(sure)
 
@@ -79,20 +79,20 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG 831f73060fff8c596d50942a1b920c1215c0b220
+        GIT_TAG 21289719a4413b6de0a7df546936d49cc4e38cc8
 )
 FetchContent_MakeAvailable(twist)
 
 # --------------------------------------------------------------------
 
-project_log("FetchContent: tinyfibers")
+project_log("FetchContent: tinyfiber")
 
 FetchContent_Declare(
-        tinyfibers
-        GIT_REPOSITORY https://gitlab.com/Lipovsky/tinyfibers.git
-        GIT_TAG f51e497872b8577b32a163f96d1ff93e47dd745e
+        tinyfiber
+        GIT_REPOSITORY https://gitlab.com/Lipovsky/tinyfiber.git
+        GIT_TAG 1348912de65a117eae256a026b470d4bd221dbc6
 )
-FetchContent_MakeAvailable(tinyfibers)
+FetchContent_MakeAvailable(tinyfiber)
 
 # --------------------------------------------------------------------
 
@@ -101,7 +101,7 @@ project_log("FetchContent: asio")
 FetchContent_Declare(
         asio
         GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
-        GIT_TAG asio-1-22-1
+        GIT_TAG asio-1-29-0
 )
 FetchContent_MakeAvailable(asio)
 
