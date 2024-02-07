@@ -2,7 +2,7 @@
 
 #include "atomic.h"
 
-// ~ std::atomic<int64_t>
+// ~std::atomic<int64_t>
 
 class Atomic {
  public:

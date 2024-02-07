@@ -1,10 +1,10 @@
 #include "../spinlock.hpp"
 
-#include <course/twist/test.hpp>
+#include <course/test/twist.hpp>
+#include <course/test/time_budget.hpp>
 
-#include <twist/test/race.hpp>
+#include <twist/test/wg.hpp>
 #include <twist/test/plate.hpp>
-#include <twist/test/budget.hpp>
 
 #include <twist/ed/wait/spin.hpp>
 
@@ -17,61 +17,58 @@ using namespace std::chrono_literals;
 ////////////////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(SpinLock) {
-  void Test(size_t lockers, size_t try_lockers) {
+  void StressTest(size_t lockers, size_t try_lockers) {
     twist::test::Plate plate;  // Guarded by spinlock
     TASSpinLock spinlock;
 
-    twist::test::Race race;
+    twist::test::WaitGroup wg;
 
-    std::cout << "Lockers: " << lockers
-      << ", try_lockers: " << try_lockers << std::endl;
+    wg.Add(lockers, [&] {
+      course::test::TimeBudget budget;
 
-    for (size_t i = 0; i < lockers; ++i) {
-      race.Add([&]() {
-        while (twist::test::KeepRunning()) {
-          spinlock.Lock();
-          plate.Access();
-          spinlock.Unlock();
+      while (budget) {
+        spinlock.Lock();
+        plate.Access();
+        spinlock.Unlock();
+      }
+    });
+
+    wg.Add(try_lockers, [&] {
+      course::test::TimeBudget budget;
+
+      while (budget) {
+        twist::ed::SpinWait spin_wait;
+        while (!spinlock.TryLock()) {
+          spin_wait();
         }
-      });
-    }
+        plate.Access();
+        spinlock.Unlock();
+      }
+    });
 
-    for (size_t j = 0; j < try_lockers; ++j) {
-      race.Add([&]() {
-        while (twist::test::KeepRunning()) {
-          twist::ed::SpinWait spin_wait;
-          while (!spinlock.TryLock()) {
-            spin_wait();
-          }
-          plate.Access();
-          spinlock.Unlock();
-        }
-      });
-    }
-
-    race.Run();
+    wg.Join();
 
     std::cout << "Critical sections: " << plate.AccessCount() << std::endl;
   }
 
-  TWIST_TEST(Stress1, 5s) {
-    Test(3, 0);
+  TWIST_STRESS_TEST(Stress1, 5s) {
+    StressTest(3, 0);
   }
 
-  TWIST_TEST(Stress2, 5s) {
-    Test(0, 3);
+  TWIST_STRESS_TEST(Stress2, 5s) {
+    StressTest(0, 3);
   }
 
-  TWIST_TEST(Stress3, 5s) {
-    Test(3, 3);
+  TWIST_STRESS_TEST(Stress3, 5s) {
+    StressTest(3, 3);
   }
 
-  TWIST_TEST(Stress4, 10s) {
-    Test(5, 5);
+  TWIST_STRESS_TEST(Stress4, 10s) {
+    StressTest(5, 5);
   }
 
-  TWIST_TEST(Stress5, 10s) {
-    Test(10, 10);
+  TWIST_STRESS_TEST(Stress5, 10s) {
+    StressTest(10, 10);
   }
 }
 
