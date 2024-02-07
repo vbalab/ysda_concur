@@ -2,7 +2,12 @@
 
 namespace exe::executors::tp::fast {
 
-ThreadPool::ThreadPool(size_t /*threads*/) {
+ThreadPool::ThreadPool(size_t threads)
+    : threads_(threads) {
+  // Not implemented
+}
+
+void ThreadPool::Start() {
   // Not implemented
 }
 
@@ -10,12 +15,7 @@ ThreadPool::~ThreadPool() {
   // Not implemented
 }
 
-void ThreadPool::Execute(TaskBase* /*task*/) {
-  // Not implemented
-  // Use Worker::Current()
-}
-
-void ThreadPool::WaitIdle() {
+void ThreadPool::Submit(TaskBase* /*task*/) {
   // Not implemented
 }
 
@@ -23,7 +23,12 @@ void ThreadPool::Stop() {
   // Not implemented
 }
 
+PoolMetrics ThreadPool::Metrics() const {
+  std::abort();  // Not implemented
+}
+
 ThreadPool* ThreadPool::Current() {
+  // Use Worker::Current()
   return nullptr;  // Not implemented
 }
 

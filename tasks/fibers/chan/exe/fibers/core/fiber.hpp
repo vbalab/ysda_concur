@@ -1,29 +1,25 @@
 #pragma once
 
-#include <exe/fibers/core/api.hpp>
-#include <exe/coroutine/impl.hpp>
-#include <sure/stack.hpp>
+#include <exe/fibers/core/routine.hpp>
+#include <exe/fibers/core/scheduler.hpp>
+
+#include <exe/coro/core.hpp>
 
 namespace exe::fibers {
 
-// Fiber = Stackful coroutine + Executor
+// Fiber = stackful coroutine + scheduler (executor)
 
 class Fiber {
  public:
-  // ~ System calls
+  void Suspend(/*???*/);
 
   void Schedule();
+  void Switch();
 
-  void Yield();
-
-  void Suspend();
-  void Resume();
-
-  static Fiber& Self();
-
- private:
   // Task
-  void Step();
+  void Run();
+
+  static Fiber* Self();
 
  private:
   // ???

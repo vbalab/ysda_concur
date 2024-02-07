@@ -1,0 +1,8 @@
+{
+    "tests": [
+      {
+        "targets": ["manual_unit_tests"],
+        "profiles": ["Debug", "DebugASan"]
+      }
+    ]
+}

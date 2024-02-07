@@ -1,6 +1,6 @@
 #pragma once
 
-#include <twist/ed/stdlike/atomic.hpp>
+#include <cstdlib>
 
 namespace exe::fibers {
 
