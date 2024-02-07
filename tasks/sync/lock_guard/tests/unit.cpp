@@ -15,7 +15,8 @@ TEST_SUITE(LockGuard) {
     }
 
     {
-      ASSERT_TRUE(mutex.try_lock());
+      mutex.lock();
+
       mutex.unlock();
     }
   }
@@ -27,7 +28,11 @@ TEST_SUITE(LockGuard) {
       {
         LockGuard guard{mutex};
 
-        ASSERT_FALSE(mutex.try_lock());
+        // try_lock is allowed to fail spuriously:
+        // https://en.cppreference.com/w/cpp/thread/mutex/try_lock
+        for (size_t i = 0; i < 7; ++i) {
+          ASSERT_FALSE(mutex.try_lock());
+        }
 
         throw 1;
       }
@@ -36,10 +41,7 @@ TEST_SUITE(LockGuard) {
     }
 
     {
-      while (!mutex.try_lock()) {
-        // try_lock is allowed to fail spuriously:
-        // https://en.cppreference.com/w/cpp/thread/mutex/try_lock
-      }
+      mutex.lock();
       mutex.unlock();
     }
   }
