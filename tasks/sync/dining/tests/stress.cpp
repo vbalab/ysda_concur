@@ -11,8 +11,8 @@
 
 using namespace dining;
 
-TEST_SUITE(Stress) {
-  TWIST_STRESS_TEST(Dining5, 10s) {
+TEST_SUITE(Dining) {
+  TWIST_STRESS_TEST(StressDining5, 10s) {
     static const size_t kSeats = 5;
 
     Table table_{kSeats};
