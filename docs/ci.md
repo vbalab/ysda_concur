@@ -92,7 +92,7 @@ clippy attach git@gitlab.com:concurrency-course-workspace/2049/solutions/test-y-
 <summary>Подробнее тут (можно вернуться к этому позже)</summary>
 
 Инструкцию для генерации ключей и привязки их к профилю gitlab можно
-найти [здесь](https://docs.gitlab.com/ee/ssh/).
+найти [здесь](https://docs.gitlab.com/ee/user/ssh.html).
 
 Для работы в контейнере переименуйте приватный ключ в `gitlab-private-key`
 и положите его в директорию [`docker/config/keys`](/docker/config/keys),
