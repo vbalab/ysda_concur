@@ -5,17 +5,24 @@
       "profiles": ["Debug"]
     },
     {
+      "targets": ["model_tests"],
+      "profiles": ["Matrix"]
+    },
+    {
+      "targets": ["random_tests"],
+      "profiles": ["Fiber"]
+    },
+    {
       "targets": ["stress_tests"],
       "profiles": [
-        "FaultyFibers",
-        "Debug",
-        "FaultyThreadsASan",
-        "FaultyThreadsTSan"
+        "Fiber",
+        "FaultyThreadASan",
+        "FaultyThreadTSan"
       ]
     },
     {
       "targets": ["futex_tests"],
-      "profiles": ["FaultyFibers"]
+      "profiles": ["Matrix"]
     }
   ],
   "submit_files": ["mutex.hpp"],

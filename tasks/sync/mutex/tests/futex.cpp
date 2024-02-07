@@ -1,27 +1,27 @@
 #include <wheels/test/framework.hpp>
 
-#include <twist/rt/run.hpp>
-#include <twist/rt/layer/fiber/runtime/scheduler.hpp>
+#include <twist/sim.hpp>
 
 #include "../mutex.hpp"
 
-// Assume TWIST_FIBERS=ON
+static_assert(twist::build::IsolatedSim());
 
-TEST_SUITE(Futex) {
+TEST_SUITE(MutexSim) {
   SIMPLE_TEST(NoContention) {
-    twist::rt::Run([] {
-      auto* scheduler = twist::rt::fiber::Scheduler::Current();
+    twist::sim::sched::FairScheduler scheduler;
+    twist::sim::Simulator simulator{&scheduler};
 
-      {
-        Mutex mutex;
+    auto result = simulator.Run([] {
+      Mutex mutex;
 
+      for (size_t i = 0; i < 3; ++i) {
         mutex.Lock();
         mutex.Unlock();
       }
-
-      // No contention => no system calls
-      ASSERT_EQ(scheduler->FutexCount(), 0);
     });
+
+    ASSERT_TRUE(result.Ok());
+    ASSERT_TRUE(simulator.FutexCount() == 0);
   }
 }
 

@@ -1,13 +1,18 @@
 #include "../mutex.hpp"
 
 #include <wheels/test/framework.hpp>
-#include <wheels/test/util/cpu_timer.hpp>
+
+#include <course/test/cpu.hpp>
+
+#include <twist/build.hpp>
 
 #include <chrono>
 #include <mutex>
 #include <thread>
 
 using namespace std::chrono_literals;
+
+static_assert(twist::build::Wild());
 
 TEST_SUITE(UnitTest) {
   SIMPLE_TEST(LockUnlock) {
@@ -52,7 +57,7 @@ TEST_SUITE(UnitTest) {
     Mutex mutex;
     bool cs = false;
 
-    std::thread locker([&]() {
+    std::thread locker([&] {
       mutex.Lock();
       cs = true;
       std::this_thread::sleep_for(3s);
@@ -75,16 +80,16 @@ TEST_SUITE(UnitTest) {
     mutex.Lock();
     mutex.Unlock();
 
-    std::thread sleeper([&]() {
+    std::thread sleeper([&] {
       mutex.Lock();
       std::this_thread::sleep_for(3s);
       mutex.Unlock();
     });
 
-    std::thread waiter([&]() {
+    std::thread waiter([&] {
       std::this_thread::sleep_for(1s);
 
-      wheels::ThreadCPUTimer cpu_timer;
+      course::test::ThreadCPUTimer cpu_timer;
 
       mutex.Lock();
       mutex.Unlock();
