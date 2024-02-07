@@ -5,7 +5,8 @@
   "solutions_master": "master",
   "warmup_targets": [
     "wheels",
-    "twist"
+    "twist",
+    "course-testing"
   ],
   "cxx_compiler_binaries": [
     "clang++-17",
