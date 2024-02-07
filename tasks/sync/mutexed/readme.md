@@ -53,9 +53,9 @@ Mutexed<std::vector<int>> ints; // vector<int> + mutex
 
 {
   // Захватываем владение вектором:
-  auto onwer_ref = ints.Acquire();
+  auto owner_ref = ints.Acquire();
   // Две вставки выполняются атомарно!
-  onwer_ref->push_back(42);
+  owner_ref->push_back(42);
   owner_ref->push_back(43);
 }  // owner_ref разрушается -> мьютекс освобождается
 ```
