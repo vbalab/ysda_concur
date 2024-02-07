@@ -1,13 +1,13 @@
 #pragma once
 
-#include <twist/ed/stdlike/mutex.hpp>
+#include <twist/ed/std/mutex.hpp>
 #include <twist/test/plate.hpp>
 
 #include <vector>
 
 namespace dining {
 
-using Fork = twist::ed::stdlike::mutex;
+using Fork = twist::ed::std::mutex;
 
 using Plate = twist::test::Plate;
 
