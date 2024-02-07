@@ -1,6 +1,6 @@
 #include <wheels/test/framework.hpp>
 
-// https://gitlab.com/Lipovsky/tinyfibers
+// https://gitlab.com/Lipovsky/tinyfiber
 #include <tf/sched/spawn.hpp>
 #include <tf/sched/yield.hpp>
 #include <tf/sync/mutex.hpp>
