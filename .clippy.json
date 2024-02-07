@@ -53,6 +53,7 @@
       "patterns": [
         " std::atomic",
         " std::atomic_flag",
+        " std::atomic_",
         " std::mutex",
         " std::shared_mutex",
         " std::condition_variable",
