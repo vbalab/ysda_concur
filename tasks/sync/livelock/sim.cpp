@@ -1,6 +1,6 @@
 #include <wheels/test/framework.hpp>
 
-// https://gitlab.com/Lipovsky/tinyfibers
+// https://gitlab.com/Lipovsky/tinyfiber
 #include <tf/sched/spawn.hpp>
 #include <tf/sched/yield.hpp>
 #include <tf/sync/wait_group.hpp>
@@ -13,12 +13,12 @@ void LiveLock() {
 
   size_t cs_count = 0;
 
-  // QuestionableSpinLock state
+  // SpinLock state
   size_t thread_count = 0;
 
   auto contender = [&] {
     for (size_t i = 0; i < kIterations; ++i) {
-      // QuestionableSpinLock::Lock
+      // SpinLock::Lock
       while (thread_count++ > 0) {
         --thread_count;
       }
@@ -31,7 +31,7 @@ void LiveLock() {
         // End of critical section
       }
 
-      // QuestionableSpinLock::Unlock
+      // SpinLock::Unlock
       --thread_count;
       // Spinlock released
     }
