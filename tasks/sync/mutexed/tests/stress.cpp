@@ -1,29 +1,30 @@
-#include "mutexed.hpp"
+#include "../mutexed.hpp"
 
-#include <course/twist/test.hpp>
+#include <course/test/twist.hpp>
+#include <course/test/time_budget.hpp>
 
-#include <twist/test/race.hpp>
+#include <twist/test/wg.hpp>
 #include <twist/test/plate.hpp>
-#include <twist/test/budget.hpp>
 
 TEST_SUITE(Mutexed) {
-  TWIST_TEST(Stress, 3s) {
+  TWIST_STRESS_TEST(Contention, 3s) {
     static const size_t kThreads = 3;
 
     // Set of hungry threads
-    twist::test::Race race;
+    twist::test::WaitGroup wg;
+
     // Plate shared between threads
     Mutexed<twist::test::Plate> plate;
 
-    for (size_t i = 0; i < kThreads; ++i) {
-      race.Add([&]() {
-        while (twist::test::KeepRunning()) {
-          Acquire(plate)->Access();
-        }
-      });
-    }
+    wg.Add(kThreads, [&] {
+      course::test::TimeBudget budget;
 
-    race.Run();
+      while (budget) {
+        Acquire(plate)->Access();
+      }
+    });
+
+    wg.Join();
   }
 }
 

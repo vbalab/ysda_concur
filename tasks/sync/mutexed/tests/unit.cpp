@@ -1,6 +1,8 @@
-#include "mutexed.hpp"
+#include "../mutexed.hpp"
 
 #include <wheels/test/framework.hpp>
+
+#include <twist/build.hpp>
 
 #include <chrono>
 #include <set>
@@ -9,6 +11,8 @@
 #include <vector>
 
 using namespace std::chrono_literals;
+
+static_assert(twist::build::Wild());
 
 TEST_SUITE(Mutexed) {
   SIMPLE_TEST(Vector) {
@@ -48,11 +52,6 @@ TEST_SUITE(Mutexed) {
     ASSERT_EQ(Acquire(strings)->size(), 3);
   }
 
-  SIMPLE_TEST(Ctor) {
-    Mutexed<std::string> str(5, '!');
-    ASSERT_EQ(Acquire(str)->length(), 5);
-  }
-
   class Counter {
    public:
     void Increment() {
@@ -83,6 +82,11 @@ TEST_SUITE(Mutexed) {
     t2.join();
 
     ASSERT_EQ(Acquire(counter)->Value(), 2);
+  }
+
+  SIMPLE_TEST(Ctor) {
+    Mutexed<std::string> str(5, '!');
+    ASSERT_EQ(Acquire(str)->length(), 5);
   }
 }
 
