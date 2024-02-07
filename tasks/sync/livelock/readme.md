@@ -38,16 +38,16 @@ class SpinLock {
 
 ### <sup>★</sup> Темпоральная логика
 
-Формальные определения вы можете найти в книге [A Science of Concurrent Programs](https://lamport.azurewebsites.net/tla/science.pdf) [Лесли Лэмпорта](https://en.wikipedia.org/wiki/Leslie_Lamport).
+Формальные определения _safety_, _liveness_ и _fairness_ вы можете найти в книге [A Science of Concurrent Programs](https://lamport.azurewebsites.net/tla/science.pdf) [Лесли Лэмпорта](https://en.wikipedia.org/wiki/Leslie_Lamport).
 
 ### <sup>†</sup> Weak MM
 
-Определение свойства "взаимное исключение" дано в модели [Sequential Consistency](https://jepsen.io/consistency/models/sequential). После перехода к
+Определение свойства «взаимное исключение» дано в модели [Sequential Consistency](https://jepsen.io/consistency/models/sequential). После перехода к
 слабым моделям памяти будет полезно вернуться к нему и переформулировать в терминах частичных порядков С++ MM.
 
 ## Livelock
 
-В этой задаче вам нужно построить исполнение, в котором потоки (фиксированный набор) бесконечно долго не могут захватить свободный `SpinLock`. Иначе говоря, вам нужно завести потоки в _лайвлок_ (_livelock_).
+В этой задаче вам нужно построить исполнение, в котором потоки бесконечно долго не могут захватить свободный `SpinLock`. Иначе говоря, вам нужно завести потоки в _лайвлок_ (_livelock_).
 
 ## Fairness
 
