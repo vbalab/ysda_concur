@@ -9,7 +9,7 @@
       "profiles": ["Debug"]
     }
   ],
-  "lint_files": ["spinlock.hpp"],
+  "lint_files": ["atomic.hpp", "spinlock.hpp"],
   "submit_files": [
     "atomic_ops.S",
     "spinlock.hpp"

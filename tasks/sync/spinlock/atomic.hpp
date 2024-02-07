@@ -8,7 +8,8 @@ class Atomic {
  public:
   using Value = AtomicValue;
 
-  explicit Atomic(Value init = 0) : storage_(init) {
+  explicit Atomic(Value init = 0)
+      : storage_(init) {
   }
 
   // Non-copyable
