@@ -55,7 +55,7 @@ tf::RunScheduler([] {
 
 Начните с библиотеки [_TinyFiber_](https://gitlab.com/Lipovsky/tinyfiber):
 - изучите [примеры](https://gitlab.com/Lipovsky/tinyfiber/-/blob/master/examples/),
-- прочтите [документацию](https://gitlab.com/Lipovsky/tinyfiber/-/blob/master/docs/api.md),
+- прочтите [документацию](https://gitlab.com/Lipovsky/tinyfiber/-/blob/master/docs/user-guide.md),
 - напишите и запустите собственный пример в [`play/main.cpp`](https://gitlab.com/Lipovsky/tinyfiber/-/blob/master/play/main.cpp)
 - [для любопытных] попробуйте разобраться в реализации `Yield`, `Spawn`, `Mutex`.
 
