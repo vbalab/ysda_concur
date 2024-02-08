@@ -2,7 +2,11 @@
 
 #include <wheels/test/framework.hpp>
 
+#include <twist/build.hpp>
+
 #include <thread>
+
+static_assert(twist::build::Wild());
 
 TEST_SUITE(CyclicBarrier) {
   SIMPLE_TEST(OneThread) {
