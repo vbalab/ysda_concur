@@ -26,7 +26,6 @@ _You don't have to be an engineer to be a racing driver, but you do have to have
 ## Ссылки
 
 - [Awesome Concurrency](https://gitlab.com/Lipovsky/awesome-concurrency)
-- [Репозитории с примерами](https://gitlab.com/l2288)
 
 ## Библиотеки
 
