@@ -5,12 +5,8 @@
       "profiles": ["Debug"]
     },
     {
-      "targets": ["model_tests"],
-      "profiles": ["Matrix"]
-    },
-    {
       "targets": ["random_tests"],
-      "profiles": ["Fiber"]
+      "profiles": ["Matrix"]
     },
     {
       "targets": ["stress_tests"],
@@ -22,6 +18,10 @@
     },
     {
       "targets": ["futex_tests"],
+      "profiles": ["Matrix"]
+    },
+    {
+      "targets": ["model_tests"],
       "profiles": ["Matrix"]
     }
   ],
