@@ -2,7 +2,7 @@
 
 #include <twist/ed/std/mutex.hpp>
 
-//////////////////////////////////////////////////////////////////////
+#include <utility>
 
 template <typename T, class Mutex = twist::ed::std::mutex>
 class Mutexed {
@@ -23,8 +23,6 @@ class Mutexed {
   T object_;
   Mutex mutex_;  // Guards access to object_
 };
-
-//////////////////////////////////////////////////////////////////////
 
 template <typename T>
 auto Acquire(Mutexed<T>& object) {
