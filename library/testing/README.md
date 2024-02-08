@@ -136,7 +136,7 @@ TEST_SUITE(Examples) {
 RUN_ALL_TESTS()
 ```
 
-### `TWIST_RANDOM`
+### `TWIST_RANDOM_CHECK`
 
 Перебор случайных исполнений теста, ограниченный заданным бюджетом времени.
 
