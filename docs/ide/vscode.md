@@ -75,7 +75,7 @@
 
 ### Шаг 7
 
-После установки расширения для работы с CMake выберите kit - `Clang 14.0.6 x86-64-pc-linux-gnu` (🚧 этот шаг устарел, нужно выбрать 17-ую версию). Это можно сделать сразу после установки расширения либо в нижней панели.
+После установки расширения для работы с CMake выберите kit - `Clang 17.0.6 x86_64-pc-linux-gnu`. Это можно сделать сразу после установки расширения либо в боковой панели.
 
 ![Setup kit](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/choose-kit.png)
 
@@ -94,7 +94,7 @@
 "cmake.buildDirectory": "/tmp/vscode-build"
 ```
 
-Теперь запустить CMake можно из нижнего меню, выбрав профиль сборки `Debug`.
+Теперь запустить CMake можно из бокового меню, выбрав интересующий профиль сборки. Подробнее о профилях сборки можно прочитать в конце инструкции в секции "Полезные советы".
 
 ![Run CMake](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/run-cmake.png)
 
@@ -121,7 +121,7 @@
 
 ### Шаг 10
 
-Настройте индексацию проекта `clangd`. Для этого в настройках расширения `clangd` во вкладке `Workspace` поменяйте значение настройки `Clangd: Arguments` на `-compile-commands-dir=/tmp/vscode-build`.
+Настройте индексацию проекта `clangd`. Для этого в настройках расширения `clangd` во вкладке `Workspace` в настройку `Clangd: Arguments` добавьте флаг `-compile-commands-dir=/tmp/vscode-build`. Также рекомендуется добавить флаг `-header-insertion=never`, чтобы избежать автоматического добавления лишних `#include` в ваш коде.
 
 ![Change clangd setting](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/change-clang-setting.png)
 
@@ -140,7 +140,7 @@
 
 Для его настройки откройте любой `.cpp` файл.
 
-В левом меню откройте `Run and Debug` и нажмите `create a launch.json file`
+В левом меню откройте `Run and Debug` и нажмите `create a launch.json file` → `CMake Debugger`.
 
 ![Create launch file](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/create-launch-file.png)
 
@@ -154,7 +154,7 @@
 ![Launch template](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/launch-template.png)
 
 В этом файле нас интересуют следующие поля:
-- `program` — путь до бинарного файла тестов задачи. Например, `/tmp/vscode-build/tasks/tutorial/aplusb/bin/task_tutorial_aplusb_tests`
+- `program` — путь до бинарного файла тестов задачи. Например, `/tmp/vscode-build/tasks/tutorial/aplusb/bin/task_tutorial_aplusb_tests`. Также можно использовать переменную `${command:cmake.launchTargetPath}` с путём до текущего `CMake Launch Target`, установленного в боковом меню.
 - `args` — аргументы командной строки для бинарного файла. Для установки breakpoint'ов нужно выключить запуск тестов в подпроцессе. Для этого добавьте флаг `--disable_forks`. Подробнее можно прочитать в [faq](/docs/faq.md).
 
 Должен получиться такой файл. Не забудьте его сохранить!
