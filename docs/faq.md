@@ -18,7 +18,7 @@
 
 Подключение к интернету требуется для модуля `FetchContent` в CMake, с помощью которого тянутся зависимости проекта.
 
-Раскомментируйте строчку рядом с `Offline mode` в [library/CMakeLists.txt](/library/CMakeLists.txt).
+Раскомментируйте строчку рядом с `Offline mode` в [library/fetch_content/CMakeLists.txt](/library/fetch_content/CMakeLists.txt).
 
 ---
 

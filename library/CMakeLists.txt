@@ -1,2 +1,2 @@
-add_subdirectory(third_party)
+add_subdirectory(fetch_content)
 add_subdirectory(testing)
