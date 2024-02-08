@@ -90,7 +90,7 @@ project_log("FetchContent: tinyfiber")
 FetchContent_Declare(
         tinyfiber
         GIT_REPOSITORY https://gitlab.com/Lipovsky/tinyfiber.git
-        GIT_TAG 1348912de65a117eae256a026b470d4bd221dbc6
+        GIT_TAG 55c3f2d98ec68156c15bbac48bc734288ebd58b6
 )
 FetchContent_MakeAvailable(tinyfiber)
 
