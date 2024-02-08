@@ -60,7 +60,7 @@
 Напишите дэдлок и запустите стресс-тесты в сборке с [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html) с помощью команды:
 
 ```shell
-clippy target stress_tests FaultyThreadsTSan
+clippy target stress_tests FaultyThreadTSan
 ```
 
 Что означает предупреждение _lock-order-inversion_?
