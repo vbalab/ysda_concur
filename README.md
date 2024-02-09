@@ -1,6 +1,8 @@
 # Concurrency Course
 
-_You don't have to be an engineer to be a racing driver, but you do have to have Mechanical Sympathy_ – Jackie Stewart, 🏎️ racing driver
+> _You don't have to be an engineer to be a racing driver, but you do have to have Mechanical Sympathy_
+> 
+> – Jackie Stewart, 🏎️ racing driver
 
 ---
 
