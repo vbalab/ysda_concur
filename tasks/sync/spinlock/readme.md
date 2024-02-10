@@ -6,7 +6,7 @@
 
 Но этому атомику не хватает реализации атомарных операций – `AtomicLoad`, `AtomicStore` и `AtomicExchange`.
 
-Семантика этих операций такая же, как у `load`, `store` и `exchange` в [`std::atomic_int64_t`]((https://en.cppreference.com/w/cpp/atomic/atomic)).
+Семантика этих операций такая же, как у `load`, `store` и `exchange` в `std::atomic<int64_t>`.
 
 [Реализуйте их!](atomic.S)
 
@@ -18,9 +18,9 @@
 
 ## Memory Ordering
 
-Обратите внимание: у методов [`std::atomic`](https://en.cppreference.com/w/cpp/atomic/atomic) из стандартной библиотеки есть дополнительный параметр: [`std::memory_order`](https://en.cppreference.com/w/cpp/atomic/memory_order).
+Обратите внимание: у операций [`std::atomic`](https://en.cppreference.com/w/cpp/atomic/atomic) из стандартной библиотеки есть дополнительный параметр – [`std::memory_order`](https://en.cppreference.com/w/cpp/atomic/memory_order).
 
-В операцию `store` корректно передавать лишь некоторые из его значений, а именно: `relaxed`, `release` и `seq_cst`.
+В операцию `store` корректно передавать лишь некоторые из его значений: `relaxed`, `release` и `seq_cst`.
 
 Каждому из этих значений в общем случае может соответствовать собственная реализация метода `store`.
 
