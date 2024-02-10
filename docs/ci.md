@@ -138,7 +138,7 @@ clippy show-config
 clippy config -- gitlab.token {your-gitlab-token}
 ```
 
-Здесь `{your-gitlab-token}` – токен, полученный вами на предыдущем шаге.
+Здесь `{your-gitlab-token}` – токен, полученный вами на предыдущем шаге, без фигурных скобок.
 
 Токен нужен `clippy` для создания merge request-ов (MR).
 
