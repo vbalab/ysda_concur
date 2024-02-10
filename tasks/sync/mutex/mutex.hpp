@@ -3,7 +3,7 @@
 #include <twist/ed/std/atomic.hpp>
 #include <twist/ed/wait/futex.hpp>
 
-#include <cstdlib>
+#include <cstdint>
 
 class Mutex {
  public:
