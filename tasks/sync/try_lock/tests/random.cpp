@@ -16,9 +16,8 @@ TEST_SUITE(TicketTryLock) {
     const size_t threads = choice(2, 5);
     const size_t locks = choice(2, 5);
 
-    twist::assist::Shared<size_t> owner{0u};
-
     TicketLock ticket_lock;
+    twist::assist::Shared<size_t> owner{0u};
 
     twist::test::WaitGroup wg;
 
