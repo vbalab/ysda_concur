@@ -3,22 +3,26 @@
 #include <course/test/twist.hpp>
 
 #include <twist/test/wg.hpp>
+#include <twist/test/budget.hpp>
+
 #include <twist/assist/shared.hpp>
 
 TEST_SUITE(MutexModel) {
   TWIST_MODEL(Duo, {}) {
-    twist::test::WaitGroup wg;
+    Mutex mutex;
     twist::assist::Shared<size_t> owner{0u};
 
-    Mutex mutex;
+    twist::test::WaitGroup wg;
 
     wg.Add(2, [&](size_t me) {
-      mutex.Lock();
-      {
-        // Critical section
-        owner.Write(me);
+      for (size_t i = 0; i < 2; ++i) {
+        mutex.Lock();
+        {
+          // Critical section
+          owner.Write(me);
+        }
+        mutex.Unlock();
       }
-      mutex.Unlock();
     });
 
     wg.Join();
@@ -26,17 +30,18 @@ TEST_SUITE(MutexModel) {
 
   const auto kTrioParams =
       course::twist::model::Params{
-          .max_preemptions = 5,
+          .max_preemptions = 4,
           .max_steps = 128};
 
   TWIST_MODEL(Trio, kTrioParams) {
-    twist::test::WaitGroup wg;
+    Mutex mutex;
     twist::assist::Shared<size_t> owner{0u};
 
-    Mutex mutex;
+    twist::test::WaitGroup wg;
+    twist::test::Budget budget{5};
 
     wg.Add(3, [&](size_t me) {
-      for (size_t i = 0; i < 2; ++i) {
+      while (budget.Withdraw(1)) {
         mutex.Lock();
         {
           // Critical section
