@@ -9,3 +9,4 @@
 - [Mutexed](mutexed)
 - [SpinLock](spinlock)
 - [Mutex](mutex)
+- [TryLock](mutex)
