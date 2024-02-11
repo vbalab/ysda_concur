@@ -36,6 +36,7 @@ namespace random {
 
 using ::twist::sim::sched::RandomScheduler;
 using ::twist::sim::sched::PctScheduler;
+using ::twist::sim::Simulator;
 
 struct Replay {
   ::twist::sim::sched::Schedule schedule;
@@ -47,6 +48,37 @@ Replay TryRecord(TestBody body, RandomScheduler& scheduler) {
   ::twist::sim::Simulator simulator{&recorder};
   auto result = simulator.Run(body);
   return {recorder.GetSchedule(), result.digest};
+}
+
+::twist::sim::Result Run(Simulator& simulator, TestBody body) {
+  static const size_t kIterHardLimit = 2046;
+
+  simulator.Start(body);
+  size_t iters = simulator.RunFor(kIterHardLimit);
+
+  if (iters >= kIterHardLimit) {
+    simulator.Burn();
+
+    // Print
+
+    simulator.Start(body);
+    simulator.Silent(true);
+    simulator.Print(true);
+    simulator.RunFor(256);
+
+    fmt::println("...");
+
+    simulator.Burn();
+
+    std::cout.flush();
+
+    FAIL_TEST("Execution took too long and was interrupted");
+
+    std::abort();
+
+  } else {
+    return simulator.Drain();  // ~ Stop runloop
+  }
 }
 
 void Check(TestBody body, Params) {
@@ -67,8 +99,9 @@ void Check(TestBody body, Params) {
   size_t sim_count = 0;
 
   do {
-    ::twist::sim::Simulator simulator{&scheduler};
-    auto result = simulator.Run(body);
+    Simulator simulator{&scheduler};
+
+    auto result = Run(simulator, body);
 
     ++sim_count;
 
@@ -82,9 +115,9 @@ void Check(TestBody body, Params) {
         }
 
         ::twist::sim::Print(body, replay.schedule);
-
-        FAIL_TEST(sim::FormatFailure(result));
       }
+
+      FAIL_TEST(sim::FormatFailure(result));
     }
   } while (scheduler.NextSchedule() && time_budget);
 
@@ -186,7 +219,7 @@ void Check(TestBody body, Params params) {
 namespace course::twist {
 namespace random {
 
-void Check(TestBody body, Params) {
+void Check(TestBody, Params) {
   WHEELS_PANIC("Random checking is not supported for this build");
 }
 
