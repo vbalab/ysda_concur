@@ -27,7 +27,7 @@
 
 #define TWIST_MODEL(name, params) \
     void TwistModelBody##name();        \
-    TEST(name, ::wheels::test::TestOptions().TimeLimit(std::chrono::seconds(60))) {                \
+    TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::twist::model::TimeBudget())) {                \
       static_assert(::course::twist::model::Supported());                                   \
       ::course::twist::model::Check([] {                \
         TwistModelBody##name(); \

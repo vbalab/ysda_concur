@@ -4,12 +4,18 @@
 
 #include <twist/build.hpp>
 
+#include <chrono>
+
 namespace course::twist {
 
 namespace model {
 
 constexpr bool Supported() {
   return ::twist::build::IsolatedSim();
+}
+
+constexpr std::chrono::seconds TimeBudget() {
+  return std::chrono::minutes(3);
 }
 
 struct Params {

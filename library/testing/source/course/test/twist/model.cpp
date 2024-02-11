@@ -1,5 +1,7 @@
 #include "model.hpp"
 
+#include <course/test/time_budget.hpp>
+
 #include "sim/result.hpp"
 
 #include <twist/sim.hpp>
@@ -35,6 +37,8 @@ static ModelChecker::Params ToModelCheckerParams(model::Params test_params) {
 ExploreResult Explore(TestBody body, ModelChecker& checker) {
   size_t sim_count = 0;
 
+  course::test::TimeBudget time_budget;
+
   do {
     ++sim_count;
 
@@ -47,6 +51,11 @@ ExploreResult Explore(TestBody body, ModelChecker& checker) {
     if (result.Failure()) {
       return {result, sim_count};
     }
+
+    if (!time_budget) {
+      FAIL_TEST("Time budget for model checking is over: too many executions. Try to optimize your solution");
+    }
+
   } while (checker.NextSchedule());
 
   return {{}, sim_count};  // Ok
