@@ -58,10 +58,16 @@
         " std::shared_mutex",
         " std::condition_variable",
         " std::thread",
-        " std::this_thread",
-        "thread_local "
+        " std::this_thread"
       ],
       "hint": "Use Twist-ed synchronization primitives (https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/std.md)"
+    },
+    {
+      "patterns": [
+        "static ",
+        "thread_local "
+      ],
+      "hint": "Use Twist-ed macros for static [thread_local] variables (https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/static.md)"
     },
     {
       "patterns": [
