@@ -64,7 +64,6 @@
     },
     {
       "patterns": [
-        "static ",
         "thread_local "
       ],
       "hint": "Use Twist-ed macros for static [thread_local] variables (https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/static.md)"
