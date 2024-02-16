@@ -88,6 +88,46 @@ TEST_SUITE(Mutexed) {
     Mutexed<std::string> str(5, '!');
     ASSERT_EQ(Acquire(str)->length(), 5);
   }
+
+  class Widget {
+   public:
+    int Foo() {
+      return 2;
+    }
+
+    int Bar() {
+      return 3;
+    }
+  };
+
+  SIMPLE_TEST(DereferenceWidget) {
+    Mutexed<Widget> w;
+
+    {
+      auto owner_ref = w.Acquire();
+
+      int a = (*owner_ref).Foo();
+      ASSERT_EQ(a, 2);
+
+      int b = (*owner_ref).Bar();
+      ASSERT_EQ(b, 3);
+    }
+  }
+
+  SIMPLE_TEST(DereferenceInt) {
+    Mutexed<int> counter{0};
+
+    {
+      auto writer = counter.Acquire();
+
+      *writer += 1;
+      *writer += 2;
+
+      int val = *writer;
+
+      ASSERT_EQ(val, 3);
+    }
+  }
 }
 
 RUN_ALL_TESTS()
