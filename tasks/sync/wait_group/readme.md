@@ -45,7 +45,7 @@ void ThreadPoolExample() {
 ### Пример #2
 
 ```cpp
-void ThreadPoolCurrentExample() {
+void ConcurrentAddExample() {
   ThreadPool pool{4};
   pool.Start();
   
