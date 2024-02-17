@@ -71,7 +71,7 @@ Replay TryRecord(TestBody body, RandomScheduler& scheduler) {
     replay_simulator.Start(body);
     replay_simulator.Silent(true);
     replay_simulator.Print(true);
-    size_t replay_iters = replay_simulator.RunFor(64);
+    replay_simulator.RunFor(64);
 
     fmt::println("...");
 
