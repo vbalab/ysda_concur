@@ -22,7 +22,7 @@
     },
     {
       "targets": ["storage_tests"],
-      "profiles": ["FaultyThreadASan"]
+      "profiles": ["Matrix"]
     }
   ],
   "lint_files": [
