@@ -37,7 +37,7 @@ TEST_SUITE(WaitGroup) {
       bool r1 = f1.Read();
       bool r2 = f2.Read();
 
-      TWIST_ASSERT(r1 && r2, "Not ready");
+      TWIST_ASSERT(r1 && r2, "Unfinished work");
     });
 
     t1.join();
@@ -73,7 +73,7 @@ TEST_SUITE(WaitGroup) {
       bool r1 = f1.Read();
       bool r2 = f2.Read();
 
-      TWIST_ASSERT(r1 && r2, "Not ready");
+      TWIST_ASSERT(r1 && r2, "Unfinished work");
     });
 
     t1.join();

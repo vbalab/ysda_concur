@@ -43,7 +43,7 @@ TEST_SUITE(WaitGroup) {
         wg.Wait();
 
         for (size_t i = 0; i < workers; ++i) {
-          TWIST_ASSERT(jobs[i], "Missing");
+          TWIST_ASSERT(jobs[i], "Unfinished work");
         }
       });
     }
