@@ -120,6 +120,7 @@ void Check(TestBody body, Params params) {
         }
 
         ::twist::sim::Print(body, replay.schedule);
+        std::cout.flush();
       }
 
       FAIL_TEST(sim::FormatFailure(result));
