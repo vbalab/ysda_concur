@@ -68,10 +68,10 @@ void ThreadPoolCurrentExample() {
 
 ## Go
 
-Имя примитива взята из языка Go: [sync.WaitGroup](https://pkg.go.dev/sync#WaitGroup)
+Идея примитива взята из языка Go: [sync.WaitGroup](https://pkg.go.dev/sync#WaitGroup)
 
 [Go by Example: WaitGroups](https://gobyexample.com/waitgroups)
-`
+
 ## Правила
 
 Зафиксируем правила работы с `WaitGroup`:
