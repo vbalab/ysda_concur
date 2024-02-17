@@ -34,6 +34,11 @@ size_t EstimateSize(TestBody body) {
 namespace course::twist {
 namespace random {
 
+std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
+  // Reserve time for execution printing
+  return budget + std::chrono::seconds(20);
+}
+
 using ::twist::sim::sched::RandomScheduler;
 using ::twist::sim::sched::PctScheduler;
 using ::twist::sim::Simulator;
@@ -81,20 +86,20 @@ Replay TryRecord(TestBody body, RandomScheduler& scheduler) {
   }
 }
 
-void Check(TestBody body, Params) {
+void Check(TestBody body, Params params) {
   if (!::twist::sim::DetCheck(body)) {
     FAIL_TEST("Test routine is not deterministic");
   }
 
   if (EstimateSize(body) > 1024) {
-    FAIL_TEST("Simulation is too large for random checking");
+    FAIL_TEST("Test is too large for random checking");
   }
 
-  course::test::TimeBudget time_budget;
+  course::test::TimeBudget time_budget{params.time_budget};
 
-  auto params = RandomScheduler::Params{};
-  params.time_slice = 13;
-  RandomScheduler scheduler{params};
+  auto sched_params = RandomScheduler::Params{};
+  sched_params.time_slice = 13;
+  RandomScheduler scheduler{sched_params};
 
   size_t sim_count = 0;
 
@@ -134,23 +139,27 @@ void Check(TestBody body, Params) {
 namespace course::twist {
 namespace random {
 
+std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
+  return budget + std::chrono::seconds(1);
+}
+
 using ::twist::sim::sched::RandomScheduler;
 using ::twist::sim::sched::PctScheduler;
 
-void Check(TestBody body, Params) {
+void Check(TestBody body, Params params) {
   // TODO: PctScheduler
 
   if (EstimateSize(body) > 1024) {
-    FAIL_TEST("Simulation is too large for random checking");
+    FAIL_TEST("Test is too large for random checking");
   }
 
-  auto params = RandomScheduler::Params{};
-  params.time_slice = 13;
-  RandomScheduler scheduler{params};
+  auto sched_params = RandomScheduler::Params{};
+  sched_params.time_slice = 13;
+  RandomScheduler scheduler{sched_params};
 
   size_t sim_count = 0;
 
-  course::test::TimeBudget time_budget;
+  course::test::TimeBudget time_budget{params.time_budget};
 
   do {
     ::twist::sim::Simulator simulator{&scheduler};
@@ -185,6 +194,10 @@ void Check(TestBody body, Params) {
 namespace course::twist {
 namespace random {
 
+std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
+  return budget + std::chrono::seconds(1);
+}
+
 void TestIter(size_t iter, TestBody body, Params) {
   body();
 
@@ -196,7 +209,7 @@ void TestIter(size_t iter, TestBody body, Params) {
 void Check(TestBody body, Params params) {
   ::twist::rt::thr::fault::Adversary()->Reset();
 
-  course::test::TimeBudget time_budget;
+  course::test::TimeBudget time_budget{params.time_budget};
 
   size_t count = 0;
 
@@ -207,6 +220,7 @@ void Check(TestBody body, Params params) {
 
   fmt::println("Executions checked: {}", count);
   ::twist::rt::thr::fault::Adversary()->PrintReport();
+  std::cout.flush();
 }
 
 }  // namespace random

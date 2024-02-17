@@ -53,7 +53,7 @@ ExploreResult Explore(TestBody body, ModelChecker& checker) {
     }
 
     if (!time_budget) {
-      FAIL_TEST("Time budget for model checking is over: too many executions. Try to optimize your solution");
+      FAIL_TEST(fmt::format("Time budget for model checking is over: too many executions (> {}). Try to optimize your solution", sim_count));
     }
 
   } while (checker.NextSchedule());

@@ -12,6 +12,8 @@ constexpr bool Supported() {
   return ::twist::build::Faulty() || ::twist::build::Sim();
 }
 
+std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget);
+
 struct Params {
   std::chrono::milliseconds time_budget;
 };

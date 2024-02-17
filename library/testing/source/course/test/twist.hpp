@@ -41,7 +41,7 @@
 
 #define TWIST_RANDOM_CHECK(name, time_budget) \
   void TwistRandomCheckBody##name();        \
-  TEST(name, ::wheels::test::TestOptions().TimeLimit(time_budget)) { \
+  TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::twist::random::TestTimeLimit(time_budget))) { \
     static_assert(::course::twist::random::Supported());              \
     ::course::twist::random::Check([] {                \
       TwistRandomCheckBody##name(); \
