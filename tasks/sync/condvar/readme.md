@@ -51,15 +51,15 @@
 
 Найдите сценарий (или сценарии) ложного пробуждения в своей реализации.
 
-Ложные пробуждения можно назвать дефектом реализации, но исправлять их и думать о их обычно<sup>†</sup> нет необходимости: типичные паттерны корректного использования кондваров автоматически учитывают и ложные пробуждения.
+Ложные пробуждения можно назвать дефектом реализации, но исправлять их и думать о них обычно<sup>†</sup> нет необходимости: типичные паттерны корректного использования кондваров автоматически учитывают и ложные пробуждения.
 
 <sup>†</sup> Пример исключения из этого правила вы встретите в одной из соседних задач.
 
 ## References
 
 * [`std::condition_variable`](https://en.cppreference.com/w/cpp/thread/condition_variable)
-* [`pthread_cond_timedwait`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html)  
-* [`tf::CondVar`](https://gitlab.com/Lipovsky/tinyfibers/-/blob/master/tf/sync/condvar.hpp) – реализация для однопоточных кооперативных файберов.
+* [`pthread_cond_wait`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html)  
+* [`tf::CondVar`](https://gitlab.com/Lipovsky/tinyfiber/-/blob/master/source/tf/sync/condvar.hpp) – реализация для однопоточных кооперативных файберов.
 
 ## Задание
 
