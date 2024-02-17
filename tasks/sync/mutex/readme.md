@@ -65,7 +65,7 @@ Futex – ядерная очередь спящих потоков, котор�
 `futex::Wait` оборачивает вызов `SysWait` в цикл с перепроверкой условия:
 
 ```cpp
-void Wait(stdlike::atomic<uint32_t>& atom, uint32_t old) {
+void Wait(std::atomic<uint32_t>& atom, uint32_t old) {
   while (atom.load() == old) {
     SysWait(Addr(atom), old);
   }
@@ -79,7 +79,7 @@ void Wait(stdlike::atomic<uint32_t>& atom, uint32_t old) {
 1) Сначала (_до_ записи в атомик, которая предшествует пробуждению) с помощью `PrepareWake` фиксируется ключ (`WakeKey`) для адресации системной очереди ожидания для атомика (фактически – адрес ячейки памяти):
 
 ```cpp
-WakeKey PrepareWake(stdlike::atomic<uint32_t>& atom) {
+WakeKey PrepareWake(std::atomic<uint32_t>& atom) {
   return {Addr(atom)};
 }
 ````

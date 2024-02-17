@@ -36,7 +36,7 @@ namespace random {
 
 std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
   // Reserve time for execution printing
-  return budget + std::chrono::seconds(20);
+  return budget + std::chrono::seconds(30);
 }
 
 using ::twist::sim::sched::RandomScheduler;
@@ -66,14 +66,16 @@ Replay TryRecord(TestBody body, RandomScheduler& scheduler) {
 
     // Print
 
-    simulator.Start(body);
-    simulator.Silent(true);
-    simulator.Print(true);
-    simulator.RunFor(256);
+    Simulator replay_simulator{simulator.Scheduler()};
+
+    replay_simulator.Start(body);
+    replay_simulator.Silent(true);
+    replay_simulator.Print(true);
+    size_t replay_iters = replay_simulator.RunFor(64);
 
     fmt::println("...");
 
-    simulator.Burn();
+    replay_simulator.Burn();
 
     std::cout.flush();
 
