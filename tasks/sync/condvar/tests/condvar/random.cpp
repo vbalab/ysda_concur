@@ -1,0 +1,237 @@
+#include "../../mutex.hpp"
+#include "../../condvar.hpp"
+
+#include <course/test/twist.hpp>
+
+#include <twist/test/either.hpp>
+#include <twist/test/wg.hpp>
+
+#include <twist/assist/assert.hpp>
+#include <twist/assist/random.hpp>
+#include <twist/assist/shared.hpp>
+
+#include <atomic>
+#include <deque>
+#include <optional>
+
+inline void NotifyAtLeastOne(CondVar& cv) {
+  if (twist::test::Either()) {
+    cv.NotifyOne();
+  } else {
+    cv.NotifyAll();
+  }
+}
+
+class Event {
+ public:
+  void Wait() {
+    std::unique_lock lock{mutex_};
+    while (!ready_.Read()) {
+      fire_.Wait(lock);
+    }
+  }
+
+  void Fire() {
+    std::lock_guard guard{mutex_};
+    ready_.Write(true);
+    fire_.NotifyAll();
+  }
+
+ private:
+  Mutex mutex_;
+  twist::assist::Shared<bool> ready_{false};
+  CondVar fire_;
+};
+
+class Semaphore {
+ public:
+  explicit Semaphore(size_t init = 0)
+      : count_(init) {
+  }
+
+  void Acquire() {
+    std::unique_lock lock{mutex_};
+    while (count_.Read() == 0) {
+      release_.Wait(lock);
+    }
+    count_.Write(count_.Read() - 1);
+  }
+
+  void Release() {
+    std::unique_lock lock{mutex_};
+    count_.Write(count_.Read() + 1);
+
+    if (twist::test::Either()) {
+      lock.unlock();
+    }
+
+    release_.NotifyOne();
+  }
+
+ private:
+  twist::assist::Shared<size_t> count_;
+  Mutex mutex_;
+  CondVar release_;
+};
+
+class Queue {
+ public:
+  explicit Queue(size_t capacity)
+      : capacity_(capacity) {
+  }
+
+  void Push(int datum) {
+    std::unique_lock lock{mutex_};
+    while (items_->size() == capacity_) {
+      not_full_.Wait(lock);
+    }
+    items_->push_back(datum);
+
+    if (twist::test::Either()) {
+      lock.unlock();
+    }
+
+    NotifyAtLeastOne(not_empty_);
+  }
+
+  std::optional<int> Pop() {
+    std::unique_lock lock{mutex_};
+    while (items_->empty() && !closed_) {
+      not_empty_.Wait(lock);
+    }
+    if (!items_->empty()) {
+      int datum = items_->front();
+      items_->pop_front();
+      not_full_.NotifyOne();
+      return datum;
+    } else {
+      return std::nullopt;
+    }
+  }
+
+  void Close() {
+    std::lock_guard guard{mutex_};
+    closed_ = true;
+    not_full_.NotifyAll();
+    not_empty_.NotifyAll();
+  }
+
+ private:
+  const size_t capacity_;
+  Mutex mutex_;
+  twist::assist::Shared<std::deque<int>> items_;
+  bool closed_ = false;
+  CondVar not_full_;
+  CondVar not_empty_;
+};
+
+TEST_SUITE(RandomCondVar) {
+  TWIST_RANDOM_CHECK(Event, 5s) {
+    twist::ed::std::random_device rd{};
+    twist::assist::Choice choice{rd};
+
+    size_t waiters = choice(1, 4);
+
+    twist::assist::Shared<int> data{0};
+    Event event;
+
+    twist::test::WaitGroup wg;
+
+    wg.Add([&] {
+      data.Write(1);
+      event.Fire();
+    });
+
+    wg.Add(waiters, [&] {
+      event.Wait();
+      int r = data.Read();
+      TWIST_ASSERT(r, "Missing write");
+    });
+
+    wg.Join();
+  }
+
+  TWIST_RANDOM_CHECK(Mutex, 5s) {
+    twist::ed::std::random_device rd{};
+    twist::assist::Choice choice{rd};
+
+    size_t contenders = choice(2, 5);
+
+    Semaphore mutex{1};
+    twist::assist::Shared<int> owner;
+
+    twist::test::WaitGroup wg;
+
+    wg.Add(contenders, [&](size_t index) {
+      mutex.Acquire();
+      {
+        // Critical section
+        owner.Write(index);
+      }
+      mutex.Release();
+    });
+
+    wg.Join();
+  }
+
+  TWIST_RANDOM_CHECK(Semaphore, 5s) {
+    twist::ed::std::random_device rd{};
+    twist::assist::Choice choice{rd};
+
+    size_t clients = choice(2, 5);
+    size_t limit = choice(1, clients);
+
+    Semaphore sema{limit};
+    twist::ed::std::atomic<size_t> load{0};
+
+    twist::test::WaitGroup wg;
+
+    wg.Add(clients, [&] {
+      sema.Acquire();
+
+      size_t l = load.fetch_add(1) + 1;
+      TWIST_ASSERT(l <= limit, "Overload");
+      load.fetch_sub(1);
+
+      sema.Release();
+    });
+
+    wg.Join();
+  }
+
+  TWIST_RANDOM_CHECK(Queue, 5s) {
+    twist::ed::std::random_device rd{};
+    twist::assist::Choice choice{rd};
+
+    size_t capacity = choice(1, 6);
+    size_t consumers = choice(1, 6);
+    size_t producers = choice(1, 6);
+
+    Queue queue{capacity};
+
+    twist::test::WaitGroup wg;
+
+    twist::ed::std::atomic<size_t> consumed{0};
+    twist::ed::std::atomic<size_t> countdown{producers};
+
+    wg.Add(consumers, [&] {
+      while (auto item = queue.Pop()) {
+        consumed.fetch_add(1);
+      }
+    });
+
+    wg.Add(producers, [&](size_t index) {
+      queue.Push(index);
+      if (countdown.fetch_sub(1) == 1) {
+        // Last producer
+        queue.Close();
+      }
+    });
+
+    wg.Join();
+
+    TWIST_ASSERT(consumed.load() == producers, "Missing Push-es");
+  }
+}
+
+RUN_ALL_TESTS()

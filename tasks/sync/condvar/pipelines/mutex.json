@@ -1,0 +1,24 @@
+{
+  "tests": [
+    {
+      "targets": ["mutex_unit_tests"],
+      "profiles": ["Debug"]
+    },
+    {
+      "targets": ["mutex_random_tests"],
+      "profiles": [
+        "Matrix",
+        "FaultyThreadASan",
+        "FaultyThreadTSan"
+      ]
+    },
+    {
+      "targets": ["mutex_futex_tests"],
+      "profiles": ["Matrix"]
+    },
+    {
+      "targets": ["mutex_storage_tests"],
+      "profiles": ["FaultyThreadASan"]
+    }
+  ]
+}
