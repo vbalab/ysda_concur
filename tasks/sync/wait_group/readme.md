@@ -54,7 +54,7 @@ void ThreadPoolCurrentExample() {
   wg.Add(1);
   pool.Submit([&] {
     wg.Add(1);  // <- Этот вызов Add конкурирует с вызовом Wait
-    ThreadPool::Current()->Submit([] {
+    ThreadPool::Current()->Submit([&] {
       wg.Done();
     });
     wg.Done();
