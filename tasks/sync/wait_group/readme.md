@@ -74,9 +74,9 @@ void ThreadPoolCurrentExample() {
 `
 ## Правила
 
-Формализуем правила работы с `WaitGroup`:
+Зафиксируем правила работы с `WaitGroup`:
 
-Вызовы `Add` на нулевом счетчике должны быть упорядочены (формально – частичным порядком [_happens-before_](https://eel.is/c++draft/intro.races#def:happens_before)) с `Wait` пользователем `WaitGroup` .
+Вызовы `Add` на нулевом счетчике должны быть упорядочены (формально – частичным порядком [_happens-before_](https://eel.is/c++draft/intro.races#def:happens_before)) до `Wait` пользователем `WaitGroup` .
 
 Вызовы `Done` и остальные вызовы `Add` при этом могут (и будут) конкурировать с `Wait`.
 
