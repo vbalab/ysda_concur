@@ -192,8 +192,6 @@ producer.join();
 1) Реализуйте блокирующую очередь – [`UnboundedBlockingQueue`](exe/queue.hpp)
 2) Реализуйте пул потоков – [`ThreadPool`](exe/thread_pool.hpp)
 
-Изучите [юнит-тесты](tests/thread_pool/unit.cpp) очереди и пула потоков чтобы разобраться с их поведением.
-
 ## Замечания по реализации
 
 ### Библиотека `exe`
