@@ -2,6 +2,8 @@
 
 #include <exe/promise.hpp>
 
+#include <wheels/core/compiler.hpp>
+
 #include <string>
 #include <thread>
 #include <variant>
@@ -38,7 +40,10 @@ TEST_SUITE(Futures) {
       explicit NonDefaultConstructible(int) {
       }
     };
+
     Promise<NonDefaultConstructible> p;
+
+    WHEELS_UNUSED(p);
   }
 
   SIMPLE_TEST(MonoState) {
