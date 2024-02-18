@@ -2,3 +2,5 @@
 
 add_subdirectory(tutorial)
 add_subdirectory(sync)
+add_subdirectory(sched)
+add_subdirectory(future)
