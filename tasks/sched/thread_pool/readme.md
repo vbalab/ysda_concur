@@ -217,4 +217,4 @@ producer.join();
 
 (Опционально)
 
-Перенесите в `exe/` и используйте собственные реализации мьютекса и кондвара из задач `sync/mutex` и `sync/condvar`.
+Перенесите в `exe/` и используйте собственные реализации мьютекса и кондвара из задач [sync/mutex](/tasks/sync/mutex) и [sync/condvar](/tasks/sync/condvar).
