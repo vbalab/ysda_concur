@@ -5,6 +5,7 @@
 #include <twist/build.hpp>
 
 #include <chrono>
+#include <optional>
 
 namespace course::twist {
 
@@ -19,8 +20,8 @@ constexpr std::chrono::seconds TimeBudget() {
 }
 
 struct Params {
-  std::optional<size_t> max_preemptions;
-  std::optional<size_t> max_steps;
+  std::optional<size_t> max_preemptions = std::nullopt;
+  std::optional<size_t> max_steps = std::nullopt;
   bool spurious_wakeups = false;
   bool spurious_failures = false;
 };
