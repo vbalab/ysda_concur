@@ -2,6 +2,8 @@
 
 #include <exe/promise.hpp>
 
+#include <wheels/core/compiler.hpp>
+
 #include <string>
 #include <thread>
 #include <variant>
@@ -94,6 +96,8 @@ TEST_SUITE(Futures) {
 
   SIMPLE_TEST(JustPromise) {
     Promise<int> p;
+
+    WHEELS_UNUSED(p);
   }
 
   SIMPLE_TEST(Futures) {
