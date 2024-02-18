@@ -16,18 +16,21 @@ TEST_SUITE(WaitGroup) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
-    size_t workers = choice(1, 5);
-    size_t waiters = choice(1, 5);
+    constexpr size_t kMaxJobs = 5;
+    constexpr size_t kMaxWaiters = 5;
 
-    WaitGroup wg;
+    size_t workers = choice(1, kMaxJobs);
+    size_t waiters = choice(1, kMaxWaiters);
 
-    std::array<twist::assist::Shared<bool>, 5> jobs;
+    std::array<twist::assist::Shared<bool>, kMaxJobs> jobs;
 
-    for (size_t i = 0; i < 5; ++i) {
+    for (size_t i = 0; i < kMaxJobs; ++i) {
       jobs[i].Write(false);
     }
 
     std::vector<twist::ed::std::thread> threads;
+
+    WaitGroup wg;
 
     for (size_t i = 0; i < workers; ++i) {
       wg.Add(1);
