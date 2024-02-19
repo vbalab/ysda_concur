@@ -22,7 +22,7 @@ TEST_SUITE(StressBlockingQueue) {
     UnboundedBlockingQueue<int> b;
 
     twist::ed::std::atomic_bool stop{false};
-    twist::ed::std::atomic_uint64_t takes{0};
+    twist::ed::std::atomic_uint64_t pops{0};
 
     for (size_t i = 0; i < 4; ++i) {
       a.Push(i);
@@ -33,7 +33,7 @@ TEST_SUITE(StressBlockingQueue) {
     wg.Add(4, [&] {
       while (!stop) {
         auto d = a.Pop();
-        ++takes;
+        ++pops;
         b.Push(*d);
       }
       b.Push(-1);
@@ -42,7 +42,7 @@ TEST_SUITE(StressBlockingQueue) {
     wg.Add(4, [&] {
       while (!stop) {
         auto d = b.Pop();
-        ++takes;
+        ++pops;
         a.Push(*d);
       }
       a.Push(-1);
@@ -57,7 +57,7 @@ TEST_SUITE(StressBlockingQueue) {
 
     wg.Join();
 
-    fmt::println("# Pop = {}", takes.load());
+    fmt::println("# Pop = {}", pops.load());
   }
 }
 
