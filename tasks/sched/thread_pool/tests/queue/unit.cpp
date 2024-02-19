@@ -14,40 +14,40 @@ TEST_SUITE(BlockingQueue) {
   SIMPLE_TEST(JustWorks) {
     Queue<int> queue;
 
-    queue.Put(7);
+    queue.Push(7);
 
-    auto value = queue.Take();
+    auto value = queue.Pop();
     ASSERT_TRUE(value);
     ASSERT_EQ(*value, 7);
 
     queue.Close();
-    ASSERT_FALSE(queue.Take());
+    ASSERT_FALSE(queue.Pop());
   }
 
   SIMPLE_TEST(Fifo) {
     Queue<int> queue;
-    queue.Put(1);
-    queue.Put(2);
-    queue.Put(3);
+    queue.Push(1);
+    queue.Push(2);
+    queue.Push(3);
 
-    ASSERT_EQ(*queue.Take(), 1);
-    ASSERT_EQ(*queue.Take(), 2);
-    ASSERT_EQ(*queue.Take(), 3);
+    ASSERT_EQ(*queue.Pop(), 1);
+    ASSERT_EQ(*queue.Pop(), 2);
+    ASSERT_EQ(*queue.Pop(), 3);
   }
 
   SIMPLE_TEST(Close) {
     Queue<std::string> queue;
 
-    queue.Put("Hello");
-    queue.Put(",");
-    queue.Put("World");
+    queue.Push("Hello");
+    queue.Push(",");
+    queue.Push("World");
 
     queue.Close();
 
-    ASSERT_EQ(*queue.Take(), "Hello");
-    ASSERT_EQ(*queue.Take(), ",");
-    ASSERT_EQ(*queue.Take(), "World");
-    ASSERT_FALSE(queue.Take());
+    ASSERT_EQ(*queue.Pop(), "Hello");
+    ASSERT_EQ(*queue.Pop(), ",");
+    ASSERT_EQ(*queue.Pop(), "World");
+    ASSERT_FALSE(queue.Pop());
   }
 
   struct MoveOnly {
@@ -63,21 +63,21 @@ TEST_SUITE(BlockingQueue) {
   SIMPLE_TEST(MoveOnly) {
     Queue<MoveOnly> queue;
 
-    queue.Put(MoveOnly{});
-    ASSERT_TRUE(queue.Take().has_value());
+    queue.Push(MoveOnly{});
+    ASSERT_TRUE(queue.Pop().has_value());
   }
 
-  SIMPLE_TEST(BlockingTake) {
+  SIMPLE_TEST(BlockingPop) {
     Queue<int> queue;
 
     std::thread producer([&]() {
       std::this_thread::sleep_for(1s);
-      queue.Put(7);
+      queue.Push(7);
     });
 
     course::test::ThreadCPUTimer thread_cpu_timer;
 
-    auto value = queue.Take();
+    auto value = queue.Pop();
 
     auto spent = thread_cpu_timer.Spent();
 
@@ -88,7 +88,7 @@ TEST_SUITE(BlockingQueue) {
     producer.join();
   }
 
-  SIMPLE_TEST(BlockingTake2) {
+  SIMPLE_TEST(BlockingPop2) {
     Queue<int> queue;
 
     std::thread producer([&]() {
@@ -98,7 +98,7 @@ TEST_SUITE(BlockingQueue) {
 
     course::test::ThreadCPUTimer thread_cpu_timer;
 
-    auto value = queue.Take();
+    auto value = queue.Pop();
 
     auto spent = thread_cpu_timer.Spent();
 
@@ -114,11 +114,11 @@ TEST_SUITE(BlockingQueue) {
     // Consumers
 
     std::thread consumer1([&]() {
-      queue.Take();
+      queue.Pop();
     });
 
     std::thread consumer2([&]() {
-      queue.Take();
+      queue.Pop();
     });
 
     // Producer
@@ -137,7 +137,7 @@ TEST_SUITE(BlockingQueue) {
     std::thread producer([&]() {
       // Producer
       for (int i = 0; i < 10; ++i) {
-        queue.Put(i);
+        queue.Push(i);
         std::this_thread::sleep_for(100ms);
       }
       queue.Close();
@@ -146,12 +146,12 @@ TEST_SUITE(BlockingQueue) {
     // Consumer
 
     for (int i = 0; i < 10; ++i) {
-      auto value = queue.Take();
+      auto value = queue.Pop();
       ASSERT_TRUE(value);
       ASSERT_EQ(*value, i);
     }
 
-    ASSERT_FALSE(queue.Take());
+    ASSERT_FALSE(queue.Pop());
 
     producer.join();
 

@@ -20,18 +20,14 @@ class ThreadPool {
   ThreadPool(ThreadPool&&) = delete;
   ThreadPool& operator=(ThreadPool&&) = delete;
 
-  // Launches worker threads
   void Start();
 
-  // Schedules task for execution in one of the worker threads
   void Submit(Task);
 
-  // Locates current thread pool from worker thread
   static ThreadPool* Current();
 
-  // Stops the worker threads as soon as possible
   void Stop();
 
  private:
-  // Worker threads, task queue, etc
+  //
 };

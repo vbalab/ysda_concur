@@ -10,11 +10,11 @@
 template <typename T>
 class UnboundedBlockingQueue {
  public:
-  void Put(T) {
+  void Push(T) {
     // Not implemented
   }
 
-  std::optional<T> Take() {
+  std::optional<T> Pop() {
     return std::nullopt;  // Not implemented
   }
 

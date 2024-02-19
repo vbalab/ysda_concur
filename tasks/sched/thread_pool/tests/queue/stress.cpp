@@ -25,27 +25,27 @@ TEST_SUITE(StressBlockingQueue) {
     twist::ed::std::atomic_uint64_t takes{0};
 
     for (size_t i = 0; i < 4; ++i) {
-      a.Put(i);
+      a.Push(i);
     }
 
     // Workers
 
     wg.Add(4, [&] {
       while (!stop) {
-        auto d = a.Take();
+        auto d = a.Pop();
         ++takes;
-        b.Put(*d);
+        b.Push(*d);
       }
-      b.Put(-1);
+      b.Push(-1);
     });
 
     wg.Add(4, [&] {
       while (!stop) {
-        auto d = b.Take();
+        auto d = b.Pop();
         ++takes;
-        a.Put(*d);
+        a.Push(*d);
       }
-      a.Put(-1);
+      a.Push(-1);
     });
 
     // Supervisor
@@ -57,7 +57,7 @@ TEST_SUITE(StressBlockingQueue) {
 
     wg.Join();
 
-    fmt::println("# Take = {}", takes.load());
+    fmt::println("# Pop = {}", takes.load());
   }
 }
 

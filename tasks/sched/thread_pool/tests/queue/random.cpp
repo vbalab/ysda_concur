@@ -28,13 +28,13 @@ TEST_SUITE(RandomUnboundedQueue) {
     twist::test::WaitGroup wg;
 
     wg.Add(consumers, [&] {
-      while (auto item = queue.Take()) {
+      while (auto item = queue.Pop()) {
         consumed.fetch_add(1);
       }
     });
 
     wg.Add(producers, [&](size_t index) {
-      queue.Put(index);
+      queue.Push(index);
       if (countdown.fetch_sub(1) == 1) {
         // Last producer
         queue.Close();

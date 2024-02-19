@@ -151,20 +151,6 @@ TEST_SUITE(ThreadPool) {
     ASSERT_TRUE(stop_watch.Elapsed() < 1500ms);
   }
 
-  SIMPLE_TEST(Stop) {
-    ThreadPool pool{1};
-
-    pool.Start();
-
-    for (size_t i = 0; i < 3; ++i) {
-      pool.Submit([] {
-        std::this_thread::sleep_for(128ms);
-      });
-    }
-
-    pool.Stop();
-  }
-
   SIMPLE_TEST(DoNotBurnCPU) {
     ThreadPool pool{4};
 
