@@ -6,11 +6,11 @@
 class Mutex {
  public:
   void Lock() {
-    // Your code goes here
+    // Not implemented
   }
 
   void Unlock() {
-    // Your code goes here
+    // Not implemented
   }
 
   // BasicLockable
