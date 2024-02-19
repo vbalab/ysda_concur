@@ -3,6 +3,7 @@
 Блокирующая синхронизация для потоков
 
 - [Barrier](barrier)
+- [CondVar](condvar)  
 - [Deadlock](deadlock)
 - [Dining](dining)  
 - [Livelock](livelock)
@@ -12,3 +13,4 @@
 - [Semaphore](semaphore)  
 - [SpinLock](spinlock)
 - [TryLock](try_lock)
+- [WaitGroup](wait_group)
