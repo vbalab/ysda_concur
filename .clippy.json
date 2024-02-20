@@ -73,7 +73,7 @@
         "WakeOne(twist::ed::futex::PrepareWake",
         "WakeAll(twist::ed::futex::PrepareWake"
       ],
-      "hint": "PrepareWake call should be made before the shared state change (See https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait.md#futex)"
+      "hint": "PrepareWake call should be made before the shared state change (See https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/futex.md)"
     },
     {
       "patterns": [
