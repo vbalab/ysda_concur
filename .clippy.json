@@ -25,7 +25,7 @@
     "clang-tidy"
   ],
   "tidy_compiler_options": [
-    "-std=c++20",
+    "-std=c++23",
     "-stdlib=libc++"
   ],
   "tidy_includes_path": "/tmp/clippy-build/Debug/_deps",
@@ -36,7 +36,6 @@
     "tinyfiber-src/source",
     "fmt-src/include",
     "function2-src/include",
-    "expected-src/include",
     "asio-src/asio/include",
     "moodycamel-src"
   ],

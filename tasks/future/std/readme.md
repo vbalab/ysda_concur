@@ -69,9 +69,6 @@ pool.Stop();
 
 ## Указания по реализации
 
-Используйте `tl::expected<T, E>`: 
-
-- https://github.com/TartanLlama/expected
-- [Документация](https://tl.tartanllama.xyz/en/latest/api/expected.html)
+Используйте [`std::expected<T, E>`](https://en.cppreference.com/w/cpp/utility/expected).
 
 В этой задаче вы можете создавать новые файлы в директории `exe`.

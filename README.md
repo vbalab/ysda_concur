@@ -39,7 +39,6 @@
 
 - [fmt](https://github.com/fmtlib/fmt) – форматированный вывод
 - [function2](https://github.com/Naios/function2) – замена для `std::function`
-- [expected](https://github.com/TartanLlama/expected) – `expected<T, E>`
 - [mimalloc](https://github.com/microsoft/mimalloc) – производительный аллокатор памяти
 - [moodycamel](https://github.com/cameron314/concurrentqueue) – шардированная MPMC лок-фри очередь
 
