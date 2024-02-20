@@ -2,6 +2,8 @@
 
 #include <memory>
 #include <cassert>
+#include <exception>
+#include <stdexcept>
 
 template <typename T>
 class Future {
