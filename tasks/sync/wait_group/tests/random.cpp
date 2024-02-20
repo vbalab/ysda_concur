@@ -55,6 +55,34 @@ TEST_SUITE(WaitGroup) {
       t.join();
     }
   }
+
+  TWIST_RANDOM_CHECK(ConcurrentAddWait, 5s) {
+    std::vector<twist::ed::std::thread> threads;
+
+    WaitGroup wg;
+
+    twist::assist::Shared<bool> flag{false};
+
+    twist::ed::std::thread t2;
+
+    wg.Add(1);
+    twist::ed::std::thread t1([&] {
+      wg.Add(1);
+      t2 = twist::ed::std::thread([&] {
+        flag.Write(true);
+        wg.Done();
+      });
+      wg.Done();
+    });
+
+    wg.Wait();
+
+    auto f = flag.Read();
+    TWIST_ASSERT(f, "Missing Add");
+
+    t1.join();
+    t2.join();
+  }
 }
 
 RUN_ALL_TESTS();
