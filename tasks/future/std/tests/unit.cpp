@@ -6,9 +6,6 @@
 
 #include <string>
 #include <thread>
-#include <variant>
-
-#include <fmt/core.h>
 
 using namespace std::chrono_literals;  // NOLINT
 
@@ -180,6 +177,9 @@ TEST_SUITE(Futures) {
     auto f = p.MakeFuture();
 
     {
+      // Abandon shared state
+      // https://en.cppreference.com/w/cpp/thread/promise
+
       auto _ = std::move(p);
       WHEELS_UNUSED(_);
     }
@@ -188,6 +188,8 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(PromiseAlreadySatisfied) {
+    // https://en.cppreference.com/w/cpp/thread/promise/set_value
+
     {
       Promise<int> p;
       auto f = p.MakeFuture();
@@ -212,13 +214,44 @@ TEST_SUITE(Futures) {
     }
   }
 
-  SIMPLE_TEST(NoState) {
+  SIMPLE_TEST(GetNoState) {
+    // See Note on https://en.cppreference.com/w/cpp/thread/future/get
+
     Promise<int> p;
     auto f = p.MakeFuture();
 
     p.SetValue(1);
     f.Get();
     ASSERT_THROW(f.Get(), NoStateError);
+  }
+
+  SIMPLE_TEST(SetNoState) {
+    // https://en.cppreference.com/w/cpp/thread/promise/set_value
+
+    {
+      Promise<int> p;
+
+      {
+        auto _ = std::move(p);
+        WHEELS_UNUSED(p);
+      }
+
+      ASSERT_THROW(p.SetValue(1), NoStateError);
+    }
+
+    {
+      Promise<int> p;
+
+      {
+        auto _ = std::move(p);
+        WHEELS_UNUSED(p);
+      }
+
+      struct TestError{};
+
+      ASSERT_THROW(p.SetException(std::make_exception_ptr(TestError{})),
+                   NoStateError);
+    }
   }
 }
 
