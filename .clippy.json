@@ -57,6 +57,7 @@
         " std::shared_mutex",
         " std::condition_variable",
         " std::thread",
+        "<std::thread",
         " std::this_thread"
       ],
       "hint": "Use Twist-ed synchronization primitives (https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/std.md)"
