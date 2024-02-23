@@ -66,6 +66,41 @@ void ConcurrentAddExample() {
 }
 ```
 
+### Пример #3
+
+```cpp
+void CyclicExample() {
+  ThreadPool pool{4};
+  pool.Start();
+  
+  WaitGroup wg;
+  
+  for (size_t i = 0; i < 256; ++i) {
+    wg.Add(1);
+    pool.Submit([&] {
+      wg.Done();
+    })
+  };
+   
+  wg.Wait();
+
+  // Используем WaitGroup повторно
+  
+  wg.Add(1);  // Новые Add должны быть упорядочены с Wait прошлой "эпохи"
+  pool.Submit([&wg] {
+    wg.Add(1);
+    ThreadPool::Current()->Submit([&] {
+      wg.Done();
+    })
+    wg.Done();
+  });
+  
+  wg.Wait();
+  
+  pool.Stop();
+}
+```
+
 ## Go
 
 Идея примитива взята из языка Go: [sync.WaitGroup](https://pkg.go.dev/sync#WaitGroup)
@@ -84,9 +119,10 @@ void ConcurrentAddExample() {
 
 Вызывать `Wait` можно из нескольких потоков.
 
-См. примеры выше и документацию по `sync.WaitGroup`.
+`WaitGroup` можно использовать повторно, т.е. добавлять в него новую «работу» после завершения `Wait`. 
+В таком сценарии новые `Add` должны быть упорядочены после `Wait` самим пользователем `WaitGroup`.
 
-В отличие от `sync.WaitGroup` из Go, мы запретим повторно использовать `WaitGroup` после ожидания (добавлять в него новую «работу»).
+См. примеры выше и документацию по `sync.WaitGroup`.
 
 ## Задание
 
