@@ -16,6 +16,32 @@
 
 ## Макросы
 
+### `SIMPLE_TEST`
+
+Тест, не использующий Twist.
+
+Допустимые сборки: `Debug`
+
+#### Пример
+
+```cpp
+#include <wheels/test/framework.hpp>
+
+// Тестируемый мьютекс
+#include "mutex.hpp"
+
+TEST_SUITE(Mutex) {
+  SIMPLE_TEST(LockUnlock) {
+    Mutex mutex;
+    
+    mutex.Lock();
+    mutex.Unlock();
+  }
+}
+
+RUN_ALL_TESTS()
+```
+
 ### `TWIST_STRESS_TEST`
 
 Нагрузочный тест с заданным бюджетом времени.
@@ -96,7 +122,7 @@ RUN_ALL_TESTS()
 #### Пример
 
 ```cpp
-// Тестовые макросы
+// Макросы тестов
 #include <course/test/twist.hpp>
 
 #include <twist/test/wg.hpp>
@@ -152,7 +178,7 @@ RUN_ALL_TESTS()
 #### Пример
 
 ```cpp
-// Тестовые макросы
+// Макросы тестов
 #include <course/test/twist.hpp>
 
 #include <twist/test/wg.hpp>
