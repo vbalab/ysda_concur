@@ -56,21 +56,15 @@
         "sleep_for",
         "SpinWait"
       ],
-      "hint": "Use twist::ed::Wait"
-    },
-    {
-      "patterns": [
-        "twist/ed/stdlike/mutex.hpp"
-      ],
-      "hint": "Implement your own mutex"
+      "hint": "Use futex"
     },
     {
       "files": ["mutex.hpp"],
       "patterns": [
-        "twist::ed::mutex",
+        "std::mutex",
         "sleep"
       ],
-      "hint": "Use atomic + Wait / WakeOne"
+      "hint": "Use atomics + futex"
     },
     {
       "files": ["mutex.hpp"],

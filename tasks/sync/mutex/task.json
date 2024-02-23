@@ -30,10 +30,10 @@
   "forbidden": [
     {
       "patterns": [
-        "twist::ed::mutex",
+        "std::mutex",
         "sleep"
       ],
-      "hint": "Use atomic + Wait / WakeOne"
+      "hint": "Use atomics + futex"
     },
     {
       "patterns": [
