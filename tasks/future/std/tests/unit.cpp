@@ -233,7 +233,7 @@ TEST_SUITE(Futures) {
 
       {
         auto _ = std::move(p);
-        WHEELS_UNUSED(p);
+        WHEELS_UNUSED(_);
       }
 
       ASSERT_THROW(p.SetValue(1), NoStateError);
@@ -244,7 +244,7 @@ TEST_SUITE(Futures) {
 
       {
         auto _ = std::move(p);
-        WHEELS_UNUSED(p);
+        WHEELS_UNUSED(_);
       }
 
       struct TestError{};
