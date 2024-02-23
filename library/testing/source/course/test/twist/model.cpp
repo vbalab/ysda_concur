@@ -21,6 +21,7 @@ struct ExploreResult {
 };
 
 using ModelChecker = ::twist::sim::sched::DfsScheduler;
+using Simulator = ::twist::sim::Simulator;
 
 static ModelChecker::Params ToModelCheckerParams(model::Params test_params) {
   ModelChecker::Params params;
@@ -34,6 +35,37 @@ static ModelChecker::Params ToModelCheckerParams(model::Params test_params) {
 
 }
 
+::twist::sim::Result RunWithLimit(Simulator& simulator, TestBody body, size_t limit = 4096) {
+  simulator.Start(body);
+  size_t iters = simulator.RunFor(limit);
+
+  if (iters >= limit) {
+    simulator.Burn();
+
+    // Print
+
+    Simulator replay_simulator{simulator.Scheduler()};
+
+    replay_simulator.Start(body);
+    replay_simulator.Silent(true);
+    replay_simulator.Print(true);
+    replay_simulator.RunFor(64);
+
+    fmt::println("...");
+
+    replay_simulator.Burn();
+
+    std::cout.flush();
+
+    FAIL_TEST("Execution took too long and was interrupted");
+
+    std::abort();
+
+  } else {
+    return simulator.Drain();  // ~ Stop runloop
+  }
+}
+
 ExploreResult Explore(TestBody body, ModelChecker& checker) {
   size_t sim_count = 0;
 
@@ -44,7 +76,7 @@ ExploreResult Explore(TestBody body, ModelChecker& checker) {
 
     ::twist::sim::Simulator simulator{&checker};
 
-    auto result = simulator.Run(body);
+    auto result = RunWithLimit(simulator, body);
 
     // fmt::println("Steps: {}", result.iters);
 
@@ -73,9 +105,24 @@ Replay TryRecord(TestBody body, ModelChecker& checker) {
   return {recorder.GetSchedule(), result.digest};
 }
 
+size_t EstimateSize(TestBody body) {
+  ::twist::sim::sched::FairScheduler scheduler;
+  ::twist::sim::Simulator simulator{&scheduler};
+  auto result = RunWithLimit(simulator, body);
+  return result.iters;
+};
+
 void Check(TestBody body, Params test_params) {
   if (!::twist::sim::DetCheck(body)) {
     FAIL_TEST("Test routine is not deterministic");
+  }
+
+  {
+    static const size_t kTestSizeLimit = 512;
+    size_t size = EstimateSize(body);
+    if (size > kTestSizeLimit) {
+      FAIL_TEST("Test is too large for model checking");
+    }
   }
 
   ModelChecker checker{ToModelCheckerParams(test_params)};

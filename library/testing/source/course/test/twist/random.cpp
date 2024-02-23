@@ -15,13 +15,6 @@
 namespace course::test::twist {
 namespace random {
 
-size_t EstimateSize(TestBody body) {
-  ::twist::sim::sched::FairScheduler scheduler;
-  ::twist::sim::Simulator simulator{&scheduler};
-  auto result = simulator.Run(body);
-  return result.iters;
-};
-
 }  // namespace random
 }  // namespace course::test::twist
 
@@ -43,25 +36,11 @@ using ::twist::sim::sched::RandomScheduler;
 using ::twist::sim::sched::PctScheduler;
 using ::twist::sim::Simulator;
 
-struct Replay {
-  ::twist::sim::sched::Schedule schedule;
-  ::twist::sim::Digest digest;
-};
-
-Replay TryRecord(TestBody body, RandomScheduler& scheduler) {
-  ::twist::sim::sched::Recorder recorder{&scheduler};
-  ::twist::sim::Simulator simulator{&recorder};
-  auto result = simulator.Run(body);
-  return {recorder.GetSchedule(), result.digest};
-}
-
-::twist::sim::Result Run(Simulator& simulator, TestBody body) {
-  static const size_t kIterHardLimit = 2046;
-
+::twist::sim::Result RunWithLimit(Simulator& simulator, TestBody body, size_t limit = 4096) {
   simulator.Start(body);
-  size_t iters = simulator.RunFor(kIterHardLimit);
+  size_t iters = simulator.RunFor(limit);
 
-  if (iters >= kIterHardLimit) {
+  if (iters >= limit) {
     simulator.Burn();
 
     // Print
@@ -88,13 +67,36 @@ Replay TryRecord(TestBody body, RandomScheduler& scheduler) {
   }
 }
 
+size_t EstimateSize(TestBody body) {
+  ::twist::sim::sched::FairScheduler scheduler;
+  ::twist::sim::Simulator simulator{&scheduler};
+  auto result = RunWithLimit(simulator, body);
+  return result.iters;
+};
+
+struct Replay {
+  ::twist::sim::sched::Schedule schedule;
+  ::twist::sim::Digest digest;
+};
+
+Replay TryRecord(TestBody body, RandomScheduler& scheduler) {
+  ::twist::sim::sched::Recorder recorder{&scheduler};
+  ::twist::sim::Simulator simulator{&recorder};
+  auto result = simulator.Run(body);
+  return {recorder.GetSchedule(), result.digest};
+}
+
 void Check(TestBody body, Params params) {
   if (!::twist::sim::DetCheck(body)) {
     FAIL_TEST("Test routine is not deterministic");
   }
 
-  if (EstimateSize(body) > 1024) {
-    FAIL_TEST("Test is too large for random checking");
+  {
+    static const size_t kTestSizeLimit = 1024;
+
+    if (EstimateSize(body) > kTestSizeLimit) {
+      FAIL_TEST("Test is too large for randomized testing");
+    }
   }
 
   course::test::TimeBudget time_budget{params.time_budget};
@@ -108,7 +110,7 @@ void Check(TestBody body, Params params) {
   do {
     Simulator simulator{&scheduler};
 
-    auto result = Run(simulator, body);
+    auto result = RunWithLimit(simulator, body);
 
     ++sim_count;
 
@@ -148,6 +150,13 @@ std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
 
 using ::twist::sim::sched::RandomScheduler;
 using ::twist::sim::sched::PctScheduler;
+
+size_t EstimateSize(TestBody body) {
+  ::twist::sim::sched::FairScheduler scheduler;
+  ::twist::sim::Simulator simulator{&scheduler};
+  auto result = simulator.Run(body);
+  return result.iters;
+};
 
 void Check(TestBody body, Params params) {
   // TODO: PctScheduler
