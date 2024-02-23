@@ -15,17 +15,22 @@ TEST_SUITE(WaitGroup) {
     auto result = simulator.Run([] {
       WaitGroup wg;
 
-      static const size_t kWork = 64;
+      static const size_t kIters = 3;
+      static const size_t kWorkPerIter = 17;
 
-      for (size_t i = 0; i < kWork; ++i) {
-        wg.Add(1);
+      for (size_t k = 0; k < kIters; ++k) {
+        // 0
+
+        for (size_t i = 0; i < kWorkPerIter; ++i) {
+          wg.Add(1);
+        }
+
+        for (size_t i = 0; i < kWorkPerIter; ++i) {
+          wg.Done();
+        }
+
+        wg.Wait();
       }
-
-      for (size_t i = 0; i < kWork; ++i) {
-        wg.Done();
-      }
-
-      wg.Wait();
     });
 
     ASSERT_TRUE(result.Ok());
