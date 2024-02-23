@@ -19,7 +19,7 @@ using namespace std::chrono_literals;
 static_assert(twist::build::IsolatedSim());
 
 TEST_SUITE(TicketTryLock) {
-  TWIST_RANDOM_CHECK(DontWaitInTryLock, 3s) {
+  TWIST_RANDOMIZE(DontWaitInTryLock, 3s) {
     TicketLock ticket_lock;
 
     twist::ed::std::thread locker([&] {

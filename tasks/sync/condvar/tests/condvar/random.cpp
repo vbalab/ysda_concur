@@ -126,7 +126,7 @@ class Queue {
 };
 
 TEST_SUITE(RandomCondVar) {
-  TWIST_RANDOM_CHECK(Event, 5s) {
+  TWIST_RANDOMIZE(Event, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
@@ -151,7 +151,7 @@ TEST_SUITE(RandomCondVar) {
     wg.Join();
   }
 
-  TWIST_RANDOM_CHECK(Mutex, 5s) {
+  TWIST_RANDOMIZE(Mutex, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
@@ -174,7 +174,7 @@ TEST_SUITE(RandomCondVar) {
     wg.Join();
   }
 
-  TWIST_RANDOM_CHECK(Semaphore, 5s) {
+  TWIST_RANDOMIZE(Semaphore, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
@@ -199,7 +199,7 @@ TEST_SUITE(RandomCondVar) {
     wg.Join();
   }
 
-  TWIST_RANDOM_CHECK(Queue, 5s) {
+  TWIST_RANDOMIZE(Queue, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 

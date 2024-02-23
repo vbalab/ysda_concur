@@ -12,7 +12,7 @@
 #include <twist/assist/random.hpp>
 
 TEST_SUITE(RandomSemaphore) {
-  TWIST_RANDOM_CHECK(Resource, 5s) {
+  TWIST_RANDOMIZE(Resource, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
@@ -37,7 +37,7 @@ TEST_SUITE(RandomSemaphore) {
     wg.Join();
   }
 
-  TWIST_RANDOM_CHECK(Mutex, 5s) {
+  TWIST_RANDOMIZE(Mutex, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 

@@ -10,7 +10,7 @@
 #include <twist/assist/random.hpp>
 
 TEST_SUITE(RandomThreadPool) {
-  TWIST_RANDOM_CHECK(Group, 5s) {
+  TWIST_RANDOMIZE(Group, 5s) {
     twist::ed::std::random_device rd;
     twist::assist::Choice choice{rd};
 
@@ -38,7 +38,7 @@ TEST_SUITE(RandomThreadPool) {
     pool.Stop();
   }
 
-  TWIST_RANDOM_CHECK(Concurrent, 5s) {
+  TWIST_RANDOMIZE(Concurrent, 5s) {
     twist::ed::std::random_device rd;
     twist::assist::Choice choice{rd};
 

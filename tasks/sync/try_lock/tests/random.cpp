@@ -9,7 +9,7 @@
 #include <twist/assist/random.hpp>
 
 TEST_SUITE(TicketTryLock) {
-  TWIST_RANDOM_CHECK(Contention, 10s) {
+  TWIST_RANDOMIZE(Contention, 10s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 

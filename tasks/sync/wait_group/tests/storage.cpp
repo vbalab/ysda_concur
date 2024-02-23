@@ -30,7 +30,7 @@ TEST_SUITE(WaitGroup) {
    * pool.Stop();
    */
 
-  TWIST_RANDOM_CHECK(Storage, 5s) {
+  TWIST_RANDOMIZE(Storage, 5s) {
     WaitGroup* wg = new WaitGroup{};
 
     wg->Add(1);

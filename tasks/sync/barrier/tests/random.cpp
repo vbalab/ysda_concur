@@ -9,7 +9,7 @@
 #include <twist/test/wg.hpp>
 
 TEST_SUITE(RandomBarrier) {
-  TWIST_RANDOM_CHECK(Waves, 5s) {
+  TWIST_RANDOMIZE(Waves, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
@@ -29,7 +29,7 @@ TEST_SUITE(RandomBarrier) {
     wg.Join();
   }
 
-  TWIST_RANDOM_CHECK(RotatingLeader, 5s) {
+  TWIST_RANDOMIZE(RotatingLeader, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 

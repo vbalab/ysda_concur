@@ -39,7 +39,7 @@
 
 // Randomized checking
 
-#define TWIST_RANDOM_CHECK(name, time_budget) \
+#define TWIST_RANDOMIZE(name, time_budget) \
   void TwistRandomCheckBody##name();        \
   TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::test::twist::random::TestTimeLimit(time_budget))) { \
     static_assert(::course::test::twist::random::BuildSupported());              \

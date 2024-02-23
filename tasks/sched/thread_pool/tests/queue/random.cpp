@@ -13,7 +13,7 @@
 using namespace std::chrono_literals;  // NOLINT
 
 TEST_SUITE(RandomUnboundedQueue) {
-  TWIST_RANDOM_CHECK(Queue, 5s) {
+  TWIST_RANDOMIZE(Queue, 5s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 

@@ -49,7 +49,7 @@ TEST_SUITE(Event) {
    * pool.Stop();
    */
 
-  TWIST_RANDOM_CHECK(Storage, 5s) {
+  TWIST_RANDOMIZE(Storage, 5s) {
     auto event = new Event{};
 
     twist::ed::std::thread t([event] {

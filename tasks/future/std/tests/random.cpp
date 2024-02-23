@@ -16,7 +16,7 @@ void Drop(T) {
 }
 
 TEST_SUITE(RandomFuture) {
-  TWIST_RANDOM_CHECK(Rendezvous, 5s) {
+  TWIST_RANDOMIZE(Rendezvous, 5s) {
     Promise<int> p;
     auto f = p.MakeFuture();
     
@@ -33,7 +33,7 @@ TEST_SUITE(RandomFuture) {
     wg.Join();
   }
 
-  TWIST_RANDOM_CHECK(ConcurrentRendezvous, 5s) {
+  TWIST_RANDOMIZE(ConcurrentRendezvous, 5s) {
     // Contracts
 
     Promise<std::string> p0;
@@ -67,7 +67,7 @@ TEST_SUITE(RandomFuture) {
     wg.Join();
   }
   
-  TWIST_RANDOM_CHECK(SharedState, 5s) {
+  TWIST_RANDOMIZE(SharedState, 5s) {
     Promise<std::string> p;
     Future<std::string> f = p.MakeFuture();
 
