@@ -2,7 +2,7 @@ project(course-testing)
 
 set(SOURCES
         source/course/test/twist/stress.cpp
-        source/course/test/twist/random.cpp)
+        source/course/test/twist/randomize.cpp)
 
 if (TWIST_SIM)
     list(APPEND SOURCES
