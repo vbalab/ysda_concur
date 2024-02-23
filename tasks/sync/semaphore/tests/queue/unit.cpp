@@ -123,8 +123,10 @@ TEST_SUITE(BoundedBlockingQueue) {
     std::mt19937 twister;
 
     for (size_t i = 0; i < kThreads; ++i) {
-      threads.emplace_back([&] {
-        std::this_thread::sleep_for(1ms * (twister() % 1000));
+      auto delay = 1ms * (twister() % 1000);
+
+      threads.emplace_back([&, delay] {
+        std::this_thread::sleep_for(delay);
 
         ASSERT_EQ(queue.Take(), -1);
         queue.Put(-1);
