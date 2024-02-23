@@ -59,14 +59,6 @@ pool.Stop();
 
 - Producer может отправить результат и разрушить `Promise` до того, как consumer вызовет `Get` на `Future`.
 
-### Unit
-
-Для `T` = `void` шаблон `std::future` имеет специализацию:
-- метод `get` у `std::future<void>` не возвращает значения,
-- симметрично, метод `set_value` у `std::promise<void>` не принимает аргументов.
-
-Мы не будем вслед за `std::future` поддерживать такую нерегулярность API и договоримся использовать для операций, не возвращающих значения, тип `T` = [`std::monostate`](https://en.cppreference.com/w/cpp/utility/variant/monostate) (_unit_-тип, тип с единственным значением).
-
 ## Указания по реализации
 
 Используйте [`std::expected<T, E>`](https://en.cppreference.com/w/cpp/utility/expected).
