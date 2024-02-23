@@ -1,5 +1,6 @@
 #pragma once
 
+#include "error.hpp"
 #include "future.hpp"
 
 #include <memory>

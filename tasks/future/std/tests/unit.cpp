@@ -8,6 +8,8 @@
 #include <thread>
 #include <variant>
 
+#include <fmt/core.h>
+
 using namespace std::chrono_literals;  // NOLINT
 
 TEST_SUITE(Futures) {
@@ -94,12 +96,6 @@ TEST_SUITE(Futures) {
     ASSERT_EQ(f.Get(), "Test");
   }
 
-  SIMPLE_TEST(JustPromise) {
-    Promise<int> p;
-
-    WHEELS_UNUSED(p);
-  }
-
   SIMPLE_TEST(Futures) {
     Promise<int> p0;
     Promise<int> p1;
@@ -131,6 +127,98 @@ TEST_SUITE(Futures) {
     producer0.join();
     producer1.join();
     producer2.join();
+  }
+
+  SIMPLE_TEST(Valid) {
+    Promise<int> p;
+    auto f = p.MakeFuture();
+
+    ASSERT_TRUE(f.Valid());
+
+    p.SetValue(4);
+    f.Get();
+
+    ASSERT_FALSE(f.Valid());
+  }
+
+  SIMPLE_TEST(JustPromise) {
+    Promise<int> p;
+
+    WHEELS_UNUSED(p);
+  }
+
+  SIMPLE_TEST(SetValueBeforeMakeFuture) {
+    Promise<int> p;
+
+    p.SetValue(13);
+
+    auto f = p.MakeFuture();
+    int v = f.Get();
+
+    ASSERT_EQ(v, 13);
+  }
+
+  SIMPLE_TEST(MoveAssignment) {
+    Promise<int> p1;
+    auto f1 = p1.MakeFuture();
+
+    Promise<int> p2;
+    auto f2 = p2.MakeFuture();
+
+    f1 = std::move(f2);
+
+    p1.SetValue(1);
+    p2.SetValue(2);
+
+    auto v = f1.Get();
+
+    ASSERT_EQ(v, 2);
+  }
+
+  SIMPLE_TEST(BrokenPromise) {
+    Promise<int> p;
+    auto f = p.MakeFuture();
+
+    {
+      auto _ = std::move(p);
+      WHEELS_UNUSED(_);
+    }
+
+    ASSERT_THROW(f.Get(), BrokenPromiseError);
+  }
+
+  SIMPLE_TEST(PromiseAlreadySatisfied) {
+    {
+      Promise<int> p;
+      auto f = p.MakeFuture();
+
+      p.SetValue(1);
+      ASSERT_THROW(p.SetValue(2), PromiseAlreadySatisfiedError);
+
+      f.Get();
+    }
+
+    {
+      struct TestError {};
+
+      Promise<int> p;
+      auto f = p.MakeFuture();
+
+      p.SetValue(1);
+      ASSERT_THROW(p.SetException(std::make_exception_ptr(TestError{})),
+                   PromiseAlreadySatisfiedError);
+
+      f.Get();
+    }
+  }
+
+  SIMPLE_TEST(NoState) {
+    Promise<int> p;
+    auto f = p.MakeFuture();
+
+    p.SetValue(1);
+    f.Get();
+    ASSERT_THROW(f.Get(), NoStateError);
   }
 }
 
