@@ -1,4 +1,4 @@
-#include "random.hpp"
+#include "randomize.hpp"
 
 #include <course/test/time_budget.hpp>
 
@@ -12,12 +12,6 @@
 
 #include <twist/sim.hpp>
 
-namespace course::test::twist {
-namespace random {
-
-}  // namespace random
-}  // namespace course::test::twist
-
 #if defined(__TWIST_SIM_ISOLATION__)
 
 // matrix
@@ -25,7 +19,7 @@ namespace random {
 #include "sim/result.hpp"
 
 namespace course::test::twist {
-namespace random {
+namespace randomize {
 
 std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
   // Reserve time for execution printing
@@ -134,7 +128,7 @@ void Check(TestBody body, Params params) {
   fmt::println("Executions checked: {}", sim_count);
 }
 
-}  // namespace random
+}  // namespace randomize
 }  // namespace course::test::twist
 
 #else
@@ -142,7 +136,7 @@ void Check(TestBody body, Params params) {
 // Simulation, maybe with sanitizers
 
 namespace course::test::twist {
-namespace random {
+namespace randomize {
 
 std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
   return budget + std::chrono::seconds(1);
@@ -188,7 +182,7 @@ void Check(TestBody body, Params params) {
   fmt::println("Executions checked: {}", sim_count);
 }
 
-}  // namespace random
+}  // namespace randomize
 }  // namespace course::test::twist
 
 #endif
@@ -204,7 +198,7 @@ void Check(TestBody body, Params params) {
 #include <twist/test/new_iter.hpp>
 
 namespace course::test::twist {
-namespace random {
+namespace randomize {
 
 std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
   return budget + std::chrono::seconds(1);
@@ -235,7 +229,7 @@ void Check(TestBody body, Params params) {
   std::cout.flush();
 }
 
-}  // namespace random
+}  // namespace randomize
 }  // namespace course::test::twist
 
 #else
@@ -243,13 +237,13 @@ void Check(TestBody body, Params params) {
 // just threads
 
 namespace course::test::twist {
-namespace random {
+namespace randomize {
 
 void Check(TestBody, Params) {
   WHEELS_PANIC("Random checking is not supported for this build");
 }
 
-}  // namespace random
+}  // namespace randomize
 }  // namespace course::test::twist
 
 #endif

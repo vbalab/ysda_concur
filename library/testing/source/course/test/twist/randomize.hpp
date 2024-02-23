@@ -6,7 +6,7 @@
 
 namespace course::test::twist {
 
-namespace random {
+namespace randomize {
 
 constexpr bool BuildSupported() {
   return ::twist::build::Faulty() || ::twist::build::Sim();
@@ -20,6 +20,6 @@ struct Params {
 
 void Check(TestBody body, Params params);
 
-}  // namespace random
+}  // namespace randomize
 
 }  // namespace course::test::twist

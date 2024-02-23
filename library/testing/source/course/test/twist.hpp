@@ -2,7 +2,7 @@
 
 #include "twist/stress.hpp"
 #include "twist/model.hpp"
-#include "twist/random.hpp"
+#include "twist/randomize.hpp"
 
 #include <chrono>
 
@@ -41,9 +41,9 @@
 
 #define TWIST_RANDOMIZE(name, time_budget) \
   void TwistRandomCheckBody##name();        \
-  TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::test::twist::random::TestTimeLimit(time_budget))) { \
-    static_assert(::course::test::twist::random::BuildSupported());              \
-    ::course::test::twist::random::Check([] {                \
+  TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::test::twist::randomize::TestTimeLimit(time_budget))) { \
+    static_assert(::course::test::twist::randomize::BuildSupported());              \
+    ::course::test::twist::randomize::Check([] {                \
       TwistRandomCheckBody##name(); \
     }, {time_budget});                    \
   }                                     \
