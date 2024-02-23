@@ -4,10 +4,10 @@
 
 #include <string>
 
-namespace course::twist {
+namespace course::test::twist {
 namespace sim {
 
 std::string FormatFailure(::twist::sim::Result);
 
 }  // namespace sim
-}  // namespace course::twist
+}  // namespace course::test::twist

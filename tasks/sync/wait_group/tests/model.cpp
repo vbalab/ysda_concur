@@ -9,7 +9,7 @@
 
 TEST_SUITE(WaitGroup) {
   const auto kParams =
-      course::twist::model::Params{.max_preemptions = 4};
+      course::test::twist::model::Params{.max_preemptions = 4};
 
   TWIST_MODEL(AddAddWait, kParams) {
     WaitGroup wg;

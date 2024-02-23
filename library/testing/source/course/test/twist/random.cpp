@@ -12,7 +12,7 @@
 
 #include <twist/sim.hpp>
 
-namespace course::twist {
+namespace course::test::twist {
 namespace random {
 
 size_t EstimateSize(TestBody body) {
@@ -23,7 +23,7 @@ size_t EstimateSize(TestBody body) {
 };
 
 }  // namespace random
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #if defined(__TWIST_SIM_ISOLATION__)
 
@@ -31,7 +31,7 @@ size_t EstimateSize(TestBody body) {
 
 #include "sim/result.hpp"
 
-namespace course::twist {
+namespace course::test::twist {
 namespace random {
 
 std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
@@ -133,13 +133,13 @@ void Check(TestBody body, Params params) {
 }
 
 }  // namespace random
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #else
 
 // Simulation, maybe with sanitizers
 
-namespace course::twist {
+namespace course::test::twist {
 namespace random {
 
 std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
@@ -180,7 +180,7 @@ void Check(TestBody body, Params params) {
 }
 
 }  // namespace random
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #endif
 
@@ -194,7 +194,7 @@ void Check(TestBody body, Params params) {
 
 #include <twist/test/new_iter.hpp>
 
-namespace course::twist {
+namespace course::test::twist {
 namespace random {
 
 std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
@@ -227,13 +227,13 @@ void Check(TestBody body, Params params) {
 }
 
 }  // namespace random
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #else
 
 // just threads
 
-namespace course::twist {
+namespace course::test::twist {
 namespace random {
 
 void Check(TestBody, Params) {
@@ -241,6 +241,6 @@ void Check(TestBody, Params) {
 }
 
 }  // namespace random
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #endif

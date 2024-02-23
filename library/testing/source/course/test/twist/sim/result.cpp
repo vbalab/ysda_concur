@@ -2,7 +2,7 @@
 
 #include <fmt/core.h>
 
-namespace course::twist {
+namespace course::test::twist {
 namespace sim {
 
 std::string FormatFailure(::twist::sim::Result result) {
@@ -10,4 +10,4 @@ std::string FormatFailure(::twist::sim::Result result) {
 }
 
 }  // namespace sim
-}  // namespace course::twist
+}  // namespace course::test::twist

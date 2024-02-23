@@ -14,7 +14,7 @@
 
 #include "sim/result.hpp"
 
-namespace course::twist {
+namespace course::test::twist {
 namespace stress {
 
 using RandomScheduler = ::twist::sim::sched::RandomScheduler;
@@ -59,13 +59,13 @@ void Test(TestBody body, Params) {
 }
 
 }  // namespace stress
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #else
 
 // Simulation, maybe with sanitizers
 
-namespace course::twist {
+namespace course::test::twist {
 namespace stress {
 
 void Test(TestBody body, Params) {
@@ -85,7 +85,7 @@ void Test(TestBody body, Params) {
 }
 
 }  // namespace stress
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #endif
 
@@ -97,7 +97,7 @@ void Test(TestBody body, Params) {
 
 #include <twist/rt/thr/logging/logging.hpp>
 
-namespace course::twist {
+namespace course::test::twist {
 namespace stress {
 
 void Test(TestBody body, Params) {
@@ -111,13 +111,13 @@ void Test(TestBody body, Params) {
 }
 
 }  // namespace stress
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #else
 
 // just threads
 
-namespace course::twist {
+namespace course::test::twist {
 namespace stress {
 
 void Test(TestBody body, Params) {
@@ -125,6 +125,6 @@ void Test(TestBody body, Params) {
 }
 
 }  // namespace stress
-}  // namespace course::twist
+}  // namespace course::test::twist
 
 #endif

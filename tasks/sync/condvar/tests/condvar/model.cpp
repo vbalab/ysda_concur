@@ -31,7 +31,7 @@ class Event {
 };
 
 TEST_SUITE(ModelCondVar) {
-  auto kModelParams = course::twist::model::Params{
+  auto kModelParams = course::test::twist::model::Params{
     .max_preemptions = 3
   };
 

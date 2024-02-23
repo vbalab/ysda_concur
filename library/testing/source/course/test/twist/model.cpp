@@ -11,7 +11,7 @@
 
 #include <fmt/core.h>
 
-namespace course::twist {
+namespace course::test::twist {
 
 namespace model {
 
@@ -106,4 +106,4 @@ void Check(TestBody body, Params test_params) {
 
 }  // namespace model
 
-}  // namespace course::twist
+}  // namespace course::test::twist

@@ -15,7 +15,7 @@
 #define TWIST_STRESS_TEST(name, time_budget) \
     void TwistStressTestBody##name();        \
     TEST(name, ::wheels::test::TestOptions().TimeLimit(time_budget)) {  \
-      ::course::twist::stress::Test([] {                \
+      ::course::test::twist::stress::Test([] {                \
         TwistStressTestBody##name(); \
       }, {time_budget});                    \
     }                                     \
@@ -27,9 +27,9 @@
 
 #define TWIST_MODEL(name, params) \
     void TwistModelBody##name();        \
-    TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::twist::model::TimeBudget())) {                \
-      static_assert(::course::twist::model::Supported());                                   \
-      ::course::twist::model::Check([] {                \
+    TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::test::twist::model::TimeBudget())) {                \
+      static_assert(::course::test::twist::model::BuildSupported());                                   \
+      ::course::test::twist::model::Check([] {                \
         TwistModelBody##name(); \
       }, params);                    \
     }                                     \
@@ -41,9 +41,9 @@
 
 #define TWIST_RANDOM_CHECK(name, time_budget) \
   void TwistRandomCheckBody##name();        \
-  TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::twist::random::TestTimeLimit(time_budget))) { \
-    static_assert(::course::twist::random::Supported());              \
-    ::course::twist::random::Check([] {                \
+  TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::test::twist::random::TestTimeLimit(time_budget))) { \
+    static_assert(::course::test::twist::random::BuildSupported());              \
+    ::course::test::twist::random::Check([] {                \
       TwistRandomCheckBody##name(); \
     }, {time_budget});                    \
   }                                     \

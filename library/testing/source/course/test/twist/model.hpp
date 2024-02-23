@@ -7,11 +7,11 @@
 #include <chrono>
 #include <optional>
 
-namespace course::twist {
+namespace course::test::twist {
 
 namespace model {
 
-constexpr bool Supported() {
+constexpr bool BuildSupported() {
   return ::twist::build::IsolatedSim();
 }
 
@@ -30,4 +30,4 @@ void Check(TestBody body, Params params);
 
 }  // namespace model
 
-}  // namespace course::twist
+}  // namespace course::test::twist

@@ -4,11 +4,11 @@
 
 #include <twist/build.hpp>
 
-namespace course::twist {
+namespace course::test::twist {
 
 namespace random {
 
-constexpr bool Supported() {
+constexpr bool BuildSupported() {
   return ::twist::build::Faulty() || ::twist::build::Sim();
 }
 
@@ -22,4 +22,4 @@ void Check(TestBody body, Params params);
 
 }  // namespace random
 
-}  // namespace course::twist
+}  // namespace course::test::twist

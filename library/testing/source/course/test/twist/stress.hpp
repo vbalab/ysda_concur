@@ -4,7 +4,7 @@
 
 #include <chrono>
 
-namespace course::twist {
+namespace course::test::twist {
 
 namespace stress {
 
@@ -16,4 +16,4 @@ void Test(TestBody body, Params params);
 
 }  // namespace stress
 
-}  // namespace course::twist
+}  // namespace course::test::twist

@@ -2,8 +2,8 @@
 
 #include <functional>
 
-namespace course::twist {
+namespace course::test::twist {
 
 using TestBody = std::function<void()>;
 
-}  // namespace course::twist
+}  // namespace course::test::twist
