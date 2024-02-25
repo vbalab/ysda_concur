@@ -112,6 +112,28 @@ TEST_SUITE(WaitGroup) {
       t.join();
     }
   }
+
+  SIMPLE_TEST(Cyclic) {
+    WaitGroup wg;
+
+    for (size_t i = 0; i < 4; ++i) {
+      bool flag = false;
+
+      wg.Add(1);
+
+      std::thread worker([&] {
+        std::this_thread::sleep_for(1s);
+        flag = true;
+        wg.Done();
+      });
+
+      wg.Wait();
+
+      ASSERT_TRUE(flag);
+
+      worker.join();
+    }
+  }
 }
 
 RUN_ALL_TESTS()
