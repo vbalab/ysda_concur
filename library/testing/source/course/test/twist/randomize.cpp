@@ -62,7 +62,7 @@ using ::twist::sim::Simulator;
 }
 
 size_t EstimateSize(TestBody body) {
-  ::twist::sim::sched::FairScheduler scheduler;
+  ::twist::sim::sched::RandomScheduler scheduler;
   ::twist::sim::Simulator simulator{&scheduler};
   auto result = RunWithLimit(simulator, body);
   return result.iters;
@@ -146,7 +146,7 @@ using ::twist::sim::sched::RandomScheduler;
 using ::twist::sim::sched::PctScheduler;
 
 size_t EstimateSize(TestBody body) {
-  ::twist::sim::sched::FairScheduler scheduler;
+  ::twist::sim::sched::RandomScheduler scheduler;
   ::twist::sim::Simulator simulator{&scheduler};
   auto result = simulator.Run(body);
   return result.iters;

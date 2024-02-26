@@ -106,7 +106,7 @@ Replay TryRecord(TestBody body, ModelChecker& checker) {
 }
 
 size_t EstimateSize(TestBody body) {
-  ::twist::sim::sched::FairScheduler scheduler;
+  ::twist::sim::sched::RandomScheduler scheduler;
   ::twist::sim::Simulator simulator{&scheduler};
   auto result = RunWithLimit(simulator, body);
   return result.iters;
