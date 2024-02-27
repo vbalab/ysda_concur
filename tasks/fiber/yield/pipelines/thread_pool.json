@@ -2,7 +2,7 @@
   "tests": [
     {
       "targets": [
-        "thread_pool_unit_tests"
+        "sched_tp_unit_tests"
       ],
       "profiles": [
         "Debug"
@@ -10,7 +10,7 @@
     },
     {
       "targets": [
-        "sched_thread_pool_random_tests"
+        "sched_tp_random_tests"
       ],
       "profiles": [
         "Matrix"
@@ -18,7 +18,7 @@
     },
     {
       "targets": [
-        "sched_thread_pool_stress_tests"
+        "sched_tp_stress_tests"
       ],
       "profiles": [
         "Fiber",
