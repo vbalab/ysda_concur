@@ -111,7 +111,7 @@ void FibersExample() {
 
 ### `Stack`
 
-Файберы должны будут поддерживать запуск в режиме детерминированной симуляции в [Twist](https://gitlab.com/Lipovsky/twist).
+Файберы должны поддерживать запуск в режиме детерминированной симуляции в [Twist](https://gitlab.com/Lipovsky/twist).
 
 Поэтому вместо `sure::Stack` (который аллоцирует страницы памяти с помощью `mmap`) используйте объявление стека из [`fiber/core/stack.hpp`](exe/fiber/core/stack.hpp).
 
