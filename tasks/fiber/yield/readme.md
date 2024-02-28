@@ -73,11 +73,11 @@ void FibersExample() {
 
 ## Структура `exe`
 
-- [`sched`](exe/sched) – планировщики задач (`ThreadPool`)
+- [`sched`](exe/sched) – планировщики (`ThreadPool`)
 - [`fiber`](exe/fiber) – кооперативные файберы
-    - `sched` – планирование (`Go`, `Yield`)
-    - `sync` – синхронизация (`Mutex`, `WaitGroup` и т.д.)
-- [`thread`](exe/thread) – синхронизация для потоков (`Mutex`, `WaitGroup`, `SpinLock` и т.п.)
+    - `sched` – планирование (`Go`, `Yield`, ...)
+    - `sync` – синхронизация (`Mutex`, `WaitGroup`, ...)
+- [`thread`](exe/thread) – синхронизация для потоков (`Mutex`, `WaitGroup`, ...)
 - [`util`](exe/util) – полезные мелочи
 
 ## References
@@ -88,7 +88,7 @@ void FibersExample() {
 ## Задание
 
 1) [Перенесите](exe/sched/thread_pool.hpp) реализацию пула потоков из задачи [sched/thread_pool](/tasks/sched/thread_pool)
-2) [Перенесите](exe/fiber/core/coroutine.hpp) реализацию сопрограммы из задачи [fiber/coro](/tasks/fiber/coro)
+2) [Перенесите](exe/fiber/core/coroutine.hpp) реализацию корутины из задачи [fiber/coro](/tasks/fiber/coro)
 3) Через `ThreadPool` и `Coroutine` выразите [файберы](exe/fiber/)
 
 Код эволюционирует, так что по пути потребуются косметические изменения: нужно будет двигать файлы, корректировать инклюды, оборачивать код в дополнительные пространства имен и т.п.
@@ -117,7 +117,7 @@ void FibersExample() {
 
 ### Планировщик
 
-Вместо использования `ThreadPool::Current` храните ссылку на планировщик прямо в полях файбера.
+Вместо `ThreadPool::Current` храните ссылку на планировщик прямо в полях файбера.
 
 В будущем мы обобщим пул потоков до абстрактного планировщика, и тогда аналогичный метод написать / использовать уже не получится.
 
