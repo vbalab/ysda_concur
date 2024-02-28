@@ -14,9 +14,9 @@ add_task_test(wg_model_tests tests/thread/wait_group/model.cpp)
 add_task_test(wg_storage_tests tests/thread/wait_group/storage.cpp)
 
 # ThreadPool
-add_task_test(tp_unit_tests tests/sched/thread_pool/unit.cpp)
-add_task_test(tp_random_tests tests/sched/thread_pool/random.cpp)
-add_task_test(tp_stress_tests tests/sched/thread_pool/stress.cpp)
+add_task_test(sched_tp_unit_tests tests/sched/thread_pool/unit.cpp)
+add_task_test(sched_tp_random_tests tests/sched/thread_pool/random.cpp)
+add_task_test(sched_tp_stress_tests tests/sched/thread_pool/stress.cpp)
 
 # Fibers
 add_task_test(fiber_sched_tp_unit_tests tests/fiber/sched/thread_pool/unit.cpp)

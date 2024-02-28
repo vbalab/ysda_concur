@@ -1,30 +1,35 @@
 #include <exe/sched/thread_pool.hpp>
+
+#include <exe/fiber/sched/go.hpp>
+#include <exe/fiber/sched/yield.hpp>
+
 #include <exe/thread/wait_group.hpp>
-
-#include <wheels/test/framework.hpp>
-
-#include <course/test/cpu.hpp>
 
 #include <wheels/core/stop_watch.hpp>
 
-#include <atomic>
-#include <chrono>
+#include <wheels/test/framework.hpp>
+
 #include <thread>
+#include <chrono>
 
 using namespace std::chrono_literals;  // NOLINT
 
-using namespace exe;
+using namespace exe;  // NOLINT
 
-TEST_SUITE(ThreadPool) {
-  SIMPLE_TEST(WaitTask) {
-    sched::ThreadPool pool{4};
+void ExpectScheduler(sched::ThreadPool& pool) {
+  ASSERT_EQ(sched::ThreadPool::Current(), &pool);
+}
 
+TEST_SUITE(Fibers) {
+  SIMPLE_TEST(Go) {
+    sched::ThreadPool pool{3};
     pool.Start();
 
     thread::WaitGroup wg;
 
     wg.Add(1);
-    pool.Submit([&wg] {
+    fiber::Go(pool, [&]() {
+      ExpectScheduler(pool);
       wg.Done();
     });
 
@@ -33,59 +38,46 @@ TEST_SUITE(ThreadPool) {
     pool.Stop();
   }
 
-  SIMPLE_TEST(Wait) {
+  SIMPLE_TEST(GoGroup) {
     sched::ThreadPool pool{4};
+    pool.Start();
 
+    thread::WaitGroup wg;
+
+    const size_t kFibers = 7;
+
+    for (size_t i = 0; i < kFibers; ++i) {
+      wg.Add(1);
+      fiber::Go(pool, [&] {
+        ExpectScheduler(pool);
+        wg.Done();
+      });
+    }
+
+    wg.Wait();
+
+    pool.Stop();
+  }
+
+  SIMPLE_TEST(GoChild) {
+    sched::ThreadPool pool{3};
     pool.Start();
 
     thread::WaitGroup wg;
 
     wg.Add(1);
-    pool.Submit([&wg] {
-      std::this_thread::sleep_for(1s);
+
+    fiber::Go(pool, [&] {
+      ExpectScheduler(pool);
+
+      wg.Add(1);
+      fiber::Go([&] {
+        ExpectScheduler(pool);
+        wg.Done();
+      });
+
       wg.Done();
     });
-
-    wg.Wait();
-    pool.Stop();
-  }
-
-  SIMPLE_TEST(MultiWait) {
-    sched::ThreadPool pool{1};
-
-    pool.Start();
-
-    for (size_t i = 0; i < 3; ++i) {
-      thread::WaitGroup wg;
-
-      wg.Add(1);
-
-      pool.Submit([&wg] {
-        std::this_thread::sleep_for(1s);
-        wg.Done();
-      });
-
-      wg.Wait();
-    }
-
-    pool.Stop();
-  }
-
-  SIMPLE_TEST(ManyTasks) {
-    sched::ThreadPool pool{4};
-
-    pool.Start();
-
-    static const size_t kTasks = 17;
-
-    thread::WaitGroup wg;
-
-    for (size_t i = 0; i < kTasks; ++i) {
-      wg.Add(1);
-      pool.Submit([&wg] {
-        wg.Done();
-      });
-    }
 
     wg.Wait();
 
@@ -93,231 +85,209 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Parallel) {
-    sched::ThreadPool pool{4};
+    const size_t kThreads = 4;
 
+    sched::ThreadPool pool{kThreads};
     pool.Start();
 
-    std::atomic<bool> fast{false};
+    wheels::StopWatch stop_watch;
+
+    thread::WaitGroup wg;
+
+    for (size_t i = 0; i < kThreads; ++i) {
+      wg.Add(1);
+      fiber::Go(pool, [&wg] {
+        std::this_thread::sleep_for(1s);
+        wg.Done();
+      });
+    }
+
+    wg.Wait();
+
+    ASSERT_TRUE(stop_watch.Elapsed() < 2s);
+
+    pool.Stop();
+  }
+
+  SIMPLE_TEST(Yield) {
+    sched::ThreadPool pool{1};
+    pool.Start();
 
     thread::WaitGroup wg;
 
     wg.Add(1);
-    pool.Submit([&] {
-      std::this_thread::sleep_for(1s);
+    fiber::Go(pool, [&] {
+      fiber::Yield();
+
+      ExpectScheduler(pool);
+
       wg.Done();
     });
-
-    wg.Add(1);
-    pool.Submit([&] {
-      fast.store(true);
-      wg.Done();
-    });
-
-    std::this_thread::sleep_for(100ms);
-
-    ASSERT_EQ(fast.load(), true);
 
     wg.Wait();
+
+    pool.Stop();
+  }
+
+  SIMPLE_TEST(YieldChild) {
+    sched::ThreadPool loop{1};
+    loop.Start();
+
+    thread::WaitGroup wg;
+
+    wg.Add(1);
+    fiber::Go(loop, [&wg] {
+      bool child = false;
+
+      fiber::Go([&] {
+        child = true;
+      });
+
+      while (!child) {
+        fiber::Yield();
+      }
+
+      wg.Done();
+    });
+
+    wg.Wait();
+
+    loop.Stop();
+  }
+
+  SIMPLE_TEST(ForYield) {
+    sched::ThreadPool loop{1};
+    loop.Start();
+
+    const size_t kYields = 128;
+
+    size_t yields = 0;
+
+    thread::WaitGroup wg;
+
+    wg.Add(1);
+
+    fiber::Go(loop, [&] {
+      for (size_t i = 0; i < kYields; ++i) {
+        fiber::Yield();
+        ++yields;
+      }
+
+      wg.Done();
+    });
+
+    wg.Wait();
+
+    ASSERT_EQ(yields, kYields);
+
+    loop.Stop();
+  }
+
+  SIMPLE_TEST(PingPong) {
+    sched::ThreadPool loop{1};
+    loop.Start();
+
+    bool start = false;
+    int turn = 0;
+
+    thread::WaitGroup wg;
+
+    wg.Add(2);
+
+    const size_t kRounds = 3;
+
+    fiber::Go(loop, [&] {
+      while (!start) {
+        fiber::Yield();
+      }
+
+      for (size_t i = 0; i < kRounds; ++i) {
+        ASSERT_TRUE(turn == 0)
+        turn ^= 1;
+
+        fiber::Yield();
+      }
+
+      wg.Done();
+    });
+
+    fiber::Go(loop, [&] {
+      {
+        start = true;
+        fiber::Yield();
+      }
+
+      for (size_t j = 0; j < kRounds; ++j) {
+        ASSERT_TRUE(turn == 1);
+        turn ^= 1;
+
+        fiber::Yield();
+      }
+
+      wg.Done();
+    });
+
+    wg.Wait();
+
+    loop.Stop();
+  }
+
+  SIMPLE_TEST(YieldGroup) {
+    sched::ThreadPool pool{4};
+    pool.Start();
+
+    const size_t kFibers = 5;
+    const size_t kYields = 7;
+
+    thread::WaitGroup wg;
+
+    for (size_t i = 0; i < kFibers; ++i) {
+      wg.Add(1);
+
+      fiber::Go(pool, [&] {
+        for (size_t j = 0; j < kYields; ++j) {
+          fiber::Yield();
+        }
+        wg.Done();
+      });
+    }
+
+    wg.Wait();
+
     pool.Stop();
   }
 
   SIMPLE_TEST(TwoPools) {
-    sched::ThreadPool pool1{1};
-    sched::ThreadPool pool2{1};
-
+    sched::ThreadPool pool1{3};
     pool1.Start();
+
+    sched::ThreadPool pool2{3};
     pool2.Start();
 
-    wheels::StopWatch stop_watch;
+    thread::WaitGroup wg;
 
-    thread::WaitGroup wg1;
-    wg1.Add(1);
-    pool1.Submit([&] {
-      std::this_thread::sleep_for(1s);
-      wg1.Done();
+    wg.Add(2);
+
+    fiber::Go(pool1, [&] {
+      for (size_t i = 0; i < 2; ++i) {
+        fiber::Yield();
+        ExpectScheduler(pool1);
+      }
+      wg.Done();
     });
 
-    thread::WaitGroup wg2;
-    wg2.Add(1);
-    pool2.Submit([&] {
-      std::this_thread::sleep_for(1s);
-      wg2.Done();
+    fiber::Go(pool2, [&] {
+      for (size_t j = 0; j < 3; ++j) {
+        fiber::Yield();
+        ExpectScheduler(pool2);
+      }
+      wg.Done();
     });
 
-    wg2.Wait();
-    pool2.Stop();
+    wg.Wait();
 
-    wg1.Wait();
     pool1.Stop();
-
-    ASSERT_TRUE(stop_watch.Elapsed() < 1500ms);
-  }
-
-  SIMPLE_TEST(DoNotBurnCPU) {
-    sched::ThreadPool pool{4};
-
-    pool.Start();
-
-    thread::WaitGroup wg;
-
-    // Warmup
-    for (size_t i = 0; i < 4; ++i) {
-      wg.Add(1);
-      pool.Submit([&wg] {
-        std::this_thread::sleep_for(100ms);
-        wg.Done();
-      });
-    }
-
-    course::test::ProcessCPUTimer cpu_timer;
-
-    std::this_thread::sleep_for(1s);
-
-    wg.Wait();
-    pool.Stop();
-
-    ASSERT_TRUE(cpu_timer.Spent() < 100ms);
-  }
-
-  SIMPLE_TEST(Current) {
-    sched::ThreadPool pool{1};
-    pool.Start();
-
-    ASSERT_EQ(sched::ThreadPool::Current(), nullptr);
-
-    thread::WaitGroup wg;
-    wg.Add(1);
-
-    pool.Submit([&] {
-      ASSERT_EQ(sched::ThreadPool::Current(), &pool);
-      wg.Done();
-    });
-
-    wg.Wait();
-
-    pool.Stop();
-  }
-
-  SIMPLE_TEST(SubmitAfterWait) {
-    sched::ThreadPool pool{4};
-
-    pool.Start();
-
-    thread::WaitGroup wg;
-
-    wg.Add(1);
-    pool.Submit([&] {
-      std::this_thread::sleep_for(500ms);
-
-      wg.Add(1);
-      sched::ThreadPool::Current()->Submit([&] {
-        std::this_thread::sleep_for(500ms);
-        wg.Done();
-      });
-
-      wg.Done();
-    });
-
-    wg.Wait();
-
-    pool.Stop();
-  }
-
-  TEST(UseThreads, wheels::test::TestOptions().TimeLimit(1s)) {
-    sched::ThreadPool pool{4};
-    pool.Start();
-
-    thread::WaitGroup wg;
-
-    for (size_t i = 0; i < 4; ++i) {
-      wg.Add(1);
-      pool.Submit([&wg] {
-        std::this_thread::sleep_for(750ms);
-        wg.Done();
-      });
-    }
-
-    wg.Wait();
-    pool.Stop();
-  }
-
-  TEST(TooManyThreads, wheels::test::TestOptions().TimeLimit(2s)) {
-    sched::ThreadPool pool{3};
-
-    pool.Start();
-
-    thread::WaitGroup wg;
-
-    for (size_t i = 0; i < 4; ++i) {
-      wg.Add(1);
-      pool.Submit([&wg] {
-        std::this_thread::sleep_for(750ms);
-        wg.Done();
-      });
-    }
-
-    wheels::StopWatch stop_watch;
-
-    wg.Wait();
-    pool.Stop();
-
-    ASSERT_TRUE(stop_watch.Elapsed() > 1s);
-  }
-
-  SIMPLE_TEST(TaskLifetime) {
-    sched::ThreadPool pool{4};
-
-    pool.Start();
-
-    struct Widget {};
-
-    auto w = std::make_shared<Widget>();
-
-    thread::WaitGroup wg;
-    for (int i = 0; i < 4; ++i) {
-      wg.Add(1);
-      pool.Submit([w, &wg] {
-        wg.Done();
-      });
-    }
-
-    std::this_thread::sleep_for(500ms);
-
-    ASSERT_EQ(w.use_count(), 1)
-
-    wg.Wait();
-
-    pool.Stop();
-  }
-
-  SIMPLE_TEST(Racy) {
-    sched::ThreadPool pool{4};
-
-    pool.Start();
-
-    std::atomic<size_t> racy_counter{0};
-
-    static const size_t kTasks = 100500;
-
-    thread::WaitGroup wg;
-
-    for (size_t i = 0; i < kTasks; ++i) {
-      wg.Add(1);
-      pool.Submit([&] {
-        int old = racy_counter.load();
-        racy_counter.store(old + 1);
-
-        wg.Done();
-      });
-    }
-
-    wg.Wait();
-
-    pool.Stop();
-
-    std::cout << "Racy counter value: " << racy_counter << std::endl;
-
-    ASSERT_LE(racy_counter.load(), kTasks);
+    pool2.Stop();
   }
 }
 

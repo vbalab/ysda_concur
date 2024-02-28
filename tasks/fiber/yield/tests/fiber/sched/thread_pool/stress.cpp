@@ -1,41 +1,38 @@
 #include <exe/sched/thread_pool.hpp>
 #include <exe/thread/wait_group.hpp>
 
-#include <twist/ed/std/atomic.hpp>
-
-#include <twist/assist/assert.hpp>
+#include <exe/fiber/sched/go.hpp>
+#include <exe/fiber/sched/yield.hpp>
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
 
 using namespace exe;  // NOLINT
 
-TEST_SUITE(StressThreadPool) {
-  TWIST_STRESS_TEST(SubmitAndWait, 5s) {
-    sched::ThreadPool pool{4};
-    pool.Start();
+TEST_SUITE(StressFibers) {
+  TWIST_STRESS_TEST(Yield, 5s) {
+    sched::ThreadPool scheduler{4};
+    scheduler.Start();
 
-    course::test::TimeBudget time_budget;
+    const size_t kFibers = 17;
 
-    for (size_t iter = 0; time_budget; ++iter) {
-      size_t todo = 1 + iter % 11;
-      twist::ed::std::atomic_size_t done{0};
+    thread::WaitGroup wg;
 
-      thread::WaitGroup wg;
-      for (size_t i = 0; i < todo; ++i) {
-        wg.Add(1);
-        pool.Submit([&] {
-          ++done;
-          wg.Done();
-        });
-      }
+    for (size_t i = 0; i < kFibers; ++i) {
+      wg.Add(1);
+      fiber::Go(scheduler, [&] {
+        course::test::TimeBudget time_budget;
+        while (time_budget) {
+          fiber::Yield();
+        }
 
-      wg.Wait();
-
-      TWIST_ASSERT(done.load() == todo, "Missing tasks");
+        wg.Done();
+      });
     }
 
-    pool.Stop();
+    wg.Wait();
+
+    scheduler.Stop();
   }
 }
 

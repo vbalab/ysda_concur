@@ -1,5 +1,5 @@
-#include <exe/thread_pool.hpp>
-#include <exe/wait_group.hpp>
+#include <exe/sched/thread_pool.hpp>
+#include <exe/thread/wait_group.hpp>
 
 #include <twist/ed/std/atomic.hpp>
 
@@ -9,6 +9,8 @@
 #include <twist/assist/assert.hpp>
 #include <twist/assist/random.hpp>
 
+using namespace exe;  // NOLINT
+
 TEST_SUITE(RandomThreadPool) {
   TWIST_RANDOMIZE(Group, 5s) {
     twist::ed::std::random_device rd;
@@ -16,11 +18,11 @@ TEST_SUITE(RandomThreadPool) {
 
     size_t workers = choice(2, 5);
 
-    ThreadPool pool{workers};
+    sched::ThreadPool pool{workers};
     pool.Start();
 
     {
-      WaitGroup wg;
+      thread::WaitGroup wg;
 
       size_t tasks = choice(1, 8);
 
@@ -44,11 +46,11 @@ TEST_SUITE(RandomThreadPool) {
 
     size_t workers = choice(2, 5);
 
-    ThreadPool pool{workers};
+    sched::ThreadPool pool{workers};
     pool.Start();
 
     {
-      WaitGroup wg;
+      thread::WaitGroup wg;
 
       size_t todo = choice(1, 5);
       twist::ed::std::atomic_size_t done{0};
@@ -58,7 +60,7 @@ TEST_SUITE(RandomThreadPool) {
 
         pool.Submit([&] {
           wg.Add(1);
-          ThreadPool::Current()->Submit([&] {
+          sched::ThreadPool::Current()->Submit([&] {
             done.fetch_add(1);
             wg.Done();
           });

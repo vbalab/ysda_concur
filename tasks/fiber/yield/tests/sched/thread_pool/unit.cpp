@@ -1,5 +1,5 @@
-#include <exe/thread_pool.hpp>
-#include <exe/wait_group.hpp>
+#include <exe/sched/thread_pool.hpp>
+#include <exe/thread/wait_group.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -13,13 +13,15 @@
 
 using namespace std::chrono_literals;  // NOLINT
 
+using namespace exe;  // NOLINT
+
 TEST_SUITE(ThreadPool) {
   SIMPLE_TEST(WaitTask) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
 
     pool.Start();
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     wg.Add(1);
     pool.Submit([&wg] {
@@ -32,11 +34,11 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Wait) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
 
     pool.Start();
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     wg.Add(1);
     pool.Submit([&wg] {
@@ -49,12 +51,12 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(MultiWait) {
-    ThreadPool pool{1};
+    sched::ThreadPool pool{1};
 
     pool.Start();
 
     for (size_t i = 0; i < 3; ++i) {
-      WaitGroup wg;
+      thread::WaitGroup wg;
 
       wg.Add(1);
 
@@ -70,13 +72,13 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(ManyTasks) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
 
     pool.Start();
 
     static const size_t kTasks = 17;
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     for (size_t i = 0; i < kTasks; ++i) {
       wg.Add(1);
@@ -91,13 +93,13 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Parallel) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
 
     pool.Start();
 
     std::atomic<bool> fast{false};
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     wg.Add(1);
     pool.Submit([&] {
@@ -120,22 +122,22 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(TwoPools) {
-    ThreadPool pool1{1};
-    ThreadPool pool2{1};
+    sched::ThreadPool pool1{1};
+    sched::ThreadPool pool2{1};
 
     pool1.Start();
     pool2.Start();
 
     wheels::StopWatch stop_watch;
 
-    WaitGroup wg1;
+    thread::WaitGroup wg1;
     wg1.Add(1);
     pool1.Submit([&] {
       std::this_thread::sleep_for(1s);
       wg1.Done();
     });
 
-    WaitGroup wg2;
+    thread::WaitGroup wg2;
     wg2.Add(1);
     pool2.Submit([&] {
       std::this_thread::sleep_for(1s);
@@ -152,11 +154,11 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(DoNotBurnCPU) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
 
     pool.Start();
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     // Warmup
     for (size_t i = 0; i < 4; ++i) {
@@ -178,16 +180,16 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Current) {
-    ThreadPool pool{1};
+    sched::ThreadPool pool{1};
     pool.Start();
 
-    ASSERT_EQ(ThreadPool::Current(), nullptr);
+    ASSERT_EQ(sched::ThreadPool::Current(), nullptr);
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
     wg.Add(1);
 
     pool.Submit([&] {
-      ASSERT_EQ(ThreadPool::Current(), &pool);
+      ASSERT_EQ(sched::ThreadPool::Current(), &pool);
       wg.Done();
     });
 
@@ -197,18 +199,18 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(SubmitAfterWait) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
 
     pool.Start();
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     wg.Add(1);
     pool.Submit([&] {
       std::this_thread::sleep_for(500ms);
 
       wg.Add(1);
-      ThreadPool::Current()->Submit([&] {
+      sched::ThreadPool::Current()->Submit([&] {
         std::this_thread::sleep_for(500ms);
         wg.Done();
       });
@@ -222,10 +224,10 @@ TEST_SUITE(ThreadPool) {
   }
 
   TEST(UseThreads, wheels::test::TestOptions().TimeLimit(1s)) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
     pool.Start();
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     for (size_t i = 0; i < 4; ++i) {
       wg.Add(1);
@@ -240,11 +242,11 @@ TEST_SUITE(ThreadPool) {
   }
 
   TEST(TooManyThreads, wheels::test::TestOptions().TimeLimit(2s)) {
-    ThreadPool pool{3};
+    sched::ThreadPool pool{3};
 
     pool.Start();
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     for (size_t i = 0; i < 4; ++i) {
       wg.Add(1);
@@ -263,7 +265,7 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(TaskLifetime) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
 
     pool.Start();
 
@@ -271,7 +273,7 @@ TEST_SUITE(ThreadPool) {
 
     auto w = std::make_shared<Widget>();
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
     for (int i = 0; i < 4; ++i) {
       wg.Add(1);
       pool.Submit([w, &wg] {
@@ -289,7 +291,7 @@ TEST_SUITE(ThreadPool) {
   }
 
   SIMPLE_TEST(Racy) {
-    ThreadPool pool{4};
+    sched::ThreadPool pool{4};
 
     pool.Start();
 
@@ -297,7 +299,7 @@ TEST_SUITE(ThreadPool) {
 
     static const size_t kTasks = 100500;
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     for (size_t i = 0; i < kTasks; ++i) {
       wg.Add(1);
