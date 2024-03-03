@@ -28,7 +28,7 @@ TEST_SUITE(WaitGroup) {
    *   });
    *
    *   wg.Wait();
-   * }
+   * }  // ~WaitGroup
    *
    * pool.Stop();
    */
