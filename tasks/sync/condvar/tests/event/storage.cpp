@@ -44,7 +44,7 @@ TEST_SUITE(Event) {
    *   });
    *
    *   event.Wait();
-   * }
+   * }  // ~Event
    *
    * pool.Stop();
    */

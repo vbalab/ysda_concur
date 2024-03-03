@@ -36,7 +36,8 @@
     {
       "targets": ["event_storage_tests"],
       "profiles": [
-        "Matrix"
+        "Matrix",
+        "FiberASan"
       ]
     }
   ],
