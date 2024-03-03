@@ -13,6 +13,10 @@
       ]
     },
     {
+      "targets": ["mutex_model_tests"],
+      "profiles": ["Matrix"]
+    },
+    {
       "targets": ["mutex_futex_tests"],
       "profiles": ["Matrix"]
     },
@@ -32,6 +36,10 @@
         "FaultyThreadASan",
         "FaultyThreadTSan"
       ]
+    },
+    {
+      "targets": ["condvar_model_tests"],
+      "profiles": ["Matrix"]
     },
     {
       "targets": ["event_storage_tests"],
