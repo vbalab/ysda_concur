@@ -15,9 +15,12 @@ void StackfulCoroutineExample() {
   // Экземпляр класса Coroutine представляет _вызов_ корутины
   Coroutine coro([](auto self) {  // self имеет тип Coroutine::SuspendContext
     // Процедура (тело корутины) не имеет прямого доступа к объекту Coroutine.
+    //
     // Чтобы остановить свое исполнение, процедура использует
     // объект SuspendContext с единственным методом Suspend, который получает
     // единственным аргументом.
+    //
+    // SuspendContext - trivially copyable
     
     // Роль: callee
     
