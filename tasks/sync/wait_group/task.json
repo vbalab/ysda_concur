@@ -22,7 +22,10 @@
     },
     {
       "targets": ["storage_tests"],
-      "profiles": ["Matrix"]
+      "profiles": [
+        "Matrix",
+        "FiberASan"
+      ]
     }
   ],
   "lint_files": [

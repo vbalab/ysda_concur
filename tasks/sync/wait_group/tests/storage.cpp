@@ -7,10 +7,6 @@
 #include <twist/assist/shared.hpp>
 #include <twist/assist/assert.hpp>
 
-#include <twist/build.hpp>
-
-static_assert(twist::build::IsolatedSim());
-
 TEST_SUITE(WaitGroup) {
 
   /*
