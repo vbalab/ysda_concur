@@ -10,6 +10,7 @@
 - [LockGuard](lock_guard)
 - [Mutex](mutex)  
 - [Mutexed](mutexed)
+- [QSpinLock](queue_spinlock)
 - [Semaphore](semaphore)  
 - [SpinLock](spinlock)
 - [TryLock](try_lock)
