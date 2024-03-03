@@ -125,6 +125,37 @@ class Queue {
   CondVar not_empty_;
 };
 
+class Barrier {
+ public:
+  explicit Barrier(size_t threads)
+      : threads_(threads),
+        left_(threads) {
+  }
+
+  void ArriveAndWait() {
+    std::unique_lock lock{mutex_};
+
+    if (--left_ == 0) {
+      ++epoch_;
+      left_ = threads_;
+      lock.unlock();
+      new_epoch_.NotifyAll();
+    } else {
+      size_t epoch = epoch_;
+      while (epoch_ == epoch) {
+        new_epoch_.Wait(lock);
+      }
+    }
+  }
+
+ private:
+  const size_t threads_;
+  Mutex mutex_;
+  size_t left_;
+  size_t epoch_ = 0;
+  CondVar new_epoch_;
+};
+
 TEST_SUITE(RandomCondVar) {
   TWIST_RANDOMIZE(Event, 5s) {
     twist::ed::std::random_device rd{};
@@ -231,6 +262,37 @@ TEST_SUITE(RandomCondVar) {
     wg.Join();
 
     TWIST_ASSERT(consumed.load() == producers, "Missing Push-es");
+  }
+
+  TWIST_RANDOMIZE(Barrier, 5s) {
+    twist::ed::std::random_device rd{};
+    twist::assist::Choice choice{rd};
+
+    size_t threads = choice(2, 5);
+    size_t iters = choice(2, 5);
+
+    Barrier barrier{threads};
+    twist::assist::Shared<size_t> leader{0u};
+
+    twist::test::WaitGroup wg;
+
+    wg.Add(threads, [&](size_t me) {
+      for (size_t i = 0; i < iters; ++i) {
+        size_t l = i % threads;
+
+        barrier.ArriveAndWait();
+
+        if (me == l) {
+          leader.Write(me);
+        }
+
+        barrier.ArriveAndWait();
+
+        TWIST_ASSERT(leader.Read() == l, "Wrong leader");
+      }
+    });
+
+    wg.Join();
   }
 }
 
