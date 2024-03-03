@@ -12,28 +12,28 @@
     "SURE_EXCEPTIONS=OFF"
   ],
   "FaultyThreadASan": [
-    "CMAKE_BUILD_TYPE=Debug",
+    "CMAKE_BUILD_TYPE=RelWithDebInfo",
     "TWIST_FAULTY=ON",
     "ASAN=ON"
   ],
   "FaultyThreadTSan": [
-    "CMAKE_BUILD_TYPE=Debug",
+    "CMAKE_BUILD_TYPE=RelWithDebInfo",
     "TWIST_FAULTY=ON",
     "TSAN=ON"
   ],
   "Fiber": [
-    "CMAKE_BUILD_TYPE=Release",
+    "CMAKE_BUILD_TYPE=RelWithDebInfo",
     "TWIST_FAULTY=ON",
     "TWIST_SIM=ON"
   ],
-  "FiberAsan": [
-    "CMAKE_BUILD_TYPE=Release",
+  "FiberASan": [
+    "CMAKE_BUILD_TYPE=RelWithDebInfo",
     "TWIST_FAULTY=ON",
     "TWIST_SIM=ON",
     "ASAN=ON"
   ],
   "Matrix": [
-    "CMAKE_BUILD_TYPE=Release",
+    "CMAKE_BUILD_TYPE=RelWithDebInfo",
     "TWIST_FAULTY=ON",
     "TWIST_SIM=ON",
     "TWIST_SIM_ISOLATION=ON"
