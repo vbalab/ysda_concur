@@ -1,10 +1,10 @@
 #pragma once
 
-#if defined(__TWIST_ISOLATED_SIM__)
-
-namespace exe::fiber {
+#if defined(__TWIST_SIM_ISOLATION__)
 
 #include <sure/stack/new.hpp>
+
+namespace exe::fiber {
 
 // Adapt to deterministic simulation
 using Stack = ::sure::NewStack;
