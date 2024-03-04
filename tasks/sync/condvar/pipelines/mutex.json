@@ -7,9 +7,16 @@
     {
       "targets": ["mutex_random_tests"],
       "profiles": [
-        "Matrix",
+        "Matrix"
+      ]
+    },
+    {
+      "targets": ["mutex_stress_tests"],
+      "profiles": [
+        "Release",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Fiber"
       ]
     },
     {
@@ -17,8 +24,8 @@
       "profiles": ["Matrix"]
     },
     {
-      "targets": ["mutex_storage_tests"],
-      "profiles": ["FaultyThreadASan"]
+      "targets": ["mutex_model_tests"],
+      "profiles": ["Matrix"]
     }
   ]
 }

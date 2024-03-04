@@ -11,11 +11,15 @@
     {
       "targets": ["condvar_stress_tests"],
       "profiles": [
-        "Fiber",
-        "Debug",
+        "Release",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Fiber"
       ]
+    },
+    {
+      "targets": ["condvar_model_tests"],
+      "profiles": ["Matrix"]
     }
   ]
 }

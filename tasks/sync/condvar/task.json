@@ -7,9 +7,16 @@
     {
       "targets": ["mutex_random_tests"],
       "profiles": [
-        "Matrix",
+        "Matrix"
+      ]
+    },
+    {
+      "targets": ["mutex_stress_tests"],
+      "profiles": [
+        "Release",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Fiber"
       ]
     },
     {
@@ -31,10 +38,10 @@
     {
       "targets": ["condvar_stress_tests"],
       "profiles": [
-        "Fiber",
-        "Debug",
+        "Release",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Fiber"
       ]
     },
     {
