@@ -39,7 +39,8 @@
         "wg_storage_tests"
       ],
       "profiles": [
-        "Matrix"
+        "Matrix",
+        "FiberASan"
       ]
     },
     {
