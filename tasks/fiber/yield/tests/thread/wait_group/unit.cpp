@@ -104,7 +104,7 @@ TEST_SUITE(WaitGroup) {
       });
     }
 
-    concur::test::ProcessCPUTimer timer;
+    course::test::ProcessCPUTimer timer;
 
     wg.Wait();
 
