@@ -7,14 +7,14 @@
 #include <twist/assist/shared.hpp>
 #include <twist/assist/assert.hpp>
 
-using exe::thread::WaitGroup;
+using namespace exe;  // NOLINT
 
 TEST_SUITE(WaitGroup) {
   const auto kParams =
       course::test::twist::model::Params{.max_preemptions = 4};
 
   TWIST_MODEL(AddAddWait, kParams) {
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     twist::assist::Shared<bool> f1{false};
     twist::assist::Shared<bool> f2{false};
@@ -48,7 +48,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   TWIST_MODEL(AddWaitAdd, kParams) {
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     twist::assist::Shared<bool> f1{false};
     twist::assist::Shared<bool> f2{false};

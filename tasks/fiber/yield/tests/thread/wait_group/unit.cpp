@@ -8,11 +8,11 @@
 #include <thread>
 #include <vector>
 
-using exe::thread::WaitGroup;
+using namespace exe;  // NOLINT
 
 TEST_SUITE(WaitGroup) {
   SIMPLE_TEST(JustWorks) {
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     wg.Add(1);
     wg.Done();
@@ -20,12 +20,12 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(InitZero) {
-    WaitGroup wg;
+    thread::WaitGroup wg;
     wg.Wait();
   }
 
   SIMPLE_TEST(AddCount) {
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     wg.Add(7);
 
@@ -37,7 +37,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(Wait) {
-    WaitGroup wg;
+    thread::WaitGroup wg;
     bool ready = false;
 
     wg.Add(1);
@@ -57,7 +57,7 @@ TEST_SUITE(WaitGroup) {
   SIMPLE_TEST(MultiWait) {
     std::vector<std::thread> threads;
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     std::atomic<size_t> work{0};
 
@@ -87,7 +87,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(BlockingWait) {
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     static const size_t kWorkers = 3;
 
@@ -104,7 +104,7 @@ TEST_SUITE(WaitGroup) {
       });
     }
 
-    course::test::ProcessCPUTimer timer;
+    concur::test::ProcessCPUTimer timer;
 
     wg.Wait();
 
@@ -116,7 +116,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(Cyclic) {
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     for (size_t i = 0; i < 4; ++i) {
       bool flag = false;

@@ -11,7 +11,7 @@
 #include <array>
 #include <vector>
 
-using exe::thread::WaitGroup;
+using namespace exe;  // NOLINT
 
 TEST_SUITE(WaitGroup) {
   TWIST_RANDOMIZE(Jobs, 5s) {
@@ -32,7 +32,7 @@ TEST_SUITE(WaitGroup) {
 
     std::vector<twist::ed::std::thread> threads;
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     for (size_t i = 0; i < workers; ++i) {
       wg.Add(1);
@@ -61,7 +61,7 @@ TEST_SUITE(WaitGroup) {
   TWIST_RANDOMIZE(ConcurrentAddWait, 5s) {
     std::vector<twist::ed::std::thread> threads;
 
-    WaitGroup wg;
+    thread::WaitGroup wg;
 
     twist::assist::Shared<bool> flag{false};
 

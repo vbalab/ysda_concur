@@ -4,11 +4,10 @@
 
 #include <twist/ed/std/thread.hpp>
 
-#include <twist/build.hpp>
+#include <twist/assist/shared.hpp>
+#include <twist/assist/assert.hpp>
 
-static_assert(twist::build::IsolatedSim());
-
-using exe::thread::WaitGroup;
+using namespace exe;  // NOLINT
 
 TEST_SUITE(WaitGroup) {
 
@@ -27,13 +26,13 @@ TEST_SUITE(WaitGroup) {
    *   });
    *
    *   wg.Wait();
-   * }
+   * }  // ~WaitGroup
    *
    * pool.Stop();
    */
 
   TWIST_RANDOMIZE(Storage, 5s) {
-    WaitGroup* wg = new WaitGroup{};
+    auto* wg = new thread::WaitGroup{};
 
     wg->Add(1);
     twist::ed::std::thread t([&wg] {
@@ -44,6 +43,42 @@ TEST_SUITE(WaitGroup) {
     delete wg;
 
     t.join();
+  }
+
+  TWIST_RANDOMIZE(TwoWaits, 5s) {
+    auto* wg1 = new thread::WaitGroup();
+    auto* wg2 = new thread::WaitGroup();
+
+    twist::assist::Shared<bool> f1{false};
+    twist::assist::Shared<bool> f2{false};
+
+    wg1->Add(1);
+    wg2->Add(1);
+
+    twist::ed::std::thread t1([&] {
+      f1.Write(true);
+      wg1->Done();
+    });
+
+    twist::ed::std::thread t2([&] {
+      wg1->Wait();
+      f2.Write(true);
+      wg2->Done();
+    });
+
+    wg1->Wait();
+    bool r1 = f1.Read();
+
+    wg2->Wait();
+    bool r2 = f2.Read();
+
+    TWIST_ASSERT(r1 && r2, "Unfinished work");
+
+    delete wg1;
+    delete wg2;
+
+    t1.join();
+    t2.join();
   }
 }
 
