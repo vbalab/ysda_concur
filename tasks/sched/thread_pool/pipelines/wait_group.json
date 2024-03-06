@@ -40,7 +40,7 @@
       ],
       "profiles": [
         "Matrix",
-        "FiberASan"
+        "FaultyThreadASan"
       ]
     }
   ]

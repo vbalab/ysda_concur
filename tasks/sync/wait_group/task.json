@@ -24,7 +24,7 @@
       "targets": ["storage_tests"],
       "profiles": [
         "Matrix",
-        "FiberASan"
+        "FaultyThreadASan"
       ]
     }
   ],
