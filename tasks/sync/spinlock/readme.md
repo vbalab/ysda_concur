@@ -32,5 +32,5 @@
 ## Полезные ссылки
 
 - [System V AMD64 ABI](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI)
-- [Introduction to X86-64 Assembly for Compiler Writers](https://web.archive.org/web/20160714182232/https://www3.nd.edu/~dthain/courses/cse40243/fall2015/intel-intro.html)  
 - https://godbolt.org/ + обязательно установите флаг `-O2`.
+- [x86 and AMD64 Instruction Reference](https://www.felixcloutier.com/x86/)
