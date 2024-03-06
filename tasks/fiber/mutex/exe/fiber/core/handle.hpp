@@ -4,7 +4,7 @@
 
 namespace exe::fiber {
 
-// The lightweight non-owning handle to the _suspended_ fiber
+// Opaque non-owning handle to the _suspended_ fiber
 
 class FiberHandle {
   friend class Fiber;
@@ -22,7 +22,7 @@ class FiberHandle {
     return fiber_ != nullptr;
   }
 
-  // Schedule to the associated scheduler
+  // Schedule fiber to the associated scheduler
   void Schedule();
 
   // Switch to this fiber immediately
