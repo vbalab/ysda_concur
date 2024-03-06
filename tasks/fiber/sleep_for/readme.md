@@ -151,7 +151,9 @@ void SleepForExample() {
 
 ### `Yield`
 
-Реализуйте `Yield` подобно `SleepFor`.
+Аналогично `SleepFor`, `Fiber` не должен знать про `Yield`.
+
+Реализуйте и `SleepFor`, и `Yield` через метод `Fiber::Suspend`, принимающий обработчик "системного вызова".
 
 ## Asio
 
@@ -159,4 +161,3 @@ void SleepForExample() {
 * [Basic Anatomy](https://think-async.com/Asio/asio-1.22.1/doc/asio/overview/basics.html)
 * [Overview](https://think-async.com/Asio/asio-1.22.1/doc/asio/overview.html)
 * [Tutorial](https://think-async.com/Asio/asio-1.22.1/doc/asio/tutorial.html)
-* [Executors and Asynchronous Operations](http://chriskohlhoff.github.io/executors/)
