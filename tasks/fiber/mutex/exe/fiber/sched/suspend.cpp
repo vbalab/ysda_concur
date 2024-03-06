@@ -2,7 +2,7 @@
 
 namespace exe::fiber {
 
-void Suspend(/*???*/) {
+void Suspend(Awaiter) {
   // Not implemented
 }
 

@@ -3,6 +3,7 @@
 #include "body.hpp"
 #include "coroutine.hpp"
 #include "scheduler.hpp"
+#include "awaiter.hpp"
 
 namespace exe::fiber {
 
@@ -11,6 +12,8 @@ namespace exe::fiber {
 class Fiber {
  public:
   Fiber(IScheduler&, Body);
+
+  void Suspend(Awaiter);
 
   void Schedule();
   void Switch();

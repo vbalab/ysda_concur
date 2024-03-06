@@ -1,7 +1,11 @@
 #pragma once
 
+#include <function2/function2.hpp>
+
+#include "handle.hpp"
+
 namespace exe::fiber {
 
-// Awaiter
+using Awaiter = fu2::unique_function<void(FiberHandle)>;
 
 }  // namespace exe::fiber

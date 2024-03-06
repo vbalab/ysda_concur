@@ -4,6 +4,6 @@
 
 namespace exe::fiber {
 
-void Suspend(/*???*/);
+void Suspend(Awaiter);
 
 }  // namespace exe::fiber
