@@ -112,12 +112,6 @@
 
 ---
 
-#### У меня MacBook с процессором ARM M1, код не собирается, что делать?
-
-Нужно добавить в [`docker-compose.yml`](/docker/docker-compose.yml) в секцию `wrapper` настройку `platform: linux/x86_64`.
-
----
-
 #### В VScode не работает навигация по коду, как починить?
 
 Перезапустите `clangd`: `Ctrl+Shift+P` → `clangd: Restart language server` 
