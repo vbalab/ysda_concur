@@ -6,7 +6,7 @@ namespace exe::fiber {
 
 class WaitGroup {
  public:
-  void Add(size_t count) {
+  void Add(size_t /*count*/) {
     // Not implemented
   }
 
