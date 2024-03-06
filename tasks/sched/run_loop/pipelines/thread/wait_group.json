@@ -39,7 +39,8 @@
         "thread_wait_group_storage_tests"
       ],
       "profiles": [
-        "Matrix"
+        "Matrix",
+        "FaultyThreadASan"
       ]
     }
   ]
