@@ -2,13 +2,15 @@
 
 #include "../function.hpp"
 
+#include <fmt/core.h>
+
 #include <vector>
 
 TEST_SUITE(Function) {
   SIMPLE_TEST(JustWorks) {
     bool flag = false;
 
-    Function f([&flag] {
+    UniqueFunction f([&flag] {
       flag = true;
     });
 
@@ -20,7 +22,7 @@ TEST_SUITE(Function) {
   SIMPLE_TEST(Step) {
     int count = 0;
 
-    Function step([&count] {
+    UniqueFunction step([&count] {
       ++count;
     });
 
@@ -34,11 +36,11 @@ TEST_SUITE(Function) {
   SIMPLE_TEST(Move) {
     bool flag = false;
 
-    Function f([&flag] {
+    UniqueFunction f([&flag] {
       flag = true;
     });
 
-    Function g{std::move(f)};
+    UniqueFunction g{std::move(f)};
 
     ASSERT_FALSE(flag);
 
@@ -50,11 +52,11 @@ TEST_SUITE(Function) {
   SIMPLE_TEST(MoveAssignment) {
     bool flag = false;
 
-    Function f([&flag] {
+    UniqueFunction f([&flag] {
       flag = true;
     });
 
-    Function g([] {});
+    UniqueFunction g([] {});
 
     g = std::move(f);
 
@@ -65,19 +67,29 @@ TEST_SUITE(Function) {
     ASSERT_TRUE(flag);
   }
 
-  SIMPLE_TEST(Vector) {
-    std::vector<Function> tasks;
+  SIMPLE_TEST(TaskQueue) {
+    using Task = UniqueFunction;
+
+    std::vector<Task> tasks;
 
     int x = 1;
     int y = 2;
     int z = 3;
 
-    tasks.emplace_back([x] {});
-    tasks.emplace_back([x, y] {});
-    tasks.emplace_back([x, y, z] {});
+    tasks.emplace_back([x] {
+      fmt::println("{}", x);
+    });
+    tasks.emplace_back([x, y] {
+      fmt::println("{}", x + y);
+    });
+    tasks.emplace_back([x, y, z] {
+      fmt::println("{}", x + y + z);
+    });
 
     for (auto& task : tasks) {
       task();
     }
   }
 }
+
+RUN_ALL_TESTS()

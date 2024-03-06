@@ -1,6 +1,6 @@
 #pragma once
 
-class Function {
+class UniqueFunction {
  private:
   // For type erasure
   struct IRunnable {
@@ -11,11 +11,28 @@ class Function {
 
  public:
   template <typename F>
-  explicit Function(F&&) {
+  explicit UniqueFunction(F&&) {
     // Not implemented
   }
+
+  // Movable
+
+  UniqueFunction(UniqueFunction&&) {
+    // Not implemented
+  }
+
+  UniqueFunction& operator=(UniqueFunction&&) {
+    return *this;  // Not implemented
+  }
+
+  // Non-copyable
+  UniqueFunction(const UniqueFunction&&) = delete;
+  UniqueFunction& operator=(const UniqueFunction&&) = delete;
 
   void operator()() {
     // Not implemented
   }
+
+ private:
+  //
 };

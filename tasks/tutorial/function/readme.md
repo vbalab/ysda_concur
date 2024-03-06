@@ -1,18 +1,18 @@
 # Function
 
-Реализуйте [`Function`](function.hpp) – контейнер для функций.
+Реализуйте [`UniqueFunction`](function.hpp) – контейнер для функций.
 
-Для простоты `Function` будет поддерживать только функции без аргументов и возвращаемого значения.
+Для простоты `UniqueFunction` будет поддерживать только функции без аргументов и возвращаемого значения.
 
 ```cpp
 int x = 1;
 int y = 2;
 
-Function f([x, y] {
+UniqueFunction f([x, y] {
   fmt::println("{}", x + y);
 });
 
-Function g([x] {
+UniqueFunction g([x] {
   fmt::println("{}", x);
 });
 
