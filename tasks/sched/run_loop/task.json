@@ -39,7 +39,8 @@
         "thread_wait_group_storage_tests"
       ],
       "profiles": [
-        "Matrix"
+        "Matrix",
+        "FaultyThreadASan"
       ]
     },
     {
@@ -98,5 +99,5 @@
   ],
   "lint_files": ["exe"],
   "submit_files": ["exe"],
-  "forbidden_patterns": {}
+  "forbidden": []
 }
