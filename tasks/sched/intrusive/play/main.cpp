@@ -15,9 +15,11 @@ int main() {
 
   sched::RunLoop loop;
 
-  HelloTask hello;
-  loop.Submit(&hello);
-  loop.Run();
+  {
+    HelloTask hello;
+    loop.Submit(&hello);
+    loop.Run();
+  }
 
   return 0;
 }
