@@ -17,10 +17,10 @@ int main() {
   sched::ThreadPool scheduler{4};
   scheduler.Start();
 
-  thread::WaitGroup ex;
-  ex.Add(1);
+  thread::WaitGroup example;
+  example.Add(1);
 
-  fiber::Go(scheduler, [&ex] {
+  fiber::Go(scheduler, [&example] {
     fiber::WaitGroup wg;
 
     fiber::Mutex mutex;
@@ -45,10 +45,10 @@ int main() {
 
     fmt::println("# critical sections: {}", cs);
 
-    ex.Done();
+    example.Done();
   });
 
-  ex.Wait();
+  example.Wait();
 
   scheduler.Stop();
 

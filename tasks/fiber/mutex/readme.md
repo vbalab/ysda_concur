@@ -27,10 +27,10 @@ void SyncExample() {
   sched::ThreadPool scheduler{4};
   scheduler.Start();
   
-  thread::WaitGroup ex;
+  thread::WaitGroup example;
   ex.Add(1);
   
-  fiber::Go(scheduler, [&] {
+  fiber::Go(scheduler, [&example] {
     fiber::Mutex mutex;
     size_t cs = 0;
     
@@ -59,11 +59,11 @@ void SyncExample() {
     fmt::println("# critical sections: {}", cs);
     // <-- Напечатано 123 * 1024
     
-    ex.Done();
+    example.Done();
   });
   
   // Дожидаемся завершения примера
-  ex.Wait();
+  example.Wait();
   
   scheduler.Stop();
 }
