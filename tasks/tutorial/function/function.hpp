@@ -11,7 +11,7 @@ class Function {
 
  public:
   template <typename F>
-  Function(F&&) {
+  explicit Function(F&&) {
     // Not implemented
   }
 
