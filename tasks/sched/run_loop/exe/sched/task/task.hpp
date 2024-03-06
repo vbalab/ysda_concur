@@ -7,4 +7,3 @@ namespace exe::sched::task {
 using Task = fu2::unique_function<void()>;
 
 }  // namespace exe::sched::task
-
