@@ -93,9 +93,9 @@ void TimerExample() {
 }
 ```
 
-## Пул потоков / event loop
+## Futex / Epoll
 
-- В пуле потоки блокируются на общей очереди задач.
+- В пуле потоки блокируются на общей очереди задач, т.е. на `futex`.
 - В `io_context` потоки блокируются на системной очереди событий (в Linux – на [`epoll`](https://man7.org/linux/man-pages/man7/epoll.7.html)).
 
 ## `SleepFor`
