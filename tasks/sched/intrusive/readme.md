@@ -3,8 +3,7 @@
 ## Пререквизиты
 
 - [sched/run_loop](/tasks/sched/run_loop)
-- [tutorial/function](/tasks/tutorial/function)  
-- [желательно] [sync/queue_spinlock](/tasks/sync/queue_spinlock)
+- [tutorial/function](/tasks/tutorial/function)
 
 ---
 
@@ -74,6 +73,9 @@ struct IScheduler {
 
 }  // namespace exe::sched::task
 ```
+
+Пользователь, который планирует задачу в `IScheduler`, должен сам
+гарантировать, что задача не разрушится до завершения ее исполнения.
 
 ## Пример
 
