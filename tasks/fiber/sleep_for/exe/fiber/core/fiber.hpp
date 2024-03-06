@@ -3,6 +3,7 @@
 #include "body.hpp"
 #include "coroutine.hpp"
 #include "scheduler.hpp"
+#include "handler.hpp"
 
 namespace exe::fiber {
 
@@ -13,6 +14,8 @@ class Fiber {
   Fiber(Scheduler&, Body);
 
   // ???
+
+  void Suspend(Handler);
 
   static Fiber& Self();
 
