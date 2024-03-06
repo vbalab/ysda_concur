@@ -2,6 +2,8 @@
 
 #include <exe/fiber/sched/suspend.hpp>
 
+#include <cstddef>
+
 namespace exe::fiber {
 
 class WaitGroup {
