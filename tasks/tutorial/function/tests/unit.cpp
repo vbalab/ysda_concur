@@ -39,6 +39,12 @@ TEST_SUITE(Function) {
     });
 
     Function g{std::move(f)};
+
+    ASSERT_FALSE(flag);
+
+    g();
+
+    ASSERT_TRUE(flag);
   }
 
   SIMPLE_TEST(MoveAssignment) {
@@ -48,7 +54,15 @@ TEST_SUITE(Function) {
       flag = true;
     });
 
-    Function g{std::move(f)};
+    Function g([] {});
+
+    g = std::move(f);
+
+    ASSERT_FALSE(flag);
+
+    g();
+
+    ASSERT_TRUE(flag);
   }
 
   SIMPLE_TEST(Vector) {
@@ -61,5 +75,9 @@ TEST_SUITE(Function) {
     tasks.emplace_back([x] {});
     tasks.emplace_back([x, y] {});
     tasks.emplace_back([x, y, z] {});
+
+    for (auto& task : tasks) {
+      task();
+    }
   }
 }
