@@ -1,90 +1,77 @@
 {
   "tests": [
     {
-      "targets": ["tp_unit_tests"],
-      "profiles": [
-        "Debug",
-        "DebugASan"
-      ]
-    },
-    {
-      "targets": ["tp_stress_tests"],
-      "profiles": [
-        "FaultyFibers",
-        "Debug",
-        "FaultyThreadsASan",
-        "FaultyThreadsTSan"
-      ]
-    },
-    {
-      "targets": ["coro_unit_tests"],
-      "profiles": [
-        "DebugASan"
-      ]
-    },
-    {
       "targets": [
-        "fibers_sched_unit_tests"
-      ],
-      "profiles": ["DebugASan"]
-    },
-    {
-      "targets": [
-        "fibers_sched_stress_tests"
+        "thread_wait_group_unit_tests"
       ],
       "profiles": [
-        "Debug",
-        "FaultyThreadsTSan",
-        "FaultyThreadsASan"
+        "Debug"
       ]
     },
     {
       "targets": [
-        "fibers_event_unit_tests"
+        "thread_wait_group_random_tests"
       ],
       "profiles": [
-        "Debug",
-        "DebugASan"
+        "Matrix",
+        "FaultyThreadASan",
+        "FaultyThreadTSan"
       ]
     },
     {
       "targets": [
-        "fibers_event_stress_tests"
+        "thread_wait_group_model_tests"
       ],
       "profiles": [
-        "FaultyFibers",
-        "FaultyThreadsASan",
-        "FaultyThreadsTSan"
+        "Matrix"
       ]
     },
     {
       "targets": [
-        "fibers_event_storage_tests"
-      ],
-      "profiles": ["FaultyFibersASan"]
-    },
-    {
-      "targets": [
-        "fibers_mutex_unit_tests"
+        "thread_wait_group_futex_tests"
       ],
       "profiles": [
-        "Debug",
-        "DebugASan"
+        "Matrix"
       ]
     },
     {
       "targets": [
-        "fibers_mutex_stress_tests"
+        "thread_wait_group_storage_tests"
       ],
       "profiles": [
-        "FaultyFibers",
-        "FaultyThreadsASan",
-        "FaultyThreadsTSan"
+        "Matrix",
+        "FaultyThreadASan"
       ]
     },
     {
       "targets": [
-        "fibers_wg_unit_tests"
+        "sched_thread_pool_unit_tests"
+      ],
+      "profiles": [
+        "Debug"
+      ]
+    },
+    {
+      "targets": [
+        "sched_thread_pool_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "sched_thread_pool_stress_tests"
+      ],
+      "profiles": [
+        "Fiber",
+        "FaultyThreadASan",
+        "FaultyThreadTSan"
+      ]
+    },
+    {
+      "targets": [
+        "sched_run_loop_unit_tests"
       ],
       "profiles": [
         "Debug",
@@ -93,31 +80,140 @@
     },
     {
       "targets": [
-        "fibers_wg_stress_tests"
+        "fiber_sched_thread_pool_unit_tests"
       ],
       "profiles": [
-        "FaultyFibers",
-        "FaultyFibersASan",
-        "FaultyThreadsASan",
-        "FaultyThreadsTSan"
+        "Debug",
+        "DebugASan"
       ]
     },
     {
       "targets": [
-        "fibers_wg_storage_tests"
+        "fiber_sched_run_loop_unit_tests"
       ],
-      "profiles": ["FaultyFibersASan"]
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_event_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_event_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_event_stress_tests"
+      ],
+      "profiles": [
+        "Release",
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "Fiber"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_event_storage_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_event_storage_stress_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_mutex_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_mutex_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_mutex_stress_tests"
+      ],
+      "profiles": [
+        "Release",
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "Fiber"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_wait_group_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_wait_group_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_wait_group_stress_tests"
+      ],
+      "profiles": [
+        "Release",
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "Fiber"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_wait_group_storage_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_wait_group_storage_stress_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan"
+      ]
     }
   ],
   "lint_files": ["exe"],
   "submit_files": ["exe"],
-  "forbidden": [
-    {
-      "files": ["exe/fibers"],
-      "patterns": [
-        "SimpleCoroutine"
-      ],
-      "hint": "Consider better coroutine design"
-    }
-  ]
+  "forbidden": []
 }
