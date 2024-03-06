@@ -1,0 +1,22 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "sched_run_loop_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "sched_run_loop_intrusive_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    }
+  ]
+}
