@@ -33,8 +33,6 @@ class WaitGroup {
   size_t count_{0};
 };
 
-//////////////////////////////////////////////////////////////////////
-
 TEST_SUITE(SleepForOneThread) {
   SIMPLE_TEST(JustWorks) {
     RunScheduler(/*threads=*/1, []() {
