@@ -8,7 +8,6 @@
 using namespace exe;  // NOLINT
 
 int main() {
-  // Also known as CurrentThread or ManualExecutor
   sched::RunLoop loop;
 
   for (size_t i = 1; i <= 3; ++i) {
