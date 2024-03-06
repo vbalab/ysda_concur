@@ -5,9 +5,10 @@
 namespace exe::sched::task {
 
 struct ITask {
-  virtual ~ITask() = default;
-
   virtual void Run() noexcept = 0;
+
+ protected:
+  ~ITask() = default;
 };
 
 // Intrusive task
