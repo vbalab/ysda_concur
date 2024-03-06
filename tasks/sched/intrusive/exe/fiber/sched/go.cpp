@@ -2,7 +2,7 @@
 
 namespace exe::fiber {
 
-void Go(Scheduler&, Body) {
+void Go(IScheduler&, Body) {
   // Not implemented
 }
 
