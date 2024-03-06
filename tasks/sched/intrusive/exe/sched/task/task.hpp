@@ -17,4 +17,3 @@ struct TaskBase : ITask,
 };
 
 }  // namespace exe::sched::task
-
