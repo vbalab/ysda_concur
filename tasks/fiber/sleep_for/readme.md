@@ -36,7 +36,7 @@ void PostExample() {
   });
   
   // Планировщик "работает" в вызове `run`:
-  // в нем происходит поллинг системных очередей событий и 
+  // в нем происходит поллинг системной очереди событий и 
   // запуск пользовательских коллбэков
   
   // Вызов `run` вернет управление тогда, когда в планировщике
@@ -53,13 +53,6 @@ void PostExample() {
   // заканчивается, он автоматически останавливается
 }
 ```
-
-#### Executors
-
-В `asio` интегрирован целый фреймворк _экзекуторов_ (_executors_):
-
-[Executors and Asynchronous Operations](http://chriskohlhoff.github.io/executors/)
-
 
 ### Таймеры
 
@@ -90,10 +83,10 @@ void TimerExample() {
   // Прямо сейчас исполнять нечего, но в планировщике есть 
   // заведенный таймер
   // Поток блокируется в вызове `run` на 3 секунды, 
-  // затем срабатывает таймер, который приводит 
+  // затем "выполняется" таймер, который приводит 
   // к запуску обработчика
   io.run();
-  // <-- На экране напечатано `Ding dong`
+  // <-- На экране напечатано "Ding dong"
   
   // После срабатывания таймера и запуска обработчика
   // планировщик останавливается, в нем больше не осталось работы
@@ -102,8 +95,8 @@ void TimerExample() {
 
 ## Пул потоков / event loop
 
-- В пуле потоков воркеры блокируются на общей очереди задач.
-- В `io_context` потоки блокируются на системной очереди событий (например, на `epoll`).
+- В пуле потоки блокируются на общей очереди задач.
+- В `io_context` потоки блокируются на системной очереди событий (в Linux – на [`epoll`](https://man7.org/linux/man-pages/man7/epoll.7.html)).
 
 ## `SleepFor`
 
@@ -116,12 +109,12 @@ void SleepForExample() {
   // Планировщик для файберов
   asio::io_context scheduler;
   
-  fibers::Go(scheduler, [] {
+  fiber::Go(scheduler, [] {
     for (size_t i = 0; i < 10; ++i) {
       fmt::println("Step {}", i);
       // Файбер останавливается на 1 секунду, но
       // не блокирует при этом цикл планировщика 
-      fibers::SleepFor(1s);
+      fiber::SleepFor(1s);
     }
   });
   
@@ -170,3 +163,4 @@ void SleepForExample() {
 * [Basic Anatomy](https://think-async.com/Asio/asio-1.22.1/doc/asio/overview/basics.html)
 * [Overview](https://think-async.com/Asio/asio-1.22.1/doc/asio/overview.html)
 * [Tutorial](https://think-async.com/Asio/asio-1.22.1/doc/asio/tutorial.html)
+* [Executors and Asynchronous Operations](http://chriskohlhoff.github.io/executors/)
