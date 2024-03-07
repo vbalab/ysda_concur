@@ -1,6 +1,6 @@
-#include <wheels/test/framework.hpp>
-
 #include "../function.hpp"
+
+#include <wheels/test/framework.hpp>
 
 #include <fmt/core.h>
 
