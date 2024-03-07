@@ -49,6 +49,14 @@ TEST_SUITE(RunLoop) {
     ASSERT_FALSE(loop.RunNext());
   }
 
+  SIMPLE_TEST(Empty) {
+    sched::RunLoop loop;
+
+    ASSERT_FALSE(loop.RunNext());
+    ASSERT_EQ(loop.RunAtMost(7), 0);
+    ASSERT_EQ(loop.Run(), 0);
+  }
+
   void Countdown(sched::RunLoop& loop, size_t k) {
     if (k > 0) {
       sched::task::Submit(loop, [&loop, k] {
