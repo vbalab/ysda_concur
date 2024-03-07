@@ -4,7 +4,7 @@
 
 namespace exe {
 
-// https://tour.golang.org/flowcontrol/12
+// https://go.dev/tour/flowcontrol/12
 
 template <typename F>
 class Defer {
