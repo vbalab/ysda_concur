@@ -28,7 +28,7 @@ void SyncExample() {
   scheduler.Start();
   
   thread::WaitGroup example;
-  ex.Add(1);
+  example.Add(1);
   
   fiber::Go(scheduler, [&example] {
     fiber::Mutex mutex;
@@ -108,7 +108,10 @@ void SyncExample() {
 
 ## Задание
 
-1) Реализуйте примитивы синхронизации
+1) Реализуйте примитивы синхронизации:
+   1) `Event`
+   2) `Mutex`
+   3) `WaitGroup` 
 2) Оптимизируйте [динамические аллокации](alloc.md)
 3) Напишите лок-фри реализацию примитивов синхронизации
 4) Напишите серийный лок-фри `Mutex` c симметричной передачей управления
