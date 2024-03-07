@@ -153,8 +153,6 @@ void SleepForExample() {
 
 Аналогично `SleepFor`, `Fiber` не должен знать про `Yield`.
 
-Реализуйте и `SleepFor`, и `Yield` через метод `Fiber::Suspend`, принимающий обработчик "системного вызова".
-
 ## Asio
 
 * [Github](https://github.com/chriskohlhoff/asio/)
