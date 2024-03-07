@@ -36,14 +36,14 @@ TEST_SUITE(StressMutex) {
       size_t writes = choice(1, 5);
 
       // Test control
-      thread::WaitGroup test;
+      thread::WaitGroup iter;
 
       // Data
       twist::test::Plate plate;
       fiber::Mutex mutex;
 
       for (size_t i = 0; i < fibers; ++i) {
-        test.Add(1);
+        iter.Add(1);
 
         fiber::Go(scheduler, [&] {
           for (size_t j = 0; j < writes; ++j) {
@@ -52,11 +52,11 @@ TEST_SUITE(StressMutex) {
             mutex.Unlock();
           }
 
-          test.Done();
+          iter.Done();
         });
       }
 
-      test.Wait();
+      iter.Wait();
     }
 
     scheduler.Stop();
@@ -83,10 +83,21 @@ TEST_SUITE(StressMutex) {
       fiber::Go(scheduler, [&] {
         course::test::TimeBudget time_budget;
 
+        bool lock = false;
+
         while (time_budget) {
-          mutex.Lock();
-          plate.Access();
-          mutex.Unlock();
+          lock = !lock;
+
+          if (lock) {
+            mutex.Lock();
+            plate.Access();
+            mutex.Unlock();
+          } else {
+            if (mutex.TryLock()) {
+              plate.Access();
+              mutex.Unlock();
+            }
+          }
         }
 
         wg.Done();

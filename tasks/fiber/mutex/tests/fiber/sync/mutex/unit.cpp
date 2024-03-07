@@ -11,7 +11,82 @@
 using namespace exe;  // NOLINT
 
 TEST_SUITE(Mutex) {
-  SIMPLE_TEST(JustWorks) {
+  SIMPLE_TEST(Lock) {
+    sched::RunLoop scheduler;
+
+    fiber::Mutex mutex;
+    size_t cs = 0;
+
+    fiber::Go(scheduler, [&] {
+      mutex.Lock();
+      ++cs;
+      mutex.Unlock();
+
+      mutex.Lock();
+      ++cs;
+      mutex.Unlock();
+    });
+
+    scheduler.Run();
+
+    ASSERT_EQ(cs, 2);
+  }
+
+  SIMPLE_TEST(TryLock) {
+    sched::RunLoop scheduler;
+
+    fiber::Go(scheduler, [&] {
+      fiber::Mutex mutex;
+
+      {
+        ASSERT_TRUE(mutex.TryLock());
+        mutex.Unlock();
+      }
+
+      {
+        mutex.Lock();
+        mutex.Unlock();
+      }
+
+      ASSERT_TRUE(mutex.TryLock());
+
+      bool join = false;
+
+      fiber::Go([&] {
+        ASSERT_FALSE(mutex.TryLock());
+        join = true;
+      });
+
+      while (!join) {
+        fiber::Yield();
+      }
+
+      mutex.Unlock();
+    });
+
+    scheduler.Run();
+  }
+
+  SIMPLE_TEST(Lockable) {
+    sched::RunLoop scheduler;
+
+    fiber::Go(scheduler, [&] {
+      fiber::Mutex mutex;
+
+      {
+        std::lock_guard guard{mutex};
+      }
+
+      {
+        std::unique_lock lock{mutex, std::try_to_lock};
+        ASSERT_TRUE(lock.owns_lock());
+      }
+    });
+
+    scheduler.Run();
+  }
+
+  SIMPLE_TEST(LockManyTimes) {
     sched::RunLoop scheduler;
 
     fiber::Mutex mutex;
