@@ -37,7 +37,7 @@ void FibersExample() {
     wg.Add(1);
     // Планируем файбер в пул потоков
     fiber::Go(scheduler, [&wg] {
-      // https://tour.golang.org/flowcontrol/12
+      // https://go.dev/tour/flowcontrol/12
       Defer defer([&wg] {
         wg.Done();
       })
