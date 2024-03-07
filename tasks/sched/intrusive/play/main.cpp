@@ -4,9 +4,9 @@
 
 using namespace exe;  // NOLINT
 
-struct HelloTask : sched::task::TaskBase {
+struct Hello : sched::task::TaskBase {
   void Run() noexcept override {
-    fmt::println("Hello, world!");
+    fmt::println("I'm intrusive task");
   }
 };
 
@@ -16,7 +16,7 @@ int main() {
   sched::RunLoop loop;
 
   {
-    HelloTask hello;
+    Hello hello;
     loop.Submit(&hello);
     loop.Run();
   }
