@@ -4,6 +4,7 @@
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
+#include <exe/fiber/sync/event.hpp>
 #include <exe/fiber/sync/mutex.hpp>
 
 #include <fmt/core.h>
@@ -136,12 +137,11 @@ TEST_SUITE(Mutex) {
     sched::RunLoop scheduler;
 
     fiber::Mutex mutex;
+    fiber::Event unlock;
 
     fiber::Go(scheduler, [&] {
       mutex.Lock();
-      for (size_t i = 0; i < 11; ++i) {
-        fiber::Yield();
-      }
+      unlock.Wait();
       mutex.Unlock();
     });
 
@@ -154,11 +154,14 @@ TEST_SUITE(Mutex) {
     });
 
     {
-      size_t tasks = scheduler.RunAtMost(5);
-      ASSERT_EQ(tasks, 5);
-
+      size_t tasks = scheduler.Run();
+      ASSERT_LE(tasks, 17);
       ASSERT_FALSE(cs);
     }
+
+    fiber::Go(scheduler, [&] {
+      unlock.Fire();
+    });
 
     scheduler.Run();
 
