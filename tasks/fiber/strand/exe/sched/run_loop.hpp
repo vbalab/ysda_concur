@@ -21,7 +21,7 @@ class RunLoop : public task::IScheduler {
   RunLoop& operator=(RunLoop&&) = delete;
 
   // task::IScheduler
-  void Submit(task::Task) override;
+  void Submit(task::TaskBase*) override;
 
   // Run tasks
 

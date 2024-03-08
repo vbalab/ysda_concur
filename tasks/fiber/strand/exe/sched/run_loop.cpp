@@ -2,7 +2,7 @@
 
 namespace exe::sched {
 
-void RunLoop::Submit(task::Task /*task*/) {
+void RunLoop::Submit(task::TaskBase* /*task*/) {
   // Not implemented
 }
 

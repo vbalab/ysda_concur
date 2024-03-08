@@ -22,7 +22,7 @@ class ThreadPool : public task::IScheduler {
   void Start();
 
   // task::IScheduler
-  void Submit(task::Task) override;
+  void Submit(task::TaskBase*) override;
 
   static ThreadPool* Current();
 
