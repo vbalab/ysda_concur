@@ -7,7 +7,7 @@ namespace exe::fiber {
 class Strand {
  public:
   template <typename F>
-  void Lock(F /*cs*/) {
+  void Combine(F /*cs*/) {
     // Not implemented
   }
 

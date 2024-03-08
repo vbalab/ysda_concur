@@ -67,7 +67,7 @@ TEST_SUITE(Strand) {
 
         fiber::Go([&] {
           for (size_t j = 0; j < kLocks; ++j) {
-            mutex.Lock([&] {
+            mutex.Combine([&] {
               state.Access();
             });
           }

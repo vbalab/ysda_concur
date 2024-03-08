@@ -37,7 +37,7 @@ TEST_SUITE(RandomizeStrand) {
 
         fiber::Go(scheduler, [&] {
           for (size_t j = 0; j < writes; ++j) {
-            mutex.Lock([&] {
+            mutex.Combine([&] {
               plate.Access();
             });
           }

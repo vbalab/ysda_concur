@@ -45,7 +45,7 @@ TEST_SUITE(StressStrand) {
 
         fiber::Go(scheduler, [&] {
           for (size_t j = 0; j < writes; ++j) {
-            mutex.Lock([&] {
+            mutex.Combine([&] {
               plate.Access();
             });
           }
@@ -82,7 +82,7 @@ TEST_SUITE(StressStrand) {
         course::test::TimeBudget time_budget;
 
         while (time_budget) {
-          mutex.Lock([&] {
+          mutex.Combine([&] {
             plate.Access();
           });
         }

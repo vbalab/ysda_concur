@@ -19,13 +19,17 @@ TEST_SUITE(Strand) {
     size_t cs = 0;
 
     fiber::Go(scheduler, [&] {
-      mutex.Lock([&] {
+      mutex.Combine([&] {
         ++cs;
       });
 
-      mutex.Lock([&] {
+      ASSERT_EQ(cs, 1);
+
+      mutex.Combine([&] {
         ++cs;
       });
+
+      ASSERT_EQ(cs, 2);
     });
 
     scheduler.Run();
@@ -41,7 +45,7 @@ TEST_SUITE(Strand) {
 
     fiber::Go(scheduler, [&] {
       for (size_t j = 0; j < 11; ++j) {
-        mutex.Lock([&] {
+        mutex.Combine([&] {
           ++cs;
         });
       }
@@ -64,7 +68,7 @@ TEST_SUITE(Strand) {
     for (size_t i = 0; i < kFibers; ++i) {
       fiber::Go(scheduler, [&] {
         for (size_t j = 0; j < kSectionsPerFiber; ++j) {
-          mutex.Lock([&] {
+          mutex.Combine([&] {
             ++cs;
           });
           fiber::Yield();
@@ -87,15 +91,15 @@ TEST_SUITE(Strand) {
     fiber::Event unlock;
 
     fiber::Go(scheduler, [&] {
-      mutex.Lock([&] {
-        unlock.Wait();
+      mutex.Combine([&] {
+        unlock.Wait();  // Illegal?
       });
     });
 
     bool cs = false;
 
     fiber::Go(scheduler, [&] {
-      mutex.Lock([&] {
+      mutex.Combine([&] {
         cs = true;
       });
     });
