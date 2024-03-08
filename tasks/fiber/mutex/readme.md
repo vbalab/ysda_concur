@@ -110,9 +110,9 @@ void SyncExample() {
 ## Задание
 
 1) Реализуйте примитивы синхронизации:
-   1) `Event`
-   2) `Mutex`
-   3) `WaitGroup` 
+   1) [`Event`](exe/fiber/sync/event.hpp)
+   2) [`Mutex`](exe/fiber/sync/mutex.hpp)
+   3) [`WaitGroup`](exe/fiber/sync/wait_group.hpp)
 2) Оптимизируйте [динамические аллокации](alloc.md)
 3) Напишите `Strand` из задачи [fiber/strand](/tasks/fiber/strand)   
 4) Напишите лок-фри реализацию примитивов синхронизации
