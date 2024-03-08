@@ -6,6 +6,7 @@
 - [sched/run_loop](/tasks/sched/run_loop)
 - [рекомендуется] [sync/queue_spinlock](/tasks/sync/queue_spinlock)  
 - [рекомендуется] [sched/intrusive](/tasks/sched/intrusive)
+- [рекомендуется] [fiber/strand](/tasks/fiber/strand)
 
 ---
 
@@ -113,5 +114,6 @@ void SyncExample() {
    2) `Mutex`
    3) `WaitGroup` 
 2) Оптимизируйте [динамические аллокации](alloc.md)
-3) Напишите лок-фри реализацию примитивов синхронизации
-4) Напишите серийный лок-фри `Mutex` c симметричной передачей управления
+3) Напишите `Strand` из задачи [fiber/strand](/tasks/fiber/strand)   
+4) Напишите лок-фри реализацию примитивов синхронизации
+5) Напишите серийный лок-фри `Mutex` c симметричной передачей управления
