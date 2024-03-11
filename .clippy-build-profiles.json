@@ -36,7 +36,6 @@
     "CMAKE_BUILD_TYPE=RelWithDebInfo",
     "TWIST_FAULTY=ON",
     "TWIST_SIM=ON",
-    "TWIST_SIM_ISOLATION=ON",
-    "UBSAN=ON"
+    "TWIST_SIM_ISOLATION=ON"
   ]
 }
