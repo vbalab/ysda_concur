@@ -9,6 +9,8 @@
 
 #include <exe/thread/wait_group.hpp>
 
+#include <twist/assist/assert.hpp>
+
 #include <fmt/core.h>
 
 using namespace exe;  // NOLINT
@@ -50,7 +52,7 @@ TEST_SUITE(StressWaitGroup) {
 
         wg.Wait();
 
-        ASSERT_EQ(work.load(), fibers);
+        TWIST_ASSERT(work.load() == fibers, "Missing work");
       }
 
       fmt::println("# groups = {}", iter_count);
