@@ -66,7 +66,7 @@ project_log("FetchContent: futex_like")
 FetchContent_Declare(
         futex_like
         GIT_REPOSITORY https://gitlab.com/Lipovsky/futex_like.git
-        GIT_TAG c508340751070c9d04d77296469c2d8da850dc20
+        GIT_TAG 20838dfbe710884fcf36cf2b3fb759ff5274613b
 )
 FetchContent_MakeAvailable(sure)
 
@@ -77,7 +77,7 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG 1462fe6b6913066645c8b7e37743e29f57e3f91a
+        GIT_TAG 7456073b216d23183664709af1e0e5df11e4b535
 )
 FetchContent_MakeAvailable(twist)
 

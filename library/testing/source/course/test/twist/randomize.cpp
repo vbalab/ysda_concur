@@ -41,18 +41,22 @@ using ::twist::sim::Simulator;
 
     Simulator replay_simulator{simulator.Scheduler()};
 
+    static const size_t kReplayIterLimit = 64;
+
     replay_simulator.Start(body);
     replay_simulator.Silent(true);
-    replay_simulator.Print(true);
-    replay_simulator.RunFor(64);
+    ::twist::sim::StdoutPrinter printer;
+    replay_simulator.SetLogger(&printer);
+    replay_simulator.AllowSysLogging(true);
+    replay_simulator.RunFor(kReplayIterLimit);
 
-    fmt::println("...");
+    fmt::println("... (output truncated after {} scheduling iterations)", kReplayIterLimit);
 
     replay_simulator.Burn();
 
     std::cout.flush();
 
-    FAIL_TEST("Execution took too long and was interrupted");
+    FAIL_TEST(fmt::format("Execution took too long (> {} scheduling iterations) and was interrupted", limit));
 
     std::abort();
 
@@ -86,10 +90,10 @@ void Check(TestBody body, Params params) {
   }
 
   {
-    static const size_t kTestSizeLimit = 1024;
+    static const size_t kTestSizeLimit = 10'000;
 
     if (EstimateSize(body) > kTestSizeLimit) {
-      FAIL_TEST("Test is too large for randomized testing");
+      FAIL_TEST("Test is too large for randomized testing: >" << kTestSizeLimit << " steps");
     }
   }
 

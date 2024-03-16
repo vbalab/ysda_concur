@@ -44,20 +44,24 @@ static ModelChecker::Params ToModelCheckerParams(model::Params test_params) {
 
     // Print
 
+    static const size_t kReplayIterLimit = 64;
+
     Simulator replay_simulator{simulator.Scheduler()};
 
     replay_simulator.Start(body);
     replay_simulator.Silent(true);
-    replay_simulator.Print(true);
-    replay_simulator.RunFor(64);
+    ::twist::sim::StdoutPrinter printer;
+    replay_simulator.SetLogger(&printer);
+    replay_simulator.AllowSysLogging(true);
+    replay_simulator.RunFor(kReplayIterLimit);
 
-    fmt::println("...");
+    fmt::println("... (output truncated after {} scheduling iterations)", kReplayIterLimit);
 
     replay_simulator.Burn();
 
     std::cout.flush();
 
-    FAIL_TEST("Execution took too long and was interrupted");
+    FAIL_TEST(fmt::format("Execution took too long (> {} scheduling iterations) and was interrupted", limit));
 
     std::abort();
 
