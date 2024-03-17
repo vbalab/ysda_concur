@@ -35,6 +35,14 @@
       "profiles": [
         "Matrix"
       ]
+    },
+    {
+      "targets": [
+        "fiber_sync_strand_alloc_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
     }
   ]
 }

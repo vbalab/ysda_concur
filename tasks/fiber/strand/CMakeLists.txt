@@ -22,6 +22,7 @@ add_task_test(sched_thread_pool_stress_tests tests/sched/thread_pool/stress.cpp)
 
 # Sched / RunLoop
 add_task_test(sched_run_loop_unit_tests tests/sched/run_loop/unit.cpp)
+add_task_test(sched_run_loop_sane_tests tests/sched/run_loop/sane.cpp)
 
 # Fibers
 
@@ -45,6 +46,7 @@ add_task_test(fiber_sync_event_storage_stress_tests tests/fiber/sync/event/stora
 add_task_test(fiber_sync_mutex_unit_tests tests/fiber/sync/mutex/unit.cpp)
 add_task_test(fiber_sync_mutex_random_tests tests/fiber/sync/mutex/random.cpp)
 add_task_test(fiber_sync_mutex_stress_tests tests/fiber/sync/mutex/stress.cpp)
+add_task_test(fiber_sync_mutex_alloc_tests tests/fiber/sync/mutex/alloc.cpp)
 
 # Fiber / Sync / Strand
 
@@ -52,6 +54,7 @@ add_task_test(fiber_sync_strand_unit_tests tests/fiber/sync/strand/unit.cpp)
 add_task_test(fiber_sync_strand_random_tests tests/fiber/sync/strand/random.cpp)
 add_task_test(fiber_sync_strand_stress_tests tests/fiber/sync/strand/stress.cpp)
 add_task_test(fiber_sync_strand_switch_tests tests/fiber/sync/strand/switch.cpp)
+add_task_test(fiber_sync_strand_alloc_tests tests/fiber/sync/strand/alloc.cpp)
 
 # Fiber / Sync / WaitGroup
 
