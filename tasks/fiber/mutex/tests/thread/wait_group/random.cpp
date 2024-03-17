@@ -48,7 +48,7 @@ TEST_SUITE(WaitGroup) {
         wg.Wait();
 
         for (size_t i = 0; i < workers; ++i) {
-          TWIST_ASSERT(jobs[i], "Unfinished work");
+          TWIST_VERIFY(jobs[i], "Unfinished work");
         }
       });
     }
@@ -80,7 +80,7 @@ TEST_SUITE(WaitGroup) {
     wg.Wait();
 
     auto f = flag.Read();
-    TWIST_ASSERT(f, "Missing Add");
+    TWIST_VERIFY(f, "Missing Add");
 
     t1.join();
     t2.join();

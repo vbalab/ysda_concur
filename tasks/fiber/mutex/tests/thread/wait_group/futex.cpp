@@ -86,7 +86,7 @@ TEST_SUITE(WaitGroupFutex) {
 
       size_t wakes = twist::sim::FutexWakeSystemCallCount() - wakes_start;
 
-      TWIST_ASSERT(wakes == 0, "Extra FutexWake system calls");
+      TWIST_VERIFY(wakes == 0, "Extra FutexWake system calls");
 
       wg.Wait();
     }

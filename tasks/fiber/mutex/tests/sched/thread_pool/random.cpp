@@ -71,7 +71,7 @@ TEST_SUITE(RandomThreadPool) {
 
       wg.Wait();
 
-      TWIST_ASSERT(done.load() == todo, "Missing tasks");
+      TWIST_VERIFY(done.load() == todo, "Missing tasks");
     }
 
     pool.Stop();
