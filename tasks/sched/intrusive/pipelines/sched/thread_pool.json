@@ -34,6 +34,14 @@
         "Debug",
         "DebugASan"
       ]
+    },
+    {
+      "targets": [
+        "sched_thread_pool_alloc_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
     }
   ]
 }

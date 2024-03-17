@@ -20,14 +20,17 @@ add_task_test(sched_thread_pool_unit_tests tests/sched/thread_pool/unit.cpp)
 add_task_test(sched_thread_pool_intrusive_tests tests/sched/thread_pool/intrusive.cpp)
 add_task_test(sched_thread_pool_random_tests tests/sched/thread_pool/random.cpp)
 add_task_test(sched_thread_pool_stress_tests tests/sched/thread_pool/stress.cpp)
+add_task_test(sched_thread_pool_alloc_tests tests/sched/thread_pool/alloc.cpp)
 
 # Sched / RunLoop
 add_task_test(sched_run_loop_unit_tests tests/sched/run_loop/unit.cpp)
 add_task_test(sched_run_loop_intrusive_tests tests/sched/run_loop/intrusive.cpp)
+add_task_test(sched_run_loop_sane_tests tests/sched/run_loop/sane.cpp)
+add_task_test(sched_run_loop_alloc_tests tests/sched/run_loop/alloc.cpp)
 
 # Fibers
 add_task_test(fiber_sched_thread_pool_unit_tests tests/fiber/sched/thread_pool/unit.cpp)
 add_task_test(fiber_sched_run_loop_unit_tests tests/fiber/sched/run_loop/unit.cpp)
-
+add_task_test(fiber_sched_run_loop_alloc_tests tests/fiber/sched/run_loop/alloc.cpp)
 
 end_task()

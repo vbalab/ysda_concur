@@ -80,6 +80,14 @@
     },
     {
       "targets": [
+        "sched_thread_pool_alloc_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "sched_run_loop_unit_tests"
       ],
       "profiles": [
@@ -98,6 +106,22 @@
     },
     {
       "targets": [
+        "sched_run_loop_sane_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "sched_run_loop_alloc_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "fiber_sched_thread_pool_unit_tests"
       ],
       "profiles": [
@@ -112,6 +136,14 @@
       "profiles": [
         "Debug",
         "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sched_run_loop_alloc_tests"
+      ],
+      "profiles": [
+        "Matrix"
       ]
     }
   ],
