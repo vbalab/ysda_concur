@@ -1,4 +1,5 @@
 #include <exe/sched/run_loop.hpp>
+#include <exe/sched/task/submit.hpp>
 
 #include <twist/sim.hpp>
 
@@ -11,12 +12,6 @@ static_assert(twist::build::IsolatedSim());
 using namespace exe;  // NOLINT
 
 TEST_SUITE(RunLoop) {
-  struct Job final : sched::task::TaskBase {
-    void Run() noexcept override {
-      // No-op
-    }
-  };
-
   SIMPLE_TEST(NoSynchronization) {
     twist::sim::sched::CoopScheduler scheduler;
     twist::sim::Simulator simulator{&scheduler};
@@ -24,10 +19,8 @@ TEST_SUITE(RunLoop) {
     auto result = simulator.Run([] {
       sched::RunLoop loop;
 
-      Job job;
-      loop.Submit(&job);
-      size_t done = loop.Run();
-      ASSERT_TRUE(done == 1);
+      sched::task::Submit(loop, []{});
+      TWIST_VERIFY(loop.Run() == 1, "Missing task");
 
       size_t atomic_count = twist::sim::stat::AtomicCount();
       TWIST_VERIFY(atomic_count == 0, "Unexpected synchronization");
