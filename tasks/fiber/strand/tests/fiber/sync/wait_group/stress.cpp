@@ -50,7 +50,7 @@ TEST_SUITE(StressWaitGroup) {
 
         wg.Wait();
 
-        ASSERT_EQ(work.load(), fibers);
+        TWIST_VERIFY(work.load() == fibers, "Missing work");
       }
 
       fmt::println("# groups = {}", iter_count);

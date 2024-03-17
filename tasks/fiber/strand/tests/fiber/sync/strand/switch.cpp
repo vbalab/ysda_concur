@@ -91,11 +91,11 @@ TEST_SUITE(Strand) {
     fmt::println("# critical sections = {}", access_count);
     fmt::println("# switches = {}", switch_count);
 
-    TWIST_ASSERT(access_count == kFibers * kLocks, "Missing critical sections");
+    TWIST_VERIFY(access_count == kFibers * kLocks, "Missing critical sections");
 
     const size_t kSwitchThreshold = 4096;
 
-    TWIST_ASSERT(switch_count < kSwitchThreshold, "Too many thread switches");
+    TWIST_VERIFY(switch_count < kSwitchThreshold, "Too many thread switches");
   }
 
   TEST(SwitchCount, wheels::test::TestOptions().TimeLimit(std::chrono::seconds(10))) {

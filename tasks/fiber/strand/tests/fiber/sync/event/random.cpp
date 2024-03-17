@@ -39,7 +39,7 @@ TEST_SUITE(RandomizeEvent) {
         event.Wait();
 
         int d = data.Read();
-        TWIST_ASSERT(d == 1, "Unfinished work");
+        TWIST_VERIFY(d == 1, "Unfinished work");
 
         test.Done();
       });

@@ -72,7 +72,7 @@ TEST_SUITE(WaitGroup) {
     wg2->Wait();
     bool r2 = f2.Read();
 
-    TWIST_ASSERT(r1 && r2, "Unfinished work");
+    TWIST_VERIFY(r1 && r2, "Unfinished work");
 
     delete wg1;
     delete wg2;

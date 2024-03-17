@@ -50,11 +50,11 @@ TEST_SUITE(RandomizeWaitGroup) {
 
         wg.Wait();
 
-        TWIST_ASSERT(left.load() == 0, "Unfinished fibers");
+        TWIST_VERIFY(left.load() == 0, "Unfinished fibers");
 
         for (size_t i = 0; i < kFibers; ++i) {
           bool f = flags[i].Read();
-          TWIST_ASSERT(f, "Missing work");
+          TWIST_VERIFY(f, "Missing work");
         }
 
         test.Done();
@@ -109,7 +109,7 @@ TEST_SUITE(RandomizeWaitGroup) {
 
             for (size_t i = 0; i < kWorkers; ++i) {
               bool f = flags[i].Read();
-              TWIST_ASSERT(f, "Missing work");
+              TWIST_VERIFY(f, "Missing work");
             }
 
             wait.Done();
@@ -160,7 +160,7 @@ TEST_SUITE(RandomizeWaitGroup) {
 
           for (size_t i = 0; i < kWorkers; ++i) {
             bool f = flags[i].Read();
-            TWIST_ASSERT(f, "Missing work");
+            TWIST_VERIFY(f, "Missing work");
           }
         }
 
