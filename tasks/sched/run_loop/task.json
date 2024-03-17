@@ -80,6 +80,14 @@
     },
     {
       "targets": [
+        "sched_run_loop_sane_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "fiber_sched_thread_pool_unit_tests"
       ],
       "profiles": [

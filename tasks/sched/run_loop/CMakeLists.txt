@@ -22,6 +22,7 @@ add_task_test(sched_thread_pool_stress_tests tests/sched/thread_pool/stress.cpp)
 
 # Sched / RunLoop
 add_task_test(sched_run_loop_unit_tests tests/sched/run_loop/unit.cpp)
+add_task_test(sched_run_loop_sane_tests tests/sched/run_loop/sane.cpp)
 
 # Fibers
 add_task_test(fiber_sched_thread_pool_unit_tests tests/fiber/sched/thread_pool/unit.cpp)

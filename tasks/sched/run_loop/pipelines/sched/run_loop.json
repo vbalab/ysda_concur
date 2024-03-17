@@ -8,6 +8,14 @@
         "Debug",
         "DebugASan"
       ]
+    },
+    {
+      "targets": [
+        "sched_run_loop_sane_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
     }
   ]
 }
