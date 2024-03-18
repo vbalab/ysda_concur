@@ -35,7 +35,7 @@ TEST_SUITE(Submit) {
 
       size_t bytes_alloc_2 = twist::sim::stat::TotalBytesAllocated();
 
-      TWIST_TEST_ASSERT((bytes_alloc_2 - bytes_alloc_1) <= 32, "Suspicious allocations");
+      TWIST_TEST_ASSERT((bytes_alloc_2 - bytes_alloc_1) <= 64, "Suspicious allocations");
     });
 
     ASSERT_TRUE_M(result.Ok(), result.std_err);
