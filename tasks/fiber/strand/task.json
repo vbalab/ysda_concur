@@ -109,7 +109,7 @@
         "fiber_sched_run_loop_sync_tests"
       ],
       "profiles": [
-        "Mutex"
+        "Matrix"
       ]
     },
     {

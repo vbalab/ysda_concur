@@ -4,6 +4,7 @@
 
 - [fiber/mutex](/tasks/fiber/mutex)
 - [sched/intrusive](/tasks/sched/intrusive)
+- интрузивная реализация примитивов синхронизации
 
 ## Mutex
 
