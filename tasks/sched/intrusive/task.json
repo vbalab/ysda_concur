@@ -122,6 +122,14 @@
     },
     {
       "targets": [
+        "sched_submit_alloc_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "fiber_sched_thread_pool_unit_tests"
       ],
       "profiles": [
@@ -161,7 +169,6 @@
     {
       "patterns": [
         "std::list",
-        "std::vector",
         "std::deque",
         "std::queue"
       ],

@@ -28,6 +28,9 @@ add_task_test(sched_run_loop_intrusive_tests tests/sched/run_loop/intrusive.cpp)
 add_task_test(sched_run_loop_sane_tests tests/sched/run_loop/sane.cpp)
 add_task_test(sched_run_loop_alloc_tests tests/sched/run_loop/alloc.cpp)
 
+# Sched / Submit
+add_task_test(sched_submit_alloc_tests tests/sched/submit/alloc.cpp)
+
 # Fibers
 add_task_test(fiber_sched_thread_pool_unit_tests tests/fiber/sched/thread_pool/unit.cpp)
 add_task_test(fiber_sched_run_loop_unit_tests tests/fiber/sched/run_loop/unit.cpp)
