@@ -64,7 +64,7 @@ TEST_SUITE(RunLoop) {
       ASSERT_EQ(alloc_count_1, alloc_count_2);
     });
 
-    ASSERT_TRUE(result.Ok());
+    ASSERT_TRUE_M(result.Ok(), result.std_err);
   }
 }
 

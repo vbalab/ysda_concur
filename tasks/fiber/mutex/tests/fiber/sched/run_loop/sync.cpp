@@ -34,7 +34,7 @@ TEST_SUITE(Yield) {
       TWIST_TEST_ASSERT(twist::sim::stat::AtomicCount() <= 3, "Synchronization detected");
     });
 
-    ASSERT_TRUE(result.Ok());
+    ASSERT_TRUE_M(result.Ok(), result.std_err);
   }
 }
 

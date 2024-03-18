@@ -26,7 +26,7 @@ TEST_SUITE(RunLoop) {
       TWIST_TEST_ASSERT(atomic_count == 0, "Unexpected synchronization");
     });
 
-    ASSERT_TRUE(result.Ok());
+    ASSERT_TRUE_M(result.Ok(), result.std_err);
   }
 }
 

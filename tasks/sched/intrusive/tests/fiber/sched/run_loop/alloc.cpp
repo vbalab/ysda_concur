@@ -40,7 +40,7 @@ TEST_SUITE(Yield) {
       TWIST_TEST_ASSERT(alloc_count_1 == alloc_count_2, "Dynamic memory allocations");
     });
 
-    ASSERT_TRUE(result.Ok());
+    ASSERT_TRUE_M(result.Ok(), result.std_err);
   }
 }
 

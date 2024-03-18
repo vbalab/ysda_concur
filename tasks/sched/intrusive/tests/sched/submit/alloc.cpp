@@ -38,7 +38,7 @@ TEST_SUITE(Submit) {
       TWIST_TEST_ASSERT((bytes_alloc_2 - bytes_alloc_1) <= 32, "Suspicious allocations");
     });
 
-    ASSERT_TRUE(result.Ok());
+    ASSERT_TRUE_M(result.Ok(), result.std_err);
   }
 }
 
