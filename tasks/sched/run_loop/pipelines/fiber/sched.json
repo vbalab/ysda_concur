@@ -17,6 +17,14 @@
         "Debug",
         "DebugASan"
       ]
+    },
+    {
+      "targets": [
+        "fiber_sched_run_loop_sync_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
     }
   ]
 }

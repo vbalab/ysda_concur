@@ -29,6 +29,7 @@ add_task_test(sched_run_loop_sane_tests tests/sched/run_loop/sane.cpp)
 # Fiber / Sched
 add_task_test(fiber_sched_thread_pool_unit_tests tests/fiber/sched/thread_pool/unit.cpp)
 add_task_test(fiber_sched_run_loop_unit_tests tests/fiber/sched/run_loop/unit.cpp)
+add_task_test(fiber_sched_run_loop_sync_tests tests/fiber/sched/run_loop/sync.cpp)
 
 # Fiber / Sync
 

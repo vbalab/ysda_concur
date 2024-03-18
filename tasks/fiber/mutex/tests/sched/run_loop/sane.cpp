@@ -5,7 +5,7 @@
 
 #include <wheels/test/framework.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 
 static_assert(twist::build::IsolatedSim());
 
@@ -20,10 +20,10 @@ TEST_SUITE(RunLoop) {
       sched::RunLoop loop;
 
       sched::task::Submit(loop, []{});
-      TWIST_VERIFY(loop.Run() == 1, "Missing task");
+      TWIST_TEST_ASSERT(loop.Run() == 1, "Missing task");
 
       size_t atomic_count = twist::sim::stat::AtomicCount();
-      TWIST_VERIFY(atomic_count == 0, "Unexpected synchronization");
+      TWIST_TEST_ASSERT(atomic_count == 0, "Unexpected synchronization");
     });
 
     ASSERT_TRUE(result.Ok());

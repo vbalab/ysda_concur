@@ -4,7 +4,7 @@
 
 #include <wheels/test/framework.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 
 static_assert(twist::build::IsolatedSim());
 
@@ -30,7 +30,7 @@ TEST_SUITE(RunLoop) {
       ASSERT_TRUE(done == 1);
 
       size_t atomic_count = twist::sim::stat::AtomicCount();
-      TWIST_VERIFY(atomic_count == 0, "Unexpected synchronization");
+      TWIST_TEST_ASSERT(atomic_count == 0, "Unexpected synchronization");
     });
 
     ASSERT_TRUE(result.Ok());

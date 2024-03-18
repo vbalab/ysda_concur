@@ -9,7 +9,7 @@
 #include <exe/thread/wait_group.hpp>
 
 #include <twist/assist/shared.hpp>
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 
 #include <array>
 
@@ -50,11 +50,11 @@ TEST_SUITE(RandomizeWaitGroup) {
 
         wg.Wait();
 
-        TWIST_VERIFY(left.load() == 0, "Unfinished fibers");
+        TWIST_TEST_ASSERT(left.load() == 0, "Unfinished fibers");
 
         for (size_t i = 0; i < kFibers; ++i) {
           bool f = flags[i].Read();
-          TWIST_VERIFY(f, "Missing work");
+          TWIST_TEST_ASSERT(f, "Missing work");
         }
 
         test.Done();
@@ -109,7 +109,7 @@ TEST_SUITE(RandomizeWaitGroup) {
 
             for (size_t i = 0; i < kWorkers; ++i) {
               bool f = flags[i].Read();
-              TWIST_VERIFY(f, "Missing work");
+              TWIST_TEST_ASSERT(f, "Missing work");
             }
 
             wait.Done();
@@ -160,7 +160,7 @@ TEST_SUITE(RandomizeWaitGroup) {
 
           for (size_t i = 0; i < kWorkers; ++i) {
             bool f = flags[i].Read();
-            TWIST_VERIFY(f, "Missing work");
+            TWIST_TEST_ASSERT(f, "Missing work");
           }
         }
 

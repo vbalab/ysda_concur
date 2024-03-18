@@ -12,7 +12,7 @@
 
 #include <twist/mod/sim/stat/memory.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 #include <twist/test/plate.hpp>
 
 #include <fmt/core.h>
@@ -54,11 +54,11 @@ TEST_SUITE(RandomizeMutex) {
 
     wg.Wait();
 
-    TWIST_VERIFY(plate.AccessCount() == kFibers * kIters, "Missing critical sections");
+    TWIST_TEST_ASSERT(plate.AccessCount() == kFibers * kIters, "Missing critical sections");
 
     size_t alloc_count2 = twist::sim::stat::AllocationCount();
 
-    TWIST_VERIFY(alloc_count1 == alloc_count2, "Dynamic memory allocations");
+    TWIST_TEST_ASSERT(alloc_count1 == alloc_count2, "Dynamic memory allocations");
 
     pool.Stop();
   }

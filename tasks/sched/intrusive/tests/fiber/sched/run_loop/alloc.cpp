@@ -5,7 +5,7 @@
 
 #include <twist/sim.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -37,7 +37,7 @@ TEST_SUITE(Yield) {
 
       size_t alloc_count_2 = twist::sim::stat::AllocationCount();
 
-      TWIST_ASSERT(alloc_count_1 == alloc_count_2, "Dynamic memory allocations");
+      TWIST_TEST_ASSERT(alloc_count_1 == alloc_count_2, "Dynamic memory allocations");
     });
 
     ASSERT_TRUE(result.Ok());

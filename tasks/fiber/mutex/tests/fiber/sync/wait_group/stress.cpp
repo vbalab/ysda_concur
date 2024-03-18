@@ -9,7 +9,7 @@
 
 #include <exe/thread/wait_group.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 
 #include <fmt/core.h>
 
@@ -52,7 +52,7 @@ TEST_SUITE(StressWaitGroup) {
 
         wg.Wait();
 
-        TWIST_VERIFY(work.load() == fibers, "Missing work");
+        TWIST_TEST_ASSERT(work.load() == fibers, "Missing work");
       }
 
       fmt::println("# groups = {}", iter_count);

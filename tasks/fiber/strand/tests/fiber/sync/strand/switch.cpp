@@ -7,7 +7,7 @@
 #include <exe/thread/wait_group.hpp>
 
 #include <twist/sim.hpp>
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 
 #include <fmt/core.h>
 
@@ -91,11 +91,11 @@ TEST_SUITE(Strand) {
     fmt::println("# critical sections = {}", access_count);
     fmt::println("# switches = {}", switch_count);
 
-    TWIST_VERIFY(access_count == kFibers * kLocks, "Missing critical sections");
+    TWIST_TEST_ASSERT(access_count == kFibers * kLocks, "Missing critical sections");
 
     const size_t kSwitchThreshold = 4096;
 
-    TWIST_VERIFY(switch_count < kSwitchThreshold, "Too many thread switches");
+    TWIST_TEST_ASSERT(switch_count < kSwitchThreshold, "Too many thread switches");
   }
 
   TEST(SwitchCount, wheels::test::TestOptions().TimeLimit(std::chrono::seconds(10))) {

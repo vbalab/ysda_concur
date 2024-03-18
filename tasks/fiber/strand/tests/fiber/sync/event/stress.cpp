@@ -9,7 +9,7 @@
 #include <exe/thread/wait_group.hpp>
 
 #include <twist/assist/shared.hpp>
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 
 #include <fmt/core.h>
 
@@ -47,7 +47,7 @@ TEST_SUITE(StressEvent) {
         event.Wait();
 
         int d = data.Read();
-        TWIST_VERIFY(d == 1, "Missing work");
+        TWIST_TEST_ASSERT(d == 1, "Missing work");
 
         iter.Done();
       });

@@ -8,8 +8,7 @@
 #include <exe/thread/wait_group.hpp>
 
 #include <twist/assist/shared.hpp>
-#include <twist/assist/assert.hpp>
-#include <twist/assist/twisted.hpp>
+#include <twist/test/assert.hpp>
 
 using namespace exe;  // NOLINT
 
@@ -39,7 +38,7 @@ TEST_SUITE(RandomizeEvent) {
         event.Wait();
 
         int d = data.Read();
-        TWIST_VERIFY(d == 1, "Unfinished work");
+        TWIST_TEST_ASSERT(d == 1, "Unfinished work");
 
         test.Done();
       });

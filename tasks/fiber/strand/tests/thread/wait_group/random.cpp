@@ -6,7 +6,7 @@
 
 #include <twist/assist/random.hpp>
 #include <twist/assist/shared.hpp>
-#include <twist/assist/assert.hpp>
+#include <twist/test/assert.hpp>
 
 #include <array>
 #include <vector>
@@ -48,7 +48,7 @@ TEST_SUITE(WaitGroup) {
         wg.Wait();
 
         for (size_t i = 0; i < workers; ++i) {
-          TWIST_VERIFY(jobs[i], "Unfinished work");
+          TWIST_TEST_ASSERT(jobs[i], "Unfinished work");
         }
       });
     }
@@ -80,7 +80,7 @@ TEST_SUITE(WaitGroup) {
     wg.Wait();
 
     auto f = flag.Read();
-    TWIST_VERIFY(f, "Missing Add");
+    TWIST_TEST_ASSERT(f, "Missing Add");
 
     t1.join();
     t2.join();
