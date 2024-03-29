@@ -11,6 +11,15 @@
     },
     {
       "targets": [
+        "fiber_sync_mutex_unit_tp_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
         "fiber_sync_mutex_random_tests"
       ],
       "profiles": [
