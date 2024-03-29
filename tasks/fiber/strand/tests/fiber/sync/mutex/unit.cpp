@@ -167,6 +167,45 @@ TEST_SUITE(Mutex) {
 
     ASSERT_TRUE(cs);
   }
+
+  SIMPLE_TEST(Fifo) {
+    sched::RunLoop scheduler;
+
+    fiber::Mutex mutex;
+    fiber::Event unlock;
+
+    fiber::Go(scheduler, [&] {
+      mutex.Lock();
+
+      for (size_t i = 0; i < 1024; ++i) {
+        fiber::Yield();
+      }
+
+      mutex.Unlock();
+    });
+
+    const size_t kWaiters = 16;
+
+    scheduler.RunAtMost(7);  // Lock mutex
+
+    size_t next_waiter = 0;
+
+    for (size_t i = 0; i < kWaiters; ++i) {
+      fiber::Go(scheduler, [&, i] {
+        mutex.Lock();
+
+        ASSERT_EQ(next_waiter, i);
+        ++next_waiter;
+
+        mutex.Unlock();
+      });
+
+      // mutex.Lock() -> wait queue
+      scheduler.RunAtMost(7);
+    }
+
+    scheduler.Run();
+  }
 }
 
 RUN_ALL_TESTS()
