@@ -172,7 +172,6 @@ TEST_SUITE(Mutex) {
     sched::RunLoop scheduler;
 
     fiber::Mutex mutex;
-    fiber::Event unlock;
 
     fiber::Go(scheduler, [&] {
       mutex.Lock();
