@@ -22,6 +22,15 @@ static_assert(twist::build::IsolatedSim());
 using namespace exe;  // NOLINT
 
 TEST_SUITE(RandomizeStrand) {
+  struct Luggage {
+    twist::test::Plate& plate;
+    char space[128] = {0};
+
+    explicit Luggage(twist::test::Plate& p)
+        : plate(p) {
+    }
+  };
+
   TWIST_RANDOMIZE(NoAllocations, 10s) {
     sched::ThreadPool pool{3};
     pool.Start();
@@ -41,8 +50,8 @@ TEST_SUITE(RandomizeStrand) {
         twist::ed::std::this_thread::yield();
 
         for (size_t j = 0; j < kIters; ++j) {
-          mutex.Combine([&plate] {
-            plate.Access();
+          mutex.Combine([luggage = Luggage{plate}] {
+            luggage.plate.Access();
           });
         }
 
