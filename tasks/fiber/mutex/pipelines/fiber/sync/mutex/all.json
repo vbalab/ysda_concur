@@ -47,6 +47,15 @@
     },
     {
       "targets": [
+        "fiber_sync_mutex_so_tests"
+      ],
+      "profiles": [
+        "FiberASan",
+        "FaultyThreadASan"
+      ]
+    },
+    {
+      "targets": [
         "fiber_sync_mutex_switch_tests"
       ],
       "profiles": [
