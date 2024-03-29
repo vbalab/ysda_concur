@@ -12,7 +12,7 @@
 
 using namespace std::chrono_literals;
 
-static_assert(twist::build::Wild());
+static_assert(twist::build::Plain());
 
 TEST_SUITE(UnitTest) {
   SIMPLE_TEST(LockUnlock) {

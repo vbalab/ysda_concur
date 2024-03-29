@@ -6,7 +6,7 @@
 
 #include <thread>
 
-static_assert(twist::build::Wild());
+static_assert(twist::build::Plain());
 
 TEST_SUITE(UnitBarrier) {
   SIMPLE_TEST(OneThread) {
