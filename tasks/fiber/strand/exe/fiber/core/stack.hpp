@@ -1,12 +1,12 @@
 #pragma once
 
-#if defined(__TWIST_SIM_ISOLATION__)
+#if defined(__TWIST_SIM__) || defined(__TWIST_FAULTY__)
 
 #include <sure/stack/new.hpp>
 
 namespace exe::fiber {
 
-// Adapt to deterministic simulation
+// Adapt to tests
 using Stack = ::sure::NewStack;
 
 }  // namespace exe::fiber
