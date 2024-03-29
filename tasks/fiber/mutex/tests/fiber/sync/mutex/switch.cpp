@@ -9,6 +9,8 @@
 #include <twist/sim.hpp>
 #include <twist/test/assert.hpp>
 
+#include <twist/ed/std/thread.hpp>
+
 #include <fmt/core.h>
 
 #include <wheels/test/framework.hpp>
@@ -68,7 +70,12 @@ TEST_SUITE(Mutex) {
         fiber::Go([&] {
           for (size_t j = 0; j < kLocks; ++j) {
             std::lock_guard locker{mutex};
+
             state.Access();
+
+            if (j % 3 == 0) {
+              twist::ed::std::this_thread::yield();
+            }
           }
 
           wg.Done();
@@ -92,7 +99,7 @@ TEST_SUITE(Mutex) {
 
     TWIST_TEST_ASSERT(access_count == kFibers * kLocks, "Missing critical sections");
 
-    const size_t kSwitchThreshold = 4096;
+    const size_t kSwitchThreshold = 512;
 
     TWIST_TEST_ASSERT(switch_count < kSwitchThreshold, "Too many thread switches");
   }
