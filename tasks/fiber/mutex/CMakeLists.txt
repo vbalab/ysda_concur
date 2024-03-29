@@ -48,6 +48,7 @@ add_task_test(fiber_sync_mutex_unit_tests tests/fiber/sync/mutex/unit.cpp)
 add_task_test(fiber_sync_mutex_unit_tp_tests tests/fiber/sync/mutex/unit_tp.cpp)
 add_task_test(fiber_sync_mutex_random_tests tests/fiber/sync/mutex/random.cpp)
 add_task_test(fiber_sync_mutex_stress_tests tests/fiber/sync/mutex/stress.cpp)
+add_task_test(fiber_sync_mutex_alloc_tests tests/fiber/sync/mutex/alloc.cpp)
 add_task_test(fiber_sync_mutex_switch_tests tests/fiber/sync/mutex/switch.cpp)
 
 # Fiber / Sync / WaitGroup
