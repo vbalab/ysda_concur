@@ -14,11 +14,14 @@
 
 using namespace exe;  // NOLINT
 
+using namespace std::chrono_literals;  // NOLINT
+
 TEST_SUITE(StressMutex) {
-  TWIST_STRESS_TEST(StackOverflow, std::chrono::minutes(1)) {
+  TWIST_STRESS_TEST(StackOverflow, 10s) {
     // Parameters
     const size_t kFibers = 4096;
     const size_t kThreads = 3;
+    const size_t kSmallStackSize = 8 * 1024;  // 8KB
 
     sched::ThreadPool scheduler{kThreads};
     scheduler.Start();
@@ -41,7 +44,7 @@ TEST_SUITE(StressMutex) {
         }
 
         wg.Done();
-      });
+      }, {.stack_size = kSmallStackSize});
     }
 
     wg.Wait();
