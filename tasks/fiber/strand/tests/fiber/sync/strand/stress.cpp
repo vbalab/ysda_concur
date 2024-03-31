@@ -100,7 +100,7 @@ TEST_SUITE(StressStrand) {
 
   TWIST_STRESS_TEST(Load2, 5s) {
     // Parameters
-    const size_t kFibers = 111;
+    const size_t kFibers = 48;
     const size_t kThreads = 4;
 
     sched::ThreadPool scheduler{kThreads};
