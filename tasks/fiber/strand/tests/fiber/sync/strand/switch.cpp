@@ -93,9 +93,11 @@ TEST_SUITE(Strand) {
 
     TWIST_TEST_ASSERT(access_count == kFibers * kLocks, "Missing critical sections");
 
-    const size_t kSwitchThreshold = 4096;
+    const size_t kSwitchHiThreshold = 1024;
+    const size_t kSwitchLoThreshold = 32;
 
-    TWIST_TEST_ASSERT(switch_count < kSwitchThreshold, "Too many thread switches");
+    TWIST_TEST_ASSERT(switch_count < kSwitchHiThreshold, "Too many thread switches");
+    TWIST_TEST_ASSERT(switch_count > kSwitchLoThreshold, "Do not occupy thread");
   }
 
   TEST(SwitchCount, wheels::test::TestOptions().TimeLimit(std::chrono::seconds(10))) {
