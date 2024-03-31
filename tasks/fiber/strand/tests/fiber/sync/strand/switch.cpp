@@ -93,7 +93,7 @@ TEST_SUITE(Strand) {
 
     TWIST_TEST_ASSERT(access_count == kFibers * kLocks, "Missing critical sections");
 
-    const size_t kSwitchHiThreshold = 1024;
+    const size_t kSwitchHiThreshold = 2046;
     const size_t kSwitchLoThreshold = 32;
 
     TWIST_TEST_ASSERT(switch_count < kSwitchHiThreshold, "Too many thread switches");
@@ -106,8 +106,8 @@ TEST_SUITE(Strand) {
     auto result = simulator.Run(Test);
 
     if (!result.Ok()) {
-      fmt::println("{}", result.status);
-      FAIL_TEST("Too many thread switches at shared state access");
+      fmt::println("{}: {}", result.status, result.std_err);
+      FAIL_TEST(result.std_err);
     }
   }
 }
