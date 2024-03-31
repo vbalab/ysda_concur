@@ -6,6 +6,8 @@
 
 #include <exe/thread/wait_group.hpp>
 
+#include <twist/ed/std/thread.hpp>
+
 #include <twist/sim.hpp>
 #include <twist/test/assert.hpp>
 
@@ -54,7 +56,7 @@ TEST_SUITE(Strand) {
     thread::WaitGroup example;
     example.Add(1);
 
-    const size_t kFibers = 512;
+    const size_t kFibers = 256;
     const size_t kLocks = 1024;
 
     fiber::Go(scheduler, [&] {
@@ -69,6 +71,10 @@ TEST_SUITE(Strand) {
           for (size_t j = 0; j < kLocks; ++j) {
             mutex.Combine([&] {
               state.Access();
+
+              if (j % 3 == 0) {
+                twist::ed::std::this_thread::yield();
+              }
             });
           }
 

@@ -62,7 +62,7 @@ TEST_SUITE(StressStrand) {
     fmt::println("# iterations = {}", iter_count);
   }
 
-  TWIST_STRESS_TEST(Load, 5s) {
+  TWIST_STRESS_TEST(Load1, 5s) {
     // Parameters
     const size_t kFibers = 11;
     const size_t kThreads = 3;
@@ -92,6 +92,44 @@ TEST_SUITE(StressStrand) {
     }
 
     wg.Wait();
+
+    fmt::println("#cs = {}", plate.AccessCount());
+
+    scheduler.Stop();
+  }
+
+  TWIST_STRESS_TEST(Load2, 5s) {
+    // Parameters
+    const size_t kFibers = 111;
+    const size_t kThreads = 4;
+
+    sched::ThreadPool scheduler{kThreads};
+    scheduler.Start();
+
+    thread::WaitGroup wg;
+
+    fiber::Strand mutex;
+    twist::test::Plate plate;
+
+    for (size_t i = 0; i < kFibers; ++i) {
+      wg.Add(1);
+
+      fiber::Go(scheduler, [&] {
+        course::test::TimeBudget time_budget;
+
+        while (time_budget) {
+          mutex.Combine([&] {
+            plate.Access();
+          });
+        }
+
+        wg.Done();
+      });
+    }
+
+    wg.Wait();
+
+    fmt::println("#cs = {}", plate.AccessCount());
 
     scheduler.Stop();
   }
