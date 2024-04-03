@@ -55,7 +55,7 @@ project_log("FetchContent: sure")
 FetchContent_Declare(
         sure
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure.git
-        GIT_TAG a7e3e2b75fe0f8965eeefec18615304172f1502d
+        GIT_TAG 8b5a413a8b07dd6677e87e20c865a7efac237517
 )
 FetchContent_MakeAvailable(sure)
 
@@ -77,7 +77,7 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG 7ca116cdb8805553a77e872501590623a1094020
+        GIT_TAG 0d8d05077e167c448316cb63afc177ca1cf95050
 )
 FetchContent_MakeAvailable(twist)
 
