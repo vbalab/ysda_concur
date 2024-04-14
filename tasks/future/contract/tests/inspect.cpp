@@ -6,6 +6,10 @@
 
 #include <wheels/test/framework.hpp>
 
+#include <fmt/core.h>
+
+static_assert(twist::build::IsolatedSim());
+
 TEST_SUITE(InspectContract) {
   SIMPLE_TEST(Resources) {
     twist::sim::sched::FairScheduler scheduler;
@@ -24,8 +28,8 @@ TEST_SUITE(InspectContract) {
       auto alloc2  = twist::sim::stat::AllocationCount();
       auto atomic2 = twist::sim::stat::AtomicCount();
 
-      TWIST_TEST_ASSERT((alloc2 - alloc1) > 1, "Excessive dynamic memory allocations");
-      TWIST_TEST_ASSERT((atomic2 - atomic1) > 1, "Excessive synchronization");
+      TWIST_TEST_ASSERT((alloc2 - alloc1) <= 1, "Excessive dynamic memory allocations");
+      TWIST_TEST_ASSERT((atomic2 - atomic1) <= 1, "Excessive synchronization");
 
       std::move(f).Consume([](int) {});
     });

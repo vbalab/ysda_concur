@@ -9,6 +9,8 @@
 
 #include <twist/test/assert.hpp>
 
+static_assert(twist::build::IsolatedSim());
+
 using namespace exe;  // NOLINT
 
 TEST_SUITE(ModelContract) {

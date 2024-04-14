@@ -17,6 +17,10 @@
       ]
     },
     {
+      "targets": ["lf_tests"],
+      "profiles": ["Matrix"]
+    },
+    {
       "targets": ["inspect_tests"],
       "profiles": ["Matrix"]
     }

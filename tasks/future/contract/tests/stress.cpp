@@ -11,7 +11,7 @@
 using namespace exe;  // NOLINT
 
 TEST_SUITE(StressContract) {
-  TWIST_STRESS_TEST(GetSet, 5s) {
+  TWIST_STRESS_TEST(GetSet, 10s) {
     course::test::TimeBudget budget;
     int iter = 0;
 
@@ -56,7 +56,7 @@ TEST_SUITE(StressContract) {
     twist::ed::std::atomic_size_t left_;
   };
 
-  TWIST_STRESS_TEST(ConsumeSet, 5s) {
+  TWIST_STRESS_TEST(ConsumeSet, 10s) {
     course::test::TimeBudget budget;
     int iter = 0;
 
