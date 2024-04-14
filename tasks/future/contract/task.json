@@ -21,7 +21,7 @@
       "profiles": ["Matrix"]
     },
     {
-      "targets": ["resources_tests"],
+      "targets": ["stat_tests"],
       "profiles": ["Matrix"]
     }
   ],	  

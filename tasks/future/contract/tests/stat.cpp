@@ -13,7 +13,7 @@
 
 static_assert(twist::build::IsolatedSim());
 
-TEST_SUITE(InspectContract) {
+TEST_SUITE(ContractStat) {
   SIMPLE_TEST(Set) {
     twist::sim::sched::FairScheduler scheduler;
     twist::sim::Simulator simulator{&scheduler};
