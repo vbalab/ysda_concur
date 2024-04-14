@@ -5,6 +5,8 @@
 
 #include <wheels/test/framework.hpp>
 
+#include <course/test/cpu.hpp>
+
 #include <atomic>
 #include <chrono>
 #include <string>
@@ -66,10 +68,16 @@ TEST_SUITE(Contract) {
       std::move(p).Set(7);
     });
 
-    // Consumer
-    auto v = future::Get(std::move(f));
+    {
+      course::test::ThreadCPUTimer timer;
 
-    ASSERT_EQ(v, 7);
+      // Consumer
+      auto v = future::Get(std::move(f));
+
+      ASSERT_EQ(v, 7);
+
+      ASSERT_TRUE(timer.Spent() < 128ms);
+    }
 
     producer.join();
   }
