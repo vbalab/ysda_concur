@@ -2,6 +2,8 @@
 
 #include "shared_state.hpp"
 
+#include <cassert>
+
 namespace exe::future {
 
 template <typename T>
@@ -19,9 +21,17 @@ class Future {
   // Non-move-assignable
   Future& operator=(Future&&) = delete;
 
+  ~Future() {
+    // Not implemented
+  }
+
+  // One-shot
   void Consume(Callback<T>) && {
     // Not implemented
   }
+
+ private:
+  // SharedState<T>*
 };
 
 }  // namespace exe::future

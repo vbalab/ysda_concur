@@ -2,6 +2,8 @@
 
 #include "shared_state.hpp"
 
+#include <cassert>
+
 namespace exe::future {
 
 template <typename T>
@@ -19,9 +21,17 @@ class Promise {
   // Non-move-assignable
   Promise& operator=(Promise&&) = delete;
 
+  ~Promise() {
+    // Not implemented
+  }
+
+  // One-shot
   void Set(T) && {
     // Not implemented
   }
+
+ private:
+  // SharedState<T>*
 };
 
 }  // namespace exe::future
