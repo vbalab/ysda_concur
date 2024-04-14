@@ -1,6 +1,6 @@
 #pragma once
 
-#include "callback.hpp"
+#include "shared_state.hpp"
 
 namespace exe::future {
 
