@@ -9,6 +9,10 @@ namespace exe::future {
 template <typename T>
 class Future {
  public:
+  using ValueType = T;
+
+  // Future
+
   // Move-constructible
   Future(Future&&) {
     // Not implemented

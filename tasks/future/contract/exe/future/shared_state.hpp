@@ -6,7 +6,7 @@
 namespace exe::future {
 
 template <typename T>
-struct SharedState {
+class SharedState {
   // Not implemented
 };
 
