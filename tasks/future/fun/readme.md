@@ -712,7 +712,7 @@ auto f = future::Just() | future::Map([] {
 - [com.twitter.util.Future](https://twitter.github.io/util/docs/com/twitter/util/Future.html), [Twitter Futures](https://twitter.github.io/finagle/guide/Futures.html)
 - [Rust Futures](https://docs.rs/futures/latest/futures/)  
 - [Futures for C++11 at Facebook](https://engineering.fb.com/2015/06/19/developer-tools/futures-for-c-11-at-facebook/), [Folly Futures](https://github.com/facebook/folly/blob/main/folly/docs/Futures.md)
-- [YTSaurus Futures](https://github.com/ytsaurus/ytsaurus/tree/main/yt/yt/core/actions)    
+- [YTsaurus Futures](https://github.com/ytsaurus/ytsaurus/tree/main/yt/yt/core/actions)    
 
 ### Errors
 
