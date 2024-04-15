@@ -9,7 +9,7 @@ void ContractExample() {
   // Функция Contract<T> создает пару (Future<T>, Promise<T>)
   auto [f, p] = future::Contract<int>;
 
-  std::thread producer([p = std::move(p)] {
+  std::thread producer([p = std::move(p)] mutable {
     // Поток-producer _обязан_ выполнить Promise (ровно один раз)
     // Метод `Set` "потребляет" Promise, он определен для rvalue reference
     std::move(p).Set(7);
@@ -26,7 +26,7 @@ void ContractExample() {
 ## `Consume`
 
 `Future` предоставляет единственный способ потребить будущее значение – подписаться
-на него.
+на него с помощью метода `Consume`:
 
 ```cpp
 auto [f, p] = future::Contract<int>();
@@ -44,8 +44,6 @@ std::move(p).Set(4);
 
 ```cpp
 // T Get(Future<T>)
-
-// ...
 
 // Подписываемся на f и паркуем поток на futex-e до тех пор, пока 
 // producer не выполнит контракт

@@ -13,7 +13,7 @@ int main() {
   auto [f, p] = future::Contract<std::string>();
 
   // Producer
-  std::thread producer([p = std::move(p)]() mutable {
+  std::thread producer([p = std::move(p)] mutable {
     std::move(p).Set("Hello");
   });
 
