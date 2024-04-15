@@ -603,13 +603,13 @@ auto f = future::Submit(pool, []() -> Result<int> {
 ### Комбинаторы
 
 ```cpp
-auto result::Ok(2)
+auto r = result::Ok(2)
       | result::Map([](int v) { return v + 1; })
       | result::AndThen([](int v) {
           return result::Ok(v + 2);  
         })
       | result::OrElse([](Error) {
-        return 42;  // Fallback
+        return result::Ok(42);  // Fallback
       });
 ```
 
