@@ -6,8 +6,8 @@
 
 ```cpp
 void ContractExample() {
-  // Функция Contract<T> создает пару (Future<T>, Promise<T>)
-  auto [f, p] = future::Contract<int>;
+  // Вызов Contract<T>() создает пару (Future<T>, Promise<T>)
+  auto [f, p] = future::Contract<int>();
 
   std::thread producer([p = std::move(p)] mutable {
     // Поток-producer _обязан_ выполнить Promise (ровно один раз)
