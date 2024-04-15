@@ -3,8 +3,9 @@
 ## Пререквизиты
 
 - [sync/wait_group](/tasks/sync/wait_group)
-- [future/contract](/tasks/future/contract)
 - [sched/run_loop](/tasks/sched/run_loop)
+- [future/contract](/tasks/future/contract)
+- [рекомендуется] [fiber/mutex](/tasks/fiber/mutex)
 
 ---
 
