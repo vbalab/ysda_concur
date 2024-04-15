@@ -45,8 +45,7 @@ future::TryFuture<Response> Hedge(Request request) {
   // primary – сбойная фьюча, представляющая удаленный вызов к некоторому сервису
   auto primary = Rpc(request);
 
-  // Когда (если) истечет таймаут, выполняем "запасной" запрос 
-  // к другой реплике сервиса
+  // "Запасной" запрос к другой реплике сервиса, выполняемый по истечению таймаута
   auto backup = future::After(99ms) | future::FlatMap([request](Unit) {
     return Rpc(request);
   });
