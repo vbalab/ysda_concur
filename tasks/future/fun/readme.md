@@ -188,7 +188,7 @@ producer.join();
 ```cpp
 auto f = future::Submit(pool, [] {
   return 7;
-);
+});
 ```
 
 ---
@@ -399,7 +399,7 @@ future::Future<int> f = future::Submit(pool, [] { return 1; })
 - `AndThen`: `TryFuture<T>`  → (`T` → `TryFuture<U>`) → `TryFuture<U>`
 - `OrElse`: `TryFuture<T>` → (`Error` → `TryFuture<T>`) → `TryFuture<T>`
 
-Комбинаторы `AndThen` / `OrElse` разделяют успешный путь / обработку ошибки в цепочке асинхронных шагов:
+Комбинаторы `AndThen` / `OrElse` разделяют успешный путь / обработку ошибки в цепочке сбойных асинхронных шагов:
 - `AndThen` вызывается только на значениях,
 - `OrElse` – только на ошибках.
 
@@ -443,13 +443,12 @@ auto compute = future::Submit(pool, [] {
 })
 
 // Вычисление с таймаутом
-// Без ожидания
-auto first = future::First(std::move(compute), std::move(timeout));
+auto compute_with_timeout = future::First(std::move(compute), std::move(timeout));
 
-auto result = future::Get(std::move(first));
+auto result = future::Get(std::move(compute_with_timeout));
 ```
 
-На вход комбинатору могут подаваться как `Future<T>`, так и `TryFuture<T>`,
+На вход комбинатору могут подаваться как fallible, так и infallible фьючи,
 но с одним и тем же underlying value type `T`.
 
 У `First` "плавающий" выходной тип:
@@ -510,7 +509,7 @@ auto f = future::Submit(pool, [] {
 });
 
 // Блокируем поток до готовности результата
-auto r = future::Get(future::Get());
+auto r = future::Get(std::move(f));
 ```
 
 Иначе говоря, `Get` синхронно "распаковывает" `Future` в её `ValueType`.
@@ -632,7 +631,7 @@ auto result::Ok(2)
 Реализуйте функцию `fiber::Await` для ожидания произвольной фьючи в файбере:
 
 ```cpp
-fiber::Go(pool, [pool] {
+fiber::Go(pool, [&pool] {
   auto f = future::Submit(pool, [] {
     return 1;
   };
