@@ -3,7 +3,7 @@ include(FetchContent)
 # --------------------------------------------------------------------
 
 # Offline mode (uncomment next line to enable)
-# set(FETCHCONTENT_FULLY_DISCONNECTED ON)
+set(FETCHCONTENT_FULLY_DISCONNECTED ON)
 
 # set(FETCHCONTENT_QUIET OFF)
 
@@ -55,7 +55,7 @@ project_log("FetchContent: sure")
 FetchContent_Declare(
         sure
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure.git
-        GIT_TAG 8b5a413a8b07dd6677e87e20c865a7efac237517
+        GIT_TAG 26fbfa27894df1e92074006a8637e68949e178d4
 )
 FetchContent_MakeAvailable(sure)
 
@@ -77,7 +77,7 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG 05c6ca7029ecc3c2e608a00785f041165d769d69
+        GIT_TAG fc4e7d3105dfede7a98ec8db290fb863c275f348
 )
 FetchContent_MakeAvailable(twist)
 
