@@ -22,7 +22,8 @@ struct StampedPtr {
   uint64_t stamp;
 
   StampedPtr(T* p, uint64_t s)
-      : raw_ptr(p), stamp(s) {
+      : raw_ptr(p),
+        stamp(s) {
     //
   }
 
@@ -52,8 +53,7 @@ struct StampedPtr {
 
 template <typename T>
 bool operator==(const StampedPtr<T>& lhs, const StampedPtr<T>& rhs) {
-  return (lhs.raw_ptr == rhs.raw_ptr) &&
-         (lhs.stamp == rhs.stamp);
+  return (lhs.raw_ptr == rhs.raw_ptr) && (lhs.stamp == rhs.stamp);
 }
 
 template <typename T>
@@ -145,7 +145,8 @@ class AtomicStampedPtr {
       : packed_ptr_(Pack(stamped_ptr)) {
   }
 
-  void Store(StampedPtr<T> stamped_ptr, std::memory_order mo = std::memory_order::seq_cst) {
+  void Store(StampedPtr<T> stamped_ptr,
+             std::memory_order mo = std::memory_order::seq_cst) {
     packed_ptr_.store(Pack(stamped_ptr), mo);
   }
 
@@ -153,26 +154,31 @@ class AtomicStampedPtr {
     return Unpack(packed_ptr_.load(mo));
   }
 
-  StampedPtr<T> Exchange(StampedPtr<T> target, std::memory_order mo = std::memory_order::seq_cst) {
+  StampedPtr<T> Exchange(StampedPtr<T> target,
+                         std::memory_order mo = std::memory_order::seq_cst) {
     PackedPtr old = packed_ptr_.exchange(Pack(target), mo);
     return Unpack(old);
   }
 
-  StampedPtr<T> FetchIncrementStamp(std::memory_order mo = std::memory_order::seq_cst) {
+  StampedPtr<T> FetchIncrementStamp(
+      std::memory_order mo = std::memory_order::seq_cst) {
     return Unpack(packed_ptr_.fetch_add(Packer::kStampIncrement, mo));
   }
 
-  bool CompareExchangeWeak(StampedPtr<T>& expected, StampedPtr<T> desired, std::memory_order success, std::memory_order failure) {
+  bool CompareExchangeWeak(StampedPtr<T>& expected, StampedPtr<T> desired,
+                           std::memory_order success,
+                           std::memory_order failure) {
     PackedPtr expected_packed = Pack(expected);
-    bool succeeded =
-        packed_ptr_.compare_exchange_weak(expected_packed, Pack(desired), success, failure);
+    bool succeeded = packed_ptr_.compare_exchange_weak(
+        expected_packed, Pack(desired), success, failure);
     if (!succeeded) {
       expected = Unpack(expected_packed);
     }
     return succeeded;
   }
 
-  bool CompareExchangeWeak(StampedPtr<T>& expected, StampedPtr<T> desired, std::memory_order mo = std::memory_order::seq_cst) {
+  bool CompareExchangeWeak(StampedPtr<T>& expected, StampedPtr<T> desired,
+                           std::memory_order mo = std::memory_order::seq_cst) {
     return CompareExchangeWeak(expected, desired, mo, mo);
   }
 
