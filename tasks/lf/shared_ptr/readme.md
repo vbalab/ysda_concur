@@ -2,11 +2,11 @@
 
 ## Пререквизиты
 
-- [lockfree/stack](/tasks/lockfree/stack)
+- [lf/diff_ref_count](/tasks/lf/diff_ref_count)
 
 ----
 
-В задаче [lockfree/stack](/tasks/lockfree/stack) подсчет ссылок был встроен прямо в реализацию лок-фри контейнера.
+В задаче [lf/diff_ref_count](/tasks/lf/diff_ref_count) подсчет ссылок был встроен прямо в реализацию лок-фри контейнера.
 
 В этой задаче мы разделим реализацию лок-фри стека и механизм подсчета ссылок.
 
