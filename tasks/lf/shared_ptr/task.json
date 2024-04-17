@@ -18,12 +18,20 @@
     },
     {
       "targets": [
+        "shared_ptr_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "shared_ptr_stress_tests"
       ],
       "profiles": [
-        "FaultyFibers",
-        "FaultyThreadsASan",
-        "FaultyThreadsTSan"
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "Release"
       ]
     },
     {
@@ -36,12 +44,20 @@
     },
     {
       "targets": [
+        "stack_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "stack_stress_tests"
       ],
       "profiles": [
-        "FaultyFibers",
-        "FaultyThreadsASan",
-        "FaultyThreadsTSan"
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "Release"
       ]
     }
   ],
