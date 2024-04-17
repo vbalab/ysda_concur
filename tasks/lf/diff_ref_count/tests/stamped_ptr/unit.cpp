@@ -100,16 +100,6 @@ TEST_SUITE(AtomicStampedPtr) {
     ASSERT_EQ(asp.Load(), StampedPtr(&n2, 4));
   }
 
-  SIMPLE_TEST(IncrementStamp) {
-    Node n{53};
-
-    AtomicStampedPtr<Node> asp({&n, 32});
-    auto sp = asp.FetchIncrementStamp();
-
-    ASSERT_EQ(sp, StampedPtr(&n, 32));
-    ASSERT_EQ(asp.Load(), StampedPtr(&n, 33));
-  }
-
   SIMPLE_TEST(CompareExchangeWeak) {
     Node n1{53};
     Node n2{37};

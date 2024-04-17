@@ -72,8 +72,6 @@ struct Packer {
   static const uintptr_t kFreeBitsMask = (uintptr_t)((1 << kFreeBits) - 1)
                                          << kFreeBitsShift;
 
-  static const uintptr_t kStampIncrement = (uintptr_t)1 << kFreeBitsShift;
-
   using PackedPtr = uintptr_t;
 
   static const size_t kMaxStamp = (1 << kFreeBits) - 1;
@@ -158,11 +156,6 @@ class AtomicStampedPtr {
                          std::memory_order mo = std::memory_order::seq_cst) {
     PackedPtr old = packed_ptr_.exchange(Pack(target), mo);
     return Unpack(old);
-  }
-
-  StampedPtr<T> FetchIncrementStamp(
-      std::memory_order mo = std::memory_order::seq_cst) {
-    return Unpack(packed_ptr_.fetch_add(Packer::kStampIncrement, mo));
   }
 
   bool CompareExchangeWeak(StampedPtr<T>& expected, StampedPtr<T> desired,

@@ -58,27 +58,6 @@ TEST_SUITE(LockFreeStack) {
     ASSERT_TRUE(stack.TryPop());
   }
 
-  // Non-default-constructible
-  // Non-copyable
-  // Non-movable
-  struct Widget {
-    int datum;
-
-    Widget(int d)
-      : datum(d) {
-    }
-
-    // Non-copyable
-    Widget(const Widget&) = delete;
-    Widget& operator=(const Widget&) = delete;
-
-    // Non-movable
-    Widget(Widget&&) = delete;
-    Widget& operator=(Widget&&) = delete;
-  };
-
-  SIMPLE_TEST(L)
-
   SIMPLE_TEST(TwoStacks) {
     LockFreeStack<int> stack_1;
     LockFreeStack<int> stack_2;
