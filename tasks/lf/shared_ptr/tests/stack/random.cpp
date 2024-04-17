@@ -2,6 +2,8 @@
 
 #include <twist/ed/std/thread.hpp>
 
+#include <twist/assist/random.hpp>
+
 #include <course/test/twist.hpp>
 #include <course/test/checksum.hpp>
 
@@ -12,19 +14,24 @@
 
 static_assert(twist::build::IsolatedSim());
 
-using Message = twist::test::Message<int>;
+using TestMessage = twist::test::Message<int>;
 
 TEST_SUITE(RandomizeLockFreeStack) {
   TWIST_RANDOMIZE(Chan, 10s) {
-    LockFreeStack<Message> stack;
+    twist::ed::std::random_device rd;
+    twist::assist::Choice choice{rd};
+
+    const size_t pushes = 1 + choice(5);
+
+    LockFreeStack<TestMessage> stack;
 
     course::test::CheckSum<int> s;
 
-    twist::ed::std::thread p([&] {
+    twist::ed::std::thread p([&, pushes] {
       twist::test::LockFreeScope lf;
 
-      for (int i = 0; i < 5; ++i) {
-        stack.Push(Message::New(i));
+      for (int i = 0; i < (int)pushes; ++i) {
+        stack.Push(TestMessage::New(i));
         twist::test::Progress();
         s.Produce(i);
       }
@@ -33,7 +40,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
     {
       twist::test::LockFreeScope lf;
 
-      size_t left = 5;
+      size_t left = pushes;
       while (left > 0) {
         auto m = stack.TryPop();
         twist::test::Progress();
@@ -52,19 +59,23 @@ TEST_SUITE(RandomizeLockFreeStack) {
   }
 
   TWIST_RANDOMIZE(PushPop, 10s) {
-    LockFreeStack<Message> stack;
+    twist::ed::std::random_device rd;
+    twist::assist::Choice choice{rd};
 
-    int push = 3;
+    const size_t threads = 2 + choice(4);
+    const size_t pushes = 1 + choice(5);
+
+    LockFreeStack<TestMessage> stack;
 
     course::test::CheckSum<int> s;
 
     twist::test::WaitGroup wg;
 
-    wg.Add(3, [&] {
+    wg.Add(threads, [&, pushes] {
       twist::test::LockFreeScope lf;
 
-      for (int i = 0; i < push; ++i) {
-        stack.Push(Message::New(i));
+      for (int i = 0; i < (int)pushes; ++i) {
+        stack.Push(TestMessage::New(i));
 
         // Report thread progress
         twist::test::Progress();
@@ -73,7 +84,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
         s.Produce(i);
       }
 
-      for (int i = 0; i < push; ++i) {
+      for (size_t i = 0; i < pushes; ++i) {
         auto m = stack.TryPop();
 
         // Not empty
