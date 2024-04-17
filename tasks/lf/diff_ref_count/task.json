@@ -33,6 +33,14 @@
         "FaultyThreadTSan",
         "Release"
       ]
+    },
+    {
+      "targets": [
+        "stack_model_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
     }
   ],
   "lint_files": [

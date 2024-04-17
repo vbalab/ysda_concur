@@ -53,9 +53,9 @@ TEST_SUITE(RandomizeLockFreeStack) {
       }
     }
 
-    TWIST_TEST_ASSERT(s.Validate(), "Checksum mismatch");
-
     p.join();
+
+    TWIST_TEST_ASSERT(s.Validate(), "Checksum mismatch");
   }
 
   TWIST_RANDOMIZE(PushPop, 10s) {
@@ -100,9 +100,9 @@ TEST_SUITE(RandomizeLockFreeStack) {
 
     });
 
-    TWIST_TEST_ASSERT(s.Validate(), "Checksum mismatch");
-
     wg.Join();
+
+    TWIST_TEST_ASSERT(s.Validate(), "Checksum mismatch");
   }
 }
 
