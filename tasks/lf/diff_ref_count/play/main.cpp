@@ -1,4 +1,3 @@
-#include "../atomic_stamped_ptr.hpp"
 #include "../lock_free_stack.hpp"
 
 #include <fmt/core.h>
