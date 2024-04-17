@@ -15,7 +15,7 @@ static_assert(twist::build::IsolatedSim());
 using Message = twist::test::Message<int>;
 
 TEST_SUITE(RandomizeLockFreeStack) {
-  TWIST_RANDOMIZE(Chan, 5s) {
+  TWIST_RANDOMIZE(Chan, 10s) {
     LockFreeStack<Message> stack;
 
     course::test::CheckSum<int> s;
@@ -51,7 +51,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
     p.join();
   }
 
-  TWIST_RANDOMIZE(PushPop, 5s) {
+  TWIST_RANDOMIZE(PushPop, 10s) {
     LockFreeStack<Message> stack;
 
     int push = 3;

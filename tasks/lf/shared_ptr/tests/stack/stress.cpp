@@ -137,12 +137,7 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 
   TWIST_TEST_ASSERT(s.Validate(), "Checksum mismatch");
   TWIST_TEST_ASSERT(!stack.TryPop(), "Expected empty stack");
-
-  {
-    size_t alive = Widget::ObjectCount();
-    fmt::println("Widgets = {}", alive);
-    TWIST_TEST_ASSERT(alive == 0, "Memory leak");
-  }
+  TWIST_TEST_ASSERT(Widget::ObjectCount() == 0, "Memory leak");
 }
 
 //////////////////////////////////////////////////////////////////////
