@@ -440,7 +440,7 @@ auto timeout = future::After(1s)
 
 auto compute = future::Submit(pool, [] {
   return 7;  // ~ Тяжелое вычисление
-})
+});
 
 // Вычисление с таймаутом
 auto compute_with_timeout = future::First(std::move(compute), std::move(timeout));
