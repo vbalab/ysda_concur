@@ -28,7 +28,7 @@ class CheckSum {
 
  private:
   void Feed(const T& item) {
-    value_.fetch_xor(std::hash<T>{}(item));
+    value_.fetch_xor(std::hash<T>{}(item), std::memory_order::relaxed);
   }
 
  private:
