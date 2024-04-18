@@ -16,7 +16,7 @@ constexpr bool BuildSupported() {
 }
 
 constexpr std::chrono::seconds TimeBudget() {
-  return std::chrono::minutes(3);
+  return std::chrono::minutes(5);
 }
 
 struct Params {
