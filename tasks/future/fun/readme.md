@@ -405,12 +405,11 @@ future::Future<int> f = future::Submit(pool, [] { return 1; })
 
 ```cpp
 auto f = future::Just() 
-    | future::Map([] -> Result<int> {
+    | future::Map([] -> Result<int> {  // Fallible
         return result::Err(IoError());
       })
     | future::AndThen([](int v) {
-        // Аналогично result::Ok
-        return future::Ok(v + 1);
+        return future::Ok(v + 1);  // Аналогично result::Ok
       })
     | future::OrElse([](Error) {
         return future::Ok(7);  // Fallback
