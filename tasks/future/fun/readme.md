@@ -473,7 +473,7 @@ auto both = future::Both(std::move(f), std::move(g));
 
 // Синхронно ожидаем двух результатов
 auto r = future::Get(std::move(both));
-// Распаковываем значение (`std::tuple`)
+// Распаковываем значение (std::tuple)
 auto [x, y] = r.value();
 ```
 
