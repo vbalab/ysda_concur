@@ -58,6 +58,16 @@ TEST_SUITE(LockFreeStack) {
     ASSERT_TRUE(stack.TryPop());
   }
 
+  struct NonDefaultConstructible {
+    NonDefaultConstructible(int) {}
+  };
+
+  SIMPLE_TEST(NonDefaultConstructible) {
+    LockFreeStack<NonDefaultConstructible> stack;
+    stack.Push(NonDefaultConstructible{7});
+    ASSERT_TRUE(stack.TryPop());
+  }
+
   SIMPLE_TEST(TwoStacks) {
     LockFreeStack<int> stack_1;
     LockFreeStack<int> stack_2;
