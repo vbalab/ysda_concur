@@ -45,10 +45,12 @@
   ],
   "lint_files": [
     "stamped_ptr.hpp",
+    "shared_ptr.hpp",
     "lock_free_stack.hpp"
   ],
   "submit_files": [
     "stamped_ptr.hpp",
+    "shared_ptr.hpp",
     "lock_free_stack.hpp"
   ],
   "forbidden_patterns": [

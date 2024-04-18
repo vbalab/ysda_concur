@@ -2,6 +2,7 @@ begin_task()
 
 set_task_sources(
         stamped_ptr.hpp
+        shared_ptr.hpp
         lock_free_stack.hpp)
 
 # Playground
