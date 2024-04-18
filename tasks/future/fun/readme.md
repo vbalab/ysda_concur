@@ -122,7 +122,7 @@ void FuturesExample() {
           return v + 1;
         });
       
-  auto r = future::Get(std::move(pipeline));
+  auto r = future::Get(std::move(pipeline));  // <- терминатор
   fmt::println("{}", *r);  // Печатает 8
   
   pool.Stop();
