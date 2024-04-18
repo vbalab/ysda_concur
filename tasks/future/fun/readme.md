@@ -738,6 +738,11 @@ auto f = future::Just() | future::Map([] {
 - https://www.haskell.org/
 - [A Gentle Introduction to Haskell](https://www.haskell.org/tutorial/)
 
+### Linear types
+
+- [Substructural type system](https://en.wikipedia.org/wiki/Substructural_type_system)
+- [Linear Haskell](https://arxiv.org/pdf/1710.09756.pdf)
+
 ### Monads
 
 #### Introduction
