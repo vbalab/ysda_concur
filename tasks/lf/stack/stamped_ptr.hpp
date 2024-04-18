@@ -2,6 +2,8 @@
 
 #include <twist/ed/std/atomic.hpp>
 
+#include <twist/trace/scope.hpp>
+
 #include <cassert>
 
 //////////////////////////////////////////////////////////////////////
@@ -72,16 +74,16 @@ struct Packer {
   static const uintptr_t kFreeBitsMask = (uintptr_t)((1 << kFreeBits) - 1)
                                          << kFreeBitsShift;
 
-  using PackedPtr = uintptr_t;
+  using PackedStampedPtr = uintptr_t;
 
   static const size_t kMaxStamp = (1 << kFreeBits) - 1;
 
-  static PackedPtr Pack(StampedPtr<T> stamped_ptr) {
+  static PackedStampedPtr Pack(StampedPtr<T> stamped_ptr) {
     return ClearFreeBits((uintptr_t)stamped_ptr.raw_ptr) |
            (stamped_ptr.stamp << kFreeBitsShift);
   }
 
-  static StampedPtr<T> Unpack(PackedPtr packed_ptr) {
+  static StampedPtr<T> Unpack(PackedStampedPtr packed_ptr) {
     return {GetRawPointer(packed_ptr), GetStamp(packed_ptr)};
   }
 
@@ -107,16 +109,31 @@ struct Packer {
     }
   }
 
-  static uint64_t GetStamp(PackedPtr packed_ptr) {
+  static uint64_t GetStamp(PackedStampedPtr packed_ptr) {
     return packed_ptr >> kFreeBitsShift;
   }
 
-  static T* GetRawPointer(PackedPtr packed_ptr) {
+  static T* GetRawPointer(PackedStampedPtr packed_ptr) {
     return (T*)ToCanonicalForm(packed_ptr);
   }
 };
 
 }  // namespace detail
+
+//////////////////////////////////////////////////////////////////////
+
+template <typename T>
+using PackedStampedPtr = typename detail::Packer<T>::PackedStampedPtr;
+
+template <typename T>
+PackedStampedPtr<T> Pack(StampedPtr<T> ptr) {
+  return detail::Packer<T>::Pack(ptr);
+}
+
+template <typename T>
+StampedPtr<T> Unpack(PackedStampedPtr<T> ptr) {
+  return detail::Packer<T>::Unpack(ptr);
+}
 
 //////////////////////////////////////////////////////////////////////
 
@@ -130,38 +147,59 @@ struct Packer {
 // asp->Foo();
 // asp.CompareExchangeWeak(expected_stamped_ptr, {raw_ptr, 42});
 
+// auto e =
+// top_.compare_exchange(target.Pack(),
+
 template <typename T>
 class AtomicStampedPtr {
   using Packer = detail::Packer<T>;
-  using PackedPtr = typename Packer::PackedPtr;
+  using PackedStampedPtr = typename Packer::PackedStampedPtr;
 
  public:
   static const size_t kMaxStamp = Packer::kMaxStamp;
 
  public:
-  explicit AtomicStampedPtr(StampedPtr<T> stamped_ptr)
-      : packed_ptr_(Pack(stamped_ptr)) {
+  explicit AtomicStampedPtr(StampedPtr<T> ptr)
+      : packed_ptr_(Pack(ptr)) {
   }
 
-  void Store(StampedPtr<T> stamped_ptr,
-             std::memory_order mo = std::memory_order::seq_cst) {
-    packed_ptr_.store(Pack(stamped_ptr), mo);
+  void Store(StampedPtr<T> ptr,
+             std::memory_order mo = std::memory_order::seq_cst,
+             twist::trace::Scope = twist::trace::Scope("Store")) {
+    packed_ptr_.store(Pack(ptr), mo);
   }
 
-  StampedPtr<T> Load(std::memory_order mo = std::memory_order::seq_cst) const {
+  StampedPtr<T> Load(std::memory_order mo = std::memory_order::seq_cst,
+                     twist::trace::Scope = twist::trace::Scope("Load")) const {
     return Unpack(packed_ptr_.load(mo));
   }
 
-  StampedPtr<T> Exchange(StampedPtr<T> target,
-                         std::memory_order mo = std::memory_order::seq_cst) {
-    PackedPtr old = packed_ptr_.exchange(Pack(target), mo);
-    return Unpack(old);
+  StampedPtr<T> Exchange(
+      StampedPtr<T> target, std::memory_order mo = std::memory_order::seq_cst,
+      twist::trace::Scope = twist::trace::Scope("Exchange")) {
+    PackedStampedPtr old_packed = packed_ptr_.exchange(Pack(target), mo);
+    return Unpack(old_packed);
   }
 
-  bool CompareExchangeWeak(StampedPtr<T>& expected, StampedPtr<T> desired,
-                           std::memory_order success,
-                           std::memory_order failure) {
-    PackedPtr expected_packed = Pack(expected);
+  bool CompareExchangeWeak(
+      StampedPtr<T>& expected, StampedPtr<T> desired, std::memory_order success,
+      std::memory_order failure,
+      twist::trace::Scope = twist::trace::Scope("CompareExchangeWeak")) {
+    return CompareExchangeWeakImpl(expected, desired, success, failure);
+  }
+
+  bool CompareExchangeWeak(
+      StampedPtr<T>& expected, StampedPtr<T> desired,
+      std::memory_order mo = std::memory_order::seq_cst,
+      twist::trace::Scope = twist::trace::Scope("CompareExchangeWeak")) {
+    return CompareExchangeWeakImpl(expected, desired, mo, mo);
+  }
+
+ private:
+  bool CompareExchangeWeakImpl(StampedPtr<T>& expected, StampedPtr<T> desired,
+                               std::memory_order success,
+                               std::memory_order failure) {
+    PackedStampedPtr expected_packed = Pack(expected);
     bool succeeded = packed_ptr_.compare_exchange_weak(
         expected_packed, Pack(desired), success, failure);
     if (!succeeded) {
@@ -170,20 +208,15 @@ class AtomicStampedPtr {
     return succeeded;
   }
 
-  bool CompareExchangeWeak(StampedPtr<T>& expected, StampedPtr<T> desired,
-                           std::memory_order mo = std::memory_order::seq_cst) {
-    return CompareExchangeWeak(expected, desired, mo, mo);
-  }
-
  private:
-  static PackedPtr Pack(StampedPtr<T> stamped_ptr) {
-    return Packer::Pack(stamped_ptr);
+  static PackedStampedPtr Pack(StampedPtr<T> ptr) {
+    return Packer::Pack(ptr);
   }
 
-  static StampedPtr<T> Unpack(PackedPtr packed_ptr) {
+  static StampedPtr<T> Unpack(PackedStampedPtr packed_ptr) {
     return Packer::Unpack(packed_ptr);
   }
 
  private:
-  twist::ed::std::atomic<PackedPtr> packed_ptr_;
+  twist::ed::std::atomic<PackedStampedPtr> packed_ptr_;
 };

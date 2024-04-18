@@ -12,9 +12,11 @@
 #include <twist/test/message.hpp>
 #include <twist/test/lock_free.hpp>
 
+#include <random>
+
 static_assert(twist::build::IsolatedSim());
 
-using TestMessage = twist::test::Message<int>;
+using TestMessage = twist::test::Message<uint64_t>;
 
 TEST_SUITE(RandomizeLockFreeStack) {
   TWIST_RANDOMIZE(Chan, 10s) {
@@ -25,15 +27,19 @@ TEST_SUITE(RandomizeLockFreeStack) {
 
     LockFreeStack<TestMessage> stack;
 
-    course::test::CheckSum<int> s;
+    course::test::CheckSum<uint64_t> s;
 
     twist::ed::std::thread p([&, pushes] {
       twist::test::LockFreeScope lf;
 
-      for (int i = 0; i < (int)pushes; ++i) {
-        stack.Push(TestMessage::New(i));
+      std::mt19937_64 twister{42};
+
+      for (size_t i = 0; i < pushes; ++i) {
+        auto d = twister();
+
+        stack.Push(TestMessage::New(d));
         twist::test::Progress();
-        s.Produce(i);
+        s.Produce(d);
       }
     });
 
@@ -46,7 +52,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
         twist::test::Progress();
 
         if (m) {
-          int v = m->Read();  // Happens-before
+          auto v = m->Read();
           s.Consume(v);  // Checksum
           --left;
         }
@@ -58,7 +64,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
     TWIST_TEST_ASSERT(s.Validate(), "Checksum mismatch");
   }
 
-  TWIST_RANDOMIZE(PushPop, 10s) {
+  TWIST_RANDOMIZE(PushPop, 30s) {
     twist::ed::std::random_device rd;
     twist::assist::Choice choice{rd};
 
@@ -67,35 +73,41 @@ TEST_SUITE(RandomizeLockFreeStack) {
 
     LockFreeStack<TestMessage> stack;
 
-    course::test::CheckSum<int> s;
+    course::test::CheckSum<uint64_t> s;
 
     twist::test::WaitGroup wg;
 
     wg.Add(threads, [&, pushes] {
       twist::test::LockFreeScope lf;
 
-      for (int i = 0; i < (int)pushes; ++i) {
-        stack.Push(TestMessage::New(i));
-
-        // Report thread progress
-        twist::test::Progress();
-
-        // Checksum
-        s.Produce(i);
-      }
+      std::mt19937_64 twister{42};
 
       for (size_t i = 0; i < pushes; ++i) {
-        auto m = stack.TryPop();
+        {
+          auto d = twister();
 
-        // Not empty
-        TWIST_TEST_ASSERT(m, "Expected message");
+          stack.Push(TestMessage::New(d));
 
-        // Report thread progress
-        twist::test::Progress();
+          // Report thread progress
+          twist::test::Progress();
 
-        // Assuming m has value
-        int v = m->Read();  // Happens-before
-        s.Consume(v);
+          // Checksum
+          s.Produce(d);
+        }
+
+        {
+          auto m = stack.TryPop();
+
+          // Not empty
+          TWIST_TEST_ASSERT(m, "Expected message");
+
+          // Report thread progress
+          twist::test::Progress();
+
+          // Assuming m has value
+          auto v = m->Read();
+          s.Consume(v);
+        }
       }
 
     });
