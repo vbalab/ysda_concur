@@ -3,6 +3,7 @@
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
 #include <course/test/checksum.hpp>
+#include <course/test/counted.hpp>
 
 #include <twist/test/assert.hpp>
 #include <twist/test/lock_free.hpp>
@@ -12,94 +13,40 @@
 
 #include <atomic>
 #include <limits>
+#include <random>
 
 //////////////////////////////////////////////////////////////////////
 
-template <typename T>
-struct Counted {
-  static std::atomic<size_t> count;
-  static size_t limit;
+struct Message: public course::test::Counted<Message> {
+  uint64_t datum;
 
-  Counted() {
-    IncrementCount();
-  }
-
-  Counted(const Counted&) {
-    IncrementCount();
-  }
-
-  Counted(Counted&&) {
-    IncrementCount();
-  }
-
-  Counted& operator=(const Counted&) {
-    // No-op
-  }
-
-  Counted& operator=(Counted&&) {
-    // No-op
-  }
-
-  ~Counted() {
-    DecrementCount();
-  }
-
-  static void SetLimit(size_t value) {
-    limit = value;
-  }
-
-  static size_t ObjectCount() {
-    return count.load();
-  }
-
- private:
-  static void IncrementCount() {
-    TWIST_TEST_ASSERT(
-        count.fetch_add(1, std::memory_order::relaxed) + 1 < limit,
-        "Too many alive objects");
-  }
-
-  static void DecrementCount() {
-    count.fetch_sub(1, std::memory_order::relaxed);
-  }
-};
-
-template <typename T>
-std::atomic<size_t> Counted<T>::count = 0;
-
-template <typename T>
-size_t Counted<T>::limit = std::numeric_limits<size_t>::max();
-
-//////////////////////////////////////////////////////////////////////
-
-struct Widget: public Counted<Widget> {
-  size_t data;
-
-  explicit Widget(size_t d)
-      : data(d) {
+  explicit Message(uint64_t d)
+      : datum(d) {
   }
 };
 
 //////////////////////////////////////////////////////////////////////
 
 void StressTest(size_t threads, size_t batch_size_limit) {
-  LockFreeStack<Widget> stack;
+  LockFreeStack<Message> stack;
 
   // Producers-consumers checksum
-  course::test::CheckSum<size_t> s;
+  course::test::CheckSum<uint64_t> s;
 
   // Statistics
   std::atomic<size_t> ops{0};
 
   // Set hard limit on number of alive objects
-  Widget::SetLimit(1024);
+  Message::SetLimit(1024);
 
   // Run threads
 
   twist::test::WaitGroup wg;
 
-  wg.Add(threads, [&] {
+  wg.Add(threads, [&](size_t index) {
     twist::test::LockFreeScope lf;
+
+    std::mt19937_64 twister{index};
 
     course::test::TimeBudget budget;
 
@@ -110,10 +57,10 @@ void StressTest(size_t threads, size_t batch_size_limit) {
       // Push
 
       for (size_t j = 0; j < batch; ++j) {
-        Widget w{iter};
+        Message m{twister()};
 
-        s.Produce(w.data);
-        stack.Push(std::move(w));
+        s.Produce(m.datum);
+        stack.Push(std::move(m));
         twist::test::Progress();
 
         ops.fetch_add(1, std::memory_order::relaxed);
@@ -122,10 +69,10 @@ void StressTest(size_t threads, size_t batch_size_limit) {
       // Pop
 
       for (size_t j = 0; j < batch; ++j) {
-        auto w = stack.TryPop();
+        auto m = stack.TryPop();
         twist::test::Progress();
-        ASSERT_TRUE(w);
-        s.Consume(w->data);
+        ASSERT_TRUE(m);
+        s.Consume(m->datum);
       }
     }
   });
@@ -137,7 +84,7 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 
   TWIST_TEST_ASSERT(s.Validate(), "Checksum mismatch");
   TWIST_TEST_ASSERT(!stack.TryPop(), "Expected empty stack");
-  TWIST_TEST_ASSERT(Widget::ObjectCount() == 0, "Memory leak");
+  TWIST_TEST_ASSERT(Message::ObjectCount() == 0, "Memory leak");
 }
 
 //////////////////////////////////////////////////////////////////////
