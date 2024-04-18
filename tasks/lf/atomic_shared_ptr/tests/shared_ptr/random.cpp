@@ -4,21 +4,22 @@
 
 #include <course/test/twist.hpp>
 
+#include <twist/assist/shared.hpp>
+
 #include <twist/test/assert.hpp>
-#include <twist/test/message.hpp>
 #include <twist/test/lock_free.hpp>
 
 static_assert(twist::build::IsolatedSim());
 
 TEST_SUITE(AtomicSharedPtr) {
   TWIST_RANDOMIZE(Race, 5s) {
-    using SharedVar = twist::assist::Shared<int>;
+    using SharedInt = twist::assist::Shared<int>;
 
     // Init
 
-    AtomicSharedPtr<SharedVar> asp;
+    AtomicSharedPtr<SharedInt> asp;
 
-    asp.Store(MakeShared<SharedVar>(1));
+    asp.Store(MakeShared<SharedInt>(1));
 
     // Concurrent
 
@@ -40,7 +41,7 @@ TEST_SUITE(AtomicSharedPtr) {
     twist::ed::std::thread writer([&] {
       twist::test::LockFreeScope lf;
 
-      asp.Store(MakeShared<SharedVar>(2));
+      asp.Store(MakeShared<SharedInt>(2));
       twist::test::Progress();
     });
 

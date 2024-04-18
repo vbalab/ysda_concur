@@ -1,4 +1,4 @@
 # Tasks
 
-add_subdirectory(diff_ref_count)
-add_subdirectory(shared_ptr)
+add_subdirectory(stack)
+add_subdirectory(atomic_shared_ptr)

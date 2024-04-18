@@ -4,6 +4,8 @@
 
 #include <twist/ed/std/atomic.hpp>
 
+#include <twist/assist/memory.hpp>
+
 #include <optional>
 
 // Treiber unbounded lock-free stack

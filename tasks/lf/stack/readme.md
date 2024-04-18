@@ -1,6 +1,6 @@
 # Treiber Stack
 
-Реализуйте [лок-фри MPMC стек Трeйбера](https://en.wikipedia.org/wiki/Treiber_stack).
+В этой задаче мы напишем [лок-фри MPMC стек Трeйбера](https://en.wikipedia.org/wiki/Treiber_stack).
 
 ## Подсчет ссылок
 
