@@ -55,7 +55,7 @@ struct ProtectedPtr {
   }
 
   ~ProtectedPtr() {
-    Reset();
+    DoReset();
   }
 
  private:
