@@ -5,6 +5,7 @@
 #include <twist/ed/std/atomic.hpp>
 
 #include <twist/assist/memory.hpp>
+#include <twist/trace/scope.hpp>
 
 #include <cassert>
 #include <cstdlib>  // std::abort
