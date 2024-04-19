@@ -13,7 +13,7 @@ class [[nodiscard]] Future {
 
   // Future
 
-  // Movable-constructible
+  // Move-constructible
   Future(Future&&) {
     // Not implemented
   }
@@ -22,7 +22,7 @@ class [[nodiscard]] Future {
   Future(const Future&) = delete;
   Future& operator=(const Future&) = delete;
 
-  // Non-copy-assignable
+  // Non-move-assignable
   Future& operator=(Future&&) = delete;
 
   ~Future() {
