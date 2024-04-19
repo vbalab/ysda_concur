@@ -46,7 +46,8 @@ class LockFreeStack {
         return std::nullopt;
       }
 
-      if (top_.compare_exchange_weak(curr_top, twist::assist::Ptr(curr_top)->next)) {
+      if (top_.compare_exchange_weak(curr_top,
+                                     twist::assist::Ptr(curr_top)->next)) {
         T value = std::move(curr_top->value);
         top_guard.Reset();
         mutator.Retire(curr_top);
