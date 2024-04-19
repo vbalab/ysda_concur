@@ -1,6 +1,9 @@
 # Hazard Pointers
 
-Реализуйте MPMC лок-фри очередь [Michael-Scott](https://www.cs.rochester.edu/~scott/papers/1996_PODC_queues.pdf).
+Реализуйте MPMC лок-фри очередь Майкла-Скотта:
+
+- [Simple, Fast, and Practical Non-Blocking and Blocking Concurrent Queue Algorithms](https://www.cs.rochester.edu/~scott/papers/1996_PODC_queues.pdf)
+- [Lock-free структуры данных. Очередной трактат](https://habr.com/ru/articles/219201/)
 
 Для управления памятью используйте [Hazard Pointers](https://www.cs.otago.ac.nz/cosc440/readings/hazard-pointers.pdf).
 
@@ -99,6 +102,6 @@ std::optional<T> LockFreeStack<T>::TryPop() {
 
 ## Задание
 
-1) Реализуйте [лок-фри очередь Michael-Scott](lock_free_queue.hpp) без управления памятью (тесты [queue/lf.json](pipelines/queue/lf.json))
+1) Реализуйте [лок-фри очередь Michael-Scott](lock_free_queue.hpp) с неограниченным потреблением памяти (тесты [queue/lf.json](pipelines/queue/lf.json))
 2) Реализуйте [hazard pointers](hazard/) (тесты [stack.json](pipelines/stack.json))
 3) Добавьте hazard pointers в очередь MS (тесты [queue/lf_mm.json](pipelines/queue/lf_mm.json))
