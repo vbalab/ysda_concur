@@ -77,10 +77,10 @@ TEST_SUITE(RandomizeLockFreeStack) {
 
     twist::test::WaitGroup wg;
 
-    wg.Add(threads, [&, pushes] {
+    wg.Add(threads, [&, pushes](size_t index) {
       twist::test::LockFreeScope lf;
 
-      std::mt19937_64 twister{42};
+      std::mt19937_64 twister{index};
 
       for (size_t i = 0; i < pushes; ++i) {
         {

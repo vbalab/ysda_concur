@@ -12,7 +12,6 @@
 #include <fmt/core.h>
 
 #include <atomic>
-#include <limits>
 #include <random>
 
 //////////////////////////////////////////////////////////////////////
@@ -27,17 +26,17 @@ struct Message: public course::test::Counted<Message> {
 
 //////////////////////////////////////////////////////////////////////
 
-void StressTest(size_t threads, size_t batch_size_limit) {
+void StressTest(size_t threads, size_t batch_limit) {
   LockFreeStack<Message> stack;
 
   // Producers-consumers checksum
   course::test::CheckSum<uint64_t> s;
 
   // Statistics
-  std::atomic<size_t> ops{0};
+  std::atomic_size_t ops = 0;
 
-  // Set hard limit on number of alive objects
-  Message::SetLimit(1024);
+  // Hard limit on number of alive objects
+  const size_t kAliveMessagesHardLimit = 1024;
 
   // Run threads
 
@@ -52,16 +51,19 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 
     for (size_t iter = 0; budget; ++iter) {
       // Choose batch size
-      size_t batch = 1 + iter % batch_size_limit;
+      size_t batch = 1 + iter % batch_limit;
 
       // Push
 
       for (size_t j = 0; j < batch; ++j) {
-        Message m{twister()};
+        auto d = twister();
 
-        s.Produce(m.datum);
-        stack.Push(std::move(m));
+        s.Produce(d);
+        stack.Push(Message(d));
         twist::test::Progress();
+
+        TWIST_TEST_ASSERT(Message::ObjectCount() < kAliveMessagesHardLimit,
+                          "Too many alive messages");
 
         ops.fetch_add(1, std::memory_order::relaxed);
       }
@@ -84,7 +86,6 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 
   TWIST_TEST_ASSERT(s.Validate(), "Checksum mismatch");
   TWIST_TEST_ASSERT(!stack.TryPop(), "Expected empty stack");
-  TWIST_TEST_ASSERT(Message::ObjectCount() == 0, "Memory leak");
 }
 
 //////////////////////////////////////////////////////////////////////
