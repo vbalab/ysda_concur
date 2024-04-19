@@ -22,7 +22,7 @@ class LockFreeStack {
   LockFreeStack() = default;
 
   void Push(T value) {
-    twist::trace::Scope push{domain};
+    twist::trace::Scope push{stack};
 
     Node* new_node = new Node{std::move(value)};
     new_node->next = top_.load();
@@ -33,7 +33,7 @@ class LockFreeStack {
   }
 
   std::optional<T> TryPop() {
-    twist::trace::Scope try_pop{domain};
+    twist::trace::Scope try_pop{stack};
 
     auto mutator = hazard::Manager::Get().MakeMutator();
 
@@ -67,5 +67,5 @@ class LockFreeStack {
 
  private:
   twist::ed::std::atomic<Node*> top_{nullptr};
-  static inline twist::trace::Domain domain{"Stack"};
+  static inline twist::trace::Domain stack{"Stack"};
 };

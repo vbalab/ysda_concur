@@ -21,17 +21,17 @@ struct PtrGuard {
 
   template <typename T>
   T* Protect(twist::ed::std::atomic<T*>& /*atomic_ptr*/,
-             twist::trace::Scope = twist::trace::Scope(domain, "Protect")) {
+             twist::trace::Scope = twist::trace::Scope(guard, "Protect")) {
     return nullptr;  // Not implemented
   }
 
   template <typename T>
   void Announce(T* /*ptr*/,
-                twist::trace::Scope = twist::trace::Scope(domain, "Announce")) {
+                twist::trace::Scope = twist::trace::Scope(guard, "Announce")) {
     // Not implemented
   }
 
-  void Reset(twist::trace::Scope = twist::trace::Scope(domain, "Reset")) {
+  void Reset(twist::trace::Scope = twist::trace::Scope(guard, "Reset")) {
     // Not implemented
   }
 
@@ -46,7 +46,7 @@ struct PtrGuard {
 
  private:
   // Tracing
-  static inline twist::trace::Domain domain{"HazardPtr"};
+  static inline twist::trace::Domain guard{"HazardPtr"};
 
  private:
   HazardPtr* slot_;
