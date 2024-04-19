@@ -11,6 +11,12 @@
 - [Hazard Pointers: Safe Memory Reclamation for Lock-Free Objects](https://www.cs.otago.ac.nz/cosc440/readings/hazard-pointers.pdf)
 - [Схемы управления памятью для лок-фри структур данных](https://habr.com/ru/articles/202190/)
 
+### Промышленные реализации
+
+- [Folly](https://github.com/facebook/folly/blob/main/folly/synchronization/Hazptr.h)
+- [YTsaurus](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yt/core/misc/hazard_ptr.h)
+- [YDB](https://github.com/ydb-platform/ydb/blob/main/ydb/core/util/hazard.h)
+
 
 ### API
 
@@ -37,7 +43,7 @@ _Мутатором_ (_mutator_) в алгоритмах [garbage collection](ht
 Число мутаторов в программе, таким образом, не превосходит число потоков; для каждого потока может существовать не более одного мутатора.
 
 Методы:
-- `PtrGuard GetHazardPtr(size_t index)` – получить тред-локальный `HazardPtr` с заданным `index`.
+- `PtrGuard GetHazardPtr(size_t index)` – получить тред-локальный `HazardPtr` с заданным индексом.
 - `void Retire(T* ptr)` – добавить объект в локальную очередь на удаление (_retire list_)
 
 #### `PtrGuard`
@@ -45,7 +51,7 @@ _Мутатором_ (_mutator_) в алгоритмах [garbage collection](ht
 `PtrGuard` – RAII guard для тред-локального `HazardPtr`.
 
 Методы:
-- `T* Protect(atomic<T*>& atomic_ptr)` – прочитать указатель на объект из `atomic_ptr` и защитить этот объект от удаления через данный `HazardPtr`.
+- `T* Protect(atomic<T*>& atomic_ptr)` – прочитать указатель на объект из `atomic_ptr` пользователя и защитить этот объект от удаления через данный `HazardPtr`.
 - `void Announce(T* ptr)` – анонсировать обращение к объекту для других потоков через данный `HazardPtr`
 - `void Reset()` – вручную сбросить `HazardPtr`
 
@@ -84,12 +90,6 @@ std::optional<T> LockFreeStack<T>::TryPop() {
   }
 }
 ```
-
-### Промышленные реализации
-
-- [Folly](https://github.com/facebook/folly/blob/main/folly/synchronization/Hazptr.h)
-- [YTsaurus](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yt/core/misc/hazard_ptr.h)
-- [YDB](https://github.com/ydb-platform/ydb/blob/main/ydb/core/util/hazard.h)
 
 ### Требования к реализации
 
