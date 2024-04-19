@@ -19,7 +19,7 @@ class LockFreeStack {
   };
 
  public:
-  void Push(T /*item*/) {
+  void Push(T /*value*/) {
     // Not implemented
   }
 
