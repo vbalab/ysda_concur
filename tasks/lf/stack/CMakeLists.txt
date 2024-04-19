@@ -4,8 +4,9 @@ set_task_sources(
         stamped_ptr.hpp
         lock_free_stack.hpp)
 
-# Playground
 add_task_playground(play)
+
+# Tests
 
 # Stamped ptr
 add_task_test(stamped_ptr_unit_tests tests/stamped_ptr/unit.cpp)

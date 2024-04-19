@@ -6,7 +6,9 @@ set_task_sources(
         lock_free_stack.hpp
         lock_free_queue.hpp)
 
-# Hazard
+add_task_playground(play)
+
+# Tests
 
 # Stack
 add_task_test(stack_unit_tests tests/stack/unit.cpp)

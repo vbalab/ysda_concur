@@ -5,6 +5,8 @@ set_task_sources(
         shared_ptr.hpp
         lock_free_stack.hpp)
 
+add_task_playground(play)
+
 # Tests
 
 # Stamped ptr
