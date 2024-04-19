@@ -4,9 +4,9 @@
 
 namespace hazard {
 
-Manager* Manager::Get() {
+Manager& Manager::Get() {
   TWISTED_STATIC(Manager, instance);
-  return &instance;
+  return *instance;
 }
 
 Mutator Manager::MakeMutator() {

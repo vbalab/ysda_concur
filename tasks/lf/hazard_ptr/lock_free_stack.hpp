@@ -31,7 +31,7 @@ class LockFreeStack {
   }
 
   std::optional<T> TryPop() {
-    auto mutator = hazard::Manager::Get()->MakeMutator();
+    auto mutator = hazard::Manager::Get().MakeMutator();
 
     while (true) {
       hazard::ProtectedPtr<Node> curr_top = mutator.Protect(0, top_);

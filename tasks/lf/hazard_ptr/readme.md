@@ -54,7 +54,7 @@ _Мутатором_ (_mutator_) в алгоритмах [garbage collection](ht
 template <typename T>
 std::optional<T> LockFreeStack<T>::TryPop() {
   // Получаем Mutator для работы с hazard pointers текущего потока
-  auto mutator = hazard::Manager::Get()->MakeMutator();
+  auto mutator = hazard::Manager::Get().MakeMutator();
 
   while (true) {
     // Читаем  указатель на узел из атомика и защищаем его (узел) от удаления

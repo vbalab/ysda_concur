@@ -8,7 +8,7 @@ class Manager {
   friend class Mutator;
 
  public:
-  static Manager* Get();
+  static Manager& Get();
 
   Mutator MakeMutator();
 
