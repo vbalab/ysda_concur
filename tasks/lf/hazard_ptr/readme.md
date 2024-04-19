@@ -37,16 +37,20 @@ _Мутатором_ (_mutator_) в алгоритмах [garbage collection](ht
 Число мутаторов в программе, таким образом, не превосходит число потоков; для каждого потока может существовать не более одного мутатора.
 
 Методы:
-- `ProtectedPtr<T> Protect(size_t index, atomic<T*>& ptr)` – прочитать указатель на объект из атомика `ptr` и защитить этот объект от удаления для последующих обращений к нему, используя тред-локальный `HazardPtr` с индексом `index`.
-- `void Announce(size_t index, T* ptr)` – анонсировать обращение к объекту для других потоков через тред-локальный `HazardPtr` с индексом `index`
-- `void Reset(size_t index)` – вручную сбросить `HazardPtr`
+- `PtrGuard GetHazardPtr(size_t index)` – получить тред-локальный `HazardPtr` с заданным `index`.
 - `void Retire(T* ptr)` – добавить объект в локальную очередь на удаление (_retire list_)
 
-#### `ProtectedPtr<T>`
+#### `PtrGuard`
 
-Защищает объект от удаления, запланированного через `Mutator::Retire` из другого потока.
+`PtrGuard` – RAII guard для тред-локального `HazardPtr`.
 
-Объект `T`, на который указывает `ProtectedPtr`, защищен данным потоком от удаления до разрушения `ProtectedPtr` или до вызова на нем `Reset`.
+Методы:
+- `T* Protect(atomic<T*>& atomic_ptr)` – прочитать указатель на объект из `atomic_ptr` и защитить этот объект от удаления через данный `HazardPtr`.
+- `void Announce(T* ptr)` – анонсировать обращение к объекту для других потоков через данный `HazardPtr`
+- `void Reset()` – вручную сбросить `HazardPtr`
+
+Объект, защищенный через `Protect`, защищен от удаления до разрушения `PtrGuard` или до вызова на нем `Protect` / `Announce` / `Reset`.
+
 
 #### Пример использования 
 
@@ -58,23 +62,23 @@ std::optional<T> LockFreeStack<T>::TryPop() {
   // Получаем Mutator для работы с hazard pointers текущего потока
   auto mutator = hazard::Manager::Get().MakeMutator();
 
+  // Получаем hazard pointer (в виде hazard::PtrGuard)
+  auto top_guard = mutator.GetHazardPtr(0);
+
   while (true) {
-    // Читаем  указатель на узел из атомика и защищаем его (узел) от удаления
-    hazard::ProtectedPtr<Node> curr_top = mutator.Protect(0, top_);
-    // Узел, на который указывает curr_top будет защищен данным потоком
-    // до разрушения ProtectedPtr или до вызова на нем Reset
-    
-    // У ProtectedPtr определен explicit operator bool
-    if (!curr_top) {
+    // _Атомарно_ 1) читаем указатель на вершину стека и 2) защищаем ее от удаления
+    Node* curr_top = top_guard.Protect(top_);
+
+    if (curr_top == nullptr) {
       return std::nullopt;
     }
 
-    Node* expected_top = curr_top.Get();
-    if (top_.compare_exchange_weak(expected_top, curr_top->next)) {
+    if (top_.compare_exchange_weak(curr_top, curr_top->next)) {
       T value = std::move(curr_top->value);
-      // Вызов Reset на ProtectedPtr снимает защиту на удаление узла
-      // mutator.Retire(T*) планирует удаление узла
-      mutator.Retire(curr_top.Reset());
+      // Сбрасываем hazard pointer
+      top_guard.Reset();
+      // Планируем удаление узла
+      mutator.Retire(curr_top);
       return value;
     }
   }
