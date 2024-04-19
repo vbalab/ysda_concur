@@ -67,7 +67,7 @@ std::optional<T> LockFreeStack<T>::TryPop() {
       return std::nullopt;
     }
 
-    Node* expected_top = curr_top.Get();  // Получаем сырой указатель
+    Node* expected_top = curr_top.Get();
     if (top_.compare_exchange_weak(expected_top, curr_top->next)) {
       T value = std::move(curr_top->value);
       // Вызов Reset на ProtectedPtr снимает защиту на удаление узла
