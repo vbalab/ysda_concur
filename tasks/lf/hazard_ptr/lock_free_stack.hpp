@@ -67,5 +67,5 @@ class LockFreeStack {
 
  private:
   twist::ed::std::atomic<Node*> top_{nullptr};
-  static inline twist::trace::Domain stack{"Stack"};
+  twist::trace::Domain stack{"Stack"};
 };
