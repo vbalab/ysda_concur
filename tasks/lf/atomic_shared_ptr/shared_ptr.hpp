@@ -18,7 +18,7 @@ struct SplitCount {
   int32_t strong;  // > 0
 };
 
-static_assert(sizeof(SplitCount) == sizeof(size_t), "Not supported");
+static_assert(sizeof(SplitCount) == sizeof(size_t), "AtomicSharedPtr supported");
 
 }  // namespace detail
 
