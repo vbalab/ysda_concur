@@ -1,8 +1,8 @@
 #pragma once
 
-#include <twist/ed/std/atomic.hpp>
-
 #include <hazard/manager.hpp>
+
+#include <twist/ed/std/atomic.hpp>
 
 #include <twist/assist/memory.hpp>
 #include <twist/trace/scope.hpp>
