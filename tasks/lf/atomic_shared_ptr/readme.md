@@ -6,20 +6,21 @@
 
 ----
 
-В задаче [lf/stack](/tasks/lf/stack) подсчет ссылок был встроен прямо в реализацию лок-фри контейнера.
+В задаче [lf/stack](/tasks/lf/stack) подсчет ссылок был встроен прямо в реализацию лок-фри стека.
 
-В этой задаче мы разделим реализацию лок-фри стека и механизм подсчета ссылок и получим универсальный механизм для управления памятью для лок-фри.
+В этой задаче мы разделим реализацию лок-фри стека / подсчет ссылок и получим универсальный механизм управления памятью, подходящий для произвольной лок-фри структуры данных.
 
-## `atomic_shared_ptr`
+## `AtomicSharedPtr`
 
-[`atomic_shared_ptr`](https://en.cppreference.com/w/cpp/experimental/atomic_shared_ptr) держит сильную ссылку на разделяемый объект и позволяет выполнять над ней стандартные атомарные операции: `store`, `load`, `compare_exchange_weak` и т.д.
+[`AtomicSharedPtr<T>`](shared_ptr.hpp) держит сильную ссылку (`SharedPtr<T>`) на разделяемый объект и позволяет выполнять над ней стандартные атомарные операции: `Store`, `Load`, `CompareExchangeWeak` и т.д.
 
-Можно представлять, что `atomic_shared_ptr` – это `atomic<shared_ptr>`.
+Можно представлять, что `AtomicSharedPtr<T>` – это `atomic<SharedPtr<T>>`.
 
-Атомарность операций в `atomic_shared_ptr` обеспечивается уже не на уровне процессора, а с помощью специального лок-фри алгоритма.
+Атомарность операций в `AtomicSharedPtr<T>` обеспечивается уже не на уровне процессора, а с помощью специального лок-фри алгоритма.
 
 ### References
 
+- [`std::atomic_shared_ptr`](https://en.cppreference.com/w/cpp/experimental/atomic_shared_ptr)
 - [Implementing a Lock-free `atomic_shared_ptr`](https://github.com/brycelelbach/cppnow_presentations_2016/blob/master/01_wednesday/implementing_a_lock_free_atomic_shared_ptr.pdf)
 - [A Lock-Free Atomic Shared Pointer in Modern Cpp](https://www.youtube.com/watch?v=gTpubZ8N0no)
 - [`folly::AtomicSharedPtr`](https://github.com/facebook/folly/blob/main/folly/concurrency/AtomicSharedPtr.h)
