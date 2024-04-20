@@ -2,8 +2,9 @@
 
 Concurrency / Stackful fibers
 
-- [Coro](coro)
+- [Coroutine](coro)
 - [Yield](yield)
 - [SleepFor](sleep_for)  
 - [Mutex](mutex)
 - [Strand](strand)
+- [Channel](channel)
