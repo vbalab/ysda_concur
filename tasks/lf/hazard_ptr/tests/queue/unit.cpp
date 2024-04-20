@@ -40,23 +40,20 @@ TEST_SUITE(LockFreeQueue) {
   }
 
   struct MoveOnly {
-    explicit MoveOnly(int v) : value(v) {
-    }
-
-    // Non-movable
-    MoveOnly(const MoveOnly&) = delete;
-    MoveOnly& operator=(const MoveOnly&) = delete;
+    MoveOnly() = default;
 
     // Movable
     MoveOnly(MoveOnly&&) = default;
     MoveOnly& operator=(MoveOnly&&) = default;
 
-    int value;
+    // Non-copyable
+    MoveOnly(const MoveOnly&) = delete;
+    MoveOnly& operator=(const MoveOnly&) = delete;
   };
 
-  SIMPLE_TEST(MoveOnly) {
+  SIMPLE_TEST(MoveOnlyValue) {
     LockFreeQueue<MoveOnly> queue;
-    queue.Push(MoveOnly(1));
+    queue.Push({});
     ASSERT_TRUE(queue.TryPop());
   }
 
@@ -64,7 +61,7 @@ TEST_SUITE(LockFreeQueue) {
     NonDefaultConstructible(int) {}
   };
 
-  SIMPLE_TEST(NonDefaultConstructible) {
+  SIMPLE_TEST(NonDefaultConstructibleValue) {
     LockFreeQueue<NonDefaultConstructible> queue;
     queue.Push(NonDefaultConstructible{7});
     ASSERT_TRUE(queue.TryPop());

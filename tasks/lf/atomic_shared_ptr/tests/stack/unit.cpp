@@ -38,23 +38,20 @@ TEST_SUITE(LockFreeStack) {
   }
 
   struct MoveOnly {
-    explicit MoveOnly(int v) : value(v) {
-    }
-
-    // Non-movable
-    MoveOnly(const MoveOnly&) = delete;
-    MoveOnly& operator=(const MoveOnly&) = delete;
+    MoveOnly() = default;
 
     // Movable
     MoveOnly(MoveOnly&&) = default;
     MoveOnly& operator=(MoveOnly&&) = default;
 
-    int value;
+    // Non-copyable
+    MoveOnly(const MoveOnly&) = delete;
+    MoveOnly& operator=(const MoveOnly&) = delete;
   };
 
-  SIMPLE_TEST(MoveOnly) {
+  SIMPLE_TEST(MoveOnlyValue) {
     LockFreeStack<MoveOnly> stack;
-    stack.Push(MoveOnly(1));
+    stack.Push({});
     ASSERT_TRUE(stack.TryPop());
   }
 
@@ -62,7 +59,7 @@ TEST_SUITE(LockFreeStack) {
     NonDefaultConstructible(int) {}
   };
 
-  SIMPLE_TEST(NonDefaultConstructible) {
+  SIMPLE_TEST(NonDefaultConstructibleValue) {
     LockFreeStack<NonDefaultConstructible> stack;
     stack.Push(NonDefaultConstructible{7});
     ASSERT_TRUE(stack.TryPop());
