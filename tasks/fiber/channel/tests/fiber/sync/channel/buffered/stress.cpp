@@ -20,12 +20,12 @@ using namespace exe;  // NOLINT
 using TestValue = int64_t;
 using TestMessage = twist::test::Message<TestValue>;
 
-TEST_SUITE(StressChannel) {
+TEST_SUITE(StressBufferedChannel) {
   TWIST_STRESS_TEST(SingleProducerSingleConsumer, 10s) {
     sched::ThreadPool pool{4};
     pool.Start();
 
-    fiber::Channel<TestMessage> chan{4};
+    fiber::BufferedChannel<TestMessage> chan{4};
 
     twist::test::CheckSum<TestValue> checksum;
 
@@ -83,7 +83,7 @@ TEST_SUITE(StressChannel) {
     sched::ThreadPool pool{4};
     pool.Start();
 
-    fiber::Channel<TestMessage> chan{kBufferSize};
+    fiber::BufferedChannel<TestMessage> chan{kBufferSize};
 
     twist::ed::std::atomic_size_t producers_left = kProducers;
 

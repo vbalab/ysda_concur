@@ -35,8 +35,8 @@ add_task_test(fiber_sched_run_loop_sync_tests tests/fiber/sched/run_loop/sync.cp
 
 # Fiber / Sync / Channel
 
-add_task_test(fiber_sync_channel_unit_tests tests/fiber/sync/channel/unit.cpp)
-add_task_test(fiber_sync_channel_random_tests tests/fiber/sync/channel/random.cpp)
-add_task_test(fiber_sync_channel_stress_tests tests/fiber/sync/channel/stress.cpp)
+add_task_test(fiber_sync_buffered_channel_unit_tests tests/fiber/sync/channel/buffered/unit.cpp)
+add_task_test(fiber_sync_buffered_channel_random_tests tests/fiber/sync/channel/buffered/random.cpp)
+add_task_test(fiber_sync_buffered_channel_stress_tests tests/fiber/sync/channel/buffered/stress.cpp)
 
 end_task()

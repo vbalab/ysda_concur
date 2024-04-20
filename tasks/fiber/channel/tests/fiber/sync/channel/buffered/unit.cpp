@@ -11,14 +11,14 @@
 
 using namespace exe; // NOLINT
 
-TEST_SUITE(Channel) {
+TEST_SUITE(BufferedChannel) {
   SIMPLE_TEST(JustWorks) {
     sched::RunLoop loop;
 
     bool done = false;
 
     fiber::Go(loop, [&done] {
-      fiber::Channel<int> chan{7};
+      fiber::BufferedChannel<int> chan{7};
 
       chan.Send(1);
       chan.Send(2);
@@ -53,7 +53,7 @@ TEST_SUITE(Channel) {
     sched::RunLoop loop;
 
     fiber::Go(loop, [] {
-      fiber::Channel<MoveOnly> chan{3};
+      fiber::BufferedChannel<MoveOnly> chan{3};
 
       chan.Send({});
       chan.Send({});
@@ -73,7 +73,7 @@ TEST_SUITE(Channel) {
     sched::RunLoop loop;
 
     fiber::Go(loop, [] {
-      fiber::Channel<NonDefaultConstructible> chan{1};
+      fiber::BufferedChannel<NonDefaultConstructible> chan{1};
 
       chan.Send({42});
 
@@ -86,7 +86,7 @@ TEST_SUITE(Channel) {
   SIMPLE_TEST(SuspendReceiver) {
     sched::RunLoop loop;
 
-    fiber::Channel<int> chan{3};
+    fiber::BufferedChannel<int> chan{3};
 
     bool done = false;
 
@@ -116,7 +116,7 @@ TEST_SUITE(Channel) {
   SIMPLE_TEST(SuspendSender) {
     sched::RunLoop loop;
 
-    fiber::Channel<int> chan{2};
+    fiber::BufferedChannel<int> chan{2};
 
     int sent = 0;
 
@@ -165,7 +165,7 @@ TEST_SUITE(Channel) {
   SIMPLE_TEST(Fifo) {
     sched::RunLoop loop;
 
-    fiber::Channel<int> chan{7};
+    fiber::BufferedChannel<int> chan{7};
 
     const int kMessages = 128;
 

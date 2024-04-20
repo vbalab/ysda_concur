@@ -21,7 +21,7 @@ static_assert(twist::build::IsolatedSim());
 using TestValue = int64_t;
 using TestMessage = twist::test::Message<TestValue>;
 
-TEST_SUITE(RandomizeChannel) {
+TEST_SUITE(RandomizeBufferedChannel) {
   TWIST_RANDOMIZE(SingleProducerSingleConsumer, 10s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
@@ -32,7 +32,7 @@ TEST_SUITE(RandomizeChannel) {
     sched::ThreadPool pool{4};
     pool.Start();
 
-    fiber::Channel<TestMessage> chan{buffer};
+    fiber::BufferedChannel<TestMessage> chan{buffer};
 
     twist::test::CheckSum<TestValue> checksum;
 
@@ -79,7 +79,7 @@ TEST_SUITE(RandomizeChannel) {
     sched::ThreadPool pool{4};
     pool.Start();
 
-    fiber::Channel<TestMessage> chan{buffer};
+    fiber::BufferedChannel<TestMessage> chan{buffer};
 
     twist::ed::std::atomic_int messages_left = static_cast<int>(messages);
     twist::ed::std::atomic_size_t producers_left = producers;

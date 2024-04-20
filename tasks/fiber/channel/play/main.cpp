@@ -17,7 +17,7 @@ int main() {
 
   wg.Add(2);
 
-  fiber::Channel<int> messages{4};
+  fiber::BufferedChannel<int> messages{4};
 
   // Захватываем канал по значению, владение каналом – разделяемое
   fiber::Go(pool, [&wg, messages] mutable {
