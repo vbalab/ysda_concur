@@ -6,9 +6,9 @@
 
 ## Go Proverb
 
-_Do not communicate by sharing memory; instead, share memory by communicating._
+> _Do not communicate by sharing memory; instead, share memory by communicating._
 
-[Share Memory By Communicating](https://blog.golang.org/codelab-share)
+[Share Memory By Communicating](https://go.dev/blog/codelab-share)
 
 ## Канал
 
