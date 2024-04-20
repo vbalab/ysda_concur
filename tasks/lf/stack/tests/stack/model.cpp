@@ -1,11 +1,11 @@
 #include "../../lock_free_stack.hpp"
 
 #include <course/test/twist.hpp>
-#include <course/test/checksum.hpp>
 
 #include <twist/test/assert.hpp>
-#include <twist/test/wg.hpp>
+#include <twist/test/checksum.hpp>
 #include <twist/test/message.hpp>
+#include <twist/test/wg.hpp>
 
 static_assert(twist::build::IsolatedSim());
 
@@ -22,7 +22,7 @@ TEST_SUITE(ModelLockFreeStack) {
   TWIST_MODEL(PushPop1, kPushPop1Params) {
     LockFreeStack<TestMessage> stack;
 
-    course::test::CheckSum<int> s;
+    twist::test::CheckSum<int> s;
 
     twist::test::WaitGroup wg;
 
@@ -59,7 +59,7 @@ TEST_SUITE(ModelLockFreeStack) {
   TWIST_MODEL(PushPop2, kPushPop2Params) {
     LockFreeStack<TestMessage> stack;
 
-    course::test::CheckSum<int> s;
+    twist::test::CheckSum<int> s;
 
     twist::test::WaitGroup wg;
 

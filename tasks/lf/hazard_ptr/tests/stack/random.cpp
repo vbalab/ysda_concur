@@ -5,12 +5,12 @@
 #include <twist/assist/random.hpp>
 
 #include <course/test/twist.hpp>
-#include <course/test/checksum.hpp>
 
 #include <twist/test/assert.hpp>
-#include <twist/test/wg.hpp>
-#include <twist/test/message.hpp>
+#include <twist/test/checksum.hpp>
 #include <twist/test/lock_free.hpp>
+#include <twist/test/message.hpp>
+#include <twist/test/wg.hpp>
 
 #include <random>
 

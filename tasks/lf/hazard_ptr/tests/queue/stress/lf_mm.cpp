@@ -2,10 +2,10 @@
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
-#include <course/test/checksum.hpp>
 #include <course/test/counted.hpp>
 
 #include <twist/test/assert.hpp>
+#include <twist/test/checksum.hpp>
 #include <twist/test/lock_free.hpp>
 #include <twist/test/wg.hpp>
 
@@ -30,7 +30,7 @@ void StressTest(size_t threads, size_t batch_size_limit) {
   LockFreeQueue<Message> queue;
 
   // Producers-consumers checksum
-  course::test::CheckSum<uint64_t> s;
+  twist::test::CheckSum<uint64_t> s;
 
   // Statistics
   std::atomic_size_t ops = 0;

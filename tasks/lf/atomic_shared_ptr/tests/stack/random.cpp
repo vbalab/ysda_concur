@@ -5,12 +5,12 @@
 #include <twist/assist/random.hpp>
 
 #include <course/test/twist.hpp>
-#include <course/test/checksum.hpp>
 
 #include <twist/test/assert.hpp>
-#include <twist/test/wg.hpp>
-#include <twist/test/message.hpp>
+#include <twist/test/checksum.hpp>
 #include <twist/test/lock_free.hpp>
+#include <twist/test/message.hpp>
+#include <twist/test/wg.hpp>
 
 #include <random>
 
@@ -27,7 +27,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
 
     LockFreeStack<TestMessage> stack;
 
-    course::test::CheckSum<uint64_t> s;
+    twist::test::CheckSum<uint64_t> s;
 
     twist::ed::std::thread p([&, pushes] {
       twist::test::LockFreeScope lf;
@@ -73,7 +73,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
 
     LockFreeStack<TestMessage> stack;
 
-    course::test::CheckSum<uint64_t> s;
+    twist::test::CheckSum<uint64_t> s;
 
     twist::test::WaitGroup wg;
 
