@@ -246,6 +246,7 @@ TEST_SUITE(Futures) {
 
       auto f = failure() | future::MapOk([](int) {
                    FAIL_TEST("Unreachable");
+                   return unit;
                  });
 
       auto r = future::Get(std::move(f));
