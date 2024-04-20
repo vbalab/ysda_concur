@@ -52,8 +52,14 @@ std::error_code IoError() {
 
 struct MoveOnly {
   MoveOnly() = default;
+
+  // Movable
+  MoveOnly(MoveOnly&&) = default;
+  MoveOnly& operator=(MoveOnly&&) = default;
+
+  // Non-copyable
   MoveOnly(const MoveOnly&) = delete;
-  MoveOnly(MoveOnly&&) {};
+  MoveOnly& operator=(const MoveOnly&) = delete;
 };
 
 struct NonDefaultConstructible {
@@ -77,7 +83,7 @@ TEST_SUITE(Futures) {
     std::move(p).Set(1);
   }
 
-  SIMPLE_TEST(ContractMoveOnly) {
+  SIMPLE_TEST(ContractMoveOnlyValue) {
     auto [f, p] = future::Contract<MoveOnly>();
 
     std::move(p).Set(MoveOnly{});
@@ -86,7 +92,7 @@ TEST_SUITE(Futures) {
     WHEELS_UNUSED(v);
   }
 
-  SIMPLE_TEST(ContractNonDefaultConstructible) {
+  SIMPLE_TEST(ContractNonDefaultConstructibleValue) {
     auto [f, p] = future::Contract<NonDefaultConstructible>();
 
     std::move(p).Set({128});

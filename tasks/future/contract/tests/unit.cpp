@@ -82,6 +82,36 @@ TEST_SUITE(Contract) {
     producer.join();
   }
 
+  struct MoveOnly {
+    MoveOnly() = default;
+
+    // Movable
+    MoveOnly(MoveOnly&&) = default;
+    MoveOnly& operator=(MoveOnly&&) = default;
+
+    // Non-copyable
+    MoveOnly(const MoveOnly&) = delete;
+    MoveOnly& operator=(const MoveOnly&) = delete;
+  };
+
+  SIMPLE_TEST(MoveOnlyValue) {
+    auto [f, p] = future::Contract<MoveOnly>();
+
+    std::move(p).Set({});
+    std::move(f).Consume([](MoveOnly /*ignore*/) {});
+  }
+
+  struct NonDefaultConstructible {
+    NonDefaultConstructible(int) {}
+  };
+
+  SIMPLE_TEST(NonDefaultConstructibleValue) {
+    auto [f, p] = future::Contract<NonDefaultConstructible>();
+
+    std::move(p).Set({42});
+    std::move(f).Consume([](NonDefaultConstructible /*ignore*/) {});
+  }
+
   std::error_code IoError() {
     return std::make_error_code(std::errc::io_error);
   }
