@@ -27,7 +27,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
 
     LockFreeStack<TestMessage> stack;
 
-    course::test::CheckSum<uint64_t> s;
+    twist::test::CheckSum<uint64_t> s;
 
     twist::ed::std::thread p([&, pushes] {
       twist::test::LockFreeScope lf;
@@ -73,7 +73,7 @@ TEST_SUITE(RandomizeLockFreeStack) {
 
     LockFreeStack<TestMessage> stack;
 
-    course::test::CheckSum<uint64_t> s;
+    twist::test::CheckSum<uint64_t> s;
 
     twist::test::WaitGroup wg;
 
