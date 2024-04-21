@@ -3,7 +3,7 @@
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
 
-#include <exe/fiber/sync/channel.hpp>
+#include <exe/fiber/sync/channel/buffered.hpp>
 
 #include <exe/thread/wait_group.hpp>
 
