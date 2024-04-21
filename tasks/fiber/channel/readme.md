@@ -112,10 +112,10 @@ void ChannelExample() {
 
 ((очень) продвинутый уровень)
 
-[Fast and Scalable Channels in Kotlin Coroutines](https://arxiv.org/abs/2211.04986)
+- Статья: [Fast and Scalable Channels in Kotlin Coroutines](https://arxiv.org/abs/2211.04986)
+- Реализация: [Fast and scalable channels algorithm](https://github.com/Kotlin/kotlinx.coroutines/issues/3621)
 
 Напишите лок-фри реализации `RendezvousChannel` и `BufferedChannel`.
-
 
 ## Задание
 
