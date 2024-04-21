@@ -72,7 +72,7 @@ TEST_SUITE(StressBufferedChannel) {
     pool.Stop();
   }
 
-  TWIST_STRESS_TEST(MultipleProducersMultupleConsumers, 10s) {
+  TWIST_STRESS_TEST(MultipleProducersMultipleConsumers, 10s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 

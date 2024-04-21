@@ -67,7 +67,7 @@ TEST_SUITE(RandomizeBufferedChannel) {
     pool.Stop();
   }
 
-  TWIST_RANDOMIZE(MultipleProducersMultupleConsumers, 10s) {
+  TWIST_RANDOMIZE(MultipleProducersMultipleConsumers, 10s) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
