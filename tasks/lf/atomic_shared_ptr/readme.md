@@ -21,11 +21,17 @@
 ### References
 
 - [`std::atomic_shared_ptr`](https://en.cppreference.com/w/cpp/experimental/atomic_shared_ptr)
+
+#### Talks
+
 - [Implementing a Lock-free `atomic_shared_ptr`](https://github.com/brycelelbach/cppnow_presentations_2016/blob/master/01_wednesday/implementing_a_lock_free_atomic_shared_ptr.pdf)
 - [A Lock-Free Atomic Shared Pointer in Modern Cpp](https://www.youtube.com/watch?v=gTpubZ8N0no)
+- [Lock-free Atomic Shared Pointers Without a Split Reference Count? It Can Be Done!](https://www.youtube.com/watch?v=lNPZV9Iqo3U)
+
+#### Реализации
+
 - [`folly::AtomicSharedPtr`](https://github.com/facebook/folly/blob/main/folly/concurrency/AtomicSharedPtr.h)
 - [`atomic_shared_ptr`](https://github.com/anthonywilliams/atomic_shared_ptr) by Anthony Williams
-
 
 ## Задание
 
