@@ -71,11 +71,13 @@ std::optional<T> LockFreeStack<T>::TryPop() {
   // Получаем Mutator для работы с hazard pointers текущего потока
   auto mutator = hazard::Manager::Get().MakeMutator();
 
-  // Получаем hazard pointer (в виде hazard::PtrGuard)
+  // Получаем тред-локальный hazard pointer
+  // в виде hazard::PtrGuard
   auto top_guard = mutator.GetHazardPtr(0);
 
   while (true) {
-    // _Атомарно_ 1) читаем указатель на вершину стека и 2) защищаем ее от удаления
+    // _Атомарно_ 1) читаем указатель на вершину стека и
+    // 2) защищаем ее (вершину) от удаления с помощью hazard pointer
     Node* curr_top = top_guard.Protect(top_);
 
     if (curr_top == nullptr) {
@@ -84,9 +86,10 @@ std::optional<T> LockFreeStack<T>::TryPop() {
 
     if (top_.compare_exchange_weak(curr_top, curr_top->next)) {
       T value = std::move(curr_top->value);
-      // Сбрасываем hazard pointer
+      // Сбрасываем hazard pointer,
+      // защищающий извлеченную вершину от удаления
       top_guard.Reset();
-      // Планируем удаление узла
+      // Планируем удаление извлеченного узла
       mutator.Retire(curr_top);
       return value;
     }
