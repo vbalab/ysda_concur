@@ -17,6 +17,7 @@
 
 #include <exe/future/combine/seq/result/and_then.hpp>
 #include <exe/future/combine/seq/result/or_else.hpp>
+#include <exe/future/combine/seq/result/map_ok.hpp>
 
 #include <exe/future/combine/concur/all.hpp>
 #include <exe/future/combine/concur/first.hpp>
@@ -198,7 +199,7 @@ int main() {
                  return result::Ok(42);  // Fallback
                });
 
-    fmt::println("Ok.AndThen.OrElse.ExpectOk -> {}", r.value());
+    fmt::println("Ok.AndThen.OrElse -> {}", r.value());
   }
 
   {
@@ -208,6 +209,8 @@ int main() {
     // using TryFuture<T> = Future<Result<T>>
     // AndThen: TryFuture<T> -> (T -> TryFuture<U>) -> TryFuture<U>
     // OrElse:  TryFuture<T> -> (Error -> TryFuture<T>) -> TryFuture<T>
+
+    // MapOk: TryFuture<T> -> (T -> U) -> TryFuture<U>
 
     auto f = future::Ok(1)
              | future::AndThen([](int) -> future::TryFuture<int> {
@@ -219,11 +222,14 @@ int main() {
                })
              | future::OrElse([](std::error_code) {
                  return future::Ok(42);  // Fallback
+               })
+             | future::MapOk([](int v) {
+                 return v + 1;
                });
 
     auto r = std::move(f) | future::Get();
 
-    fmt::println("AndThen.AndThen.OrElse -> {}", *r);
+    fmt::println("AndThen.AndThen.OrElse.MapOk -> {}", *r);
   }
 
   {
