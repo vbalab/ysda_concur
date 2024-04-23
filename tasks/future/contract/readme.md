@@ -45,7 +45,7 @@ std::move(p).Set(4);
 ```cpp
 // T Get(Future<T>)
 
-// Подписываемся на f и паркуем поток на futex-e до тех пор, пока 
+// Подписываемся на f и паркуем поток на futex (thread::Event) до тех пор, пока 
 // producer не выполнит контракт
 auto v = future::Get(std::move(f));
 ```
