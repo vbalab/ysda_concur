@@ -23,6 +23,9 @@
 #include <exe/future/combine/concur/first.hpp>
 #include <exe/future/combine/concur/all.hpp>
 
+#include <exe/future/combine/concur/result/first.hpp>
+#include <exe/future/combine/concur/result/all.hpp>
+
 #include <exe/future/terminate/get.hpp>
 #include <exe/future/terminate/detach.hpp>
 
@@ -428,7 +431,7 @@ TEST_SUITE(Futures) {
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();
 
-    auto first = future::First(std::move(f1), std::move(f2));
+    auto first = future::FirstOk(std::move(f1), std::move(f2));
 
     bool ok = false;
 
@@ -451,7 +454,7 @@ TEST_SUITE(Futures) {
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();
 
-    auto first = future::First(std::move(f1), std::move(f2));
+    auto first = future::FirstOk(std::move(f1), std::move(f2));
 
     bool ok = false;
 
@@ -473,7 +476,7 @@ TEST_SUITE(Futures) {
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();
 
-    auto first = future::First(std::move(f1), std::move(f2));
+    auto first = future::FirstOk(std::move(f1), std::move(f2));
 
     bool ok = false;
 
@@ -495,7 +498,7 @@ TEST_SUITE(Futures) {
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();
 
-    auto first = future::First(std::move(f1), std::move(f2));
+    auto first = future::FirstOk(std::move(f1), std::move(f2));
 
     bool fail = false;
 
@@ -541,7 +544,7 @@ TEST_SUITE(Futures) {
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();
 
-    auto both = future::Both(std::move(f1), std::move(f2));
+    auto both = future::BothOk(std::move(f1), std::move(f2));
 
     bool ok = false;
 
@@ -565,7 +568,7 @@ TEST_SUITE(Futures) {
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();
 
-    auto both = future::Both(std::move(f1), std::move(f2));
+    auto both = future::BothOk(std::move(f1), std::move(f2));
 
     bool fail = false;
 
@@ -588,7 +591,7 @@ TEST_SUITE(Futures) {
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();
 
-    auto both = future::Both(std::move(f1), std::move(f2));
+    auto both = future::BothOk(std::move(f1), std::move(f2));
 
     bool fail = false;
 
@@ -769,7 +772,7 @@ TEST_SUITE(Futures) {
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();
 
-    auto first = future::First(
+    auto first = future::FirstOk(
         std::move(f1) | future::Via(loop),
         std::move(f2) | future::Via(loop));
 

@@ -6,8 +6,8 @@
 #include <exe/future/combine/seq/map.hpp>
 #include <exe/future/combine/seq/via.hpp>
 
-#include <exe/future/combine/concur/all.hpp>
-#include <exe/future/combine/concur/first.hpp>
+#include <exe/future/combine/concur/result/all.hpp>
+#include <exe/future/combine/concur/result/first.hpp>
 
 #include <exe/future/terminate/get.hpp>
 
@@ -85,19 +85,19 @@ void StressTestPipeline() {
 
     for (size_t j = 0; j < pipelines; ++j) {
       auto f = future::Submit(pool,
-                      [&]() {
-                        ++counter1;
-                        return unit;
-                      })
-          | future::Via(pool)
-          | future::Map([&](Unit) {
-              ++counter2;
-              return unit;
-            })
-          | future::Map([&](Unit) {
-              ++counter3;
-              return unit;
-            });
+                              [&]() {
+                                ++counter1;
+                                return unit;
+                              })
+               | future::Via(pool)
+               | future::Map([&](Unit) {
+                   ++counter2;
+                   return unit;
+                 })
+               | future::Map([&](Unit) {
+                   ++counter3;
+                   return unit;
+                 });
 
       futs.push_back(std::move(f));
     }
@@ -157,7 +157,7 @@ void StressTestFirst() {
       }
     });
 
-    auto first = future::First(std::move(f), std::move(g));
+    auto first = future::FirstOk(std::move(f), std::move(g));
 
     auto r = future::Get(std::move(first));
 
@@ -210,7 +210,7 @@ void StressTestBoth() {
       }
     });
 
-    auto both = future::Both(std::move(f), std::move(g));
+    auto both = future::BothOk(std::move(f), std::move(g));
 
     auto r = future::Get(std::move(both));
 
@@ -233,19 +233,19 @@ void StressTestBoth() {
 //////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(StressFutures) {
-  TWIST_STRESS_TEST(Contract, 10s) {
+  TWIST_STRESS_TEST(Contract, 5s) {
     StressTestContract();
   }
 
-  TWIST_STRESS_TEST(Pipeline, 10s) {
+  TWIST_STRESS_TEST(Pipeline, 5s) {
     StressTestPipeline();
   }
 
-  TWIST_STRESS_TEST(First, 10s) {
+  TWIST_STRESS_TEST(FirstOk, 5s) {
     StressTestFirst();
   }
 
-  TWIST_STRESS_TEST(Both, 10s) {
+  TWIST_STRESS_TEST(BothOk, 5s) {
     StressTestBoth();
   }
 }

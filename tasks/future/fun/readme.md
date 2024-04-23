@@ -51,7 +51,7 @@ future::TryFuture<Response> Hedge(Request request) {
   });
   
   // Возвращаем первый успешный ответ (а что делать с опоздавшим запросом?)
-  return future::First(std::move(primary), std::move(backup));
+  return future::FirstOk(std::move(primary), std::move(backup));
 }
 ``` 
 
@@ -429,7 +429,7 @@ auto f = future::Just()
 
 Заголовок: [`combine/concur/first.hpp`](exe/future/combine/concur/first.hpp)
 
-Фьюча, представляющая первое значение / последнюю (комбинированную?) ошибку двух фьюч.
+Фьюча, представляющая первое значение фьюч, поданных на вход.
 
 ```cpp
 auto timeout = future::After(1s) 
@@ -437,23 +437,28 @@ auto timeout = future::After(1s)
         return result::Err(TimeoutError());
       });
 
-auto compute = future::Submit(pool, [] {
+auto compute = future::Submit(pool, [] -> Result<int> {
   return 7;  // ~ Тяжелое вычисление
 });
 
 // Вычисление с таймаутом
 auto compute_with_timeout = future::First(std::move(compute), std::move(timeout));
 
+// Первый готовый Result
 auto result = future::Get(std::move(compute_with_timeout));
 ```
 
-На вход комбинатору могут подаваться как fallible, так и infallible фьючи,
-но с одним и тем же underlying value type `T`.
+Тип значения входных фьюч не интерпретируется.
 
-У `First` "плавающий" выходной тип:
+#### 👉 `FirstOk`
 
-- если на вход подается хотя бы один `TryFuture<T>`, то на выходе – `TryFuture<T>`,
-- иначе – просто `Future<T>`.
+Заголовок: [`combine/concur/result/first.hpp`](exe/future/combine/concur/result/first.hpp)
+
+Вариация `First` для `TryFuture`.
+
+Фьюча, представляющая первый успех / последнюю ошибку двух сбойных фьюч, поданных на вход.
+
+См. пример с хеджированием RPC.
 
 ---
 
@@ -461,24 +466,30 @@ auto result = future::Get(std::move(compute_with_timeout));
 
 Заголовок: [`combine/concur/all.hpp`](exe/future/combine/concur/all.hpp)
 
-Фьюча, представляющая оба (все) значения / первую ошибку фьюч, поданных на вход:
+Фьюча, представляющая пару (кортеж) значений фьюч, поданных на вход:
 
 ```cpp
-auto f = future::Submit(pool, [] { return result::Ok(1); });
+auto f = future::Submit(pool, [] { return 1; });
 auto g = future::Submit(pool, [] { return 2; });
 
 // Без ожидания
 auto both = future::Both(std::move(f), std::move(g));
 
-// Синхронно ожидаем двух результатов
-auto r = future::Get(std::move(both));
-// Распаковываем значение (std::tuple)
-auto [x, y] = r.value();
+// Синхронно ожидаем двух значений
+auto [x, y] = future::Get(std::move(both));
 ```
+
+Тип значения входных фьюч не интерпретируется.
+
+##### 👉 `BothOk` / `AllOk` 
+
+Вариация `Both` для `TryFuture`.
+
+Фьюча, представляющая оба (все) значения / первую ошибку сбойных фьюч, поданных на вход.
 
 ##### Short-circuit
 
-Синхронная распаковка фьючи `Both` **не эквивалентна** последовательной синхронной распаковке
+Синхронная распаковка фьючи `BothOk` **не эквивалентна** последовательной синхронной распаковке
 двух фьюч `f` и `g`: если вторая фьюча завершилась ошибкой, то ожидание первой будет прервано.
 
 ---
@@ -545,13 +556,6 @@ future::Submit(pool, [] { /* ... */ })
 - `f | c` означает `c.Pipe(f)`
 - `f or g` означает `First(f, g)`
 - `f + g` означает `Both(f, g)`
-
-#### Пример
-
-```cpp
-// Синхронно дожидаемся первого значения
-auto r = (std::move(compute) or std::move(timeout)) | future::Get();
-```
 
 ## Значения
 
