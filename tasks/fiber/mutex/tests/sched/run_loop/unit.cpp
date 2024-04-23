@@ -80,6 +80,16 @@ TEST_SUITE(RunLoop) {
     ASSERT_EQ(tasks, 256);
   }
 
+  SIMPLE_TEST(RunAtMostNewTasks) {
+    sched::RunLoop loop;
+
+    sched::task::Submit(loop, [&](){
+      sched::task::Submit(loop, [](){});
+    });
+
+    ASSERT_EQ(loop.RunAtMost(2), 2);
+  }
+
   SIMPLE_TEST(Run) {
     sched::RunLoop loop;
 
