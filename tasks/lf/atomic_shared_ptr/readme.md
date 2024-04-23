@@ -30,8 +30,10 @@
 
 #### Реализации
 
-- [`folly::AtomicSharedPtr`](https://github.com/facebook/folly/blob/main/folly/concurrency/AtomicSharedPtr.h)
+- [`AtomicSharedPtr`](https://github.com/facebook/folly/blob/main/folly/concurrency/AtomicSharedPtr.h) из [Folly](https://github.com/facebook/folly)
+- [`TAtomicPtr`](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yt/core/misc/atomic_ptr.h) из [YTsaurus](https://github.com/ytsaurus/ytsaurus)
 - [`atomic_shared_ptr`](https://github.com/anthonywilliams/atomic_shared_ptr) by Anthony Williams
+
 
 ## Задание
 
