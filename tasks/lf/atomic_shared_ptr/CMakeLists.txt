@@ -1,16 +1,12 @@
 begin_task()
 
-set_task_sources(
-        stamped_ptr.hpp
-        shared_ptr.hpp
-        lock_free_stack.hpp)
+add_task_library(memory)
+
+set_task_sources(lock_free_stack.hpp)
 
 add_task_playground(play)
 
 # Tests
-
-# Stamped ptr
-add_task_test(stamped_ptr_unit_tests tests/stamped_ptr/unit.cpp)
 
 # Shared ptr
 add_task_test(shared_ptr_unit_tests tests/shared_ptr/unit.cpp)

@@ -2,14 +2,6 @@
   "tests": [
     {
       "targets": [
-        "stamped_ptr_unit_tests"
-      ],
-      "profiles": [
-        "Debug"
-      ]
-    },
-    {
-      "targets": [
         "shared_ptr_unit_tests"
       ],
       "profiles": [
@@ -70,12 +62,10 @@
     }
   ],
   "lint_files": [
-    "stamped_ptr.hpp",
-    "shared_ptr.hpp"
+    "memory"
   ],
   "submit_files": [
-    "stamped_ptr.hpp",
-    "shared_ptr.hpp"
+    "memory"
   ],
   "forbidden_patterns": [
     "mutex"
