@@ -12,7 +12,7 @@
 
 ## `AtomicSharedPtr`
 
-[`AtomicSharedPtr<T>`](shared_ptr.hpp) держит сильную ссылку (`SharedPtr<T>`) на разделяемый объект и позволяет выполнять над ней стандартные атомарные операции: `Store`, `Load`, `CompareExchangeWeak` и т.д.
+[`AtomicSharedPtr<T>`](memory/shared_ptr.hpp) держит сильную ссылку (`SharedPtr<T>`) на разделяемый объект и позволяет выполнять над ней стандартные атомарные операции: `Store`, `Load`, `CompareExchangeWeak` и т.д.
 
 Можно представлять, что `AtomicSharedPtr<T>` – это `atomic<SharedPtr<T>>`.
 
@@ -37,7 +37,7 @@
 
 ## Задание
 
-Вам дана [реализация лок-фри стека](lock_free_stack.hpp). Напишите для нее классы [`SharedPtr<T>` и `AtomicSharedPtr<T>`](shared_ptr.hpp).
+Вам дана [реализация лок-фри стека](lock_free_stack.hpp). Напишите для нее классы [`SharedPtr<T>` и `AtomicSharedPtr<T>`](memory/shared_ptr.hpp).
 
 Реализация `AtomicSharedPtr<T>` должна быть
 - лок-фри (?)
