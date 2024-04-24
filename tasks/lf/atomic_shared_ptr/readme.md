@@ -2,7 +2,8 @@
 
 ## Пререквизиты
 
-- [lf/stack](/tasks/lf/stack)
+- [вариант #1] [lf/stack](/tasks/lf/stack)
+- [вариант #2] [lf/hazard_ptr](/tasks/lf/hazard_ptr)
 
 ----
 
