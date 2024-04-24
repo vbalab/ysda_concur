@@ -24,7 +24,7 @@ class LockFreeStack {
   void Push(T value) {
     twist::trace::Scope push{stack_};
 
-    Node* new_node = new Node{std::move(value)};
+    Node* new_node = twist::assist::New<Node>(std::move(value));
     new_node->next = top_.load();
 
     while (!top_.compare_exchange_weak(new_node->next, new_node)) {
