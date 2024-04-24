@@ -54,12 +54,12 @@
     }
   ],
   "lint_files": [
-    "hazard",
+    "memory",
     "lock_free_queue.hpp",
     "lock_free_stack.hpp"
   ],
   "submit_files": [
-    "hazard",
+    "memory",
     "lock_free_queue.hpp",
     "lock_free_stack.hpp"
   ],

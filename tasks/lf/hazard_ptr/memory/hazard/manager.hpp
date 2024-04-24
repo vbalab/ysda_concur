@@ -1,6 +1,6 @@
 #pragma once
 
-#include <hazard/mutator.hpp>
+#include "mutator.hpp"
 
 namespace hazard {
 

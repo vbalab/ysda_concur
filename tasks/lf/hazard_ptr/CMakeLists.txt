@@ -1,6 +1,6 @@
 begin_task()
 
-add_task_library(hazard)
+add_task_library(memory)
 
 set_task_sources(
         lock_free_stack.hpp

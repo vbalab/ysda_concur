@@ -106,5 +106,5 @@ std::optional<T> LockFreeStack<T>::TryPop() {
 ## Задание
 
 1) Реализуйте [лок-фри очередь Michael-Scott](lock_free_queue.hpp) с неограниченным потреблением памяти (тесты [queue/lf.json](pipelines/queue/lf.json))
-2) Реализуйте [hazard pointers](hazard/) (тесты [stack.json](pipelines/stack.json))
+2) Реализуйте [hazard pointers](memory/hazard/) (тесты [stack.json](pipelines/stack.json))
 3) Добавьте hazard pointers в очередь MS (тесты [queue/lf_mm.json](pipelines/queue/lf_mm.json))

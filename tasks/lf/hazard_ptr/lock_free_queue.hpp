@@ -1,6 +1,6 @@
 #pragma once
 
-#include <hazard/manager.hpp>
+#include "memory/hazard/manager.hpp"
 
 #include <twist/ed/std/atomic.hpp>
 
