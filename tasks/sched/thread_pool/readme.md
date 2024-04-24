@@ -32,7 +32,7 @@ ThreadPool pool{/*threads=*/4};
 Пул должен быть запущен с помощью явного вызова метода `Start`:
 
 ```cpp
-ThreadPool pool{/*threads=*/4};
+ThreadPool pool{4};
 
 // Стартуем 4 потока-воркера
 pool.Start();

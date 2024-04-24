@@ -38,7 +38,7 @@ void FibersExample() {
       // https://go.dev/tour/flowcontrol/12
       Defer defer([&wg] {
         wg.Done();
-      })
+      });
       
       for (size_t j = 0; j < 7; ++j) {
         // Уступаем поток планировщика другому файберу

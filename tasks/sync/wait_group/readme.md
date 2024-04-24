@@ -52,9 +52,9 @@ void ConcurrentAddExample() {
   WaitGroup wg;
   
   wg.Add(1);
-  pool.Submit([&] {
+  pool.Submit([&wg] {
     wg.Add(1);  // <- Этот вызов Add конкурирует с вызовом Wait
-    ThreadPool::Current()->Submit([&] {
+    ThreadPool::Current()->Submit([&wg] {
       wg.Done();
     });
     wg.Done();
@@ -77,7 +77,7 @@ void CyclicExample() {
   
   for (size_t i = 0; i < 256; ++i) {
     wg.Add(1);
-    pool.Submit([&] {
+    pool.Submit([&wg] {
       wg.Done();
     })
   };
@@ -89,7 +89,7 @@ void CyclicExample() {
   wg.Add(1);  // Новые Add должны быть упорядочены с Wait прошлой "эпохи"
   pool.Submit([&wg] {
     wg.Add(1);
-    ThreadPool::Current()->Submit([&] {
+    ThreadPool::Current()->Submit([&wg] {
       wg.Done();
     })
     wg.Done();
@@ -103,9 +103,9 @@ void CyclicExample() {
 
 ## Go
 
-Идея примитива взята из языка Go: [sync.WaitGroup](https://pkg.go.dev/sync#WaitGroup)
-
-[Go by Example: WaitGroups](https://gobyexample.com/waitgroups)
+Идея примитива взята из языка Go: 
+- [sync.WaitGroup](https://pkg.go.dev/sync#WaitGroup)
+- [Go by Example: WaitGroups](https://gobyexample.com/waitgroups)
 
 ## Правила
 
@@ -122,7 +122,7 @@ void CyclicExample() {
 `WaitGroup` можно использовать повторно, т.е. добавлять в него новую «работу» после завершения `Wait`. 
 В таком сценарии новые `Add` должны быть упорядочены (в _happens-before_) после `Wait` самим пользователем `WaitGroup`.
 
-См. примеры выше и документацию по `sync.WaitGroup`.
+См. примеры выше и документацию [sync.WaitGroup](https://pkg.go.dev/sync#WaitGroup).
 
 ## Задание
 
