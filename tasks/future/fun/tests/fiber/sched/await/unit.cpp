@@ -78,8 +78,9 @@ TEST_SUITE(FiberAwait) {
 
     auto [f, p] = future::Contract<int>();
 
-    fiber::Go(loop, [&, f = std::move(f) | future::Via(loop)] mutable {
-      fiber::Await(std::move(f));
+    fiber::Go(loop, [f = std::move(f) | future::Via(loop)] mutable {
+      int v = fiber::Await(std::move(f));
+      ASSERT_EQ(v, 11);
     });
 
     loop.Run();  // Suspended
