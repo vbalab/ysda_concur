@@ -745,7 +745,8 @@ auto f = future::Just() | future::Via(pool) | future::Map([] {
 #### In the Wild
 
 - [com.twitter.util.Future](https://twitter.github.io/util/docs/com/twitter/util/Future.html), [Twitter Futures](https://twitter.github.io/finagle/guide/Futures.html)
-- [Rust Futures](https://docs.rs/futures/latest/futures/)  
+- [Rust Futures](https://docs.rs/futures/latest/futures/)
+- [cats.effect.IO](https://typelevel.org/cats-effect/api/3.x/cats/effect/IO.html)
 - [Futures for C++11 at Facebook](https://engineering.fb.com/2015/06/19/developer-tools/futures-for-c-11-at-facebook/), [Folly Futures](https://github.com/facebook/folly/blob/main/folly/docs/Futures.md)
 - [YTsaurus Futures](https://github.com/ytsaurus/ytsaurus/tree/main/yt/yt/core/actions)    
 
