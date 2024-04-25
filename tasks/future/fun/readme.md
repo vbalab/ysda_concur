@@ -687,7 +687,7 @@ fiber::Go(pool, [&pool] {
 Скройте от пользователя `Unit`-ы:
 
 ```cpp
-auto f = future::Just() | future::Map([] {
+auto f = future::Just() | future::Via(pool) | future::Map([] {
   // Маппер принимает значение типа Unit
   return 7;  
 });
