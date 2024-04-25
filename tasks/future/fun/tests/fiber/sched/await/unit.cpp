@@ -96,13 +96,13 @@ TEST_SUITE(FiberAwait) {
   struct MoveOnly {
     MoveOnly() = default;
 
-    // Non-movable
-    MoveOnly(const MoveOnly&) = delete;
-    MoveOnly& operator=(const MoveOnly&) = delete;
-
     // Movable
     MoveOnly(MoveOnly&&) = default;
     MoveOnly& operator=(MoveOnly&&) = default;
+
+    // Non-copyable
+    MoveOnly(const MoveOnly&) = delete;
+    MoveOnly& operator=(const MoveOnly&) = delete;
   };
 
   SIMPLE_TEST(MoveOnlyValue) {
