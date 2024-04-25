@@ -24,4 +24,7 @@ add_task_test(sched_run_loop_sane_tests tests/sched/run_loop/sane.cpp)
 add_task_test(future_unit_tests tests/future/unit.cpp)
 add_task_test(future_stress_tests tests/future/stress.cpp)
 
+# Fiber
+add_task_test(fiber_sched_await_unit_tests tests/fiber/sched/await/unit.cpp)
+
 end_task()

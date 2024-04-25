@@ -654,6 +654,8 @@ fiber::Go(pool, [&pool] {
 });
 ```
 
+[Тесты](pipelines/fiber/sched/await.json)
+
 #### `First` & `All`
 
 (Продвинутый уровень)
