@@ -396,7 +396,7 @@ future::Future<int> f = future::Submit(pool, [] { return 1; })
 - [`combine/seq/result/or_else.hpp`](exe/future/combine/seq/result/or_else.hpp)
 
 Сигнатура:
-- `AndThen`: `TryFuture<T>`  → (`T` → `TryFuture<U>`) → `TryFuture<U>`
+- `AndThen`: `TryFuture<T>` → (`T` → `TryFuture<U>`) → `TryFuture<U>`
 - `OrElse`: `TryFuture<T>` → (`Error` → `TryFuture<T>`) → `TryFuture<T>`
 
 Комбинаторы `AndThen` / `OrElse` разделяют успешный путь / обработку ошибки в цепочке сбойных асинхронных шагов:
@@ -418,6 +418,20 @@ auto f = future::Just()
 
 Нетрудно заметить, что `AndThen` / `OrElse` – это асинхронный аналог для блока `try` / `catch`.
 
+##### 👉 `MapOk`
+
+Заголовок: [`combine/seq/result/map_ok.hpp`](exe/future/combine/seq/result/map_ok.hpp)
+
+Сигнатура: `TryFuture<T>` → (`T` → `U`) → `TryFuture<U>`
+
+Вариация `Map` для успешного пути в сбойной фьюче:
+
+```cpp
+auto f = future::Ready(result::Ok(1))
+     | future::MapOk([](int v) {
+         return v + 2;
+       });
+```
 
 ### Concurrent композиция
 
