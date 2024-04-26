@@ -55,7 +55,7 @@ project_log("FetchContent: sure")
 FetchContent_Declare(
         sure
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure.git
-        GIT_TAG 26fbfa27894df1e92074006a8637e68949e178d4
+        GIT_TAG 618aa54546e9ddfb697616a8c9cd3041214560e3
 )
 FetchContent_MakeAvailable(sure)
 
