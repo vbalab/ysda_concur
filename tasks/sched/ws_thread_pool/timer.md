@@ -1,6 +1,6 @@
 # Таймеры
 
-Поддержите [планирование таймеров](exe/sched/timer/scheduler.hpp).
+Поддержите [планирование таймеров](exe/sched/timer).
 
 Для парковки воркера в пуле используйте [`futex::WaitTimed`](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/futex.md), в качестве таймаута выбирайте
 время до выполнения очередного таймера.
@@ -32,7 +32,7 @@ fiber::Go(pool, [] {
   
   for (int i = 10; i > 0; --i) {
     fmt::println("{}", i);
-    ticker.Recv();
+    ticker.Recv();  // Получаем unit раз в секунду
   }
 });
 ```
@@ -55,9 +55,10 @@ auto compute = future::Submit(pool, [] -> Result<int> {
   return 7;  // ~ Тяжелое вычисление
 });
 
+// Вычисление с таймаутом
 auto f = std::move(compute) or std::move(timeout);
 
-auto r = future::Get(std::move(compute_with_timeout));
+auto r = future::Get(std::move(f));
 ```
 
 ### Stackless Coroutines
