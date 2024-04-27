@@ -571,6 +571,15 @@ future::Submit(pool, [] { /* ... */ })
 - `f or g` означает `First(f, g)`
 - `f + g` означает `Both(f, g)`
 
+### Лямбды
+
+Эргономика фьюч сильно зависит от лаконичности синтаксиса анонимных функций:
+
+Сравните:
+- `[](int v) { return v + 1; }` (C++)
+- `v => v + 1` ([Scala](https://docs.scala-lang.org/scala3/book/fun-anonymous-functions.html)),
+- `|v| v + 1` ([Rust](https://doc.rust-lang.org/rust-by-example/fn/closures.html))
+
 ## Значения
 
 Как вы можете видеть, пользовать работает с фьючами как с **иммутабельными значениями**, т.е. передает (точнее, перемещает)
