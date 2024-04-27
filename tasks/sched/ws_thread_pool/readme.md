@@ -220,6 +220,11 @@ Bird's-eye view
 
 Для инициализации вихря Мерсенна используйте [`twist::ed::std::random_device`](https://gitlab.com/Lipovsky/twist/-/blob/master/twist/ed/stdlike/random.hpp): он обеспечит детерминизм исполнения при запуске тестов в режиме симуляции.
 
+В промышленных реализациях локальный PRNG оптимизируют:
+- [`cheaprand`](https://github.com/golang/go/blob/774d5b366ce43ed7e304ea3917e353112df9daf7/src/runtime/rand.go#L182) в [планировщике горутин Golang](https://github.com/golang/go/blob/774d5b366ce43ed7e304ea3917e353112df9daf7/src/runtime/proc.go#L3578) 
+- [`nextInt`](https://github.com/Kotlin/kotlinx.coroutines/blob/c1ba5af8c5d10a3d2f923f89b98f6ab1b394e24d/kotlinx-coroutines-core/jvm/src/scheduling/CoroutineScheduler.kt#L838) в [планировщике корутин Kotlin](https://github.com/Kotlin/kotlinx.coroutines/blob/c1ba5af8c5d10a3d2f923f89b98f6ab1b394e24d/kotlinx-coroutines-core/jvm/src/scheduling/CoroutineScheduler.kt#L987)
+- [`FastRad`](https://github.com/tokio-rs/tokio/blob/d33fdd86a3de75500fe554d6547cf5ad43e006bf/tokio/src/util/rand.rs#L57) в [планировщике Tokio](https://github.com/tokio-rs/tokio/blob/d33fdd86a3de75500fe554d6547cf5ad43e006bf/tokio/src/runtime/scheduler/multi_thread/worker.rs#L143)
+
 ##### LIFO
 
 Планировщик горутин в Golang ворует задачи из `runnext`, но с задержкой, планировщик в Tokio – не ворует. Чем обусловлен такой выбор?
