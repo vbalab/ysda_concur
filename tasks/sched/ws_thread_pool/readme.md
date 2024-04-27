@@ -282,9 +282,9 @@ Bird's-eye view
 
 ### Дизайн
 
-- [Scalable Go Scheduler Design Doc](https://golang.org/s/go11sched)
 - 🔥 [Go scheduler: Implementing language with lightweight concurrency](https://www.youtube.com/watch?v=-K11rY57K7k)
 - [Making the Tokio scheduler 10x faster](https://tokio.rs/blog/2019-10-scheduler)
+- [Threads at Scale](https://www.youtube.com/watch?v=PLApcas04V0)
 
 ### Промышленные реализации
 
