@@ -1,4 +1,5 @@
 # `Contract`
+(or Rendezvous)
 
 Напишите wait-free реализацию асинхронного one-shot контракта.
 
@@ -9,6 +10,7 @@ void ContractExample() {
   // Вызов Contract<T>() создает пару (Future<T>, Promise<T>)
   auto [f, p] = future::Contract<int>();
 
+  // Передаем Promise во владение потоку `producer`
   std::thread producer([p = std::move(p)] mutable {
     // Поток-producer _обязан_ выполнить Promise (ровно один раз)
     // Метод `Set` "потребляет" Promise, он определен для rvalue reference
