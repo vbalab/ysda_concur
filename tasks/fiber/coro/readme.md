@@ -83,9 +83,15 @@ Step 4
 
 - В _stackless_ реализации корутина переписывается в явный автомат компилятором.
 
-## C++
+### C++
 
 В С++ вы можете выбрать как [stackful](https://www.boost.org/doc/libs/1_75_0/libs/coroutine2/doc/html/index.html), так и [stackless](https://en.cppreference.com/w/cpp/language/coroutines) подход.
+
+## Continuation
+
+_Coroutine_ – специальный термин для _delimited one-shot continuation_
+
+🔥 [Delimited Continuations, Demystified](https://www.youtube.com/watch?v=TE48LsgVlIU)
 
 ## Приложения
  
