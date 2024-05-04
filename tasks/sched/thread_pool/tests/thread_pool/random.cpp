@@ -4,7 +4,6 @@
 #include <twist/ed/std/atomic.hpp>
 
 #include <course/test/twist.hpp>
-#include <course/test/time_budget.hpp>
 
 #include <twist/assist/assert.hpp>
 #include <twist/assist/random.hpp>
