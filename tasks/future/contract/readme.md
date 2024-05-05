@@ -1,5 +1,5 @@
 # `Contract`
-(or Rendezvous)
+(или Rendezvous)
 
 Напишите wait-free реализацию асинхронного one-shot контракта.
 
