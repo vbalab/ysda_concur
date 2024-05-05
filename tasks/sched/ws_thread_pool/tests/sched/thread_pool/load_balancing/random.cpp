@@ -53,7 +53,6 @@ void ExternalSubmits() {
     for (size_t i = 0; i < tasks; ++i) {
       sched::task::Submit(pool, [&] {
         Sleep1s();
-        fmt::println("Running on {}", twist::ed::std::this_thread::get_id());
         wg.Done();
       });
     }
