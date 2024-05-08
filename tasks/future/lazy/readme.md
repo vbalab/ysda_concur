@@ -83,7 +83,7 @@ fmt::println("v = {}", v);  // Печатает 7
 
 ### Фьючи
 
-Теперь фьюча – не конкретный класс, а [концепт](https://en.cppreference.com/w/cpp/language/constraints) [`SomeFuture`](exe/future/types/naked.hpp) (синоним для [`Thunk`](exe/future/model/thunk.hpp)) + параметризованный `Future<T>`.
+Теперь фьюча – не конкретный класс, а концепт [`SomeFuture`](exe/future/type/future.hpp) (синоним для [`Thunk`](exe/future/model/thunk.hpp)) + параметризованный `Future<T>`.
 
 Планируя цепочку шагов с помощью комбинаторов, пользователь конструирует в compile time конкретную фьючу (санк):
 
