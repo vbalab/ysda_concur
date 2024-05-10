@@ -26,7 +26,6 @@ struct YieldAwaiter {
 
 }  // namespace detail
 
-// Precondition: coroutine is running in `current` scheduler
 inline auto Yield() {
   return detail::YieldAwaiter{};
 }
