@@ -22,6 +22,8 @@ void ContractExample() {
   int v = future::Get(std::move(f));
   
   fmt::println("v -> {}", v);
+  
+  producer.join();
 }
 ```
 
@@ -38,7 +40,7 @@ std::move(f).Consume([](int /*ignore*/) {
   fmt::println("Done");
 });
 
-// Выполняем контракт и исполняем коллбэк
+// Выполняем контракт и вызываем callback
 std::move(p).Set(4);
 ``` 
 
