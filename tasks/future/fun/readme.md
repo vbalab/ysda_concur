@@ -162,7 +162,7 @@ _Конструкторы_ – функции, конструирующие но
 auto [f, p] = future::Contract<int>();
 
 // Producer
-std::thread producer([p = std::move(p)] {
+std::thread producer([p = std::move(p)] mutable {
   std::move(p).Set(7);
 });
 
@@ -577,8 +577,8 @@ future::Submit(pool, [] { /* ... */ })
 
 Сравните:
 - `[](int v) { return v + 1; }` (C++)
-- `v => v + 1` ([Scala](https://docs.scala-lang.org/scala3/book/fun-anonymous-functions.html)),
 - `|v| v + 1` ([Rust](https://doc.rust-lang.org/rust-by-example/fn/closures.html))
+- `_ + 1` ([Scala](https://docs.scala-lang.org/scala3/book/fun-anonymous-functions.html))
 
 ## Значения
 
