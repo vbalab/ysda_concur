@@ -8,8 +8,8 @@ ENV TZ=Europe/Moscow
 ENV LANG C.UTF-8
 ENV LC_ALL C.UTF-8
 
-ENV CXX="/usr/bin/clang++-17"
-ENV CC="/usr/bin/clang-17"
+ENV CXX="/usr/bin/clang++-19"
+ENV CC="/usr/bin/clang-19"
 
 # SSH
 EXPOSE 22
