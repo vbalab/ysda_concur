@@ -39,7 +39,7 @@ buildType:
         TWIST_SIM_ISOLATION: ""
     FaultyThreadASan:
       short: FaultyThreadASan
-      long: Multi-threaded execution with fault injections and Address Sanitizer
+      long: Multi-threaded execution with fault injection and Address Sanitizer
       buildType: Debug
       settings:
         SURE_EXCEPTIONS: ""
@@ -51,7 +51,7 @@ buildType:
         TWIST_SIM_ISOLATION: ""
     FaultyThreadTSan:
       short: FaultyThreadTSan
-      long: Multi-threaded execution with fault injections and Thread Sanitizer
+      long: Multi-threaded execution with fault injection and Thread Sanitizer
       buildType: Debug
       settings:
         SURE_EXCEPTIONS: ""
@@ -63,7 +63,7 @@ buildType:
         TWIST_SIM_ISOLATION: ""
     Fiber:
       short: Fiber
-      long: Deterministic simulation with fibers
+      long: Deterministic simulation
       buildType: Release
       settings:
         SURE_EXCEPTIONS: ""
@@ -75,7 +75,7 @@ buildType:
         TWIST_SIM_ISOLATION: ""
     FiberASan:
       short: FiberASan
-      long: Deterministic simulation with fibers and Address Sanitizer
+      long: Deterministic simulation with Address Sanitizer
       buildType: Release
       settings:
         SURE_EXCEPTIONS: ""
@@ -87,7 +87,7 @@ buildType:
         TWIST_SIM_ISOLATION: ""
     Matrix:
       short: Matrix 
-      long: Isolated deterministic simulation with fibers
+      long: Isolated deterministic simulation
       buildType: Release
       settings:
         SURE_EXCEPTIONS: ""
