@@ -4,6 +4,8 @@
 
 #include <twist/build.hpp>
 
+#include <chrono>
+
 namespace course::test::twist {
 
 namespace randomize {
