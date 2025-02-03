@@ -9,19 +9,19 @@
     "course-testing"
   ],
   "cxx_compiler_binaries": [
-    "clang++-17",
+    "clang++-19",
     "clang++"
   ],
   "c_compiler_binaries": [
-    "clang-17",
+    "clang-19",
     "clang"
   ],
   "format_binaries": [
-    "clang-format-17",
+    "clang-format-19",
     "clang-format"
   ],
   "tidy_binaries": [
-    "clang-tidy-17",
+    "clang-tidy-19",
     "clang-tidy"
   ],
   "tidy_compiler_options": [
