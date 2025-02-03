@@ -77,7 +77,7 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG 3bec57e3e7df1fafd742f6821949e4bca654270b
+        GIT_TAG a848ab060598da8d7d5c2c658c77e0cd03fb4642
 )
 FetchContent_MakeAvailable(twist)
 
