@@ -61,8 +61,8 @@ RUN_ALL_TESTS()
 // Доступ к бюджету времени из тела теста
 #include <course/test/time_budget.hpp>
 
-#include <twist/test/wg.hpp>
-#include <twist/test/cs.hpp>
+#include <twist/test/body/wg.hpp>
+#include <twist/test/body/cs.hpp>
 
 // Тестируемый мьютекс
 #include "mutex.hpp"
@@ -70,9 +70,9 @@ RUN_ALL_TESTS()
 TEST_SUITE(Examples) {
   TWIST_STRESS_TEST(MutexStress, 10s) {
     Mutex mutex;
-    twist::test::Cs cs;
+    twist::test::body::Cs cs;
     
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
     // Запускаем два потока
     wg.Add(2, [&] {
       // Бюджет времени текущего теста (в данном случае – 10s)
@@ -125,8 +125,8 @@ RUN_ALL_TESTS()
 // Макросы тестов
 #include <course/test/twist.hpp>
 
-#include <twist/test/wg.hpp>
-#include <twist/test/cs.hpp>
+#include <twist/test/body/wg.hpp>
+#include <twist/test/body/cs.hpp>
 
 #include "mutex.hpp"
 
@@ -142,9 +142,9 @@ TEST_SUITE(Examples) {
   TWIST_MODEL(MutexModel, kModelParams) {
     Mutex mutex; 
     // Тестируем взаимное исключение
-    twist::test::Cs cs;
+    twist::test::body::Cs cs;
     
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
     
     // Два потока по два раза захватывают мьютекс
     wg.Add(2, [&] {
@@ -181,8 +181,8 @@ RUN_ALL_TESTS()
 // Макросы тестов
 #include <course/test/twist.hpp>
 
-#include <twist/test/wg.hpp>
-#include <twist/test/cs.hpp>
+#include <twist/test/body/wg.hpp>
+#include <twist/test/body/cs.hpp>
 
 #include "mutex.hpp"
 
@@ -190,9 +190,9 @@ TEST_SUITE(Examples) {
   TWIST_RANDOMIZE(Mutex, 10s) {
     Mutex mutex; 
     // Тестируем взаимное исключение
-    twist::test::Cs cs;
+    twist::test::body::Cs cs;
     
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
     
     // 4 потока по два раза захватывают мьютекс
     // Мы можем позволить себе больше потоков и больше итераций,
