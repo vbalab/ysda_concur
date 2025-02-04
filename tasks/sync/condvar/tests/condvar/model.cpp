@@ -6,8 +6,8 @@
 #include <twist/assist/assert.hpp>
 #include <twist/assist/shared.hpp>
 
-#include <twist/test/either.hpp>
-#include <twist/test/wg.hpp>
+#include <twist/test/body/either.hpp>
+#include <twist/test/body/wg.hpp>
 
 class Event {
  public:
@@ -39,7 +39,7 @@ TEST_SUITE(ModelCondVar) {
     twist::assist::Shared<int> data{0};
     Event flag;
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add([&] {
       data.Write(42);

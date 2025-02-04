@@ -10,8 +10,8 @@
 
 #include <twist/assist/random.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/plate.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/plate.hpp>
 
 using namespace exe;  // NOLINT
 
@@ -31,7 +31,7 @@ TEST_SUITE(RandomizeMutex) {
       thread::WaitGroup test;
 
       coro::Mutex mutex;
-      twist::test::Plate plate;
+      twist::test::body::Plate plate;
 
       auto locker = [&] -> coro::Go {
         co_await coro::JumpTo(scheduler);

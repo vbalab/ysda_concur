@@ -11,7 +11,7 @@
 
 #include <twist/assist/random.hpp>
 
-#include <twist/test/plate.hpp>
+#include <twist/test/body/plate.hpp>
 
 #include <fmt/core.h>
 
@@ -38,7 +38,7 @@ TEST_SUITE(StressMutex) {
 
       thread::WaitGroup test_iter;
 
-      twist::test::Plate plate;
+      twist::test::body::Plate plate;
       coro::Mutex mutex;
 
       auto locker = [&] -> coro::Go {
@@ -76,7 +76,7 @@ TEST_SUITE(StressMutex) {
     thread::WaitGroup wg;
 
     coro::Mutex mutex;
-    twist::test::Plate plate;
+    twist::test::body::Plate plate;
 
     auto locker = [&] -> coro::Go {
       co_await coro::JumpTo(scheduler);

@@ -10,7 +10,7 @@
 
 #include <twist/assist/random.hpp>
 
-#include <twist/test/plate.hpp>
+#include <twist/test/body/plate.hpp>
 
 #include <fmt/core.h>
 
@@ -37,7 +37,7 @@ TEST_SUITE(StressStrand) {
 
       thread::WaitGroup test_iter;
 
-      twist::test::Plate plate;
+      twist::test::body::Plate plate;
       fiber::Strand mutex;
 
       for (size_t i = 0; i < fibers; ++i) {
@@ -73,7 +73,7 @@ TEST_SUITE(StressStrand) {
     thread::WaitGroup wg;
 
     fiber::Strand mutex;
-    twist::test::Plate plate;
+    twist::test::body::Plate plate;
 
     for (size_t i = 0; i < kFibers; ++i) {
       wg.Add(1);
@@ -109,7 +109,7 @@ TEST_SUITE(StressStrand) {
     thread::WaitGroup wg;
 
     fiber::Strand mutex;
-    twist::test::Plate plate;
+    twist::test::body::Plate plate;
 
     for (size_t i = 0; i < kFibers; ++i) {
       wg.Add(1);

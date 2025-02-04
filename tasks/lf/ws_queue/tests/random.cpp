@@ -6,10 +6,10 @@
 
 #include <twist/assist/shared.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/checksum.hpp>
-#include <twist/test/lock_free.hpp>
-#include <twist/test/wg.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/checksum.hpp>
+#include <twist/test/body/lock_free.hpp>
+#include <twist/test/body/wg.hpp>
 
 #include <vector>
 #include <array>
@@ -36,7 +36,7 @@ void Test() {
 
   std::array<WorkStealingQueue<Task, QueueCapacity>, Threads> queues;
 
-  twist::test::CheckSum<uint64_t> checksum;
+  twist::test::body::CheckSum<uint64_t> checksum;
 
   // Set up
 
@@ -51,7 +51,7 @@ void Test() {
 
   // Run
 
-  twist::test::WaitGroup wg;
+  twist::test::body::WaitGroup wg;
 
   for (size_t i = 0; i < Threads; ++i) {
     wg.Add([&, index = i, seed = test_twister()] {
@@ -59,7 +59,7 @@ void Test() {
 
       auto& local_queue = queues[index];
 
-      twist::test::LockFreeScope lf;
+      twist::test::body::LockFreeScope lf;
 
       for (size_t iter = 0; iter < 3; ++iter) {
         {
@@ -77,7 +77,7 @@ void Test() {
               std::min((size_t)thread_twister() % StealBufferSize, space);
 
           size_t stolen = queues[victim].Grab({buffer, to_steal});
-          twist::test::Progress();  // Grab
+          twist::test::body::Progress();  // Grab
 
           for (size_t k = 0; k < stolen; ++k) {
             Task* task = buffer[k];
@@ -88,7 +88,7 @@ void Test() {
 
             bool ok = local_queue.TryPush(task);
             TWIST_TEST_ASSERT(ok, "Unexpected queue overflow");
-            twist::test::Progress();  // TryPush
+            twist::test::body::Progress();  // TryPush
           }
         }
 
@@ -101,7 +101,7 @@ void Test() {
 
           for (size_t k = 0; k < streak; ++k) {
             Task* task = local_queue.TryPop();
-            twist::test::Progress();  // TryPop
+            twist::test::body::Progress();  // TryPop
 
             if (task == nullptr) {
               break;
@@ -112,7 +112,7 @@ void Test() {
               bool ok = local_queue.TryPush(task);
               TWIST_TEST_ASSERT(ok, "Unexpected queue overflow");
             }
-            twist::test::Progress();  // TryPush
+            twist::test::body::Progress();  // TryPush
           }
         }
       }

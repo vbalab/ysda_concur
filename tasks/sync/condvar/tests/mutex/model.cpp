@@ -2,12 +2,12 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/test/wg.hpp>
+#include <twist/test/body/wg.hpp>
 #include <twist/assist/shared.hpp>
 
 TEST_SUITE(MutexModel) {
   TWIST_MODEL(Duo, {}) {
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
     twist::assist::Shared<size_t> owner{0u};
 
     Mutex mutex;
@@ -30,7 +30,7 @@ TEST_SUITE(MutexModel) {
           .max_steps = 128};
 
   TWIST_MODEL(Trio, kTrioParams) {
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
     twist::assist::Shared<size_t> owner{0u};
 
     Mutex mutex;

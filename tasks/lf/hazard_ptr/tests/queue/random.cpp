@@ -6,17 +6,17 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/checksum.hpp>
-#include <twist/test/lock_free.hpp>
-#include <twist/test/message.hpp>
-#include <twist/test/wg.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/checksum.hpp>
+#include <twist/test/body/lock_free.hpp>
+#include <twist/test/body/message.hpp>
+#include <twist/test/body/wg.hpp>
 
 #include <random>
 
 static_assert(twist::build::IsolatedSim());
 
-using TestMessage = twist::test::Message<uint64_t>;
+using TestMessage = twist::test::body::Message<uint64_t>;
 
 TEST_SUITE(RandomizeLockFreeQueue) {
   TWIST_RANDOMIZE(Chan, 10s) {
@@ -27,10 +27,10 @@ TEST_SUITE(RandomizeLockFreeQueue) {
 
     LockFreeQueue<TestMessage> queue;
 
-    twist::test::CheckSum<uint64_t> s;
+    twist::test::body::CheckSum<uint64_t> s;
 
     twist::ed::std::thread p([&, pushes] {
-      twist::test::LockFreeScope lf;
+      twist::test::body::LockFreeScope lf;
 
       std::mt19937_64 twister{42};
 
@@ -38,18 +38,18 @@ TEST_SUITE(RandomizeLockFreeQueue) {
         auto d = twister();
 
         queue.Push(TestMessage::New(d));
-        twist::test::Progress();
+        twist::test::body::Progress();
         s.Produce(d);
       }
     });
 
     {
-      twist::test::LockFreeScope lf;
+      twist::test::body::LockFreeScope lf;
 
       size_t left = pushes;
       while (left > 0) {
         auto m = queue.TryPop();
-        twist::test::Progress();
+        twist::test::body::Progress();
 
         if (m) {
           auto v = m->Read();
@@ -73,12 +73,12 @@ TEST_SUITE(RandomizeLockFreeQueue) {
 
     LockFreeQueue<TestMessage> queue;
 
-    twist::test::CheckSum<uint64_t> s;
+    twist::test::body::CheckSum<uint64_t> s;
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add(threads, [&, pushes](size_t index) {
-      twist::test::LockFreeScope lf;
+      twist::test::body::LockFreeScope lf;
 
       std::mt19937_64 twister{index};
 
@@ -89,7 +89,7 @@ TEST_SUITE(RandomizeLockFreeQueue) {
           queue.Push(TestMessage::New(d));
 
           // Report thread progress
-          twist::test::Progress();
+          twist::test::body::Progress();
 
           // Checksum
           s.Produce(d);
@@ -102,7 +102,7 @@ TEST_SUITE(RandomizeLockFreeQueue) {
           TWIST_TEST_ASSERT(m, "Expected message");
 
           // Report thread progress
-          twist::test::Progress();
+          twist::test::body::Progress();
 
           // Assuming m has value
           auto v = m->Read();

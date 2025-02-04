@@ -9,7 +9,7 @@
 
 #include <twist/build.hpp>
 
-#include <twist/test/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 #include <twist/ed/std/thread.hpp>
 #include <twist/ed/std/chrono.hpp>

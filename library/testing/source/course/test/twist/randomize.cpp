@@ -199,7 +199,7 @@ void Check(TestBody body, Params params) {
 
 #include <twist/rt/thr/logging/logging.hpp>
 
-#include <twist/test/new_iter.hpp>
+#include <twist/test/body/new_iter.hpp>
 
 namespace course::test::twist {
 namespace randomize {

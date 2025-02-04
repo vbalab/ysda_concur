@@ -5,9 +5,9 @@
 
 #include <twist/ed/std/random.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/checksum.hpp>
-#include <twist/test/wg.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/checksum.hpp>
+#include <twist/test/body/wg.hpp>
 
 #include <array>
 #include <random>
@@ -27,7 +27,7 @@ void StressTest() {
 
   std::array<WorkStealingQueue<Task, QueueCapacity>, Threads> queues;
 
-  twist::test::CheckSum<uint64_t> checksum;
+  twist::test::body::CheckSum<uint64_t> checksum;
 
   // Set up
 
@@ -42,7 +42,7 @@ void StressTest() {
 
   // Run
 
-  twist::test::WaitGroup wg;
+  twist::test::body::WaitGroup wg;
 
   for (size_t i = 0; i < Threads; ++i) {
     wg.Add([&, index = i, seed = test_twister()] {

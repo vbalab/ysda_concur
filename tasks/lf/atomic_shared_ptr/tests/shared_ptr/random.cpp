@@ -6,8 +6,8 @@
 
 #include <twist/assist/shared.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/lock_free.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/lock_free.hpp>
 
 static_assert(twist::build::IsolatedSim());
 
@@ -24,11 +24,11 @@ TEST_SUITE(AtomicSharedPtr) {
     // Concurrent
 
     twist::ed::std::thread reader([&] {
-      twist::test::LockFreeScope lf;
+      twist::test::body::LockFreeScope lf;
 
       auto sp = asp.Load();
 
-      twist::test::Progress();
+      twist::test::body::Progress();
 
       TWIST_TEST_ASSERT(sp, "Expected non-null pointer");
 
@@ -39,10 +39,10 @@ TEST_SUITE(AtomicSharedPtr) {
 
 
     twist::ed::std::thread writer([&] {
-      twist::test::LockFreeScope lf;
+      twist::test::body::LockFreeScope lf;
 
       asp.Store(MakeShared<SharedInt>(2));
-      twist::test::Progress();
+      twist::test::body::Progress();
     });
 
     reader.join();

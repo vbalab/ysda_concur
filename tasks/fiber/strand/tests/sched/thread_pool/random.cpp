@@ -6,7 +6,7 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/test/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/random.hpp>
 
 using namespace exe;  // NOLINT

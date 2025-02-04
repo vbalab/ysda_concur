@@ -12,8 +12,8 @@
 
 #include <twist/mod/sim/stat/memory.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/plate.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/plate.hpp>
 
 #include <fmt/core.h>
 
@@ -31,7 +31,7 @@ TEST_SUITE(RandomizeMutex) {
     constexpr size_t kFibers = 5;
     constexpr size_t kIters = 11;
 
-    twist::test::Plate plate;
+    twist::test::body::Plate plate;
     fiber::Mutex mutex;
 
     for (size_t i = 0; i < kFibers; ++i) {

@@ -11,14 +11,14 @@
 #include <twist/ed/std/atomic.hpp>
 
 #include <twist/assist/random.hpp>
-#include <twist/test/assert.hpp>
-#include <twist/test/message.hpp>
-#include <twist/test/checksum.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/message.hpp>
+#include <twist/test/body/checksum.hpp>
 
 using namespace exe;  // NOLINT
 
 using TestValue = int64_t;
-using TestMessage = twist::test::Message<TestValue>;
+using TestMessage = twist::test::body::Message<TestValue>;
 
 TEST_SUITE(StressBufferedChannel) {
   TWIST_STRESS_TEST(SingleProducerSingleConsumer, 10s) {
@@ -27,7 +27,7 @@ TEST_SUITE(StressBufferedChannel) {
 
     fiber::BufferedChannel<TestMessage> chan{4};
 
-    twist::test::CheckSum<TestValue> checksum;
+    twist::test::body::CheckSum<TestValue> checksum;
 
     thread::WaitGroup wg;
 
@@ -87,7 +87,7 @@ TEST_SUITE(StressBufferedChannel) {
 
     twist::ed::std::atomic_size_t producers_left = kProducers;
 
-    twist::test::CheckSum<TestValue> checksum;
+    twist::test::body::CheckSum<TestValue> checksum;
 
     thread::WaitGroup wg;
     wg.Add(kProducers + kConsumers);

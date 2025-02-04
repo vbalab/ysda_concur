@@ -9,7 +9,7 @@
 #include <course/test/twist.hpp>
 
 #include <twist/assist/shared.hpp>
-#include <twist/test/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 using namespace exe;  // NOLINT
 

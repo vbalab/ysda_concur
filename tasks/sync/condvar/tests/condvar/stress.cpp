@@ -6,8 +6,8 @@
 
 #include <twist/assist/shared.hpp>
 
-#include <twist/test/either.hpp>
-#include <twist/test/wg.hpp>
+#include <twist/test/body/either.hpp>
+#include <twist/test/body/wg.hpp>
 
 class Semaphore {
  public:
@@ -27,7 +27,7 @@ class Semaphore {
     std::unique_lock lock{mutex_};
     ++count_;
 
-    if (twist::test::Either()) {
+    if (twist::test::body::Either()) {
       lock.unlock();
     }
 
@@ -45,7 +45,7 @@ TEST_SUITE(StressCondVar) {
     Semaphore mutex{1};
     twist::assist::Shared<size_t> owner{0u};
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add(4, [&](size_t index) {
       course::test::TimeBudget time_budget;

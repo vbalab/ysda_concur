@@ -12,8 +12,8 @@
 
 #include <twist/mod/sim/stat/memory.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/plate.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/plate.hpp>
 
 #include <fmt/core.h>
 
@@ -23,10 +23,10 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(RandomizeStrand) {
   struct Luggage {
-    twist::test::Plate& plate;
+    twist::test::body::Plate& plate;
     char space[128] = {0};
 
-    explicit Luggage(twist::test::Plate& p)
+    explicit Luggage(twist::test::body::Plate& p)
         : plate(p) {
     }
   };
@@ -40,7 +40,7 @@ TEST_SUITE(RandomizeStrand) {
     constexpr size_t kFibers = 5;
     constexpr size_t kIters = 11;
 
-    twist::test::Plate plate;
+    twist::test::body::Plate plate;
     fiber::Strand mutex;
 
     for (size_t i = 0; i < kFibers; ++i) {

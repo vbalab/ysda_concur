@@ -3,8 +3,8 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/test/either.hpp>
-#include <twist/test/wg.hpp>
+#include <twist/test/body/either.hpp>
+#include <twist/test/body/wg.hpp>
 
 #include <twist/assist/assert.hpp>
 #include <twist/assist/random.hpp>
@@ -15,7 +15,7 @@
 #include <optional>
 
 inline void NotifyAtLeastOne(CondVar& cv) {
-  if (twist::test::Either()) {
+  if (twist::test::body::Either()) {
     cv.NotifyOne();
   } else {
     cv.NotifyAll();
@@ -61,7 +61,7 @@ class Semaphore {
     std::unique_lock lock{mutex_};
     count_.Write(count_.Read() + 1);
 
-    if (twist::test::Either()) {
+    if (twist::test::body::Either()) {
       lock.unlock();
     }
 
@@ -87,7 +87,7 @@ class Queue {
     }
     items_->push_back(datum);
 
-    if (twist::test::Either()) {
+    if (twist::test::body::Either()) {
       lock.unlock();
     }
 
@@ -166,7 +166,7 @@ TEST_SUITE(RandomCondVar) {
     twist::assist::Shared<int> data{0};
     Event event;
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add([&] {
       data.Write(1);
@@ -191,7 +191,7 @@ TEST_SUITE(RandomCondVar) {
     Semaphore mutex{1};
     twist::assist::Shared<int> owner;
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add(contenders, [&](size_t index) {
       mutex.Acquire();
@@ -215,7 +215,7 @@ TEST_SUITE(RandomCondVar) {
     Semaphore sema{limit};
     twist::ed::std::atomic<size_t> load{0};
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add(clients, [&] {
       sema.Acquire();
@@ -240,7 +240,7 @@ TEST_SUITE(RandomCondVar) {
 
     Queue queue{capacity};
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     twist::ed::std::atomic<size_t> consumed{0};
     twist::ed::std::atomic<size_t> countdown{producers};
@@ -274,7 +274,7 @@ TEST_SUITE(RandomCondVar) {
     Barrier barrier{threads};
     twist::assist::Shared<size_t> leader{0u};
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add(threads, [&](size_t me) {
       for (size_t i = 0; i < iters; ++i) {

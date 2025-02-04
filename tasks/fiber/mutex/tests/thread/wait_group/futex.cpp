@@ -9,7 +9,7 @@
 
 #include <twist/ed/std/thread.hpp>
 
-#include <twist/test/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 #include <fmt/core.h>
 

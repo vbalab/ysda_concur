@@ -4,8 +4,8 @@
 
 #include <twist/assist/assert.hpp>
 
-#include <twist/test/wg.hpp>
-#include <twist/test/either.hpp>
+#include <twist/test/body/wg.hpp>
+#include <twist/test/body/either.hpp>
 
 #include <string>
 
@@ -20,7 +20,7 @@ TEST_SUITE(RandomFuture) {
     Promise<int> p;
     auto f = p.MakeFuture();
     
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add([p = std::move(p)]() mutable {
       p.SetValue(17);
@@ -42,7 +42,7 @@ TEST_SUITE(RandomFuture) {
     Promise<std::string> p1;
     auto f1 = p1.MakeFuture();
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     // Producers
 
@@ -71,10 +71,10 @@ TEST_SUITE(RandomFuture) {
     Promise<std::string> p;
     Future<std::string> f = p.MakeFuture();
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add([f = std::move(f)]() mutable {
-      if (twist::test::Either()) {
+      if (twist::test::body::Either()) {
         ASSERT_EQ(f.Get(), "Test");
       }
       Drop(std::move(f));

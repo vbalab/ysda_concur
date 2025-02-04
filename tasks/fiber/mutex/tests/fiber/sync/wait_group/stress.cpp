@@ -9,7 +9,7 @@
 
 #include <exe/thread/wait_group.hpp>
 
-#include <twist/test/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 #include <fmt/core.h>
 

@@ -3,8 +3,8 @@
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
 
-#include <twist/test/wg.hpp>
-#include <twist/test/plate.hpp>
+#include <twist/test/body/wg.hpp>
+#include <twist/test/body/plate.hpp>
 
 #include <chrono>
 
@@ -15,9 +15,9 @@ using namespace std::chrono_literals;  // NOLINT
 TEST_SUITE(StressQueueSpinlock) {
   void Test(size_t threads) {
     QueueSpinLock spinlock;
-    twist::test::Plate plate;  // Guarded by spinlock
+    twist::test::body::Plate plate;  // Guarded by spinlock
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     for (size_t i = 0; i < threads; ++i) {
       wg.Add([&] {

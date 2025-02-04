@@ -2,8 +2,8 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/test/wg.hpp>
-#include <twist/test/budget.hpp>
+#include <twist/test/body/wg.hpp>
+#include <twist/test/body/budget.hpp>
 
 #include <twist/assist/assert.hpp>
 #include <twist/assist/random.hpp>
@@ -25,7 +25,7 @@ TEST_SUITE(RandomUnboundedQueue) {
     twist::ed::std::atomic<size_t> consumed{0};
     twist::ed::std::atomic<size_t> countdown{producers};
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add(consumers, [&] {
       while (auto item = queue.Pop()) {

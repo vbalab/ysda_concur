@@ -3,13 +3,13 @@
 #include <course/test/twist.hpp>
 #include <course/test/checksum.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/wg.hpp>
-#include <twist/test/message.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/wg.hpp>
+#include <twist/test/body/message.hpp>
 
 static_assert(twist::build::IsolatedSim());
 
-using TestMessage = twist::test::Message<int>;
+using TestMessage = twist::test::body::Message<int>;
 
 TEST_SUITE(ModelLockFreeStack) {
   // 3 threads, Push + TryPop, <= 2 preemptions
@@ -24,7 +24,7 @@ TEST_SUITE(ModelLockFreeStack) {
 
     course::test::CheckSum<int> s;
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add(3, [&](size_t index) {
       {
@@ -61,7 +61,7 @@ TEST_SUITE(ModelLockFreeStack) {
 
     course::test::CheckSum<int> s;
 
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     wg.Add(2, [&](size_t index) {
       {

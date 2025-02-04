@@ -4,7 +4,7 @@
 
 #include <twist/ed/std/atomic.hpp>
 
-#include <twist/test/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>

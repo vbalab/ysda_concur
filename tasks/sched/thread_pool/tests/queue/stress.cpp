@@ -6,7 +6,7 @@
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
 
-#include <twist/test/wg.hpp>
+#include <twist/test/body/wg.hpp>
 
 #include <fmt/core.h>
 
@@ -16,7 +16,7 @@ using namespace std::chrono_literals;  // NOLINT
 
 TEST_SUITE(StressBlockingQueue) {
   TWIST_STRESS_TEST(Ring, 5s) {
-    twist::test::WaitGroup wg;
+    twist::test::body::WaitGroup wg;
 
     UnboundedBlockingQueue<int> a;
     UnboundedBlockingQueue<int> b;

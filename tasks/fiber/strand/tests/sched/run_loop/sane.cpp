@@ -4,7 +4,7 @@
 
 #include <wheels/test/framework.hpp>
 
-#include <twist/test/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 static_assert(twist::build::IsolatedSim());
 

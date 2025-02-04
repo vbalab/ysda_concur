@@ -1,7 +1,7 @@
 #pragma once
 
 #include <twist/ed/std/mutex.hpp>
-#include <twist/test/plate.hpp>
+#include <twist/test/body/plate.hpp>
 
 #include <vector>
 
@@ -9,7 +9,7 @@ namespace dining {
 
 using Fork = twist::ed::std::mutex;
 
-using Plate = twist::test::Plate;
+using Plate = twist::test::body::Plate;
 
 class Table {
  public:

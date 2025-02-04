@@ -4,10 +4,10 @@
 #include <course/test/time_budget.hpp>
 #include <course/test/counted.hpp>
 
-#include <twist/test/assert.hpp>
-#include <twist/test/checksum.hpp>
-#include <twist/test/lock_free.hpp>
-#include <twist/test/wg.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/checksum.hpp>
+#include <twist/test/body/lock_free.hpp>
+#include <twist/test/body/wg.hpp>
 
 #include <fmt/core.h>
 
@@ -30,7 +30,7 @@ void StressTest(size_t threads, size_t batch_limit) {
   LockFreeStack<Message> stack;
 
   // Producers-consumers checksum
-  twist::test::CheckSum<uint64_t> s;
+  twist::test::body::CheckSum<uint64_t> s;
 
   // Statistics
   std::atomic_size_t ops = 0;
@@ -40,10 +40,10 @@ void StressTest(size_t threads, size_t batch_limit) {
 
   // Run threads
 
-  twist::test::WaitGroup wg;
+  twist::test::body::WaitGroup wg;
 
   wg.Add(threads, [&](size_t index) {
-    twist::test::LockFreeScope lf;
+    twist::test::body::LockFreeScope lf;
 
     std::mt19937_64 twister{index};
 
@@ -60,7 +60,7 @@ void StressTest(size_t threads, size_t batch_limit) {
 
         s.Produce(d);
         stack.Push(Message(d));
-        twist::test::Progress();
+        twist::test::body::Progress();
 
         TWIST_TEST_ASSERT(Message::ObjectCount() < kAliveMessagesHardLimit,
                           "Too many alive messages");
@@ -72,7 +72,7 @@ void StressTest(size_t threads, size_t batch_limit) {
 
       for (size_t j = 0; j < batch; ++j) {
         auto m = stack.TryPop();
-        twist::test::Progress();
+        twist::test::body::Progress();
         ASSERT_TRUE(m);
         s.Consume(m->datum);
       }

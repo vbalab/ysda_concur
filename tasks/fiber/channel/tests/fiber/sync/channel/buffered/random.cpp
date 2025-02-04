@@ -10,16 +10,16 @@
 #include <twist/ed/std/atomic.hpp>
 
 #include <twist/assist/random.hpp>
-#include <twist/test/assert.hpp>
-#include <twist/test/message.hpp>
-#include <twist/test/checksum.hpp>
+#include <twist/test/body/assert.hpp>
+#include <twist/test/body/message.hpp>
+#include <twist/test/body/checksum.hpp>
 
 using namespace exe;  // NOLINT
 
 static_assert(twist::build::IsolatedSim());
 
 using TestValue = int64_t;
-using TestMessage = twist::test::Message<TestValue>;
+using TestMessage = twist::test::body::Message<TestValue>;
 
 TEST_SUITE(RandomizeBufferedChannel) {
   TWIST_RANDOMIZE(SingleProducerSingleConsumer, 10s) {
@@ -34,7 +34,7 @@ TEST_SUITE(RandomizeBufferedChannel) {
 
     fiber::BufferedChannel<TestMessage> chan{buffer};
 
-    twist::test::CheckSum<TestValue> checksum;
+    twist::test::body::CheckSum<TestValue> checksum;
 
     thread::WaitGroup wg;
 
@@ -84,7 +84,7 @@ TEST_SUITE(RandomizeBufferedChannel) {
     twist::ed::std::atomic_int messages_left = static_cast<int>(messages);
     twist::ed::std::atomic_size_t producers_left = producers;
 
-    twist::test::CheckSum<TestValue> checksum;
+    twist::test::body::CheckSum<TestValue> checksum;
 
     thread::WaitGroup wg;
     wg.Add(producers + consumers);

@@ -9,8 +9,8 @@
 
 #include <twist/assist/random.hpp>
 
-#include <twist/test/plate.hpp>
-#include <twist/test/either.hpp>
+#include <twist/test/body/plate.hpp>
+#include <twist/test/body/either.hpp>
 
 using namespace exe;  // NOLINT
 
@@ -30,7 +30,7 @@ TEST_SUITE(RandomizeMutex) {
       thread::WaitGroup test;
 
       fiber::Mutex mutex;
-      twist::test::Plate plate;
+      twist::test::body::Plate plate;
 
       for (size_t i = 0; i < fibers; ++i) {
         test.Add(1);
@@ -67,14 +67,14 @@ TEST_SUITE(RandomizeMutex) {
       thread::WaitGroup test;
 
       fiber::Mutex mutex;
-      twist::test::Plate plate;
+      twist::test::body::Plate plate;
 
       for (size_t i = 0; i < fibers; ++i) {
         test.Add(1);
 
         fiber::Go(scheduler, [&] {
           for (size_t j = 0; j < writes; ++j) {
-            if (twist::test::Either()) {
+            if (twist::test::body::Either()) {
               mutex.Lock();
               plate.Access();
               mutex.Unlock();
