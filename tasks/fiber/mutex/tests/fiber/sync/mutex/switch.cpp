@@ -15,6 +15,9 @@
 
 #include <wheels/test/framework.hpp>
 
+// std::lock_guard
+#include <mutex>
+
 static_assert(twist::build::IsolatedSim());
 
 TEST_SUITE(Mutex) {

@@ -9,6 +9,9 @@
 
 #include <fmt/core.h>
 
+// std::lock_guard
+#include <mutex>
+
 using namespace exe;  // NOLINT
 
 TEST_SUITE(Mutex) {
