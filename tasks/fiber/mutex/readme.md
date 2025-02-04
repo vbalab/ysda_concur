@@ -118,7 +118,7 @@ void SyncExample() {
    2) [`Mutex`](exe/fiber/sync/mutex.hpp)
    3) [`WaitGroup`](exe/fiber/sync/wait_group.hpp)
 2) Оптимизируйте [динамические аллокации](alloc.md)
-3) Напишите `Strand` из задачи [fiber/strand](/tasks/fiber/strand)   
+3) [Опционально] Напишите `Strand` из задачи [fiber/strand](/tasks/fiber/strand)
 4) Напишите лок-фри реализацию примитивов синхронизации
 5) Напишите серийный лок-фри `Mutex`
 6) Оптимизируйте `memory_order` в примитивах синхронизации
