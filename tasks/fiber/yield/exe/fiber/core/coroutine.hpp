@@ -33,11 +33,9 @@ class Coroutine {
   explicit Coroutine(Body);
 
   void Resume();
+  void Suspend();
 
   bool IsCompleted() const;
-
- private:
-  void Suspend();
 
  private:
   //
