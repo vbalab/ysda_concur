@@ -10,7 +10,7 @@ namespace course::test::twist {
 
 namespace randomize {
 
-constexpr bool BuildSupported() {
+constexpr bool IsBuildSupported() {
   return ::twist::build::Faulty() || ::twist::build::Sim();
 }
 

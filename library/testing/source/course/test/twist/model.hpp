@@ -11,7 +11,7 @@ namespace course::test::twist {
 
 namespace model {
 
-constexpr bool BuildSupported() {
+constexpr bool IsBuildSupported() {
   return ::twist::build::IsolatedSim();
 }
 

@@ -28,7 +28,7 @@
 #define TWIST_MODEL(name, params) \
     void TwistModelBody##name();        \
     TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::test::twist::model::TimeBudget())) {                \
-      static_assert(::course::test::twist::model::BuildSupported());                                   \
+      static_assert(::course::test::twist::model::IsBuildSupported());                                   \
       ::course::test::twist::model::Check([] {                \
         TwistModelBody##name(); \
       }, params);                    \
@@ -42,7 +42,7 @@
 #define TWIST_RANDOMIZE(name, time_budget) \
   void TwistRandomCheckBody##name();        \
   TEST(name, ::wheels::test::TestOptions().TimeLimit(::course::test::twist::randomize::TestTimeLimit(time_budget))) { \
-    static_assert(::course::test::twist::randomize::BuildSupported());              \
+    static_assert(::course::test::twist::randomize::IsBuildSupported());              \
     ::course::test::twist::randomize::Check([] {                \
       TwistRandomCheckBody##name(); \
     }, {time_budget});                    \
