@@ -569,7 +569,7 @@ future::Submit(pool, [] { /* ... */ })
 
 - `f | c` означает `c.Pipe(f)`
 - `f or g` означает `First(f, g)`
-- `f + g` означает `Both(f, g)`
+- `f * g` означает `Both(f, g)`
 
 ## Лямбды
 

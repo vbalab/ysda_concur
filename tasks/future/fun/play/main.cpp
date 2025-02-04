@@ -264,7 +264,7 @@ int main() {
 
 
     // ~ future::Both(std::move(f), std::move(g))
-    auto both = (std::move(f) + std::move(g));
+    auto both = (std::move(f) * std::move(g));
 
     auto [x, y] = future::Get(std::move(both));
 

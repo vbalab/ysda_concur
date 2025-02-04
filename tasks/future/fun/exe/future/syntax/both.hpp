@@ -7,11 +7,11 @@
  *
  * Usage:
  *
- * auto both = std::move(lhs) + std::move(rhs);
+ * auto both = std::move(lhs) * std::move(rhs);
  *
  */
 
 template <typename A, typename B>
-auto operator+(exe::future::Future<A> lhs, exe::future::Future<B> rhs) {
+auto operator*(exe::future::Future<A> lhs, exe::future::Future<B> rhs) {
   return exe::future::Both(std::move(lhs), std::move(rhs));
 }
