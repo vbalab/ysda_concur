@@ -63,7 +63,7 @@
     "lock_free_queue.hpp",
     "lock_free_stack.hpp"
   ],
-  "forbidden_patterns": [
+  "forbidden": [
     "mutex"
   ]
 }

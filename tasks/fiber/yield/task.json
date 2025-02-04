@@ -83,7 +83,7 @@
   ],
   "lint_files": ["exe"],
   "submit_files": ["exe"],
-  "forbidden_patterns": [
+  "forbidden": [
     "shared_ptr",
     "sleep_for"
   ]
