@@ -9,35 +9,15 @@
 namespace exe::fiber {
 
 class Coroutine {
- public:
-  class SuspendContext {
-    friend class Coroutine;
-
-   public:
-    void Suspend() {
-      coro_->Suspend();
-    }
-
-   private:
-    explicit SuspendContext(Coroutine* coro)
-        : coro_(coro) {
-    }
-
-   private:
-    Coroutine* coro_;
-  };
-
-  using Body = fu2::unique_function<void(SuspendContext)>;
+  using Body = fu2::unique_function<void()>;
 
  public:
   explicit Coroutine(Body);
 
   void Resume();
+  void Suspend();
 
   bool IsCompleted() const;
-
- private:
-  void Suspend();
 
  private:
   //
