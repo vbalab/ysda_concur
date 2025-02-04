@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/jump.hpp>
@@ -10,7 +10,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(Event) {
   SIMPLE_TEST(WaitReady) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     const std::string kMessage = "Hello";
 
@@ -42,7 +42,7 @@ TEST_SUITE(Event) {
   }
 
   SIMPLE_TEST(WaitSuspend) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::Event event;
     bool ok = false;
@@ -77,7 +77,7 @@ TEST_SUITE(Event) {
   }
 
   SIMPLE_TEST(Waiters) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::Event event;
     bool work = false;

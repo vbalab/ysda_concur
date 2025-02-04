@@ -26,7 +26,7 @@ void FibersExample() {
   using namespace exe;
 
   // Пул потоков будет служить планировщиком для файберов
-  sched::ThreadPool scheduler{4};
+  runtime::ThreadPool scheduler{4};
   scheduler.Start();
   
   thread::WaitGroup wg;
@@ -87,7 +87,7 @@ _Файбер_ = _Корутина_ × _Планировщик_
 
 ## Структура `exe`
 
-- [`sched`](exe/sched) – планировщики (пока – только `ThreadPool`)
+- [`sched`](exe/runtime) – планировщики (пока – только `ThreadPool`)
 - [`fiber`](exe/fiber) – кооперативные файберы
     - `sched` – планирование (`Go`, `Yield`, ...)
     - `sync` – синхронизация (`Mutex`, `WaitGroup`, ...)
@@ -101,7 +101,7 @@ _Файбер_ = _Корутина_ × _Планировщик_
 
 ## Задание
 
-1) [Перенесите](exe/sched/thread_pool.hpp) реализацию пула потоков из задачи [sched/thread_pool](/tasks/sched/thread_pool)
+1) [Перенесите](exe/runtime/thread_pool.hpp) реализацию пула потоков из задачи [sched/thread_pool](/tasks/sched/thread_pool)
 2) [Перенесите](exe/fiber/core/coroutine.hpp) реализацию корутины из задачи [fiber/coro](/tasks/fiber/coro)
 3) Через `ThreadPool` и `Coroutine` выразите [файберы](exe/fiber/)
 

@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
@@ -9,7 +9,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(Fibers) {
   SIMPLE_TEST(Go) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::Go(loop, []{});
 
@@ -18,7 +18,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(GoGroup) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     const size_t kFibers = 7;
 
@@ -31,7 +31,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(GoChild) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool flag = false;
 
@@ -48,7 +48,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(Yield) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::Go(loop, [] {
       fiber::Yield();
@@ -58,7 +58,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(PingPong) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     int turn = 0;
 
@@ -82,7 +82,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(YieldGroup) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     const size_t kFibers = 3;
     const size_t kYields = 4;

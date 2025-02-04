@@ -100,7 +100,7 @@ _Конструкторы_ моделируют продьюсеров, _тер�
 void FuturesExample() {
   using namespace exe;
   
-  sched::ThreadPool pool{4};
+  runtime::ThreadPool pool{4};
   pool.Start();
   
   auto pipeline = future::Just()  // <- конструктор, начинает цепочку
@@ -336,7 +336,7 @@ auto f = future::Submit(pool, [] { return 7; })
 
 ##### `Inline`
 
-Планировщик по умолчанию – [`Inline`](exe/sched/inline.hpp).
+Планировщик по умолчанию – [`Inline`](exe/runtime/inline.hpp).
 
 ##### State
 

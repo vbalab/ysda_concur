@@ -1,6 +1,6 @@
 #include <wheels/test/framework.hpp>
 
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/wait_group.hpp>
@@ -9,7 +9,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(WaitGroup) {
   SIMPLE_TEST(OneWaiter) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::WaitGroup wg;
     size_t work = 0;
@@ -37,7 +37,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(MultipleWaiters) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::WaitGroup wg;
 
@@ -69,7 +69,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(SuspendFiber) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::WaitGroup wg;
     size_t work = 0;
@@ -103,7 +103,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(Cyclic) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::WaitGroup wg;
 

@@ -1,6 +1,6 @@
 #include <wheels/test/framework.hpp>
 
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/event.hpp>
@@ -9,7 +9,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(Event) {
   SIMPLE_TEST(OneWaiter) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     static const std::string kMessage = "Hello";
 
@@ -34,7 +34,7 @@ TEST_SUITE(Event) {
   }
 
   SIMPLE_TEST(MultipleWaiters) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Event event;
     int work = 0;
@@ -61,7 +61,7 @@ TEST_SUITE(Event) {
   }
 
   SIMPLE_TEST(SuspendFiber) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Event event;
     bool ok = false;

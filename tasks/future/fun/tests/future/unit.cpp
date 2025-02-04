@@ -1,5 +1,5 @@
-#include <exe/sched/thread_pool.hpp>
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/thread_pool.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/future/make/contract.hpp>
 #include <exe/future/make/value.hpp>
@@ -116,7 +116,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(SubmitPool) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     auto compute = future::Submit(pool, [] -> int {
@@ -131,7 +131,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(SubmitLoop) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool done = false;
 
@@ -150,7 +150,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(SubmitPoolWait) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     auto f = future::Submit(pool, [] {
@@ -181,7 +181,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Flatten) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto ff = future::Submit(loop, [&loop] {
       return future::Submit(loop, [] {
@@ -207,7 +207,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(FlatMap) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     future::Future<int> f = future::Submit(loop, [] {
                               return 23;
@@ -334,8 +334,8 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Via) {
-    sched::RunLoop loop1;
-    sched::RunLoop loop2;
+    runtime::RunLoop loop1;
+    runtime::RunLoop loop2;
 
     size_t steps = 0;
 
@@ -639,7 +639,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(DoNotWait1) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     std::atomic_bool submit = false;
@@ -665,7 +665,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(DoNotWait2) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     std::atomic_bool submit = false;
@@ -693,7 +693,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline1) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool ok = false;
 
@@ -711,7 +711,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline2) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto v = future::Get(future::Value(1) | future::Via(loop));
 
@@ -719,7 +719,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline3) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool flat_map = false;
     bool map1 = false;
@@ -754,7 +754,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline4) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     future::Submit(loop, [&] {
       return future::Submit(loop, [] {
@@ -767,7 +767,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline5) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto [f1, p1] = future::Contract<Result<int>>();
     auto [f2, p2] = future::Contract<Result<int>>();

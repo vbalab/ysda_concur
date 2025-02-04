@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <twist/sim.hpp>
 
@@ -13,7 +13,7 @@ static_assert(twist::build::IsolatedSim());
 using namespace exe;  // NOLINT
 
 TEST_SUITE(RunLoop) {
-  struct Job final : sched::task::TaskBase {
+  struct Job final : runtime::task::TaskBase {
     void Run() noexcept override {
       // No-op
     }
@@ -24,7 +24,7 @@ TEST_SUITE(RunLoop) {
     twist::sim::Simulator simulator{&scheduler};
 
     auto result = simulator.Run([] {
-      sched::RunLoop loop;
+      runtime::RunLoop loop;
 
       size_t alloc_count_1 = twist::sim::stat::AllocationCount();
 
@@ -46,7 +46,7 @@ TEST_SUITE(RunLoop) {
     twist::sim::Simulator simulator{&scheduler};
 
     auto result = simulator.Run([] {
-      sched::RunLoop loop;
+      runtime::RunLoop loop;
 
       size_t alloc_count_1 = twist::sim::stat::AllocationCount();
 

@@ -284,7 +284,7 @@
   "lint_files": ["exe"],
   "submit_files": ["exe"],
   "do_not_change_files": [
-    "exe/sched/thread_pool.hpp"
+    "exe/runtime/thread_pool.hpp"
   ],
   "forbidden": [
   ]

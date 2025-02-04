@@ -21,7 +21,7 @@
 
 ----
 
-В этой задаче мы напишем [масштабируемый планировщик](exe/sched/tp/fast) для файберов, фьюч и stackless корутин.
+В этой задаче мы напишем [масштабируемый планировщик](exe/runtime/tp/fast) для файберов, фьюч и stackless корутин.
 
 Масштабируемость означает, что с ростом числа ядер планировщик будет выполнять пропорционально больше задач в единицу времени.
 
@@ -94,7 +94,7 @@ Bird's-eye view
 
 #### Локальная очередь
 
-[`WorkStealingQueue`](exe/sched/tp/fast/queues/work_stealing_queue.hpp)
+[`WorkStealingQueue`](exe/runtime/tp/fast/queues/work_stealing_queue.hpp)
 
 Циклический буфер фиксированного размера для локального планирования задач.
 
@@ -113,7 +113,7 @@ Bird's-eye view
 
 #### Глобальная очередь
 
-[`GlobalQueue`](exe/sched/tp/fast/queues/global_queue.hpp)
+[`GlobalQueue`](exe/runtime/tp/fast/queues/global_queue.hpp)
 
 Разделяемая очередь задач неограниченной емкости
 - принимает задачи от `Submit` из внешних потоков,
@@ -162,7 +162,7 @@ Bird's-eye view
 
 #### Подсказки
 
-Поддержите в методе `Submit` у `task::IScheduler` (и в `FiberHandle::Schedule`) дополнительный параметр [`SchedulerHint`](exe/sched/task/hint.hpp) – подсказку, с помощью которой пользователь (например, реализация файберов) может влиять на планирование задачи.
+Поддержите в методе `Submit` у `task::IScheduler` (и в `FiberHandle::Schedule`) дополнительный параметр [`SchedulerHint`](exe/runtime/task/hint.hpp) – подсказку, с помощью которой пользователь (например, реализация файберов) может влиять на планирование задачи.
 
 Подсказки недирективны: корректность кода, который дает подсказку планировщику, не должна зависеть от того, была ли подсказка учтена при планировании задачи.
 
@@ -335,7 +335,7 @@ static constexpr size_t kLocalQueueCapacity = twist::build::kTwisted ? 7 : 256;
 
 ### Метрики
 
-Собирайте [метрики](exe/sched/tp/fast/metrics.hpp):
+Собирайте [метрики](exe/runtime/tp/fast/metrics.hpp):
 
 - Сколько задач было запущено через LIFO-слот / локальную очередь / глобальную очередь
 - Сколько раз воркеры воровали задачи, выгружали задачи в глобальную очередь, забирали задачи из глобальной очереди
@@ -365,6 +365,6 @@ static constexpr size_t kLocalQueueCapacity = twist::build::kTwisted ? 7 : 256;
 
 ## Тесты
 
-Тесты проверяют не конкретную реализацию пула потоков, а `sched::ThreadPool`, определенный в [exe/sched/thread_pool.hpp](exe/sched/thread_pool.hpp).
+Тесты проверяют не конкретную реализацию пула потоков, а `runtime::ThreadPool`, определенный в [exe/runtime/thread_pool.hpp](exe/runtime/thread_pool.hpp).
 
 Вы можете переключать этот alias между реализациями во время отладки.

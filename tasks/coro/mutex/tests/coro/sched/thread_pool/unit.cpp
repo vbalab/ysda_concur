@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/current.hpp>
@@ -13,7 +13,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(Coroutines) {
   SIMPLE_TEST(JumpTo) {
-    sched::ThreadPool pool{3};
+    runtime::ThreadPool pool{3};
     pool.Start();
 
     thread::WaitGroup wg;
@@ -32,7 +32,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(JumpToGroup) {
-    sched::ThreadPool pool{3};
+    runtime::ThreadPool pool{3};
     pool.Start();
 
     thread::WaitGroup wg;
@@ -53,7 +53,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(Yield) {
-    sched::ThreadPool pool{3};
+    runtime::ThreadPool pool{3};
     pool.Start();
 
     thread::WaitGroup wg;
@@ -77,7 +77,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(CurrentScheduler) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     thread::WaitGroup wg;

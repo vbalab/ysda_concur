@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/jump.hpp>
@@ -18,7 +18,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(RandomizeWaitGroup) {
   TWIST_RANDOMIZE(OneWaiter, 5s) {
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     {
@@ -74,7 +74,7 @@ TEST_SUITE(RandomizeWaitGroup) {
   }
 
   TWIST_RANDOMIZE(Waiters, 10s) {
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     {
@@ -145,7 +145,7 @@ TEST_SUITE(RandomizeWaitGroup) {
   }
 
   TWIST_RANDOMIZE(Cyclic, 10s) {
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     const size_t kIters = 3;

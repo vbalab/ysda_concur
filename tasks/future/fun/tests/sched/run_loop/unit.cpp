@@ -1,5 +1,5 @@
-#include <exe/sched/run_loop.hpp>
-#include <exe/sched/task/submit.hpp>
+#include <exe/runtime/run_loop.hpp>
+#include <exe/runtime/task/submit.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -9,7 +9,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(RunLoop) {
   SIMPLE_TEST(JustWorks) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
     
     size_t step = 0;
 
@@ -18,7 +18,7 @@ TEST_SUITE(RunLoop) {
     ASSERT_FALSE(loop.RunNext());
     ASSERT_EQ(loop.RunAtMost(99), 0);
 
-    sched::task::Submit(loop, [&] {
+    runtime::task::Submit(loop, [&] {
       step = 1;
     });
 
@@ -26,7 +26,7 @@ TEST_SUITE(RunLoop) {
 
     ASSERT_EQ(step, 0);
 
-    sched::task::Submit(loop, [&] {
+    runtime::task::Submit(loop, [&] {
       step = 2;
     });
 
@@ -38,7 +38,7 @@ TEST_SUITE(RunLoop) {
 
     ASSERT_TRUE(loop.NonEmpty());
 
-    sched::task::Submit(loop, [&] {
+    runtime::task::Submit(loop, [&] {
       step = 3;
     });
 
@@ -50,23 +50,23 @@ TEST_SUITE(RunLoop) {
   }
 
   SIMPLE_TEST(Empty) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     ASSERT_FALSE(loop.RunNext());
     ASSERT_EQ(loop.RunAtMost(7), 0);
     ASSERT_EQ(loop.Run(), 0);
   }
 
-  void Countdown(sched::RunLoop& loop, size_t k) {
+  void Countdown(runtime::RunLoop& loop, size_t k) {
     if (k > 0) {
-      sched::task::Submit(loop, [&loop, k] {
+      runtime::task::Submit(loop, [&loop, k] {
         Countdown(loop, k - 1);
       });
     }
   }
 
   SIMPLE_TEST(RunAtMost) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     Countdown(loop, 256);
 
@@ -81,17 +81,17 @@ TEST_SUITE(RunLoop) {
   }
 
   SIMPLE_TEST(RunAtMostNewTasks) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
-    sched::task::Submit(loop, [&](){
-      sched::task::Submit(loop, [](){});
+    runtime::task::Submit(loop, [&](){
+      runtime::task::Submit(loop, [](){});
     });
 
     ASSERT_EQ(loop.RunAtMost(2), 2);
   }
 
   SIMPLE_TEST(Run) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     Countdown(loop, 117);
 
@@ -99,7 +99,7 @@ TEST_SUITE(RunLoop) {
   }
 
   SIMPLE_TEST(RunTwice) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     Countdown(loop, 11);
 

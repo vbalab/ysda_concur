@@ -34,7 +34,7 @@
 void ChannelExample() {
   using namespace exe;
   
-  sched::ThreadPool pool{4};
+  runtime::ThreadPool pool{4};
   pool.Start();
   
   thread::WaitGroup wg;

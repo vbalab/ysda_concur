@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/jump.hpp>
@@ -24,7 +24,7 @@ TEST_SUITE(RandomizeRunMutex) {
     size_t writes = choice(1, 5);
 
 
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     {

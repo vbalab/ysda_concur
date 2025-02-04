@@ -1,6 +1,6 @@
 #include <course/test/twist.hpp>
 
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/mutex.hpp>
@@ -23,7 +23,7 @@ TEST_SUITE(RandomizeMutex) {
     size_t writes = choice(1, 5);
 
 
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     {
@@ -60,7 +60,7 @@ TEST_SUITE(RandomizeMutex) {
     size_t writes = choice(1, 5);
 
 
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     {

@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/coro/sched/jump.hpp>
 #include <exe/coro/go.hpp>
@@ -15,7 +15,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(StressWaitGroup) {
   TWIST_STRESS_TEST(Storage, 5s) {
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     course::test::TimeBudget time_budget;

@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
@@ -16,13 +16,13 @@ using namespace std::chrono_literals;  // NOLINT
 
 using namespace exe;  // NOLINT
 
-void ExpectScheduler(sched::ThreadPool& pool) {
-  ASSERT_EQ(sched::ThreadPool::Current(), &pool);
+void ExpectScheduler(runtime::ThreadPool& pool) {
+  ASSERT_EQ(runtime::ThreadPool::Current(), &pool);
 }
 
 TEST_SUITE(Fibers) {
   SIMPLE_TEST(Go) {
-    sched::ThreadPool pool{3};
+    runtime::ThreadPool pool{3};
     pool.Start();
 
     thread::WaitGroup wg;
@@ -39,7 +39,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(GoGroup) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     thread::WaitGroup wg;
@@ -60,7 +60,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(GoChild) {
-    sched::ThreadPool pool{3};
+    runtime::ThreadPool pool{3};
     pool.Start();
 
     thread::WaitGroup wg;
@@ -87,7 +87,7 @@ TEST_SUITE(Fibers) {
   SIMPLE_TEST(Parallel) {
     const size_t kThreads = 4;
 
-    sched::ThreadPool pool{kThreads};
+    runtime::ThreadPool pool{kThreads};
     pool.Start();
 
     wheels::StopWatch stop_watch;
@@ -110,7 +110,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(Yield) {
-    sched::ThreadPool pool{1};
+    runtime::ThreadPool pool{1};
     pool.Start();
 
     thread::WaitGroup wg;
@@ -130,7 +130,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(YieldChild) {
-    sched::ThreadPool loop{1};
+    runtime::ThreadPool loop{1};
     loop.Start();
 
     thread::WaitGroup wg;
@@ -156,7 +156,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(ForYield) {
-    sched::ThreadPool loop{1};
+    runtime::ThreadPool loop{1};
     loop.Start();
 
     const size_t kYields = 128;
@@ -184,7 +184,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(PingPong) {
-    sched::ThreadPool loop{1};
+    runtime::ThreadPool loop{1};
     loop.Start();
 
     bool start = false;
@@ -233,7 +233,7 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(YieldGroup) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     const size_t kFibers = 5;
@@ -258,10 +258,10 @@ TEST_SUITE(Fibers) {
   }
 
   SIMPLE_TEST(TwoPools) {
-    sched::ThreadPool pool1{3};
+    runtime::ThreadPool pool1{3};
     pool1.Start();
 
-    sched::ThreadPool pool2{3};
+    runtime::ThreadPool pool2{3};
     pool2.Start();
 
     thread::WaitGroup wg;

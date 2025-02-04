@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 #include <exe/thread/wait_group.hpp>
 
 #include <twist/ed/std/atomic.hpp>
@@ -12,7 +12,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(StressThreadPool) {
   TWIST_STRESS_TEST(SubmitAndWait, 5s) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     course::test::TimeBudget time_budget;

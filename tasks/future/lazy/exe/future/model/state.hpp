@@ -1,15 +1,15 @@
 #pragma once
 
-#include <exe/sched/task/scheduler.hpp>
+#include <exe/runtime/task/scheduler.hpp>
 
-#include <exe/sched/inline.hpp>
+#include <exe/runtime/inline.hpp>
 
 namespace exe::future {
 
 // Mutable state
 
 struct State {
-  sched::task::IScheduler* scheduler = nullptr;
+  runtime::task::IScheduler* scheduler = nullptr;
 };
 
 }  // namespace exe::future

@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/channel/buffered.hpp>
@@ -29,7 +29,7 @@ TEST_SUITE(RandomizeBufferedChannel) {
     const size_t messages = 1 + choice(5);
     const size_t buffer = 1 + choice(messages);
 
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     fiber::BufferedChannel<TestMessage> chan{buffer};
@@ -76,7 +76,7 @@ TEST_SUITE(RandomizeBufferedChannel) {
     const size_t messages = 1 + choice(5);
     const size_t buffer = 1 + choice(messages);
 
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     fiber::BufferedChannel<TestMessage> chan{buffer};

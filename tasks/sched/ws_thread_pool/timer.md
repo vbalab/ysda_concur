@@ -1,6 +1,6 @@
 # Таймеры
 
-Поддержите [планирование таймеров](exe/sched/timer).
+Поддержите [планирование таймеров](exe/runtime/timer).
 
 Для парковки воркера в пуле используйте [`futex::WaitTimed`](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/futex.md), в качестве таймаута выбирайте
 время до выполнения очередного таймера.

@@ -1,6 +1,6 @@
 #include <course/test/twist.hpp>
 
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/event.hpp>
@@ -14,7 +14,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(RandomizeEvent) {
   TWIST_RANDOMIZE(MessagePassing, 10s) {
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     {

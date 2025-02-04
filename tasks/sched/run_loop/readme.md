@@ -20,7 +20,7 @@ _запланированная (в пул) служебная задача од
 
 _Планировщик задач_ (_task scheduler_) – это сервис, планирующий задачи на исполнение (в некотором _execution context_).
  
-Планировщик реализует интерфейс [`sched::task::IScheduler`](exe/sched/task/scheduler.hpp) с единственным методом `Submit` – запланировать задачу на исполнение.
+Планировщик реализует интерфейс [`runtime::task::IScheduler`](exe/runtime/task/scheduler.hpp) с единственным методом `Submit` – запланировать задачу на исполнение.
 
 **Единственная гарантия**, которую планировщик дает своему пользователю: _запланированная задача будет исполнена_.
 
@@ -30,14 +30,14 @@ _Планировщик задач_ (_task scheduler_) – это сервис, 
 
 Договоримся, что пользователь, который хочет запланировать лямбду на исполнение, не будет вызывать метод `Submit` планировщика напрямую. 
 
-Вместо этого он будет использовать свободную функцию `sched::task::Submit`:
+Вместо этого он будет использовать свободную функцию `runtime::task::Submit`:
 
 ```cpp
-// Пул потоков реализует sched::task::IScheduler
-sched::ThreadPool pool{4};
+// Пул потоков реализует runtime::task::IScheduler
+runtime::ThreadPool pool{4};
 pool.Start();
 
-sched::task::Submit(pool, [] {
+runtime::task::Submit(pool, [] {
   fmt::println("Running on thread pool");
 });
 
@@ -48,7 +48,7 @@ pool.Stop();
 
 ### Файберы
 
-Теперь планировщик файберов – не конкретный `sched::ThreadPool`, а абстрактный `sched::task::IScheduler`.
+Теперь планировщик файберов – не конкретный `runtime::ThreadPool`, а абстрактный `runtime::task::IScheduler`.
 
 ## `RunLoop`
 
@@ -59,15 +59,15 @@ void RunLoopExample() {
   using namespace exe;
   
   // Очередь задач
-  sched::RunLoop loop;
+  runtime::RunLoop loop;
   
   // Добавим задачу в очередь
-  sched::task::Submit(loop, [] {
+  runtime::task::Submit(loop, [] {
     fmt::println("1st");
   });
   
   // И еще одну
-  sched::task::Submit(loop, [] {
+  runtime::task::Submit(loop, [] {
     fmt::println("2nd");
   });
 
@@ -78,7 +78,7 @@ void RunLoopExample() {
   loop.RunNext();
 
   // Запланируем третью задачу
-  sched::task::Submit(loop, [] {
+  runtime::task::Submit(loop, [] {
     fmt::println("3rd");
   });
 
@@ -90,7 +90,7 @@ void RunLoopExample() {
 }
 ```
 
-[`RunLoop`](exe/sched/run_loop.hpp) – это всего лишь очередь задач.
+[`RunLoop`](exe/runtime/run_loop.hpp) – это всего лишь очередь задач.
 
 `Submit` добавляет задачу в конец этой очереди.
 
@@ -109,7 +109,7 @@ void FiberLoop() {
   using namespace exe;
   
   // Планировщик для файберов
-  sched::RunLoop loop;
+  runtime::RunLoop loop;
 
   for (size_t i = 1; i <= 3; ++i) {
     fiber::Go(loop, [i] {

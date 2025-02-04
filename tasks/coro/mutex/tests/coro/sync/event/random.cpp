@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/jump.hpp>
@@ -15,7 +15,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(RandomizeEvent) {
   TWIST_RANDOMIZE(MessagePassing, 10s) {
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <exe/sched/task/scheduler.hpp>
+#include <exe/runtime/task/scheduler.hpp>
 
 #include <coroutine>
 
@@ -17,7 +17,7 @@ struct CurrentSchedulerAwaiter {
     // Not implemented
   }
 
-  sched::task::IScheduler* await_resume() {  // NOLINT
+  runtime::task::IScheduler* await_resume() {  // NOLINT
     return nullptr;                          // Not implemented
   }
 };

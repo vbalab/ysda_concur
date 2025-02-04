@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 #include <exe/thread/wait_group.hpp>
 
 #include <twist/sim.hpp>
@@ -13,7 +13,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(ThreadPool) {
 
-  struct Job final : sched::task::TaskBase {
+  struct Job final : runtime::task::TaskBase {
     thread::WaitGroup* wg;
 
     explicit Job(thread::WaitGroup& wg) {
@@ -33,7 +33,7 @@ TEST_SUITE(ThreadPool) {
     twist::sim::Simulator simulator{&scheduler};
 
     auto result = simulator.Run([] {
-      sched::ThreadPool pool{3};
+      runtime::ThreadPool pool{3};
       pool.Start();
 
       thread::WaitGroup wg;

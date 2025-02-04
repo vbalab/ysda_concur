@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/jump.hpp>
@@ -10,7 +10,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(WaitGroup) {
   SIMPLE_TEST(WaitReady) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::WaitGroup wg;
     size_t work = 0;
@@ -46,7 +46,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(WaitSuspend) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::WaitGroup wg;
     size_t work = 0;
@@ -88,7 +88,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(Waiters) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::WaitGroup wg;
 
@@ -128,7 +128,7 @@ TEST_SUITE(WaitGroup) {
   }
 
   SIMPLE_TEST(Cyclic) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::WaitGroup wg;
 

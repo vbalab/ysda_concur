@@ -25,7 +25,7 @@
 void SyncExample() {
   using namespace exe;
   
-  sched::ThreadPool scheduler{4};
+  runtime::ThreadPool scheduler{4};
   scheduler.Start();
   
   thread::WaitGroup example;

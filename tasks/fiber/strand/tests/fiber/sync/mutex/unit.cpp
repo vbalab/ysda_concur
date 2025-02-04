@@ -1,6 +1,6 @@
 #include <wheels/test/framework.hpp>
 
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
@@ -13,7 +13,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(Mutex) {
   SIMPLE_TEST(Lock) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Mutex mutex;
     size_t cs = 0;
@@ -34,7 +34,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(TryLock) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Go(scheduler, [&] {
       fiber::Mutex mutex;
@@ -69,7 +69,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(Lockable) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Go(scheduler, [&] {
       fiber::Mutex mutex;
@@ -88,7 +88,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(LockManyTimes) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Mutex mutex;
     size_t cs = 0;
@@ -106,7 +106,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(Counter) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Mutex mutex;
     size_t cs = 0;
@@ -134,7 +134,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(SuspendFiber) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Mutex mutex;
     fiber::Event unlock;
@@ -169,7 +169,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(Fifo) {
-    sched::RunLoop scheduler;
+    runtime::RunLoop scheduler;
 
     fiber::Mutex mutex;
 

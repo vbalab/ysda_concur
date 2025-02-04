@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 #include <exe/thread/wait_group.hpp>
 
 #include <twist/ed/std/atomic.hpp>
@@ -18,7 +18,7 @@ TEST_SUITE(RandomThreadPool) {
 
     size_t workers = choice(2, 5);
 
-    sched::ThreadPool pool{workers};
+    runtime::ThreadPool pool{workers};
     pool.Start();
 
     {
@@ -46,7 +46,7 @@ TEST_SUITE(RandomThreadPool) {
 
     size_t workers = choice(2, 5);
 
-    sched::ThreadPool pool{workers};
+    runtime::ThreadPool pool{workers};
     pool.Start();
 
     {
@@ -60,7 +60,7 @@ TEST_SUITE(RandomThreadPool) {
 
         pool.Submit([&] {
           wg.Add(1);
-          sched::ThreadPool::Current()->Submit([&] {
+          runtime::ThreadPool::Current()->Submit([&] {
             done.fetch_add(1);
             wg.Done();
           });

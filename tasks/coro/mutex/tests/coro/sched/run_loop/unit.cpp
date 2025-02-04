@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/current.hpp>
@@ -24,7 +24,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(JumpTo) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool done = false;
 
@@ -45,7 +45,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(JumpToGroup) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     const size_t kCoroutines = 7;
 
@@ -62,7 +62,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(FireChild) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool flag = false;
 
@@ -86,7 +86,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(Yield) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto co = [&loop] -> coro::Go {
       co_await coro::JumpTo(loop);
@@ -100,7 +100,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(PingPong) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     int turn = 0;
 
@@ -131,7 +131,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(YieldGroup) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     const size_t kCoroutines = 3;
     const size_t kYields = 4;
@@ -153,7 +153,7 @@ TEST_SUITE(Coroutines) {
   }
 
   SIMPLE_TEST(CurrentScheduler) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool done = false;
 

@@ -1,7 +1,7 @@
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
 
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/mutex.hpp>
@@ -23,7 +23,7 @@ TEST_SUITE(StressMutex) {
     const size_t kThreads = 3;
     const size_t kSmallStackSize = 8 * 1024;  // 8KB
 
-    sched::ThreadPool scheduler{kThreads};
+    runtime::ThreadPool scheduler{kThreads};
     scheduler.Start();
 
     thread::WaitGroup wg;

@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
@@ -142,7 +142,7 @@ void WorkLoadMutex() {
 void WorkLoad() {
   wheels::StopWatch sw;
 
-  sched::ThreadPool pool{4};
+  runtime::ThreadPool pool{4};
   pool.Start();
 
   thread::WaitGroup main;

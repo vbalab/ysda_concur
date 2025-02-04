@@ -1,5 +1,5 @@
-#include <exe/sched/thread_pool.hpp>
-#include <exe/sched/task/submit.hpp>
+#include <exe/runtime/thread_pool.hpp>
+#include <exe/runtime/task/submit.hpp>
 #include <exe/thread/wait_group.hpp>
 
 #include <twist/ed/std/atomic.hpp>
@@ -13,7 +13,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(StressThreadPool) {
   TWIST_STRESS_TEST(SubmitAndWait, 5s) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     course::test::TimeBudget time_budget;
@@ -25,7 +25,7 @@ TEST_SUITE(StressThreadPool) {
       thread::WaitGroup wg;
       for (size_t i = 0; i < todo; ++i) {
         wg.Add(1);
-        sched::task::Submit(pool, [&] {
+        runtime::task::Submit(pool, [&] {
           ++done;
           wg.Done();
         });

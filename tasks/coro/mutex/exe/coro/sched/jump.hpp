@@ -1,6 +1,6 @@
 #pragma once
 
-#include <exe/sched/task/scheduler.hpp>
+#include <exe/runtime/task/scheduler.hpp>
 
 #include <coroutine>
 
@@ -9,7 +9,7 @@ namespace exe::coro {
 namespace detail {
 
 struct [[nodiscard]] JumpToAwaiter {
-  explicit JumpToAwaiter(sched::task::IScheduler&) {
+  explicit JumpToAwaiter(runtime::task::IScheduler&) {
     // Not implemented
   }
 
@@ -30,7 +30,7 @@ struct [[nodiscard]] JumpToAwaiter {
 
 }  // namespace detail
 
-inline auto JumpTo(sched::task::IScheduler& target) {
+inline auto JumpTo(runtime::task::IScheduler& target) {
   return detail::JumpToAwaiter{target};
 }
 

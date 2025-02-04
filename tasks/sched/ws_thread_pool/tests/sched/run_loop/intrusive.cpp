@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <wheels/test/framework.hpp>
 
@@ -8,11 +8,11 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(RunLoop) {
   SIMPLE_TEST(JustWorks) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool flag = false;
 
-    class SetFlag : public sched::task::TaskBase {
+    class SetFlag : public runtime::task::TaskBase {
      public:
       explicit SetFlag(bool& flag)
           : flag_(flag) {

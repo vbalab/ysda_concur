@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
@@ -13,7 +13,7 @@ using namespace exe; // NOLINT
 
 TEST_SUITE(BufferedChannel) {
   SIMPLE_TEST(JustWorks) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool done = false;
 
@@ -50,7 +50,7 @@ TEST_SUITE(BufferedChannel) {
   };
 
   SIMPLE_TEST(MoveOnlyItem) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::Go(loop, [] {
       fiber::BufferedChannel<MoveOnly> chan{3};
@@ -70,7 +70,7 @@ TEST_SUITE(BufferedChannel) {
   };
 
   SIMPLE_TEST(NonDefaultConstructibleItem) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::Go(loop, [] {
       fiber::BufferedChannel<NonDefaultConstructible> chan{1};
@@ -84,7 +84,7 @@ TEST_SUITE(BufferedChannel) {
   }
 
   SIMPLE_TEST(SuspendReceiver) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::BufferedChannel<int> chan{3};
 
@@ -114,7 +114,7 @@ TEST_SUITE(BufferedChannel) {
   }
 
   SIMPLE_TEST(SuspendSender) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::BufferedChannel<int> chan{2};
 
@@ -163,7 +163,7 @@ TEST_SUITE(BufferedChannel) {
   }
 
   SIMPLE_TEST(Fifo) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::BufferedChannel<int> chan{7};
 

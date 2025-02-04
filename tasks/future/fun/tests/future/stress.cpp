@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/future/make/contract.hpp>
 #include <exe/future/make/submit.hpp>
@@ -67,7 +67,7 @@ void StressTestContract() {
 //////////////////////////////////////////////////////////////////////
 
 void StressTestPipeline() {
-  sched::ThreadPool pool{4};
+  runtime::ThreadPool pool{4};
   pool.Start();
 
   size_t iter = 0;
@@ -121,7 +121,7 @@ void StressTestPipeline() {
 //////////////////////////////////////////////////////////////////////
 
 void StressTestFirst() {
-  sched::ThreadPool pool{4};
+  runtime::ThreadPool pool{4};
   pool.Start();
 
   size_t iter = 0;
@@ -184,7 +184,7 @@ void StressTestFirst() {
 //////////////////////////////////////////////////////////////////////
 
 void StressTestBoth() {
-  sched::ThreadPool pool{4};
+  runtime::ThreadPool pool{4};
   pool.Start();
 
   size_t iter = 0;

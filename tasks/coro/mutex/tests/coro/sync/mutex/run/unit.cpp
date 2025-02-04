@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/jump.hpp>
@@ -12,7 +12,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(RunMutex) {
   SIMPLE_TEST(Lock) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool cs = false;
 

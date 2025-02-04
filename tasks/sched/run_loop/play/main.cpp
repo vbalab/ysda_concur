@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
@@ -8,7 +8,7 @@
 using namespace exe;  // NOLINT
 
 int main() {
-  sched::RunLoop loop;
+  runtime::RunLoop loop;
 
   for (size_t i = 1; i <= 3; ++i) {
     fiber::Go(loop, [i] {

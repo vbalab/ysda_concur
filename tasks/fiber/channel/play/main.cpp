@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/channel/buffered.hpp>
@@ -10,7 +10,7 @@
 using namespace exe;  // NOLINT
 
 int main() {
-  sched::ThreadPool pool{4};
+  runtime::ThreadPool pool{4};
   pool.Start();
 
   thread::WaitGroup wg;

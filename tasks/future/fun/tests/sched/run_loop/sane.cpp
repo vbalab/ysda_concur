@@ -1,5 +1,5 @@
-#include <exe/sched/run_loop.hpp>
-#include <exe/sched/task/submit.hpp>
+#include <exe/runtime/run_loop.hpp>
+#include <exe/runtime/task/submit.hpp>
 
 #include <twist/sim.hpp>
 
@@ -17,9 +17,9 @@ TEST_SUITE(RunLoop) {
     twist::sim::Simulator simulator{&scheduler};
 
     auto result = simulator.Run([] {
-      sched::RunLoop loop;
+      runtime::RunLoop loop;
 
-      sched::task::Submit(loop, []{});
+      runtime::task::Submit(loop, []{});
       TWIST_TEST_ASSERT(loop.Run() == 1, "Missing task");
 
       size_t atomic_count = twist::sim::stat::AtomicCount();

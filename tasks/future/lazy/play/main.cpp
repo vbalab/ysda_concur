@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/future/make/contract.hpp>
 #include <exe/future/make/submit.hpp>
@@ -53,7 +53,7 @@ void PrintTypeOf(T&) {
 }
 
 int main() {
-  sched::ThreadPool pool{4};
+  runtime::ThreadPool pool{4};
   pool.Start();
 
   {

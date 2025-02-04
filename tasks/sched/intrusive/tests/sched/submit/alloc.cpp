@@ -1,5 +1,5 @@
-#include <exe/sched/run_loop.hpp>
-#include <exe/sched/task/submit.hpp>
+#include <exe/runtime/run_loop.hpp>
+#include <exe/runtime/task/submit.hpp>
 
 #include <twist/sim.hpp>
 
@@ -17,13 +17,13 @@ TEST_SUITE(Submit) {
     twist::sim::Simulator simulator{&scheduler};
 
     auto result = simulator.Run([] {
-      sched::RunLoop loop;
+      runtime::RunLoop loop;
 
       size_t bytes_alloc_1 = twist::sim::stat::TotalBytesAllocated();
 
       bool done = false;
 
-      sched::task::Submit(loop, [&done] {
+      runtime::task::Submit(loop, [&done] {
         done = true;
       });
 

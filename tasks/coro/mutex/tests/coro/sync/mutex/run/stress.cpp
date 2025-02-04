@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/jump.hpp>
@@ -22,7 +22,7 @@ TEST_SUITE(StressRunMutex) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     course::test::TimeBudget time_budget;
@@ -71,7 +71,7 @@ TEST_SUITE(StressRunMutex) {
     const size_t kCoroutines = 11;
     const size_t kThreads = 3;
 
-    sched::ThreadPool scheduler{kThreads};
+    runtime::ThreadPool scheduler{kThreads};
     scheduler.Start();
 
     thread::WaitGroup wg;

@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
@@ -12,7 +12,7 @@
 using namespace exe;  // NOLINT
 
 int main() {
-  sched::ThreadPool scheduler{4};
+  runtime::ThreadPool scheduler{4};
   scheduler.Start();
 
   thread::WaitGroup wg;

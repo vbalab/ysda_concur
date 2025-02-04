@@ -21,7 +21,7 @@ namespace exe::future {
 
 template <typename F>
 Future<std::invoke_result_t<F>> auto Submit(
-    sched::task::IScheduler& /*scheduler*/, F /*user*/) {
+    runtime::task::IScheduler& /*scheduler*/, F /*user*/) {
   return thunk::Stub<std::invoke_result_t<F>>{};
 }
 

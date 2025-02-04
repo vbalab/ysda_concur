@@ -1,10 +1,10 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <fmt/core.h>
 
 using namespace exe;  // NOLINT
 
-struct Hello : sched::task::TaskBase {
+struct Hello : runtime::task::TaskBase {
   void Run() noexcept override {
     fmt::println("I'm intrusive task");
   }
@@ -13,7 +13,7 @@ struct Hello : sched::task::TaskBase {
 int main() {
   // No dynamic memory allocations here!
 
-  sched::RunLoop loop;
+  runtime::RunLoop loop;
 
   {
     Hello hello;

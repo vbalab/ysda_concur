@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 #include <exe/thread/wait_group.hpp>
 
 #include <exe/fiber/sched/go.hpp>
@@ -11,7 +11,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(StressFibers) {
   TWIST_STRESS_TEST(Yield, 5s) {
-    sched::ThreadPool scheduler{4};
+    runtime::ThreadPool scheduler{4};
     scheduler.Start();
 
     const size_t kFibers = 17;

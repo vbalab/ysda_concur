@@ -1,5 +1,5 @@
-#include <exe/sched/run_loop.hpp>
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/run_loop.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/await.hpp>
@@ -16,7 +16,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(FiberAwait) {
   SIMPLE_TEST(ReadyFuture) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool done = false;
 
@@ -31,7 +31,7 @@ TEST_SUITE(FiberAwait) {
   }
 
   SIMPLE_TEST(SuspendFiber) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto [f, p] = future::Contract<int>();
 
@@ -52,7 +52,7 @@ TEST_SUITE(FiberAwait) {
   }
 
   SIMPLE_TEST(ThreadPool) {
-    sched::ThreadPool pool{1};
+    runtime::ThreadPool pool{1};
     pool.Start();
 
     auto [f, p] = future::Contract<int>();
@@ -74,7 +74,7 @@ TEST_SUITE(FiberAwait) {
   }
 
   SIMPLE_TEST(Inline) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto [f, p] = future::Contract<int>();
 
@@ -106,7 +106,7 @@ TEST_SUITE(FiberAwait) {
   };
 
   SIMPLE_TEST(MoveOnlyValue) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::Go(loop, [] {
       [[maybe_unused]] auto v = fiber::Await(future::Ready(MoveOnly{}));
@@ -120,7 +120,7 @@ TEST_SUITE(FiberAwait) {
   };
 
   SIMPLE_TEST(NonDefaultConstructibleValue) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     fiber::Go(loop, [] {
       [[maybe_unused]] auto v = fiber::Await(future::Ready(NonDefaultConstructible{6}));

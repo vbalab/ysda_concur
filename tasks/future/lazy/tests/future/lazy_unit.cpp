@@ -1,6 +1,6 @@
-#include <exe/sched/thread_pool.hpp>
-#include <exe/sched/run_loop.hpp>
-#include <exe/sched/inline.hpp>
+#include <exe/runtime/thread_pool.hpp>
+#include <exe/runtime/run_loop.hpp>
+#include <exe/runtime/inline.hpp>
 
 #include <exe/future/make/contract.hpp>
 #include <exe/future/make/value.hpp>
@@ -54,7 +54,7 @@ TEST_SUITE(LazyFutures) {
     bool run = false;
 
     auto f = future::Just()
-                | future::Via(sched::Inline())
+                | future::Via(runtime::Inline())
                 | future::Map([&](Unit) {
                     run = true;
                     return unit;
@@ -72,7 +72,7 @@ TEST_SUITE(LazyFutures) {
     bool run = false;
 
     auto g = std::move(f)
-             | future::Via(sched::Inline())
+             | future::Via(runtime::Inline())
              | future::Map([&](Unit) {
                  run = true;
                  return unit;
@@ -88,7 +88,7 @@ TEST_SUITE(LazyFutures) {
   }
 
   SIMPLE_TEST(Submit) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto f = future::Submit(loop, [] {
                return 7;
@@ -102,7 +102,7 @@ TEST_SUITE(LazyFutures) {
   }
 
   SIMPLE_TEST(TryFuture) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto f = future::Just()
              | future::Via(loop)
@@ -128,7 +128,7 @@ TEST_SUITE(LazyFutures) {
   }
 
   SIMPLE_TEST(Flatten) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto f = future::Value(1)
               | future::Via(loop)
@@ -147,7 +147,7 @@ TEST_SUITE(LazyFutures) {
   }
 
   SIMPLE_TEST(FlatMap) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto f = future::Just()
              | future::Via(loop)
@@ -165,7 +165,7 @@ TEST_SUITE(LazyFutures) {
   }
 
   SIMPLE_TEST(Box) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     future::BoxedFuture<int> f = future::Just()
                                   | future::Via(loop)
@@ -182,7 +182,7 @@ TEST_SUITE(LazyFutures) {
   }
 
   SIMPLE_TEST(First) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto f = future::Just()
              | future::Via(loop)
@@ -206,7 +206,7 @@ TEST_SUITE(LazyFutures) {
   }
 
   SIMPLE_TEST(Start) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto f = future::Just()
              | future::Via(loop)
@@ -224,7 +224,7 @@ TEST_SUITE(LazyFutures) {
   }
 
   SIMPLE_TEST(StartMap) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto f = future::Just()
              | future::Via(loop)

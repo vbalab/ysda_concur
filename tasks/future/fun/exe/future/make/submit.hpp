@@ -2,7 +2,7 @@
 
 #include <exe/future/type/future.hpp>
 
-#include <exe/sched/task/submit.hpp>
+#include <exe/runtime/task/submit.hpp>
 
 #include <type_traits>
 
@@ -20,7 +20,7 @@ namespace exe::future {
  */
 
 template <typename F>
-Future<std::invoke_result_t<F>> Submit(sched::task::IScheduler& /*scheduler*/,
+Future<std::invoke_result_t<F>> Submit(runtime::task::IScheduler& /*scheduler*/,
                                        F /*user*/) {
   std::abort();  // Not implemented
 }

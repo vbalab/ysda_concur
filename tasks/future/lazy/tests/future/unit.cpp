@@ -1,6 +1,6 @@
-#include <exe/sched/thread_pool.hpp>
-#include <exe/sched/run_loop.hpp>
-#include <exe/sched/inline.hpp>
+#include <exe/runtime/thread_pool.hpp>
+#include <exe/runtime/run_loop.hpp>
+#include <exe/runtime/inline.hpp>
 
 #include <exe/future/make/contract.hpp>
 #include <exe/future/make/value.hpp>
@@ -68,7 +68,7 @@ struct NonDefaultConstructible {
 
 TEST_SUITE(Futures) {
   SIMPLE_TEST(SubmitGet) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     auto compute = future::Submit(pool, [] -> int {
@@ -83,7 +83,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(SubmitDetach) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool done = false;
 
@@ -104,7 +104,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(SubmitWait) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     auto f = future::Submit(pool, [] {
@@ -138,7 +138,7 @@ TEST_SUITE(Futures) {
 
   SIMPLE_TEST(Map) {
     auto f = future::Value(1)
-             | future::Via(sched::Inline())
+             | future::Via(runtime::Inline())
              | future::Map([](int v) {
                  return v + 1;
                });
@@ -149,7 +149,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Flatten) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto ff = future::Submit(loop, [&loop] {
       return future::Submit(loop, [] {
@@ -175,7 +175,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(FlatMap) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     future::Future<int> auto f = future::Submit(loop, [] {
                               return 23;
@@ -205,7 +205,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(MapOk) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     {
@@ -236,7 +236,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(AndThen) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     auto f = future::Submit(pool, [] {
@@ -258,7 +258,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(OrElse) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     auto f = future::Submit(pool, [] -> Result<std::string> {
@@ -280,7 +280,7 @@ TEST_SUITE(Futures) {
 
   SIMPLE_TEST(TryPipeline) {
     auto f = future::Ready(3)
-             | future::Via(sched::Inline())
+             | future::Via(runtime::Inline())
              | future::Map([](int v) {
                  return v + 1;
                })
@@ -313,8 +313,8 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Via) {
-    sched::RunLoop loop1;
-    sched::RunLoop loop2;
+    runtime::RunLoop loop1;
+    runtime::RunLoop loop2;
 
     size_t steps = 0;
 
@@ -401,7 +401,7 @@ TEST_SUITE(Futures) {
     bool ok = false;
 
     auto check = std::move(first)
-        | future::Via(sched::Inline())
+        | future::Via(runtime::Inline())
         | future::Map([&ok](int v) {
             ASSERT_EQ(v, 1);
             ok = true;
@@ -426,7 +426,7 @@ TEST_SUITE(Futures) {
     bool ok = false;
 
     auto check = std::move(first)
-        | future::Via(sched::Inline())
+        | future::Via(runtime::Inline())
         | future::Map([&ok](int v) {
             ASSERT_EQ(v, 2);
             ok = true;
@@ -451,7 +451,7 @@ TEST_SUITE(Futures) {
     bool ok = false;
 
     auto check = std::move(both)
-        | future::Via(sched::Inline())
+        | future::Via(runtime::Inline())
         | future::Map([&ok](auto tuple) {
             auto [x, y] = tuple;
             ASSERT_EQ(x, 1);
@@ -469,7 +469,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(DoNotWait1) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     std::atomic_bool submit = false;
@@ -495,7 +495,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(DoNotWait2) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     std::atomic_bool submit = false;
@@ -523,7 +523,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline1) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool ok = false;
 
@@ -542,7 +542,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline2) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto v = future::Get(future::Value(1) | future::Via(loop));
 
@@ -550,7 +550,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline3) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool flat_map = false;
     bool map1 = false;
@@ -585,7 +585,7 @@ TEST_SUITE(Futures) {
   }
 
   SIMPLE_TEST(Inline4) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     auto f = future::Submit(loop, [&] {
       return future::Submit(loop, [] {

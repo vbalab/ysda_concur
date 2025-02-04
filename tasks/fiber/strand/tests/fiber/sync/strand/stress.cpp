@@ -1,7 +1,7 @@
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
 
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/strand.hpp>
@@ -21,7 +21,7 @@ TEST_SUITE(StressStrand) {
     twist::ed::std::random_device rd{};
     twist::assist::Choice choice{rd};
 
-    sched::ThreadPool scheduler{3};
+    runtime::ThreadPool scheduler{3};
     scheduler.Start();
 
     course::test::TimeBudget time_budget;
@@ -67,7 +67,7 @@ TEST_SUITE(StressStrand) {
     const size_t kFibers = 11;
     const size_t kThreads = 3;
 
-    sched::ThreadPool scheduler{kThreads};
+    runtime::ThreadPool scheduler{kThreads};
     scheduler.Start();
 
     thread::WaitGroup wg;
@@ -103,7 +103,7 @@ TEST_SUITE(StressStrand) {
     const size_t kFibers = 48;
     const size_t kThreads = 4;
 
-    sched::ThreadPool scheduler{kThreads};
+    runtime::ThreadPool scheduler{kThreads};
     scheduler.Start();
 
     thread::WaitGroup wg;

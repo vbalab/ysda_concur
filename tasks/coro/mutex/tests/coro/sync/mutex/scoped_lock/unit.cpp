@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/coro/go.hpp>
 #include <exe/coro/sched/jump.hpp>
@@ -13,7 +13,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(Mutex) {
   SIMPLE_TEST(Lock) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     bool cs = false;
 
@@ -36,7 +36,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(LockLoop) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::Mutex mutex;
     size_t cs = 0;
@@ -58,7 +58,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(LockWait) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::Mutex mutex;
     coro::Event unlock;
@@ -109,7 +109,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(Waiters) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::Mutex mutex;
     coro::Event unlock;
@@ -166,7 +166,7 @@ TEST_SUITE(Mutex) {
   }
 
   SIMPLE_TEST(Fifo) {
-    sched::RunLoop loop;
+    runtime::RunLoop loop;
 
     coro::Mutex mutex;
     coro::Event unlock;

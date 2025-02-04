@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/mutex.hpp>
@@ -15,7 +15,7 @@ using namespace std::chrono_literals;  // NOLINT
 
 TEST_SUITE(Mutex) {
   TEST(UnlockFork, wheels::test::TestOptions().TimeLimit(10s)) {
-    sched::ThreadPool scheduler{4};
+    runtime::ThreadPool scheduler{4};
     scheduler.Start();
 
     fiber::Mutex mutex;

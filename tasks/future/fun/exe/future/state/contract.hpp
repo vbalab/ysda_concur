@@ -3,9 +3,9 @@
 #include <exe/future/state/rendezvous.hpp>
 #include <exe/future/state/callback.hpp>
 
-#include <exe/sched/task/submit.hpp>
+#include <exe/runtime/task/submit.hpp>
 
-#include <exe/sched/inline.hpp>
+#include <exe/runtime/inline.hpp>
 
 namespace exe::future::state {
 

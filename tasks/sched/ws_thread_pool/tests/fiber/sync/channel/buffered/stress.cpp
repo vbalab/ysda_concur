@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/channel/buffered.hpp>
@@ -22,7 +22,7 @@ using TestMessage = twist::test::body::Message<TestValue>;
 
 TEST_SUITE(StressBufferedChannel) {
   TWIST_STRESS_TEST(SingleProducerSingleConsumer, 10s) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     fiber::BufferedChannel<TestMessage> chan{4};
@@ -80,7 +80,7 @@ TEST_SUITE(StressBufferedChannel) {
     const size_t kConsumers = 3;
     const size_t kBufferSize = 4;
 
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
     fiber::BufferedChannel<TestMessage> chan{kBufferSize};

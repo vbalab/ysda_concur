@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 #include <exe/thread/wait_group.hpp>
 
 #include <wheels/test/framework.hpp>
@@ -9,10 +9,10 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(RunLoop) {
   SIMPLE_TEST(JustWorks) {
-    sched::ThreadPool pool{4};
+    runtime::ThreadPool pool{4};
     pool.Start();
 
-    class DoWork : public sched::task::TaskBase {
+    class DoWork : public runtime::task::TaskBase {
      public:
       explicit DoWork(thread::WaitGroup& wg)
           : wg_(wg) {

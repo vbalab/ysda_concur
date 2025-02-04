@@ -1,6 +1,6 @@
 #pragma once
 
-#include <exe/sched/task/scheduler.hpp>
+#include <exe/runtime/task/scheduler.hpp>
 
 #include <exe/future/syntax/pipe.hpp>
 #include <exe/future/trait/value_of.hpp>
@@ -11,9 +11,9 @@ namespace exe::future {
 namespace pipe {
 
 struct [[nodiscard]] Via {
-  sched::task::IScheduler* scheduler;
+  runtime::task::IScheduler* scheduler;
 
-  explicit Via(sched::task::IScheduler& s)
+  explicit Via(runtime::task::IScheduler& s)
       : scheduler(&s) {
   }
 
@@ -35,7 +35,7 @@ struct [[nodiscard]] Via {
  *
  */
 
-inline auto Via(sched::task::IScheduler& scheduler) {
+inline auto Via(runtime::task::IScheduler& scheduler) {
   return pipe::Via{scheduler};
 }
 

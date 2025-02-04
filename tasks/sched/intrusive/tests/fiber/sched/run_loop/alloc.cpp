@@ -1,4 +1,4 @@
-#include <exe/sched/run_loop.hpp>
+#include <exe/runtime/run_loop.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
@@ -19,7 +19,7 @@ TEST_SUITE(Yield) {
     twist::sim::Simulator simulator{&scheduler};
 
     auto result = simulator.Run([] {
-      sched::RunLoop loop;
+      runtime::RunLoop loop;
 
       for (size_t i = 0; i < 3; ++i) {
         fiber::Go(loop, [] {

@@ -1,4 +1,4 @@
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sync/strand.hpp>
@@ -32,7 +32,7 @@ TEST_SUITE(RandomizeStrand) {
   };
 
   TWIST_RANDOMIZE(NoAllocations, 10s) {
-    sched::ThreadPool pool{3};
+    runtime::ThreadPool pool{3};
     pool.Start();
 
     thread::WaitGroup wg;

@@ -1,9 +1,9 @@
 #pragma once
 
-#include <exe/sched/thread_pool.hpp>
+#include <exe/runtime/thread_pool.hpp>
 
 namespace exe::fiber {
 
-using Scheduler = sched::ThreadPool;
+using Scheduler = runtime::ThreadPool;
 
 }  // namespace exe::fiber

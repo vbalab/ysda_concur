@@ -1,6 +1,6 @@
 
-#include <exe/sched/thread_pool.hpp>
-#include <exe/sched/task/submit.hpp>
+#include <exe/runtime/thread_pool.hpp>
+#include <exe/runtime/task/submit.hpp>
 
 #include <exe/thread/wait_group.hpp>
 
@@ -36,7 +36,7 @@ void Sleep1s() {
 void ExternalSubmits() {
   static const size_t kThreads = 4;
 
-  sched::ThreadPool pool{kThreads};
+  runtime::ThreadPool pool{kThreads};
   pool.Start();
 
   course::test::TimeBudget time_budget;
@@ -53,7 +53,7 @@ void ExternalSubmits() {
     wg.Add(tasks);
 
     for (size_t i = 0; i < tasks; ++i) {
-      sched::task::Submit(pool, [&] {
+      runtime::task::Submit(pool, [&] {
         Sleep1s();
         wg.Done();
       });
@@ -73,7 +73,7 @@ void ExternalSubmits() {
 void InternalSubmits() {
   const size_t kThreads = 4;
 
-  sched::ThreadPool pool{kThreads};
+  runtime::ThreadPool pool{kThreads};
   pool.Start();
 
   course::test::TimeBudget time_budget;
@@ -89,11 +89,11 @@ void InternalSubmits() {
     size_t tasks = 1 + iter % kThreads;
 
     wg.Add(1);
-    sched::task::Submit(pool, [&] {
+    runtime::task::Submit(pool, [&] {
       wg.Add(tasks);
 
       for (size_t i = 0; i < tasks; ++i) {
-        sched::task::Submit(pool, [&] {
+        runtime::task::Submit(pool, [&] {
           Sleep1s();
           wg.Done();
         });
@@ -117,7 +117,7 @@ void MixedSubmits() {
   twist::ed::std::random_device rd;
   std::mt19937 twister{rd()};
 
-  sched::ThreadPool pool{6};
+  runtime::ThreadPool pool{6};
   pool.Start();
 
   course::test::TimeBudget time_budget;
@@ -137,10 +137,10 @@ void MixedSubmits() {
     for (size_t i = 0; i < ext_tasks; ++i) {
       bool spawn = (twister() % 2) == 0;
 
-      sched::task::Submit(pool, [&pool, &wg, spawn] {
+      runtime::task::Submit(pool, [&pool, &wg, spawn] {
         if (spawn) {
           wg.Add(1);
-          sched::task::Submit(pool, [&wg] {
+          runtime::task::Submit(pool, [&wg] {
             Sleep1s();
             wg.Done();
           });

@@ -20,9 +20,9 @@
 Во-первых, спрячем конкретный тип задачи от планировщика за интерфейсом `ITask`:
 
 ```cpp
-// exe/sched/task/task.hpp
+// exe/runtime/task/task.hpp
 
-namespace exe::sched::task {
+namespace exe::runtime::task {
 
 struct ITask {
   virtual void Run() noexcept = 0;
@@ -33,7 +33,7 @@ struct ITask {
 
 // ...
 
-}  // namespace exe::sched::task
+}  // namespace exe::runtime::task
 ```
 
 За этим интерфейсом может находиться
@@ -44,9 +44,9 @@ struct ITask {
 Задачам нужно будет укладываться в очереди, так что встроим в них указатель:
 
 ```cpp
-// exe/sched/task/task.hpp
+// exe/runtime/task/task.hpp
 
-namespace exe::sched::task {
+namespace exe::runtime::task {
 
 // ...
 
@@ -56,15 +56,15 @@ struct TaskBase
   //
 };
 
-}  // namespace exe::sched::task
+}  // namespace exe::runtime::task
 ```
 
 Метод `Submit` у `IScheduler` будет принимать `TaskBase*`:
 
 ```cpp
-// exe/sched/task/scheduler.hpp
+// exe/runtime/task/scheduler.hpp
 
-namespace exe::sched::task {
+namespace exe::runtime::task {
 
 struct IScheduler {
   virtual ~IScheduler() = default;
@@ -72,7 +72,7 @@ struct IScheduler {
   virtual void Submit(TaskBase* task) = 0;
 };
 
-}  // namespace exe::sched::task
+}  // namespace exe::runtime::task
 ```
 
 Пользователь, планирующий задачу в `IScheduler`, должен гарантировать,
@@ -94,7 +94,7 @@ void IntrusiveTask() {
     }
   };
   
-  sched::RunLoop loop;
+  runtime::RunLoop loop;
   
   {
     HelloTask hello{};
@@ -114,7 +114,7 @@ void YieldExample() {
   // Единственные динамические аллокации в этом примере
   // - аллокации самих файберов в функции fiber::Go
   
-  sched::RunLoop scheduler;
+  runtime::RunLoop scheduler;
   
   for (size_t i = 0; i < 0; i < 4; ++i) {
     fiber::Go(scheduler, [] {

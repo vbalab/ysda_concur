@@ -32,7 +32,7 @@ void GorRoutinesExample() {
   
   // В качестве планировщика возьмем 
   // уже готовый (желательно – шардированный) пул потоков
-  sched::ThreadPool scheduler{4};
+  runtime::ThreadPool scheduler{4};
   scheduler.Start();
   
   thread::WaitGroup example;
@@ -174,7 +174,7 @@ co_await mutex.Run([] {
 - не возвращает значения.
 
 ```cpp
-auto co = [](sched::ThreadPool& pool) -> coro::Go {
+auto co = [](runtime::ThreadPool& pool) -> coro::Go {
   co_await coro::JumpTo(pool);
   
   // Выполняемся в пуле потоков
@@ -190,13 +190,13 @@ co();  // Вызов возвращает управление при
 
 #### Интрузивность
 
-От планировщиков нам потребуется поддержка [интрузивных задач](exe/sched/task/task.hpp).
+От планировщиков нам потребуется поддержка [интрузивных задач](exe/runtime/task/task.hpp).
 
 Интрузивность позволит планировать корутины без дополнительных аллокаций памяти.
 
 Пусть корутина при старте "прыгает" в планировщик:
 ```cpp
-auto Coro(sched::ThreadPool& pool) -> coro::Go {
+auto Coro(runtime::ThreadPool& pool) -> coro::Go {
   co_await coro::JumpTo(pool);
 
   // ...
@@ -205,7 +205,7 @@ auto Coro(sched::ThreadPool& pool) -> coro::Go {
 
 Компилятор [перепишет](https://lewissbaker.github.io/2022/08/27/understanding-the-compiler-transform) тело `Coro` в класс-автомат, который аллоцирует на куче в вызове `Coro()`, а awaiter для `JumpTo` поместит в поля этого класса.
 
-Если теперь awaiter наследовать от `sched::task::TaskBase` и в `await_suspend` поместить его как задачу в интрузивную очередь планировщика (например, пула потоков),
+Если теперь awaiter наследовать от `runtime::task::TaskBase` и в `await_suspend` поместить его как задачу в интрузивную очередь планировщика (например, пула потоков),
 то мы тем самым неявно свяжем запланированные на исполнение корутины в список.
 
 #### Текущий планировщик
