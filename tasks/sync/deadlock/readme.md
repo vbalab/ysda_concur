@@ -26,6 +26,7 @@
 
 ```cpp
 tf::RunScheduler([] {
+  // Я – файбер!
   for (size_t i = 0; i < 3; ++i) {
     tf::Yield();
   }
