@@ -87,7 +87,7 @@ _Файбер_ = _Корутина_ × _Планировщик_
 
 ## Структура `exe`
 
-- [`sched`](exe/runtime) – планировщики (пока – только `ThreadPool`)
+- [`runtime`](exe/runtime) – планировщики (пока – только `ThreadPool`)
 - [`fiber`](exe/fiber) – кооперативные файберы
     - `sched` – планирование (`Go`, `Yield`, ...)
     - `sync` – синхронизация (`Mutex`, `WaitGroup`, ...)

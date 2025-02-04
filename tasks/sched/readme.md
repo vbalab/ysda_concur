@@ -1,6 +1,6 @@
-# Sched
+# Runtime
 
-Планировщики
+Среда исполнения
 
 - [ThreadPool](thread_pool)
 - [RunLoop](run_loop)
