@@ -27,7 +27,7 @@ struct [[nodiscard]] Ready {
     V value;
 
     void Start() {
-      consumer.Resume(std::move(value), State{});
+      consumer.Continue(std::move(value), State{});
     }
   };
 

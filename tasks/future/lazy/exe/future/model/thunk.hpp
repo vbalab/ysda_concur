@@ -8,7 +8,7 @@ namespace exe::future {
 // Concrete continuation
 template <typename V>
 struct Demand {
-  void Resume(V, State) {
+  void Continue(V, State) {
   }
 };
 

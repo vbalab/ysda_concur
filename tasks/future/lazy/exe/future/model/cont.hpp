@@ -12,7 +12,7 @@ namespace exe::future {
 
 template <typename C, typename V>
 concept Continuation = requires(C cont, V v, State s) {
-  { cont.Resume(std::move(v), s) } -> std::same_as<void>;
+  { cont.Continue(std::move(v), s) } -> std::same_as<void>;
 };
 
 // clang-format on
