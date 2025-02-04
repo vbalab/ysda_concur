@@ -2,7 +2,7 @@
   "tests": [
     {
       "targets": [
-        "sched_run_loop_unit_tests"
+        "runtime_run_loop_unit_tests"
       ],
       "profiles": [
         "Debug",
@@ -11,7 +11,7 @@
     },
     {
       "targets": [
-        "sched_run_loop_intrusive_tests"
+        "runtime_run_loop_intrusive_tests"
       ],
       "profiles": [
         "Debug",
@@ -20,7 +20,7 @@
     },
     {
       "targets": [
-        "sched_run_loop_sane_tests"
+        "runtime_run_loop_sane_tests"
       ],
       "profiles": [
         "Matrix"
@@ -28,7 +28,7 @@
     },
     {
       "targets": [
-        "sched_run_loop_alloc_tests"
+        "runtime_run_loop_alloc_tests"
       ],
       "profiles": [
         "Matrix"

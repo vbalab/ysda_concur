@@ -44,21 +44,21 @@
       ]
     },
     {
-      "targets": ["sched_tp_unit_tests"],
+      "targets": ["runtime_tp_unit_tests"],
       "profiles": [
         "DebugASan"
       ]
     },
     {
       "targets": [
-        "sched_tp_random_tests"
+        "runtime_tp_random_tests"
       ],
       "profiles": [
         "Matrix"
       ]
     },
     {
-      "targets": ["sched_tp_stress_tests"],
+      "targets": ["runtime_tp_stress_tests"],
       "profiles": [
         "Debug",
         "FaultyThreadASan",
@@ -66,14 +66,14 @@
       ]
     },
     {
-      "targets": ["fiber_sched_tp_unit_tests"],
+      "targets": ["fiber_runtime_tp_unit_tests"],
       "profiles": [
         "Debug",
         "DebugASan"
       ]
     },
     {
-      "targets": ["fiber_sched_tp_stress_tests"],
+      "targets": ["fiber_runtime_tp_stress_tests"],
       "profiles": [
         "Debug",
         "FaultyThreadTSan",

@@ -2,7 +2,7 @@
   "tests": [
     {
       "targets": [
-        "fiber_sched_thread_pool_unit_tests"
+        "fiber_runtime_thread_pool_unit_tests"
       ],
       "profiles": [
         "Debug",
@@ -11,7 +11,7 @@
     },
     {
       "targets": [
-        "fiber_sched_run_loop_unit_tests"
+        "fiber_runtime_run_loop_unit_tests"
       ],
       "profiles": [
         "Debug",
@@ -20,7 +20,7 @@
     },
     {
       "targets": [
-        "fiber_sched_run_loop_alloc_tests"
+        "fiber_runtime_run_loop_alloc_tests"
       ],
       "profiles": [
         "Matrix"
@@ -28,7 +28,7 @@
     },
     {
       "targets": [
-        "fiber_sched_run_loop_sync_tests"
+        "fiber_runtime_run_loop_sync_tests"
       ],
       "profiles": [
         "Matrix"

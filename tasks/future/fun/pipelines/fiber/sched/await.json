@@ -2,7 +2,7 @@
   "tests": [
     {
       "targets": [
-        "fiber_sched_await_unit_tests"
+        "fiber_runtime_await_unit_tests"
       ],
       "profiles": [
         "DebugASan"

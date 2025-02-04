@@ -2,7 +2,7 @@
   "tests": [
     {
       "targets": [
-        "coro_sched_run_loop_unit_tests"
+        "coro_runtime_run_loop_unit_tests"
       ],
       "profiles": [
         "DebugASan"
@@ -10,7 +10,7 @@
     },
     {
       "targets": [
-        "coro_sched_thread_pool_unit_tests"
+        "coro_runtime_thread_pool_unit_tests"
       ],
       "profiles": [
         "DebugASan"
