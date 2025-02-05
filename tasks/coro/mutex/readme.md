@@ -3,8 +3,8 @@
 ## Пререквизиты
 
 - [fiber/mutex](/tasks/fiber/mutex)
-- [sched/intrusive](/tasks/sched/intrusive)  
-- [рекомендуется] [sched/ws_thread_pool](/tasks/sched/ws_thread_pool)
+- [runtime/intrusive](/tasks/runtime/intrusive)  
+- [рекомендуется] [runtime/ws_thread_pool](/tasks/runtime/ws_thread_pool)
 
 ----
 

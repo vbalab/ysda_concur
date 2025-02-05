@@ -2,14 +2,14 @@
 
 ## Пререквизиты
 
-- [sched/thread_pool](/tasks/sched/thread_pool)
+- [runtime/thread_pool](/tasks/runtime/thread_pool)
 - [fiber/coro](/tasks/fiber/coro)
 
 ---
 
 В этой задаче мы напишем многопоточные кооперативные файберы.
 
-Планировщик для файберов нами [уже реализован](/tasks/sched/thread_pool), это пул потоков.
+Планировщик для файберов нами [уже реализован](/tasks/runtime/thread_pool), это пул потоков.
 
 Механизм остановки / возобновления исполнения – [тоже](/tasks/fiber/coro), это stackful корутина.
 
@@ -101,7 +101,7 @@ _Файбер_ = _Корутина_ × _Планировщик_
 
 ## Задание
 
-1) [Перенесите](exe/runtime/thread_pool.hpp) реализацию пула потоков из задачи [sched/thread_pool](/tasks/sched/thread_pool)
+1) [Перенесите](exe/runtime/thread_pool.hpp) реализацию пула потоков из задачи [runtime/thread_pool](/tasks/runtime/thread_pool)
 2) [Перенесите](exe/fiber/core/coroutine.hpp) реализацию корутины из задачи [fiber/coro](/tasks/fiber/coro)
 3) Через `ThreadPool` и `Coroutine` выразите [файберы](exe/fiber/)
 

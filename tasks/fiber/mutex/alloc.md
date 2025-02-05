@@ -16,7 +16,7 @@
 
 ### Планировщик
 
-Реализуйте интрузивные задачи (см. [sched/intrusive](/tasks/sched/intrusive)).
+Реализуйте интрузивные задачи (см. [runtime/intrusive](/tasks/runtime/intrusive)).
 
 ### Итого
 

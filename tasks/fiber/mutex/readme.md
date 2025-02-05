@@ -3,9 +3,9 @@
 ## Пререквизиты
 
 - [fiber/yield](/tasks/fiber/yield)
-- [sched/run_loop](/tasks/sched/run_loop)
+- [runtime/run_loop](/tasks/runtime/run_loop)
 - [рекомендуется] [sync/queue_spinlock](/tasks/sync/queue_spinlock)  
-- [рекомендуется] [sched/intrusive](/tasks/sched/intrusive)
+- [рекомендуется] [runtime/intrusive](/tasks/runtime/intrusive)
 - [рекомендуется] [fiber/strand](/tasks/fiber/strand)
 
 ---

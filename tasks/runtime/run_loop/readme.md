@@ -6,7 +6,7 @@
 
 ---
 
-В задаче [sched/thread_pool](/tasks/sched/thread_pool) мы написали пул потоков для исполнения задач.
+В задаче [runtime/thread_pool](/tasks/runtime/thread_pool) мы написали пул потоков для исполнения задач.
 
 Затем в задаче [fiber/yield](/tasks/fiber/yield) мы использовали пул потоков как планировщик для кооперативных файберов.
 
@@ -44,7 +44,7 @@ runtime::task::Submit(pool, [] {
 pool.Stop();
 ```
 
-См. [интрузивные задачи](/tasks/sched/intrusive).
+См. [интрузивные задачи](/tasks/runtime/intrusive).
 
 ### Файберы
 

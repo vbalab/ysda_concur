@@ -2,7 +2,7 @@
 
 ## Пререквизиты
 
-- [sched/thread_pool](/tasks/sched/thread_pool)
+- [runtime/thread_pool](/tasks/runtime/thread_pool)
 
 ---
 

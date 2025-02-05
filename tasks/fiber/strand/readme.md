@@ -3,7 +3,7 @@
 ## Пререквизиты
 
 - [fiber/mutex](/tasks/fiber/mutex)
-- [sched/intrusive](/tasks/sched/intrusive)
+- [runtime/intrusive](/tasks/runtime/intrusive)
 - интрузивная реализация примитивов синхронизации
 
 ## Mutex

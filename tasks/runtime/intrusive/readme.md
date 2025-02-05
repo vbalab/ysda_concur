@@ -2,14 +2,14 @@
 
 ## Пререквизиты
 
-- [sched/run_loop](/tasks/sched/run_loop)
+- [runtime/run_loop](/tasks/runtime/run_loop)
 - [tutorial/function](/tasks/tutorial/function)
 
 ---
 
 Пока планирование задачи в `ThreadPool` или `RunLoop` – это (в общем случае) динамическая аллокация контейнера для лямбды (назовем его _состоянием задачи_) для type erasure внутри `fu2::unique_function`.
 
-![Non-intrusive tasks](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/tasks/sched/intrusive/non-intrusive-tasks.png)
+![Non-intrusive tasks](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/tasks/runtime/intrusive/non-intrusive-tasks.png)
 
 При этом главным "пользователям" планировщиков – stackful файберам, stackless корутинам, фьючам – динамические аллокации при планировании задач не требуются, они могут управлять состоянием своих задач эффективнее. 
 
@@ -130,7 +130,7 @@ void YieldExample() {
 
 В памяти выстроится следующая конструкция:
 
-![Intrusive fibers](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/tasks/sched/intrusive/intrusive-fibers.png)
+![Intrusive fibers](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/tasks/runtime/intrusive/intrusive-fibers.png)
 
 ## Задание
 
