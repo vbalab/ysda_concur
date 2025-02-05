@@ -102,7 +102,7 @@
   "submit_files": [
     "exe"
   ],
-  "forbidden": [
+  "censor": [
     {
       "files": ["exe"],
       "patterns": [

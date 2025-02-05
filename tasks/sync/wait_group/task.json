@@ -34,7 +34,7 @@
   "submit_files": [
     "wait_group.hpp"
   ],
-  "forbidden": [
+  "censor": [
     {
       "files": ["wait_group.hpp"],
       "patterns": [

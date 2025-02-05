@@ -51,7 +51,7 @@
     "stamped_ptr.hpp",
     "lock_free_stack.hpp"
   ],
-  "forbidden": [
+  "censor": [
     "mutex"
   ]
 }

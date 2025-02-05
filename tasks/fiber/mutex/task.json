@@ -240,5 +240,5 @@
   ],
   "lint_files": ["exe"],
   "submit_files": ["exe"],
-  "forbidden": []
+  "censor": []
 }

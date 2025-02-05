@@ -67,7 +67,7 @@
   "submit_files": [
     "memory"
   ],
-  "forbidden": [
+  "censor": [
     "mutex"
   ]
 }

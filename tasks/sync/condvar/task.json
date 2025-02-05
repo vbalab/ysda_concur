@@ -64,7 +64,7 @@
     "mutex.hpp",
     "condvar.hpp"
   ],
-  "forbidden": [
+  "censor": [
     {
       "files": ["condvar.hpp"],
       "patterns": [

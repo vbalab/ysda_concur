@@ -40,7 +40,7 @@
     "asio-src/asio/include",
     "moodycamel-src"
   ],
-  "forbidden": [
+  "censor": [
     {
       "patterns": [
         "Your code goes here",
