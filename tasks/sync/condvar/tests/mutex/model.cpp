@@ -26,7 +26,7 @@ TEST_SUITE(MutexModel) {
 
   const auto kTrioParams =
       course::test::twist::model::Params{
-          .max_preemptions = 5,
+          .max_preempts = 5,
           .max_steps = 128};
 
   TWIST_MODEL(Trio, kTrioParams) {

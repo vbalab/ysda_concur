@@ -11,7 +11,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(WaitGroup) {
   const auto kParams =
-      course::test::twist::model::Params{.max_preemptions = 4};
+      course::test::twist::model::Params{.max_preempts = 4};
 
   TWIST_MODEL(AddAddWait, kParams) {
     thread::WaitGroup wg;

@@ -20,7 +20,7 @@ constexpr std::chrono::seconds TimeBudget() {
 }
 
 struct Params {
-  std::optional<size_t> max_preemptions = std::nullopt;
+  std::optional<size_t> max_preempts = std::nullopt;
   std::optional<size_t> max_steps = std::nullopt;
   bool spurious_wakeups = false;
   bool spurious_failures = false;

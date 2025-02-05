@@ -110,7 +110,7 @@ RUN_ALL_TESTS()
 
 #### Параметры
 
-- `max_preemptions` – [опционально] ограничение на число вытеснений в исполнении, по умолчанию не ограничено
+- `max_preempts` – [опционально] ограничение на число вытеснений в исполнении, по умолчанию не ограничено
 - `spurious_failures` – допустимы ли ложные провалы `try_lock` или `compare_exchange_weak`
 - `spurious_wakeups` – допустимы ли ложные пробуждения из `futex::Wake` или `wait` на кондварах
 
@@ -136,7 +136,7 @@ RUN_ALL_TESTS()
 TEST_SUITE(Examples) {
   static const auto kModelParams = 
       course::test::twist::model::Params{
-        .max_preemptions = 4;  // Ограничиваем число вытеснений в исполнении
+        .max_preempts = 4;  // Ограничиваем число вытеснений в исполнении
       } 
   
   TWIST_MODEL(MutexModel, kModelParams) {

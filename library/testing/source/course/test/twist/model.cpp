@@ -26,7 +26,7 @@ using Simulator = ::twist::sim::Simulator;
 static ModelChecker::Params ToModelCheckerParams(model::Params test_params) {
   ModelChecker::Params params;
 
-  params.max_preemptions = test_params.max_preemptions;
+  params.max_preempts = test_params.max_preempts;
   params.max_steps = test_params.max_steps;
   params.spurious_failures = test_params.spurious_failures;
   params.spurious_wakeups = test_params.spurious_wakeups;

@@ -16,7 +16,7 @@ TEST_SUITE(ModelLockFreeStack) {
 
   constexpr auto kPushPop1Params =
       course::test::twist::model::Params{
-          .max_preemptions = 2
+          .max_preempts = 2
       };
 
   TWIST_MODEL(PushPop1, kPushPop1Params) {
@@ -53,7 +53,7 @@ TEST_SUITE(ModelLockFreeStack) {
 
   constexpr auto kPushPop2Params =
       course::test::twist::model::Params{
-          .max_preemptions = 4
+          .max_preempts = 4
       };
 
   TWIST_MODEL(PushPop2, kPushPop2Params) {
