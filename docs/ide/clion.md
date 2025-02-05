@@ -20,8 +20,8 @@
 |---|-----------------------|
 | _CMake_ | `/usr/bin/cmake`       |
 | _Make_ | `/usr/bin/make`       |
-| _C Compiler_ | `/usr/bin/clang-17`   |
-| _C++ Compiler_ | `/usr/bin/clang++-17` |
+| _C Compiler_ | `/usr/bin/clang-19`   |
+| _C++ Compiler_ | `/usr/bin/clang++-19` |
 | _Debugger_ | `/usr/bin/gdb` |
 
 ![Docker-Toolchain](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/clion/docker-toolchain.png)
