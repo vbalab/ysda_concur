@@ -1,6 +1,6 @@
-# Lock-Free
+# GC
 
-Lock-free data structures & memory management
+Garbage collection / memory reclamation
 
 - [Stack](stack)
 - [AtomicSharedPtr](atomic_shared_ptr)

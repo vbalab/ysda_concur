@@ -6,4 +6,5 @@ add_subdirectory(runtime)
 add_subdirectory(future)
 add_subdirectory(fiber)
 add_subdirectory(coro)
-add_subdirectory(lf)
+add_subdirectory(gc)
+

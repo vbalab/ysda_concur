@@ -1,7 +1,7 @@
 # Задачи
 
 - [`sync`](sync) – блокирующая синхронизация для потоков
-- [`lf`](lf) – лок-фри структуры данных и механизмы управления памятью
+- [`gc`](gc) – управление памятью
 - [`runtime`](runtime) – среда исполнения
 - [`future`](future) – concurrency / futures
 - [`fiber`](fiber) – concurrency / stackful fibers
