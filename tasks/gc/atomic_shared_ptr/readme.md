@@ -2,14 +2,13 @@
 
 ## Пререквизиты
 
-- [вариант #1] [gc/stack](/tasks/gc/stack)
-- [вариант #2] [gc/hazard_ptr](/tasks/gc/hazard_ptr)
+- [рекомендуется] [gc/hazard_ptr](/tasks/gc/hazard_ptr)
 
 ----
 
-В задаче [gc/stack](/tasks/gc/stack) подсчет ссылок был встроен прямо в реализацию лок-фри стека.
+В этой задаче мы реализуем универсальный механизм подсчета ссылок, подходящий для произвольной лок-фри структуры данных.
 
-В этой задаче мы разделим реализацию лок-фри стека / подсчет ссылок и получим универсальный механизм управления памятью, подходящий для произвольной лок-фри структуры данных.
+Вам дана [реализация лок-фри стека](source/lock_free_stack.hpp). Напишите для нее классы [`SharedPtr<T>` и `AtomicSharedPtr<T>`](source/memory/shared_ptr.hpp).
 
 ## `AtomicSharedPtr`
 
@@ -38,10 +37,8 @@
 
 ## Задание
 
-Вам дана [реализация лок-фри стека](source/lock_free_stack.hpp). Напишите для нее классы [`SharedPtr<T>` и `AtomicSharedPtr<T>`](source/memory/shared_ptr.hpp).
+Напишите [`SharedPtr<T>` и `AtomicSharedPtr<T>`](source/memory/shared_ptr.hpp).
 
 Реализация `AtomicSharedPtr<T>` должна быть
 - лок-фри (?)
 - устойчивой к переполнению счетчика в указателях.
-
-Сравните накладные расходы на управление памятью в реализации стека с помощью `AtomicSharedPtr` и в реализации из [gc/stack](/tasks/gc/stack).
