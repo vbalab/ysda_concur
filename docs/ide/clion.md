@@ -25,6 +25,7 @@
 | _Debugger_ | `/usr/bin/gdb` |
 
 ![Docker-Toolchain](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/clion/docker-toolchain.png)
+(На скриншоте нужно мысленно заменить 17-ую версию на 19-ую...)
 
 Проверьте, что в поле `Make` содержится путь именно к `make`, а не к `cmake`. Симметрично с полем `CMake`
 
