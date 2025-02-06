@@ -49,7 +49,7 @@
 ```
 "remoteUser": "<user-name>"
 ```
-где `<user-name>` имя вашего пользователя (можно узнать, набрав в терминале `whoami`). Не забудьте сохранить файл!
+где `<user-name>` имя вашего пользователя в контейнере (его можно узнать, если зайти в контейнер без VSCode и набрать в терминале `whoami`). Не забудьте сохранить файл! Также проверьте, что пользователь в терминале VSCode совпадает с написанным (`Terminal` → `New Terminal`). Если это не так, то переподключитесь к контейнеру
 
 ![Set username](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/set-username.png)
 
@@ -71,11 +71,11 @@
 | _[C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)_ | Запуск и дебаг кода |
 | _[clangd](https://marketplace.visualstudio.com/items?itemName=llvm-vs-code-extensions.vscode-clangd)_ | Навигация и автодополнение |
 
-После установки расширения `clangd` и начала работы с кодом VSCode предложит установить `clangd`. С установкой нужно согласиться.
+После установки расширения `clangd` и открытия любого файла с расширением языков C/C++ VSCode предложит установить `clangd`. С установкой нужно согласиться.
 
 ### Шаг 7
 
-После установки расширения для работы с CMake выберите kit - `Clang 17.0.6 x86_64-pc-linux-gnu`. Это можно сделать сразу после установки расширения либо в боковой панели.
+После установки расширения для работы с CMake выберите kit - `Clang 19.1.7 x86_64-pc-linux-gnu`. Это можно сделать сразу после установки расширения либо в боковой панели.
 
 ![Setup kit](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/ide/vscode/choose-kit.png)
 
