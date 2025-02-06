@@ -61,7 +61,7 @@ void FibersExample() {
 
 ## API
 
-В этой задаче мы поддержим лишь основные «системные вызовы» к планировщику ([fiber/sched](exe/fiber/sched)):
+В этой задаче мы поддержим лишь основные «системные вызовы» к планировщику ([fiber/sched](source/exe/fiber/sched)):
 
 - `void Go(Scheduler&, Body)` – запланировать процедуру на исполнение в файбере в заданный планировщик
 - `void Go(Body)` – запланировать процедуру на исполнение в файбере в текущий планировщик (т.е. из файбера)
@@ -87,12 +87,12 @@ _Файбер_ = _Корутина_ × _Планировщик_
 
 ## Структура `exe`
 
-- [`runtime`](exe/runtime) – планировщики (пока – только `ThreadPool`)
-- [`fiber`](exe/fiber) – кооперативные файберы
+- [`runtime`](source/exe/runtime) – планировщики (пока – только `ThreadPool`)
+- [`fiber`](source/exe/fiber) – кооперативные файберы
     - `sched` – планирование (`Go`, `Yield`, ...)
     - `sync` – синхронизация (`Mutex`, `WaitGroup`, ...)
-- [`thread`](exe/thread) – синхронизация для потоков (`Mutex`, `WaitGroup`, ...)
-- [`util`](exe/util) – полезные мелочи
+- [`thread`](source/exe/thread) – синхронизация для потоков (`Mutex`, `WaitGroup`, ...)
+- [`util`](source/exe/util) – полезные мелочи
 
 ## References
 
@@ -101,9 +101,9 @@ _Файбер_ = _Корутина_ × _Планировщик_
 
 ## Задание
 
-1) [Перенесите](exe/runtime/thread_pool.hpp) реализацию пула потоков из задачи [runtime/thread_pool](/tasks/runtime/thread_pool)
-2) [Перенесите](exe/fiber/core/coroutine.hpp) реализацию корутины из задачи [fiber/coro](/tasks/fiber/coro)
-3) Через `ThreadPool` и `Coroutine` выразите [файберы](exe/fiber/)
+1) [Перенесите](source/exe/runtime/thread_pool.hpp) реализацию пула потоков из задачи [runtime/thread_pool](/tasks/runtime/thread_pool)
+2) [Перенесите](source/exe/fiber/core/coroutine.hpp) реализацию корутины из задачи [fiber/coro](/tasks/fiber/coro)
+3) Через `ThreadPool` и `Coroutine` выразите [файберы](source/exe/fiber/)
 
 Код эволюционирует, так что по пути потребуются косметические изменения: нужно будет двигать файлы, корректировать инклюды, оборачивать код в дополнительные пространства имен и т.п.
 
@@ -129,7 +129,7 @@ _Файбер_ = _Корутина_ × _Планировщик_
 
 Файберы должны поддерживать запуск в режиме изолированной детерминированной симуляции в [Twist](https://gitlab.com/Lipovsky/twist).
 
-Поэтому вместо `sure::Stack` (который аллоцирует страницы памяти напрямую у операционной системы с помощью `mmap`) используйте объявление стека из [`fiber/core/stack.hpp`](exe/fiber/core/stack.hpp).
+Поэтому вместо `sure::Stack` (который аллоцирует страницы памяти напрямую у операционной системы с помощью `mmap`) используйте объявление стека из [`fiber/core/stack.hpp`](source/exe/fiber/core/stack.hpp).
 
 ### Планировщик
 

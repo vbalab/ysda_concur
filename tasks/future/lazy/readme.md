@@ -74,16 +74,16 @@ fmt::println("v = {}", v);  // Печатает 7
 
 ### Код
 
-Все понятия модели явно [представлены](exe/future/model) в коде в виде [концептов](https://en.cppreference.com/w/cpp/language/constraints):
+Все понятия модели явно [представлены](source/exe/future/model) в коде в виде [концептов](https://en.cppreference.com/w/cpp/language/constraints):
 
-- [`Continuation<T>`](exe/future/model/cont.hpp)
-- [`Thunk`](exe/future/model/thunk.hpp)
-- [`Computation`](exe/future/model/comp.hpp)
-- [`State`](exe/future/model/state.hpp)
+- [`Continuation<T>`](source/exe/future/model/cont.hpp)
+- [`Thunk`](source/exe/future/model/thunk.hpp)
+- [`Computation`](source/exe/future/model/comp.hpp)
+- [`State`](source/exe/future/model/state.hpp)
 
 ### Фьючи
 
-Теперь фьюча – не конкретный класс, а концепт [`SomeFuture`](exe/future/type/future.hpp) (синоним для [`Thunk`](exe/future/model/thunk.hpp)) + параметризованный `Future<T>`.
+Теперь фьюча – не конкретный класс, а концепт [`SomeFuture`](source/exe/future/type/future.hpp) (синоним для [`Thunk`](source/exe/future/model/thunk.hpp)) + параметризованный `Future<T>`.
 
 Планируя цепочку шагов с помощью комбинаторов, пользователь конструирует в compile time конкретную фьючу (санк):
 
@@ -163,7 +163,7 @@ future::Future<int> auto f = future::Just()
 
 ### 👉  `Box`
 
-Заголовок: [`combine/seq/box.hpp`](exe/future/combine/seq/box.hpp)
+Заголовок: [`combine/seq/box.hpp`](source/exe/future/combine/seq/box.hpp)
 
 Стирает конкретный тип санка до типа `BoxedFuture<T>`.
 
@@ -197,7 +197,7 @@ struct IAsyncReader {
 
 ### 👉  `Start`
 
-Заголовок: [`combine/seq/start.hpp`](exe/future/combine/seq/start.hpp)
+Заголовок: [`combine/seq/start.hpp`](source/exe/future/combine/seq/start.hpp)
 
 Форсирует санк / трансформирует ленивую фьючу в энергичную / стартует асинхронную операцию.
 
@@ -213,9 +213,9 @@ future::Future<int> auto f = future::Submit(pool, [] {
 
 #### Bang (!)
 
-Заголовок: [`syntax/bang.hpp`](exe/future/syntax/bang.hpp)
+Заголовок: [`syntax/bang.hpp`](source/exe/future/syntax/bang.hpp)
 
-По аналогии с [bang patterns в Haskell](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/strict.html), поддержим для фьюч [оператор `!` (_bang_)](exe/future/syntax/bang.hpp):
+По аналогии с [bang patterns в Haskell](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/strict.html), поддержим для фьюч [оператор `!` (_bang_)](source/exe/future/syntax/bang.hpp):
 
 ```cpp
 // !f читается как "bang f", означает f | Force()

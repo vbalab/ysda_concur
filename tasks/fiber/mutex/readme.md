@@ -11,9 +11,9 @@
 ---
 
 Реализуйте примитивы синхронизации для файберов:
-- [`Event`](exe/fiber/sync/event.hpp)
-- [`Mutex`](exe/fiber/sync/mutex.hpp)
-- [`WaitGroup`](exe/fiber/sync/wait_group.hpp)
+- [`Event`](source/exe/fiber/sync/event.hpp)
+- [`Mutex`](source/exe/fiber/sync/mutex.hpp)
+- [`WaitGroup`](source/exe/fiber/sync/wait_group.hpp)
 
 Методы `Event::Wait`, `Mutex::Lock` и `WaitGroup::Wait` должны останавливать<sup>†</sup> файбер, но не должны блокировать поток планировщика, в котором этот файбер исполняется.
 
@@ -83,7 +83,7 @@ void SyncExample() {
 
 Для реализации примитивов синхронизации вам потребуется взаимное исключение.
 
-Реализуйте и используйте [собственный спинлок](exe/thread/spinlock.hpp).
+Реализуйте и используйте [собственный спинлок](source/exe/thread/spinlock.hpp).
 
 ### Fast Path
 
@@ -114,9 +114,9 @@ void SyncExample() {
 ## Задание
 
 1) Реализуйте примитивы синхронизации:
-   1) [`Event`](exe/fiber/sync/event.hpp)
-   2) [`Mutex`](exe/fiber/sync/mutex.hpp)
-   3) [`WaitGroup`](exe/fiber/sync/wait_group.hpp)
+   1) [`Event`](source/exe/fiber/sync/event.hpp)
+   2) [`Mutex`](source/exe/fiber/sync/mutex.hpp)
+   3) [`WaitGroup`](source/exe/fiber/sync/wait_group.hpp)
 2) Оптимизируйте [динамические аллокации](alloc.md)
 3) [Опционально] Напишите `Strand` из задачи [fiber/strand](/tasks/fiber/strand)
 4) Напишите лок-фри реализацию примитивов синхронизации

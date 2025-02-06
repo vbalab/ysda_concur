@@ -22,7 +22,7 @@
 
 [A Tour of Go / Buffered Channels](https://go.dev/tour/concurrency/3)
 
-[`BufferedChannel<T>`](exe/fiber/sync/channel/buffered.hpp) – MPMC FIFO канал с буфером фиксированного размера.
+[`BufferedChannel<T>`](source/exe/fiber/sync/channel/buffered.hpp) – MPMC FIFO канал с буфером фиксированного размера.
 
 Метод `Send` останавливает файбер если буфер канала заполнен, метод `Recv` – если пуст.
 

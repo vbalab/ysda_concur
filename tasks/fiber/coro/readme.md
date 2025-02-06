@@ -120,7 +120,7 @@ Stackful корутины интересны нам в первую очеред
 
 ## Задание
 
-Реализуйте [`Coroutine`](coroutine.cpp) – stackful корутину
+Реализуйте [`Coroutine`](source/coroutine.cpp) – stackful корутину
 
 ## Реализация
 

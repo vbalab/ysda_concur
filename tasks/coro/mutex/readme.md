@@ -121,9 +121,9 @@ auto co = [&pool] -> coro::Go {
 Как и файберы, корутины могут координировать свои действия через примитивы синхронизации. 
 
 В этой задаче мы реализуем для корутин
-- [`Event`](exe/coro/sync/event.hpp)
-- [`Mutex`](exe/coro/sync/mutex.hpp) 
-- [`WaitGroup`](exe/coro/sync/wait_group.hpp)
+- [`Event`](source/exe/coro/sync/event.hpp)
+- [`Mutex`](source/exe/coro/sync/mutex.hpp) 
+- [`WaitGroup`](source/exe/coro/sync/wait_group.hpp)
 
 ### `Mutex`
 

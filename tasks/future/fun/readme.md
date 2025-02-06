@@ -21,7 +21,7 @@
 `Future<T>` представляет будущий, еще не готовый, результат асинхронной операции.
 
 За фьючей может стоять
-- [вычисление в пуле потоков](exe/future/make/submit.hpp),
+- [вычисление в пуле потоков](source/exe/future/make/submit.hpp),
 - [RPC](https://capnproto.org/cxxrpc.html),  
 - [IO](https://tokio.rs/tokio/tutorial/io),
 - [ожидание на семафоре](https://github.com/twitter/util/blob/143adbdf5bc6dc55eddb9248c597eeb11a799094/util-core/src/main/scala/com/twitter/concurrent/AsyncSemaphore.scala#L141),
@@ -34,7 +34,7 @@
 
 Результат для таких (_fallible_, допускающих сбой) операций мы будем представлять в виде `Result<T>`, который содержит либо значение типа `T`, либо ошибку.
 
-Положим [`TryFuture<T>`](exe/future/type/result.hpp) = `Future<Result<T>>` – _сбойная_ фьюча.
+Положим [`TryFuture<T>`](source/exe/future/type/result.hpp) = `Future<Result<T>>` – _сбойная_ фьюча.
 
 ## Комбинаторы
 
@@ -146,7 +146,7 @@ void FuturesExample() {
 
 _Конструкторы_ – функции, конструирующие новые фьючи.
 
-Каталог базовых конструкторов: [`future/make`](exe/future/make)
+Каталог базовых конструкторов: [`future/make`](source/exe/future/make)
 
 Фреймворк RPC расширит этот базовый набор конструктором удаленного вызова, библиотека IO – операциями асинхронного чтения / записи и т.д.
 
@@ -154,7 +154,7 @@ _Конструкторы_ – функции, конструирующие но
 
 ### 👉 `Contract`
 
-Заголовок: [`make/contract.hpp`](exe/future/make/contract.hpp)
+Заголовок: [`make/contract.hpp`](source/exe/future/make/contract.hpp)
 
 Асинхронный контракт между продьюсером и консьюмером:
 
@@ -181,7 +181,7 @@ producer.join();
 
 ### 👉 `Submit`
 
-Заголовок: [`make/submit.hpp`](exe/future/make/submit.hpp)
+Заголовок: [`make/submit.hpp`](source/exe/future/make/submit.hpp)
 
 Фьюча, представляющая вычисление в планировщике задач.
 
@@ -195,7 +195,7 @@ auto f = future::Submit(pool, [] {
 
 ### 👉 `Ready`
 
-Заголовок: [`make/ready.hpp`](exe/future/make/ready.hpp)
+Заголовок: [`make/ready.hpp`](source/exe/future/make/ready.hpp)
 
 Фьюча, представляющая готовое значение.
 
@@ -207,7 +207,7 @@ auto f = future::Ready(result::Ok(2));
 
 ### 👉 `Value`
 
-Заголовок: [`make/value.hpp`](exe/future/make/value.hpp)
+Заголовок: [`make/value.hpp`](source/exe/future/make/value.hpp)
 
 Аналогично `Ready`, но только для простых значений: `Result<T>` в качестве значения не допускается.
 
@@ -221,7 +221,7 @@ auto f = future::Value(7);
 
 ### 👉 `Return`
 
-Заголовок: [`make/return.hpp`](exe/future/make/return.hpp)
+Заголовок: [`make/return.hpp`](source/exe/future/make/return.hpp)
 
 Синоним для `Ready`, отсылающий читателя к [монадам](https://wiki.haskell.org/Typeclassopedia).
 
@@ -233,9 +233,9 @@ auto f = future::Return(7);
 
 ### 👉 `Just`
 
-Заголовок: [`make/just.hpp`](exe/future/make/just.hpp)
+Заголовок: [`make/just.hpp`](source/exe/future/make/just.hpp)
 
-Фьюча, представляющая готовое значение типа [`Unit`](exe/result/type/unit.hpp).
+Фьюча, представляющая готовое значение типа [`Unit`](source/exe/result/type/unit.hpp).
 
 ```cpp
 auto f = future::Just()
@@ -259,7 +259,7 @@ _Комбинаторы_ – функции, которые получают ф�
 
 ### Последовательная композиция
 
-Каталог: [`future/combine/seq`](exe/future/combine/seq)
+Каталог: [`future/combine/seq`](source/exe/future/combine/seq)
 
 #### Pipeline operator
 
@@ -269,7 +269,7 @@ _Комбинаторы_ – функции, которые получают ф�
 
 Выражение `f(a) | h(x, y)` переписывается оператором `|` в `h(f(a), x, y)`
 
-Поддержка `|` для фьюч: [future/syntax/pipe.hpp](exe/future/syntax/pipe.hpp)
+Поддержка `|` для фьюч: [future/syntax/pipe.hpp](source/exe/future/syntax/pipe.hpp)
 
 ##### References
 
@@ -283,7 +283,7 @@ _Комбинаторы_ – функции, которые получают ф�
 
 #### 👉 `Map` 
 
-Заголовок: [`combine/seq/map.hpp`](exe/future/combine/seq/map.hpp)
+Заголовок: [`combine/seq/map.hpp`](source/exe/future/combine/seq/map.hpp)
 
 Сигнатура: `Future<T>` → (`T` → `U`) → `Future<U>` ([нотация](https://www.haskell.org/tutorial/functions.html) заимствована из Haskell)
 
@@ -301,7 +301,7 @@ auto f = future::Value(1) | future::Map([](int v) {
 
 #### 👉 `Via`
 
-Заголовок: [`combine/seq/via.hpp`](exe/future/combine/seq/via.hpp)
+Заголовок: [`combine/seq/via.hpp`](source/exe/future/combine/seq/via.hpp)
 
 ##### Гонка
 
@@ -336,7 +336,7 @@ auto f = future::Submit(pool, [] { return 7; })
 
 ##### `Inline`
 
-Планировщик по умолчанию – [`Inline`](exe/runtime/inline.hpp).
+Планировщик по умолчанию – [`Inline`](source/exe/runtime/inline.hpp).
 
 ##### State
 
@@ -346,7 +346,7 @@ auto f = future::Submit(pool, [] { return 7; })
 
 #### 👉 `Flatten`
 
-Заголовок: [`combine/seq/flatten.hpp`](exe/future/combine/seq/flatten.hpp)
+Заголовок: [`combine/seq/flatten.hpp`](source/exe/future/combine/seq/flatten.hpp)
 
 Сигнатура: `Future<Future<T>>` → `Future<T>`
 
@@ -364,7 +364,7 @@ future::Future<int> f = future::Submit(pool, [&pool] {
 
 #### 👉 `FlatMap`
 
-Заголовок: [`combine/seq/flat_map.hpp`](exe/future/combine/seq/flat_map.hpp)
+Заголовок: [`combine/seq/flat_map.hpp`](source/exe/future/combine/seq/flat_map.hpp)
 
 Сигнатура: `Future<T>` → (`T` → `Future<U>`) → `Future<U>`
 
@@ -392,8 +392,8 @@ future::Future<int> f = future::Submit(pool, [] { return 1; })
 ##### 👉 `AndThen` / `OrElse`
 
 Заголовки:
-- [`combine/seq/result/and_then.hpp`](exe/future/combine/seq/result/and_then.hpp)
-- [`combine/seq/result/or_else.hpp`](exe/future/combine/seq/result/or_else.hpp)
+- [`combine/seq/result/and_then.hpp`](source/exe/future/combine/seq/result/and_then.hpp)
+- [`combine/seq/result/or_else.hpp`](source/exe/future/combine/seq/result/or_else.hpp)
 
 Сигнатура:
 - `AndThen`: `TryFuture<T>` → (`T` → `TryFuture<U>`) → `TryFuture<U>`
@@ -420,7 +420,7 @@ auto f = future::Just()
 
 ##### 👉 `MapOk`
 
-Заголовок: [`combine/seq/result/map_ok.hpp`](exe/future/combine/seq/result/map_ok.hpp)
+Заголовок: [`combine/seq/result/map_ok.hpp`](source/exe/future/combine/seq/result/map_ok.hpp)
 
 Сигнатура: `TryFuture<T>` → (`T` → `U`) → `TryFuture<U>`
 
@@ -435,13 +435,13 @@ auto f = future::Ready(result::Ok(1))
 
 ### Concurrent композиция
 
-Каталог: [`combine/concur`](exe/future/combine/concur)
+Каталог: [`combine/concur`](source/exe/future/combine/concur)
 
 ---
 
 #### 👉 `First`
 
-Заголовок: [`combine/concur/first.hpp`](exe/future/combine/concur/first.hpp)
+Заголовок: [`combine/concur/first.hpp`](source/exe/future/combine/concur/first.hpp)
 
 Фьюча, представляющая первое значение фьюч, поданных на вход.
 
@@ -466,7 +466,7 @@ auto result = future::Get(std::move(compute_with_timeout));
 
 #### 👉 `FirstOk`
 
-Заголовок: [`combine/concur/result/first.hpp`](exe/future/combine/concur/result/first.hpp)
+Заголовок: [`combine/concur/result/first.hpp`](source/exe/future/combine/concur/result/first.hpp)
 
 Вариация `First` для `TryFuture`.
 
@@ -478,7 +478,7 @@ auto result = future::Get(std::move(compute_with_timeout));
 
 #### 👉 `Both` / `All`
 
-Заголовок: [`combine/concur/all.hpp`](exe/future/combine/concur/all.hpp)
+Заголовок: [`combine/concur/all.hpp`](source/exe/future/combine/concur/all.hpp)
 
 Фьюча, представляющая пару (кортеж) значений фьюч, поданных на вход:
 
@@ -516,13 +516,13 @@ auto [x, y] = future::Get(std::move(both));
 
 _Терминаторы_ завершают асинхронные цепочки / графы.
 
-Каталог: [`future/terminate`](exe/future/terminate)
+Каталог: [`future/terminate`](source/exe/future/terminate)
 
 ---
 
 ### 👉 `Get`
 
-Заголовок: [`terminate/get.hpp`](exe/future/terminate/get.hpp)
+Заголовок: [`terminate/get.hpp`](source/exe/future/terminate/get.hpp)
 
 Терминатор `Get` блокирует текущий поток до готовности значения фьючи:
 
@@ -551,7 +551,7 @@ auto r = future::Submit(pool, [] { return result::Ok(7); })
 
 ### 👉 `Detach`
 
-Заголовок: [`terminate/detach.hpp`](exe/future/terminate/detach.hpp)
+Заголовок: [`terminate/detach.hpp`](source/exe/future/terminate/detach.hpp)
 
 `Future` аннотирована как [`[[nodiscard]]`](https://en.cppreference.com/w/cpp/language/attributes/nodiscard) и должна быть явно поглощена консьюмером. 
 
@@ -565,7 +565,7 @@ future::Submit(pool, [] { /* ... */ })
 
 ## Операторы
 
-В [`future/syntax`](exe/future/syntax) собраны перегрузки операторов для фьюч:
+В [`future/syntax`](source/exe/future/syntax) собраны перегрузки операторов для фьюч:
 
 - `f | c` означает `c.Pipe(f)`
 - `f or g` означает `First(f, g)`
@@ -587,7 +587,7 @@ future::Submit(pool, [] { /* ... */ })
 
 ## `Result`
 
-[`Result<T>`](exe/result/type/result.hpp) – это alias для `std::expected<T, E>`, где `E` = [`Error`](exe/result/type/error.hpp) = `std::error_code`.
+[`Result<T>`](source/exe/result/type/result.hpp) – это alias для `std::expected<T, E>`, где `E` = [`Error`](source/exe/result/type/error.hpp) = `std::error_code`.
 
 ### `Error`
 

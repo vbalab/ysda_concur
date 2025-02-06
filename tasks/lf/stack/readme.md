@@ -41,7 +41,7 @@
 
 ### `AtomicStampedPtr`
 
-Для реализации нам потребуется класс [`AtomicStampedPtr<T>`](stamped_ptr.hpp).
+Для реализации нам потребуется класс [`AtomicStampedPtr<T>`](source/stamped_ptr.hpp).
 
 `AtomicStampedPtr<T>` хранит указатель + 16-битный счетчик в виде одного машинного слова и умеет выполнять над этой парой стандартные атомарные операции:
 

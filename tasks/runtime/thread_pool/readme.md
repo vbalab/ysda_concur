@@ -187,9 +187,9 @@ producer.join();
 
 ## Задание
 
-0) Перенесите реализацию [`WaitGroup`](exe/wait_group.hpp) из задачи [sync/wait_group](/tasks/sync/wait_group)
-1) Реализуйте блокирующую очередь – [`UnboundedBlockingQueue`](exe/queue.hpp)
-2) Реализуйте пул потоков – [`ThreadPool`](exe/thread_pool.hpp)
+0) Перенесите реализацию [`WaitGroup`](source/exe/wait_group.hpp) из задачи [sync/wait_group](/tasks/sync/wait_group)
+1) Реализуйте блокирующую очередь – [`UnboundedBlockingQueue`](source/exe/queue.hpp)
+2) Реализуйте пул потоков – [`ThreadPool`](source/exe/thread_pool.hpp)
 
 ## Замечания по реализации
 

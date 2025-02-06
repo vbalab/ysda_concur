@@ -1,6 +1,6 @@
 #  A+B
 
-Реализуйте метод `ComputeAnswer` класса `DeepThought` в файле [`deep_thought.hpp`](deep_thought.hpp).
+Реализуйте метод `ComputeAnswer` класса `DeepThought` в файле [`deep_thought.hpp`](source/deep_thought.hpp).
 
 Метод должен вычислять [ответ на главный вопрос жизни, Вселенной и всего остального](https://en.wikipedia.org/wiki/42_(number)#The_Hitchhiker's_Guide_to_the_Galaxy). 
 

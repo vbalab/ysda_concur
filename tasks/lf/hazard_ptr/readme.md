@@ -63,7 +63,7 @@ _Мутатором_ (_mutator_) в алгоритмах [garbage collection](ht
 
 #### Пример использования 
 
-[`LockFreeStack<T>`](lock_free_stack.hpp)
+[`LockFreeStack<T>`](source/lock_free_stack.hpp)
 
 ```cpp
 template <typename T>
@@ -105,6 +105,6 @@ std::optional<T> LockFreeStack<T>::TryPop() {
 
 ## Задание
 
-1) Реализуйте [лок-фри очередь Michael-Scott](lock_free_queue.hpp) с неограниченным потреблением памяти (тесты [queue/lf.json](pipelines/queue/lf.json))
-2) Реализуйте [hazard pointers](memory/hazard/) (тесты [stack.json](pipelines/stack.json))
+1) Реализуйте [лок-фри очередь Michael-Scott](source/lock_free_queue.hpp) с неограниченным потреблением памяти (тесты [queue/lf.json](pipelines/queue/lf.json))
+2) Реализуйте [hazard pointers](source/memory/hazard/) (тесты [stack.json](pipelines/stack.json))
 3) Добавьте hazard pointers в очередь MS (тесты [queue/lf_mm.json](pipelines/queue/lf_mm.json))
