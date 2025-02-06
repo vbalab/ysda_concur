@@ -30,6 +30,7 @@ endfunction()
 
 macro(begin_task)
     set(TASK_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+    set(TASK_SOURCE_DIR ${TASK_DIR}/source/)
 
     get_filename_component(TASK_NAME ${TASK_DIR} NAME)
 
@@ -56,7 +57,7 @@ endmacro()
 # Sources
 
 macro(set_task_sources)
-    prepend(TASK_SOURCES "${TASK_DIR}/" ${ARGV})
+    prepend(TASK_SOURCES "${TASK_SOURCE_DIR}/" ${ARGV})
 endmacro()
 
 # --------------------------------------------------------------------
@@ -71,7 +72,7 @@ function(add_task_library DIR_NAME)
         set(LIB_NAME ${DIR_NAME})
     endif()
 
-    set(LIB_DIR ${TASK_DIR}/${DIR_NAME})
+    set(LIB_DIR ${TASK_SOURCE_DIR}/${DIR_NAME})
 
     get_task_target(LIB_TARGET ${LIB_NAME})
     project_log("Add task library: ${LIB_TARGET}")
@@ -84,6 +85,7 @@ function(add_task_library DIR_NAME)
     if (LIB_CXX_SOURCES)
         add_library(${LIB_TARGET} STATIC ${LIB_CXX_SOURCES} ${LIB_HEADERS})
         target_include_directories(${LIB_TARGET} PUBLIC ${LIB_INCLUDE_DIR})
+        project_log("Include dir: ${LIB_INCLUDE_DIR}")
         target_link_libraries(${LIB_TARGET} ${LIBS_LIST})
     else()
         # header-only library

@@ -1,4 +1,4 @@
-#include "../../stamped_ptr.hpp"
+#include "../../source/stamped_ptr.hpp"
 
 #include <wheels/test/framework.hpp>
 

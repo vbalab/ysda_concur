@@ -1,4 +1,4 @@
-#include "../queue_spinlock.hpp"
+#include "../source/queue_spinlock.hpp"
 
 #include <wheels/test/framework.hpp>
 

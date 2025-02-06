@@ -1,4 +1,4 @@
-#include "../work_stealing_queue.hpp"
+#include "../source/work_stealing_queue.hpp"
 
 #include <course/test/twist.hpp>
 

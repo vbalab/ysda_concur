@@ -1,5 +1,5 @@
-#include "../table.hpp"
-#include "../philosopher.hpp"
+#include "../source/table.hpp"
+#include "../source/philosopher.hpp"
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>

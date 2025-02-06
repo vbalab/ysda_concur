@@ -1,4 +1,4 @@
-#include "../wait_group.hpp"
+#include "../source/wait_group.hpp"
 
 #include <wheels/test/framework.hpp>
 

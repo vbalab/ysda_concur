@@ -1,5 +1,5 @@
-#include "../../condvar.hpp"
-#include "../../mutex.hpp"
+#include "../../source/condvar.hpp"
+#include "../../source/mutex.hpp"
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>

@@ -1,5 +1,5 @@
-#include "../../condvar.hpp"
-#include "../../mutex.hpp"
+#include "../../source/condvar.hpp"
+#include "../../source/mutex.hpp"
 
 #include <wheels/test/framework.hpp>
 

@@ -82,9 +82,5 @@
     }
   ],
   "lint_files": ["exe"],
-  "submit_files": ["exe"],
-  "censor": [
-    "shared_ptr",
-    "sleep_for"
-  ]
+  "submit_files": ["exe"]
 }

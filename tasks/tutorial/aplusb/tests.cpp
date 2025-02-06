@@ -1,6 +1,6 @@
 #include <wheels/test/framework.hpp>
 
-#include <deep_thought.hpp>
+#include <source/deep_thought.hpp>
 
 #include <iostream>
 

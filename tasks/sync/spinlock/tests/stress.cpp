@@ -1,4 +1,4 @@
-#include "../spinlock.hpp"
+#include "../source/spinlock.hpp"
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>

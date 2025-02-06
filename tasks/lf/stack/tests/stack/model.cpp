@@ -1,4 +1,4 @@
-#include "../../lock_free_stack.hpp"
+#include "../../source/lock_free_stack.hpp"
 
 #include <course/test/twist.hpp>
 

@@ -1,4 +1,4 @@
-#include "../mutexed.hpp"
+#include "../source/mutexed.hpp"
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>

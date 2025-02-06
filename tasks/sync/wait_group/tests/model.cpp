@@ -1,4 +1,4 @@
-#include "../wait_group.hpp"
+#include "../source/wait_group.hpp"
 
 #include <course/test/twist.hpp>
 

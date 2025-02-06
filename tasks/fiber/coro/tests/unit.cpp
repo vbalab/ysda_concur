@@ -1,4 +1,4 @@
-#include "../coroutine.hpp"
+#include "../source/coroutine.hpp"
 
 #include <wheels/test/test_framework.hpp>
 

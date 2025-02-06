@@ -1,4 +1,4 @@
-#include "../../mutex.hpp"
+#include "../../source/mutex.hpp"
 
 #include <course/test/twist.hpp>
 

@@ -1,5 +1,5 @@
-#include "../../semaphore.hpp"
-#include "../../queue.hpp"
+#include "../../source/semaphore.hpp"
+#include "../../source/queue.hpp"
 
 #include <course/test/twist.hpp>
 

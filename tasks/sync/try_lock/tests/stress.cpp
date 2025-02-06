@@ -1,4 +1,4 @@
-#include "../ticket_lock.hpp"
+#include "../source/ticket_lock.hpp"
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>

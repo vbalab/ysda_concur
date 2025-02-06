@@ -1,4 +1,4 @@
-#include "../../lock_free_queue.hpp"
+#include "../../source/lock_free_queue.hpp"
 
 #include <twist/ed/std/thread.hpp>
 

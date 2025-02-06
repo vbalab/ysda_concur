@@ -1,4 +1,4 @@
-#include "../../memory/shared_ptr.hpp"
+#include "../../source/memory/shared_ptr.hpp"
 
 #include <wheels/test/framework.hpp>
 

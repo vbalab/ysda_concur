@@ -1,4 +1,4 @@
-#include "../../semaphore.hpp"
+#include "../../source/semaphore.hpp"
 
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
