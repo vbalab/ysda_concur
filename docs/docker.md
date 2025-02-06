@@ -5,7 +5,7 @@
 ### Linux
 
 ```shell
-sudo apt install -y docker docker-compose bash
+sudo apt install -y docker bash
 sudo groupadd docker
 sudo usermod -aG docker $USER
 ```
