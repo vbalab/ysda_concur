@@ -5,7 +5,7 @@
 - [fiber/mutex](/tasks/fiber/mutex)
 - [fiber/channel](/tasks/fiber/channel)  
 - [runtime/intrusive](/tasks/runtime/intrusive)
-- [lf/ws_queue](/tasks/lf/ws_queue)
+- [runtime/ws_queue](/tasks/runtime/ws_queue)
 
 ----
 
