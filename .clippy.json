@@ -37,8 +37,7 @@
     "tinyfiber-src/source",
     "fmt-src/include",
     "function2-src/include",
-    "asio-src/asio/include",
-    "moodycamel-src"
+    "asio-src/asio/include"
   ],
   "censor": [
     {
