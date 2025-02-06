@@ -2,7 +2,7 @@
 
 ## Пререквизиты
 
-- [рекомендуется] [gc/hazard_ptr](/tasks/gc/hazard_ptr)
+- [gc/hazard_ptr](/tasks/gc/hazard_ptr)
 
 ----
 
