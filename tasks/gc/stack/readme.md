@@ -68,5 +68,5 @@ bool succeeded = asp.CompareExchangeWeak(stamped_ptr, stamped_ptr.IncrementStamp
 
 ### `AtomicSharedPtr`
 
-В задаче [lf/atomic_shared_ptr](/tasks/lf/atomic_shared_ptr) мы обобщим идею с разделением счетчика на компоненты
+В задаче [gc/atomic_shared_ptr](/tasks/gc/atomic_shared_ptr) мы обобщим идею с разделением счетчика на компоненты
 и сможем отделить механизм управления памятью от конкретной структуры данных.

@@ -257,7 +257,7 @@ Bird's-eye view
 (опционально)
 
 Воркер, который не нашел задач для исполнения, может заняться [сборкой мусора](https://github.com/golang/go/blob/9effeeab27de2a8f75a1050ce879ba8db3abb406/src/runtime/proc.go#L3297): почистить тред-локальный список запланированных
-на удаление объектов в менеджере памяти [hazard pointers](/tasks/lf/hazard_ptr).
+на удаление объектов в менеджере памяти [hazard pointers](/tasks/gc/hazard_ptr).
 
 #### Idle
 

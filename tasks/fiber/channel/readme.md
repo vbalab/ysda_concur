@@ -3,7 +3,7 @@
 ## Пререквизиты
 
 - [fiber/mutex](/tasks/fiber/mutex)
-- [для лок-фри реализации] [lf/hazard_ptr](/tasks/lf/hazard_ptr)
+- [для лок-фри реализации] [gc/hazard_ptr](/tasks/gc/hazard_ptr)
 
 ## Go Proverb
 
