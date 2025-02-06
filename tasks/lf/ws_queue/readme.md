@@ -1,6 +1,6 @@
 # Work-Stealing Queue
 
-Реализуйте [`WorkStealingQueue`](source/work_stealing_queue.hpp), которая послужит локальной очередью задач для потоков-воркеров [шардированного планировщика](/tasks/runtime/ws_thread_pool).
+Реализуйте [`WorkStealingQueue`](source/work_stealing_queue.hpp), которая послужит локальной очередью задач для потоков-воркеров [шардированного пула потоков](/tasks/runtime/ws_thread_pool).
 
 ## Структура
 
