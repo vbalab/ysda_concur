@@ -5,4 +5,4 @@
 - [ThreadPool](thread_pool)
 - [RunLoop](run_loop)
 - [Intrusive](intrusive)
-- [WorkStealing](ws_thread_pool)
+- [WorkStealingThreadPool](ws_thread_pool) (+ [WorkStealingQueue](ws_queue))
