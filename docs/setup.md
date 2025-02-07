@@ -112,6 +112,15 @@ source ~/.bashrc
 clippy hi
 ```
 
+#### Замечание.
+(Можно вернуться позже)
+`clippy hi` выводит информацию о платформе хост-системы. Если у вас Linux с довольно свежей версией (>= 6.6.6), то
+вероятно у вас не будет работать thread sanitizer. Чтобы обойти это и сохранить на все запуски можно использовать команды:
+```shell
+echo 'vm.mmap_rnd_bits=30' | sudo tee /etc/sysctl.d/fix-tsan.conf
+sudo sysctl -p /etc/sysctl.d/fix-tsan.conf
+```
+
 ### Шаг 6
 
 Пролистайте документацию по командам `clippy`:
