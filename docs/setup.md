@@ -112,17 +112,6 @@ source ~/.bashrc
 clippy hi
 ```
 
-#### Замечание.
-(Можно вернуться позже)
-`clippy hi` выводит информацию о платформе **хост-системы**. Если у вас Linux с довольно свежей версией (>= 6.6.6), то
-вероятно у вас не будет работать thread sanitizer. По этой причине будет падать любой тест, который использует его.
-
-Чтобы обойти это и сохранить изменения после рестарта можно использовать команды в терминале **хост-системы(не в контейнере)**:
-```shell
-echo 'vm.mmap_rnd_bits=30' | sudo tee /etc/sysctl.d/fix-tsan.conf
-sudo sysctl -p /etc/sysctl.d/fix-tsan.conf
-```
-
 ### Шаг 6
 
 Пролистайте документацию по командам `clippy`:
@@ -151,13 +140,30 @@ clippy warmup
 
 Обратите внимание: сборка проекта курса через Clippy и сборка через IDE работают **независимо** друг от друга!
 
-### Шаг 9
+#### Шаг 9
+
+(К этому шагу можно вернуться позже)
+
+Команда `clippy hi` выводит информацию о платформе **хост-системы**. 
+
+Если у вас Linux с довольно свежей версией ядра (>= 6.6.6), то
+вероятно у вас [не будет работать](https://github.com/google/sanitizers/issues/1716) [TSan](https://clang.llvm.org/docs/ThreadSanitizer.html). Из-за этого не будут работать тесты задач в сборке `FaultyThreadTSan`.
+
+[Workaround] Выполните в терминале **хост-системы (не в контейнере)**:
+```shell
+echo 'vm.mmap_rnd_bits=30' | sudo tee /etc/sysctl.d/fix-tsan.conf
+sudo sysctl -p /etc/sysctl.d/fix-tsan.conf
+```
+
+См. https://github.com/google/sanitizers/issues/1716
+
+### Шаг 10
 
 Теперь вы готовы к решению задач.
 
 Решите задачу [A+B](/tasks/tutorial/aplusb).
 
-### Шаг 10
+### Шаг 11
 
 Прочтите [FAQ](/docs/faq.md).
 
