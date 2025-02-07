@@ -1,6 +1,6 @@
 # Задачи
 
-- [`sync`](sync) – блокирующая синхронизация для потоков
+- [`sync`](sync) – синхронизация для потоков
 - [`runtime`](runtime) – среда исполнения
 - [`future`](future) – concurrency / futures
 - [`fiber`](fiber) – concurrency / stackful fibers
