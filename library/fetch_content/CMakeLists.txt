@@ -77,7 +77,7 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG 293bae7260fc468b898e09af2ef7fa41d300b5f8
+        GIT_TAG cd7d9f884f9242276317729804d9b6b219e35344
 )
 FetchContent_MakeAvailable(twist)
 
@@ -88,7 +88,7 @@ project_log("FetchContent: tinyfiber")
 FetchContent_Declare(
         tinyfiber
         GIT_REPOSITORY https://gitlab.com/Lipovsky/tinyfiber.git
-        GIT_TAG 55c3f2d98ec68156c15bbac48bc734288ebd58b6
+        GIT_TAG 530b0e763b6b7591c21cd2febfaaf8411b934e0d
 )
 FetchContent_MakeAvailable(tinyfiber)
 
