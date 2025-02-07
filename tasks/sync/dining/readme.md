@@ -62,3 +62,9 @@ clippy target stress_tests FaultyThreadTSan
 ```
 
 Что означает предупреждение _lock-order-inversion_?
+
+## Историческая справка
+
+https://en.wikipedia.org/wiki/Dining_philosophers_problem
+
+Оригинальная задача нам не интересна, из нее взят только сеттинг. 
