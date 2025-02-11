@@ -1,6 +1,6 @@
 # TryLock для TicketLock
 
-Реализуйте метод `TryLock` для [`TicketLock`](ticket_lock.hpp).
+Реализуйте метод `TryLock` для [`TicketLock`](source/ticket_lock.hpp).
 
 Семантика `TryLock`:
 

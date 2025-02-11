@@ -7,7 +7,7 @@
 
 ## Задание
 
-Реализуйте [`Mutex`](mutex.hpp) ~ [std::mutex](https://ru.cppreference.com/w/cpp/thread/mutex).
+Реализуйте [`Mutex`](source/mutex.hpp) ~ [std::mutex](https://ru.cppreference.com/w/cpp/thread/mutex).
 
 ### Требования к реализации
 
