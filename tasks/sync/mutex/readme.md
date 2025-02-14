@@ -46,50 +46,12 @@ Futex – ядерная очередь спящих потоков, котор�
 Другие операционные системы предоставляют собственные (похожие, но не идентичные по семантике) системные вызовы: Windows – `WaitOnAddress`, Darwin – `ulock_wait`.
 
 
-## `twist::ed::futex`
+## Twist-_ed_ Futex
 
-Мы будем работать с системным механизмом ожидания через API `twist/ed/wait/futex.hpp`:
+Мы будем работать с системным механизмом ожидания через API Twist:
 
 - [API](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/futex.md)
 - [Пример использования](https://gitlab.com/Lipovsky/twist/-/blob/master/examples/futex/main.cpp)
-
-### Отличия от системного вызова `futex`
-
-Обозначим через `SysWait` и `SysWake` системные вызовы для блокирующего ожидания и пробуждения (например, `futex` режимах `FUTEX_WAIT` и `FUTEX_WAKE` в случае Linux).
-
-`futex::Wait` оборачивает вызов `SysWait` в цикл с перепроверкой условия:
-
-```cpp
-void Wait(std::atomic<uint32_t>& atom, uint32_t old) {
-  while (atom.load() == old) {
-    SysWait(Addr(atom), old);
-  }
-}
-```
-
-Этот дополнительный цикл сглаживает разницу в семантике между механизмами ожидания в разных операционных системах.
-
-`Wake` – двухфазный:
-
-1) Сначала (_до_ записи в атомик, которая предшествует пробуждению) с помощью `PrepareWake` фиксируется ключ (`WakeKey`) для адресации системной очереди ожидания для атомика (фактически – адрес ячейки памяти):
-
-```cpp
-WakeKey PrepareWake(std::atomic<uint32_t>& atom) {
-  return {Addr(atom)};
-}
-````
-
-2) Затем (_после_ записи в атомик) вызывается `SysWake` с адресом, который был взят на первом шаге:
-
-```cpp
-void WakeOne(WakeKey key) {
-  SysWake(key.addr, 1);
-}
-```
-
-### Ограничения
-
-Фьютекс работает только с 32-битными словами в пространстве пользователя, так что `Wait` поддерживает только `atomic<uint32_t>`.
 
 ## <sup>†</sup> Адаптивность
 
