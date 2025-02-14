@@ -2,7 +2,7 @@
 
 В этой задаче мы узнаем из чего сделаны [атомики](https://en.cppreference.com/w/cpp/atomic/atomic).
 
-Вам дана [реализация простейшего Test-and-Set спинлока](spinlock.hpp), которая использует крафтовый [`Atomic`](atomic.hpp).
+Вам дана [реализация простейшего Test-and-Set спинлока](source/spinlock.hpp), которая использует крафтовый [`Atomic`](source/atomic.hpp).
 
 Но этому атомику не хватает реализации атомарных операций – `AtomicLoad`, `AtomicStore` и `AtomicExchange`.
 
