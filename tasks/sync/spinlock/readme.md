@@ -2,13 +2,11 @@
 
 В этой задаче мы узнаем из чего сделаны [атомики](https://en.cppreference.com/w/cpp/atomic/atomic).
 
-Вам дана [реализация простейшего Test-and-Set спинлока](source/spinlock.hpp), которая использует крафтовый [`Atomic`](source/atomic.hpp).
+Вам дан [простейший Test-and-Set спинлок](source/spinlock.hpp), который использует [крафтовый `Atomic`](source/atomic.hpp).
 
-Но этому атомику не хватает реализации атомарных операций – `AtomicLoad`, `AtomicStore` и `AtomicExchange`.
+Но этому атомику не хватает реализации атомарных операций – `AtomicLoad`, `AtomicStore` и `AtomicExchange`. [Реализуйте их!](source/atomic.S)
 
 Семантика этих операций такая же, как у `load`, `store` и `exchange` в `std::atomic<int64_t>`.
-
-[Реализуйте их!](source/atomic.S)
 
 А заодно заполните реализацию метода `TryLock` у спинлока.
 
@@ -27,10 +25,11 @@
 ### Вопросы
 
 - `store` для какого `std::memory_order` вы реализовали в функции `AtomicStore`?
-- А какая версия нужна спинлоку?
+- А какая версия `store` нужна спинлоку?
 
 ## Полезные ссылки
 
-- [System V AMD64 ABI](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI)
+- [System V AMD64 ABI](https://www.uclibc.org/docs/psABI-x86_64.pdf)
+- https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI
 - https://godbolt.org/ + обязательно установите флаг `-O2`.
 - [x86 and AMD64 Instruction Reference](https://www.felixcloutier.com/x86/)
