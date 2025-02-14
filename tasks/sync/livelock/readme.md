@@ -30,7 +30,7 @@ class SpinLock {
 
 ## Safety & Liveness
 
-Нетрудно убедиться, что `SpinLock` гарантирует _взаимное исключение_ (свойство *safety*, □, *никогда не случается ничего плохого*): 
+Нетрудно убедиться, что `SpinLock` гарантирует _взаимное исключение_ (свойство *safety*, □, *никогда не случается ничего плохого*<sup>★</sup>): 
 
 > Два потока не могут одновременно находиться между вызовами `Lock()` и `Unlock()`<sup>†</sup>.
 
@@ -53,7 +53,7 @@ class SpinLock {
 
 > Каждый поток должен получать управление бесконечно много раз
 
-## <sup>★</sup> Темпоральная логика
+## <sup>★</sup> Temporal Logic
 
 Формальные определения _safety_, _liveness_ и _fairness_ вы можете найти в книге [A Science of Concurrent Programs](https://lamport.azurewebsites.net/tla/science.pdf) [Лесли Лэмпорта](https://en.wikipedia.org/wiki/Leslie_Lamport).
 
