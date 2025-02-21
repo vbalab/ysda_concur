@@ -134,7 +134,7 @@ fmt::println("v = {}", v);
 pool.Stop();
 ```
 
-См. отдельную задачу [future/std](/tasks/future/std)
+См. отдельную задачу [future/std](/tasks/future/std_like)
 
 ## Исключения
 
