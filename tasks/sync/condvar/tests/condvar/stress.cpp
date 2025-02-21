@@ -9,6 +9,8 @@
 #include <twist/test/body/either.hpp>
 #include <twist/test/body/wg.hpp>
 
+#include <mutex>
+
 class Semaphore {
  public:
   explicit Semaphore(size_t init = 0)

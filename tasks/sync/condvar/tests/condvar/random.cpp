@@ -13,6 +13,7 @@
 #include <atomic>
 #include <deque>
 #include <optional>
+#include <mutex>
 
 inline void NotifyAtLeastOne(CondVar& cv) {
   if (twist::test::body::Either()) {
