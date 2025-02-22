@@ -16,7 +16,8 @@ int main() {
   });
 
   // Consumer
-  fmt::println("Value = {}", f.Get());
+  auto s = f.Get();
+  fmt::println("Message = {}", s);
 
   producer.join();
 
