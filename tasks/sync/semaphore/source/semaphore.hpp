@@ -7,7 +7,7 @@
 
 class Semaphore {
  public:
-  explicit Semaphore(size_t /*tokens*/) {
+  explicit Semaphore(size_t /*permits*/) {
     // Not implemented
   }
 
@@ -20,5 +20,5 @@ class Semaphore {
   }
 
  private:
-  // Tokens
+  // Permits
 };
