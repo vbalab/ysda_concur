@@ -13,7 +13,7 @@
 
 Будем использовать `WaitGroup` для ожидания запланированных в `ThreadPool` задач:
 
-### Пример #1
+### Пример 1
 
 ```cpp
 void ThreadPoolExample() {
@@ -42,7 +42,7 @@ void ThreadPoolExample() {
 }
 ```
 
-### Пример #2
+### Пример 2
 
 ```cpp
 void ConcurrentAddExample() {
@@ -66,7 +66,7 @@ void ConcurrentAddExample() {
 }
 ```
 
-### Пример #3
+### Пример 3
 
 ```cpp
 void CyclicExample() {
