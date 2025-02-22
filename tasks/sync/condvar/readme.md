@@ -61,7 +61,7 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 
 ## Задание
 
-Перенесите реализацию `Mutex` из задачи [sync/mutex](/tasks/sync/mutex) в [`mutex.hpp`](mutex.hpp), мьютекс и кондвар будут тестироваться вместе.
+Перенесите реализацию `Mutex` из задачи [sync/mutex](/tasks/sync/mutex) в [`mutex.hpp`](source/mutex.hpp), мьютекс и кондвар будут тестироваться вместе.
 
 Реализуйте `CondVar` из [`condvar.hpp`](source/condvar.hpp).
  
