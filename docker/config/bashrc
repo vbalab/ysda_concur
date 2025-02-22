@@ -19,7 +19,7 @@ source ~/.bashrc
 
 KEY="/workspace/${REPO_NAME}/docker/config/keys/gitlab-private-key"
 eval $(ssh-agent -s) > /dev/null
-chmod 0600 $KEY
+chmod -f 0600 $KEY || true
 ssh-add $KEY >/dev/null 2>&1
 
 # ------------------------------------------------------------------------------
