@@ -50,12 +50,23 @@ FetchContent_MakeAvailable(wheels)
 
 # --------------------------------------------------------------------
 
+project_log("FetchContent: sure-stack")
+
+FetchContent_Declare(
+        sure-stack
+        GIT_REPOSITORY https://gitlab.com/Lipovsky/sure-stack.git
+        GIT_TAG bfa6fcd9414935daa07b943e67b4698b9c44a1b5
+)
+FetchContent_MakeAvailable(sure-stack)
+
+# --------------------------------------------------------------------
+
 project_log("FetchContent: sure")
 
 FetchContent_Declare(
         sure
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure.git
-        GIT_TAG 618aa54546e9ddfb697616a8c9cd3041214560e3
+        GIT_TAG c1bb7afc5db4346a3a3b6bd57cecff473dcb2cb6
 )
 FetchContent_MakeAvailable(sure)
 
@@ -66,9 +77,20 @@ project_log("FetchContent: futex_like")
 FetchContent_Declare(
         futex_like
         GIT_REPOSITORY https://gitlab.com/Lipovsky/futex_like.git
-        GIT_TAG 20838dfbe710884fcf36cf2b3fb759ff5274613b
+        GIT_TAG c7953b32f3138277e71f1d001204974ea055a818
 )
-FetchContent_MakeAvailable(sure)
+FetchContent_MakeAvailable(futex_like)
+
+# --------------------------------------------------------------------
+
+project_log("FetchContent: spin_wait")
+
+FetchContent_Declare(
+        spin_wait
+        GIT_REPOSITORY https://gitlab.com/Lipovsky/spin_wait.git
+        GIT_TAG 1c558bec396264c031213c37a48bca0e9dca16c5
+)
+FetchContent_MakeAvailable(spin_wait)
 
 # --------------------------------------------------------------------
 
@@ -77,7 +99,7 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG cd7d9f884f9242276317729804d9b6b219e35344
+        GIT_TAG 6394408df81a1e60c0a8cabe0037a1cede058389
 )
 FetchContent_MakeAvailable(twist)
 
@@ -88,7 +110,7 @@ project_log("FetchContent: tinyfiber")
 FetchContent_Declare(
         tinyfiber
         GIT_REPOSITORY https://gitlab.com/Lipovsky/tinyfiber.git
-        GIT_TAG 530b0e763b6b7591c21cd2febfaaf8411b934e0d
+        GIT_TAG cc8ba1e98780685599d86869cfc7d93bc0b83c26
 )
 FetchContent_MakeAvailable(tinyfiber)
 
