@@ -7,7 +7,9 @@
 
 class Coroutine {
  public:
-  struct SuspendContext {
+  class SuspendContext {
+    friend class Coroutine;
+
    public:
     void Suspend() {
       self_->Suspend();
@@ -22,6 +24,7 @@ class Coroutine {
     Coroutine* self_;
   };
 
+ private:
   using Body = fu2::unique_function<void(SuspendContext)>;
 
  public:
