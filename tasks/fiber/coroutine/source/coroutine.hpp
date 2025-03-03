@@ -33,7 +33,7 @@ class Coroutine {
   void Resume();
   void Suspend();
 
-  bool IsCompleted() const;
+  bool IsDone() const;
 
  private:
   // ???

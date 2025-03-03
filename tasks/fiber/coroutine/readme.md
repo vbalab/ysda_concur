@@ -55,9 +55,9 @@ void StackfulCoroutineExample() {
   // (до следующей точки остановки или завершения процедуры).
   coro.Resume();
 
-  // Вызов IsCompleted() возвращает true если корутина завершила 
+  // Вызов IsDone() возвращает true если корутина завершила 
   // свое исполнение, иначе false.
-  assert(coro.IsCompleted());
+  assert(coro.IsDone());
 }
 ```
 

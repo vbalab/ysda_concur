@@ -12,6 +12,6 @@ void Coroutine::Suspend() {
   // Not implemented
 }
 
-bool Coroutine::IsCompleted() const {
+bool Coroutine::IsDone() const {
   return false;  // Not implemented
 }

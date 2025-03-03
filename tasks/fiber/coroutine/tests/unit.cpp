@@ -49,7 +49,7 @@ class TreeIterator {
 
   bool TryNext() {
     walker_.Resume();
-    return !walker_.IsCompleted();
+    return !walker_.IsDone();
   }
 
   std::string_view Data() const {
@@ -88,17 +88,17 @@ TEST_SUITE(Coroutine) {
     });
 
     ASSERT_EQ(step, 0);
-    ASSERT_FALSE(coro.IsCompleted());
+    ASSERT_FALSE(coro.IsDone());
 
     coro.Resume();
 
     ASSERT_EQ(step, 1);
-    ASSERT_FALSE(coro.IsCompleted());
+    ASSERT_FALSE(coro.IsDone());
 
     coro.Resume();
 
     ASSERT_EQ(step, 2);
-    ASSERT_TRUE(coro.IsCompleted());
+    ASSERT_TRUE(coro.IsDone());
   }
 
   SIMPLE_TEST(SuspendForLoop) {
@@ -114,11 +114,11 @@ TEST_SUITE(Coroutine) {
       coro.Resume();
     }
 
-    ASSERT_FALSE(coro.IsCompleted());
+    ASSERT_FALSE(coro.IsDone());
 
     coro.Resume();  // Last step
 
-    ASSERT_TRUE(coro.IsCompleted());
+    ASSERT_TRUE(coro.IsDone());
   }
 
   SIMPLE_TEST(Interleaving) {
@@ -148,8 +148,8 @@ TEST_SUITE(Coroutine) {
     a.Resume();
     b.Resume();
 
-    ASSERT_TRUE(a.IsCompleted());
-    ASSERT_TRUE(b.IsCompleted());
+    ASSERT_TRUE(a.IsDone());
+    ASSERT_TRUE(b.IsDone());
 
     ASSERT_EQ(step, 4);
   }
@@ -239,13 +239,13 @@ TEST_SUITE(Coroutine) {
         }
       });
 
-      while (!inner.IsCompleted()) {
+      while (!inner.IsDone()) {
         inner.Resume();
         self.Suspend();
       }
     });
 
-    while (!outer.IsCompleted()) {
+    while (!outer.IsDone()) {
       outer.Resume();
     }
 
