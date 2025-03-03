@@ -32,7 +32,9 @@
   "tidy_common_includes": [
     "wheels-src",
     "sure-src/source",
+    "sure-stack-src/source",
     "futex_like-src/source",
+    "spin_wait-src/source",
     "twist-src/source",
     "tinyfiber-src/source",
     "fmt-src/include",
