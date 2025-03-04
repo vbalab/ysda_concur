@@ -81,5 +81,9 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 
 ### References
 
+- https://linux.die.net/man/3/pthread_cond_wait
+
+#### Реализация
+
 - [C] [`pthread_cond_wait` Implementation](https://github.com/bminor/glibc/blob/bb5bbc20702981c287aa3e44640e7d2f2b9a28cf/nptl/pthread_cond_wait.c#L192)
 - [Rust] [Replace Linux Mutex and Condvar with futex based ones](https://github.com/rust-lang/rust/pull/95035)    
