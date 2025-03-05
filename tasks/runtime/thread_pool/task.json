@@ -104,7 +104,10 @@
   ],
   "censor": [
     {
-      "files": ["exe"],
+      "files": [
+        "exe/thread_pool.cpp",
+        "exe/queue.hpp"
+      ],
       "patterns": [
         "yield",
         "sleep_for",
