@@ -55,7 +55,7 @@ project_log("FetchContent: sure-stack")
 FetchContent_Declare(
         sure-stack
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure-stack.git
-        GIT_TAG bfa6fcd9414935daa07b943e67b4698b9c44a1b5
+        GIT_TAG d05110dadb5e15e8fc436a59bd3a8ed99fee6748
 )
 FetchContent_MakeAvailable(sure-stack)
 
