@@ -82,5 +82,17 @@
     }
   ],
   "lint_files": ["exe"],
-  "submit_files": ["exe"]
+  "submit_files": ["exe"],
+  "censor": [
+    {
+      "files": ["exe"],
+      "patterns": [
+        " sure::ExecutionContext",
+        " ::sure::ExecutionContext",
+        " sure::stack::",
+        " ::sure::stack::"
+      ],
+      "hint": "Use twist/ed/sure/"
+    }
+  ]
 }
