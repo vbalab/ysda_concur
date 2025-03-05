@@ -72,6 +72,12 @@
     },
     {
       "patterns": [
+        "inline TWISTED_STATIC"
+      ],
+      "hint": "Inline static is not supported (https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/static.md)"
+    },
+    {
+      "patterns": [
         "WakeOne(twist::ed::futex::PrepareWake",
         "WakeAll(twist::ed::futex::PrepareWake"
       ],
