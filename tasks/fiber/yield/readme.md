@@ -94,7 +94,7 @@ _Файбер_ = _Корутина_ × _Планировщик_
 ## References
 
 - [Fibers, Oh My!](https://graphitemaster.github.io/fibers/)
-- [Project Loom: Fibers and Continuations for the Java Virtual Machine](https://cr.openjdk.java.net/~rpressler/loom/Loom-Proposal.html), [Ron Pressler and Alan Bateman – Project Loom](https://www.youtube.com/watch?v=J31o0ZMQEnI)
+- [Fibers and Continuations for the Java Virtual Machine](https://cr.openjdk.java.net/~rpressler/loom/Loom-Proposal.html), [Ron Pressler and Alan Bateman – Project Loom](https://www.youtube.com/watch?v=J31o0ZMQEnI)
 
 ## Задание
 
@@ -128,7 +128,7 @@ _Файбер_ = _Корутина_ × _Планировщик_
 Мы будем применять корутины только для реализации файберов и не предполагаем 
 их прямого использования клиентом фреймворка.
 
-Как следствие, нам не пригодится `SuspendContext`, достаточно будет прямого вызова `Suspend` на `Coroutine`.
+Как следствие, нам не пригодится `SuspendContext`, будет достаточно прямого вызова `Suspend` на `Coroutine`.
 
 #### Twist
 
