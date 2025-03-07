@@ -97,7 +97,7 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 - [Реализация](https://sourceware.org/git/?p=glibc.git;a=blob;f=nptl/pthread_cond_wait.c;h=2b434026c66ca3411746ea37cee3a9133f5d0172;hb=ed19993b5b0d05d62cc883571519a67dae481a14)
 - [Презентация](https://wiki.linuxfoundation.org/_media/realtime/events/rt-summit2016/pthread-condvars-posix-compliance-and-the-pi-gap_darren-hart_torvald-riegel.pdf)
 
-Но позже обнаружили в нем [новый ABA](https://sourceware.org/bugzilla/show_bug.cgi?id=25847) 🤯
+Но позже обнаружили в реализации [новый ABA](https://sourceware.org/bugzilla/show_bug.cgi?id=25847) 🤯
 
 ### Rust
 
