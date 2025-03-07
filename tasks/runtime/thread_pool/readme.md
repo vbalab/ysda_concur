@@ -122,7 +122,7 @@ pool.Start();
 
 // Контракт
 Promise<int> p;
-auto f = p.GetFuture();
+auto f = p.MakeFuture();
 
 pool.Submit([p = std::move(p)]() mutable {
   std::move(p).SetValue(42);  // Исполняем контракт
