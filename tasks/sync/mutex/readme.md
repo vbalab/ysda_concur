@@ -5,8 +5,6 @@
 - В _спинлоке_ ждущий поток _кружится_ (_spinning_) на ядре процессора до тех пор, пока не получит владение блокировкой,
 - В _мьютексе_ ждущий поток _блокируется_ <sup>†</sup> (_blocking_), т.е. уходит с ядра процессора в системную очередь ожидания.
 
-† Универсальная реализация мьютекса будет _адаптивной_ (_adaptive_): ждущий поток сначала оптимистично кружится на ядре процессора, и только потом паркуется в ядре операционной системы.
-
 ## Задание
 
 Реализуйте [`Mutex`](source/mutex.hpp) ~ [std::mutex](https://ru.cppreference.com/w/cpp/thread/mutex).
@@ -55,11 +53,13 @@ Futex – ядерная очередь спящих потоков, котор�
 - [API](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/futex.md)
 - [Пример использования](https://gitlab.com/Lipovsky/twist/-/blob/master/examples/futex/main.cpp)
 
-## Адаптивность
+## † Адаптивность
+ 
+Универсальная реализация мьютекса будет _адаптивной_ (_adaptive_): ждущий поток сначала оптимистично кружится на ядре процессора, и только потом паркуется в ядре операционной системы.
 
 Для адаптивной реализации вам пригодится метод [`ConsiderParking`](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/spin.md?ref_type=heads#considerparking) у `twist::ed::SpinWait`.
 
-## `TWIST_MODEL`
+## Model Checking
 
 [Тесты](tests/model.cpp) типа [`TWIST_MODEL`](/library/testing/README.md) перебирают все чередования с заданным количеством вытеснений. Чем эффективнее
 ваше решение, тем меньше исполнений потребуется исследовать при тестировании.
