@@ -47,6 +47,8 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 
 Не допускается сценарий, когда поток в методе `Wait` уже отпустил мьютекс, но еще не встал в очередь ожидания кондвара, и в этот момент другой поток захватил мьютекс, изменил разделяемое состояние и вызвал `cv.NotifyOne()`, но никого не разбудил.
 
+См. также комментарий про атомарность в https://linux.die.net/man/3/pthread_cond_wait
+
 ### Spurious Wakeups
 
 Метод `Wait` допускает *ложные пробуждения* (*spurious wakeups*):
@@ -81,6 +83,7 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 
 ### References
 
+- https://en.cppreference.com/w/cpp/thread/condition_variable
 - https://linux.die.net/man/3/pthread_cond_wait
 
 #### Реализация
