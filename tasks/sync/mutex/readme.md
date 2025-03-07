@@ -59,6 +59,10 @@ Futex – ядерная очередь спящих потоков, котор�
 
 Для адаптивной реализации вам пригодится метод [`ConsiderParking`](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/spin.md?ref_type=heads#considerparking) у `twist::ed::SpinWait`.
 
+## Abseil
+
+Самая продвинутая попытка реализовать универсальный адаптивный мьютекс принадлежит Google: [absl::Mutex](https://github.com/abseil/abseil-cpp/blob/master/absl/synchronization/mutex.h)
+
 ## Model Checking
 
 [Тесты](tests/model.cpp) типа [`TWIST_MODEL`](/library/testing/README.md) перебирают все чередования с заданным количеством вытеснений. Чем эффективнее
