@@ -33,3 +33,4 @@
 - https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI
 - https://godbolt.org/ (обязательно установите флаг `-O2`)
 - [x86 and AMD64 Instruction Reference](https://www.felixcloutier.com/x86/)
+- [Instruction Tables](https://agner.org/optimize/instruction_tables.pdf) by Agner Fog
