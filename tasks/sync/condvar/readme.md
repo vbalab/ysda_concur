@@ -73,6 +73,12 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 
 Как и мьютекс, кондвар должен блокировать и будить ждущие потоки. А значит для реализации нам потребуется уже знакомый инструмент – системный вызов [`futex`](https://man7.org/linux/man-pages/man2/futex.2.html), с которым мы работаем через [`futex::Wait` из _Twist_](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/futex.md?ref_type=heads).
 
+### Fifo
+
+Простая реализация кондвара через фьютекс не будет гарантировать порядок пробуждения потоков из `Wait`.
+
+Нужна ли кондвару гарантия FIFO?
+
 ### ABA
 
 Скорее всего ваша реализация будет подвержена [_ABA problem_](https://en.wikipedia.org/wiki/ABA_problem) из-за переполнения 32-битного счетчика.
@@ -81,12 +87,23 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 
 Возможны ли ложные пробуждения в этой реализации?
 
-### References
+## In the wild
+
+### Pthread
+
+В `pthread_cond_wait` попытались гарантировать FIFO и решить ABA:
+
+- [Описание](https://sourceware.org/bugzilla/show_bug.cgi?id=13165#c41)
+- [Реализация](https://sourceware.org/git/?p=glibc.git;a=blob;f=nptl/pthread_cond_wait.c;h=2b434026c66ca3411746ea37cee3a9133f5d0172;hb=ed19993b5b0d05d62cc883571519a67dae481a14)
+- [Презентация](https://wiki.linuxfoundation.org/_media/realtime/events/rt-summit2016/pthread-condvars-posix-compliance-and-the-pi-gap_darren-hart_torvald-riegel.pdf)
+
+Но позже обнаружили в нем [новый ABA](https://sourceware.org/bugzilla/show_bug.cgi?id=25847) 🤯
+
+### Rust
+
+Rust наоборот пошел по пути упрощения реализации: [Replace Linux Mutex and Condvar with futex based ones](https://github.com/rust-lang/rust/pull/95035)
+
+## References
 
 - https://en.cppreference.com/w/cpp/thread/condition_variable
 - https://linux.die.net/man/3/pthread_cond_wait
-
-#### Реализация
-
-- [C] [`pthread_cond_wait` Implementation](https://github.com/bminor/glibc/blob/bb5bbc20702981c287aa3e44640e7d2f2b9a28cf/nptl/pthread_cond_wait.c#L192)
-- [Rust] [Replace Linux Mutex and Condvar with futex based ones](https://github.com/rust-lang/rust/pull/95035)    
