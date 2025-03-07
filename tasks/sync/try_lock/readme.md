@@ -15,8 +15,6 @@
 
 Неудачные попытки `TryLock` не должны приводить к вечным блокировкам вызовов `Lock`.
 
-Изучите также гарантии [`try_lock` у `std::mutex`](https://en.cppreference.com/w/cpp/thread/mutex/try_lock).
-
 ---
 
 В решении вы можете использовать любые атомарные RMW-операции, которые есть у [std::atomic](https://en.cppreference.com/w/cpp/atomic/atomic).
