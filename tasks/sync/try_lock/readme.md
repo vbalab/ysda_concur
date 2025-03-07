@@ -25,7 +25,12 @@
 
 Попробуйте описать семантику `TryLock` формально. 
 
-Что значит «_если спинлок свободен_»? Про какой момент идет речь? 
+Что значит «_если спинлок свободен_»? Про какой момент идет речь?
+
+### References
+
+- https://jepsen.io/consistency/models/linearizable
+- [Linearizability: A Correctness Condition for Concurrent Objects](https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf)
 
 ## Weak MM
 
@@ -33,6 +38,6 @@
 
 Может ли `TryLock` соврать пользователю, что спинлок захвачен, хотя на самом деле он свободен?
 
-Какие гарантии дает [`try_lock`](https://en.cppreference.com/w/cpp/thread/mutex/try_lock) у `std::mutex`?
+Изучите [гарантии](https://eel.is/c++draft/thread.mutex.requirements#mutex.general-15) `std::mutex::try_lock`.
 
 Почему так? Ответ – сложный: [Foundations of the C++ Concurrency Memory Model](https://rsim.cs.uiuc.edu/Pubs/08PLDI.pdf)
