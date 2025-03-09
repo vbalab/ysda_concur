@@ -16,4 +16,8 @@ size_t ManualLoop::RunTasks() {
   return 0;  // Not implemented
 }
 
+bool ManualLoop::IsEmpty() const {
+  return false;  // Not implemented
+}
+
 }  // namespace exe::runtime

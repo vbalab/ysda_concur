@@ -39,9 +39,7 @@ class ManualLoop : public task::IScheduler {
   // Post-condition: IsEmpty() == true
   size_t RunTasks();
 
-  bool IsEmpty() const {
-    return false;  // Not implemented
-  }
+  bool IsEmpty() const;
 
   bool NonEmpty() const {
     return !IsEmpty();
