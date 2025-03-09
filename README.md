@@ -32,8 +32,10 @@
 ## Библиотеки
 
 - [Twist](https://gitlab.com/Lipovsky/twist) – фреймворк для тестирования многопоточного кода
-- [Sure](https://gitlab.com/Lipovsky/sure) – механизм переключения контекста исполнения
-- [Wheels](https://gitlab.com/Lipovsky/wheels) – библиотека общих компонент
+- [FutexLike](https://gitlab.com/Lipovsky/futex_like) – блокирующее ожидание для потоков
+- [SpinWait](https://gitlab.com/Lipovsky/spin_wait) – активное ожидание для потоков
+- [Sure]() – механизм переключения контекста исполнения
+
 
 ### Внешние
 
