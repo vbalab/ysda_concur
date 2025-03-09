@@ -2,6 +2,8 @@
 
 #include <exe/runtime/task/scheduler.hpp>
 
+#include <utility>
+
 namespace exe::runtime {
 
 template <typename F>
