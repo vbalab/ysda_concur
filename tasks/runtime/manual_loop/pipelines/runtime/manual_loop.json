@@ -1,0 +1,21 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "runtime_manual_loop_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_manual_loop_sane_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    }
+  ]
+}
