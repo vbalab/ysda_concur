@@ -40,5 +40,5 @@
 ### Внешние
 
 - [fmt](https://github.com/fmtlib/fmt) – форматированный вывод
-- [function2](https://github.com/Naios/function2) – замена для `std::function`
+- [function2](https://github.com/Naios/function2) – реализация `unique_function`
 - [mimalloc](https://github.com/microsoft/mimalloc) – производительный аллокатор памяти
