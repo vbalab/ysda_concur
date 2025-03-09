@@ -48,7 +48,7 @@ pool.Stop();
 
 ### Файберы
 
-Теперь планировщик файберов – не конкретный `runtime::ThreadPool`, а абстрактный `runtime::task::IScheduler`.
+Теперь [планировщик файберов](source/exe/fiber/core/scheduler.hpp) – не конкретный `runtime::ThreadPool`, а абстрактный `runtime::task::IScheduler`.
 
 ## `ManualLoop`
 
