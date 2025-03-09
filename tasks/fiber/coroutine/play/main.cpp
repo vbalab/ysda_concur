@@ -21,5 +21,5 @@ int main() {
 
   coro.Resume();
 
-  assert(coro.IsCompleted());
+  assert(coro.IsDone());
 }
