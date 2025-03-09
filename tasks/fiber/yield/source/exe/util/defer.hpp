@@ -7,7 +7,7 @@ namespace exe {
 // https://go.dev/tour/flowcontrol/12
 
 template <typename F>
-class Defer {
+class [[nodiscard]] Defer {
  public:
   explicit Defer(F&& f)
       : func_(std::move(f)) {
