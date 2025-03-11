@@ -46,11 +46,13 @@ runtime::SubmitTask(pool, [] {
 pool.Stop();
 ```
 
-(При этом реализация файберов как часть фреймворка может напрямую обращаться к планировщику)
+Это позволит нам менять API `IScheduler` (если это потребуется), не ломая код тестов. 
+
+При этом реализация файберов как часть фреймворка может напрямую обращаться к планировщику.
 
 ### Файберы
 
-Теперь [планировщик файберов](source/exe/fiber/core/scheduler.hpp) – не конкретный `runtime::ThreadPool`, а абстрактный `runtime::task::IScheduler`.
+Теперь `fiber::Scheduler` – не конкретный `runtime::ThreadPool`, а абстрактный `runtime::task::IScheduler`.
 
 ## `ManualLoop`
 
