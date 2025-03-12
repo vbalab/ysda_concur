@@ -16,7 +16,6 @@ class Runtime final : public task::IScheduler,
   Runtime() = default;
 
   operator View() {  // NOLINT
-    // Not implemented
     return {this, this};
   }
 
