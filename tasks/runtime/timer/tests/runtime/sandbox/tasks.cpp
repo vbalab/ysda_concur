@@ -3,8 +3,6 @@
 
 #include <wheels/test/framework.hpp>
 
-#include <fmt/core.h>
-
 using namespace exe;  // NOLINT
 
 TEST_SUITE(SandboxTasks) {
@@ -74,8 +72,6 @@ TEST_SUITE(SandboxTasks) {
     do {
       tasks += sandbox.RunAtMostTasks(7);
     } while (!sandbox.IsEmpty());
-
-    fmt::println("{}", tasks);
 
     ASSERT_EQ(tasks, 256);
   }

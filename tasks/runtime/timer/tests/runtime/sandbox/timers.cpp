@@ -4,8 +4,6 @@
 
 #include <wheels/test/framework.hpp>
 
-#include <fmt/core.h>
-
 using namespace exe;  // NOLINT
 using namespace std::chrono_literals;  // NOLINT
 
