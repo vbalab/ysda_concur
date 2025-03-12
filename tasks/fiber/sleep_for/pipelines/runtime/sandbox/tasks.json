@@ -1,0 +1,13 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "runtime_sandbox_tasks_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    }
+  ]
+}
