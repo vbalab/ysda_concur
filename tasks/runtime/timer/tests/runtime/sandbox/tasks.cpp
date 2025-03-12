@@ -7,7 +7,7 @@
 
 using namespace exe;  // NOLINT
 
-TEST_SUITE(Sandbox) {
+TEST_SUITE(SandboxTasks) {
   SIMPLE_TEST(JustWorks) {
     runtime::Sandbox sandbox;
 

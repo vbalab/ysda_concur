@@ -9,7 +9,7 @@
 using namespace exe;  // NOLINT
 using namespace std::chrono_literals;  // NOLINT
 
-TEST_SUITE(Sandbox) {
+TEST_SUITE(SandboxTimers) {
   SIMPLE_TEST(SetTimer) {
     runtime::Sandbox sandbox;
 
@@ -169,7 +169,7 @@ TEST_SUITE(Sandbox) {
     }
   }
 
-  SIMPLE_TEST(Loop) {
+  SIMPLE_TEST(Ticks) {
     runtime::Sandbox sandbox;
 
     for (size_t k = 1; k < 10; ++k) {
@@ -179,15 +179,16 @@ TEST_SUITE(Sandbox) {
         alarm = true;
       });
 
-      size_t ticks = 0;
+      size_t c = 0;
 
       while (!alarm) {
-        ++ticks;
+        c += 1;
         sandbox.AdvanceClockBy(1s);
         sandbox.RunTasks();
       }
 
-      ASSERT_EQ(ticks, k);
+      ASSERT_EQ(c, k);
+      ASSERT_TRUE(sandbox.IsEmpty());
     }
   }
 }
