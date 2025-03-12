@@ -23,7 +23,7 @@ add_task_test(wg_storage_tests tests/thread/wait_group/storage.cpp)
 ## Sandbox
 
 add_task_test(runtime_sandbox_tasks_unit_tests tests/runtime/sandbox/tasks.cpp)
-add_task_test(runtime_sandbox_tasks_timers_unit_tests tests/runtime/sandbox/timers.cpp)
+add_task_test(runtime_sandbox_timers_unit_tests tests/runtime/sandbox/timers.cpp)
 
 ## MultiThread
 

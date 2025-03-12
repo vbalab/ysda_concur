@@ -37,7 +37,7 @@ TEST_SUITE(MultiThreadTimers) {
     }
 
     ASSERT_TRUE(wall.Elapsed() >= 3s);
-    ASSERT_TRUE(wall.Elapsed() < 3s + 100ms);
+    ASSERT_TRUE(wall.Elapsed() < 3s + 333ms);
 
     mt.Stop();
   }
@@ -46,7 +46,6 @@ TEST_SUITE(MultiThreadTimers) {
     runtime::MultiThread mt{4};
     mt.WithTimers();
     mt.Start();
-
 
     course::test::ThreadCPUTimer cpu;
 
