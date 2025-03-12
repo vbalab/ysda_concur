@@ -148,6 +148,8 @@ while (!sandbox.IsEmpty()) {
 }
 ```
 
+Методы `Sandbox` позволяет собрать ad hoc цикл для конкретного тестового сценария.
+
 ### `View`
 
 Для пользователя рантайм выглядит как набор сервисов – [`runtime::View`](source/exe/runtime/view.hpp):
