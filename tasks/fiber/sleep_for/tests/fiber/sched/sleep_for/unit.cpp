@@ -1,14 +1,19 @@
 #include <exe/runtime/sandbox.hpp>
+#include <exe/runtime/multi_thread.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
 #include <exe/fiber/sched/sleep_for.hpp>
 
+#include <exe/thread/wait_group.hpp>
+
 #include <wheels/test/framework.hpp>
+
+#include <vector>
 
 using namespace exe;  // NOLINT
 
-TEST_SUITE(Fibers) {
+TEST_SUITE(SandboxedFibers) {
   SIMPLE_TEST(SleepFor) {
     runtime::Sandbox sandbox;
 
@@ -106,10 +111,29 @@ TEST_SUITE(Fibers) {
     }
   }
 
+  SIMPLE_TEST(MultiSleepFor) {
+    runtime::Sandbox sandbox;
+
+    fiber::Go(sandbox, [] {
+      for (size_t i = 0; i < 3; ++i) {
+        fiber::SleepFor(1s);
+      }
+    });
+
+    ASSERT_EQ(sandbox.RunTasks(), 1);
+
+    for (size_t i = 0; i < 3; ++i) {
+      sandbox.AdvanceClockToNextDeadline();
+      ASSERT_EQ(sandbox.RunTasks(), 1);
+    }
+
+    ASSERT_TRUE(sandbox.IsEmpty());
+  }
+
   SIMPLE_TEST(SleepSort) {
     runtime::Sandbox sandbox;
 
-    std::array<int, 7> in = {3, 5, 2, 1, 4, 6, 7};
+    std::vector<int> in = {3, 5, 2, 1, 4, 6, 7};
     std::vector<int> out;
 
     for (int v : in) {
@@ -120,13 +144,35 @@ TEST_SUITE(Fibers) {
     }
 
     do {
-      sandbox.RunAtMostTasks(3);
+      sandbox.RunTasks();
       sandbox.AdvanceClockBy(1s);
-    } while (!sandbox.IsDone());
+    } while (!sandbox.IsEmpty());
 
     for (int i = 0; i < 7; ++i) {
       ASSERT_EQ(i+1, out[i]);
     }
+  }
+}
+
+TEST_SUITE(MultiThreadedFibers) {
+  SIMPLE_TEST(Sleepers) {
+    runtime::MultiThread mt{2};
+    mt.WithTimers()
+        .Start();
+
+    thread::WaitGroup wg;
+
+    for (size_t i = 0; i < 128; ++i) {
+      wg.Add(1);
+      fiber::Go(mt, [&wg] {
+        fiber::SleepFor(1s);
+        wg.Done();
+      });
+    }
+
+    wg.Wait();
+
+    mt.Stop();
   }
 }
 

@@ -30,7 +30,7 @@ void MultiThreadExample() {
     });
   }
   
-  wg.Wait();
+  wg.Wait();  // ~1s
   
   mt.Stop();
 }
