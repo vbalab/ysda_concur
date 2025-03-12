@@ -4,7 +4,7 @@
 
 namespace exe::runtime {
 
-void SetTimer(View rt, timer::Duration delay, timer::Handler handler) {
+inline void SetTimer(View rt, timer::Duration delay, timer::Handler handler) {
   Timers(rt).Set(delay, std::move(handler));
 }
 

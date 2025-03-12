@@ -4,7 +4,7 @@
 
 namespace exe::runtime {
 
-void SubmitTask(View rt, task::Task task) {
+inline void SubmitTask(View rt, task::Task task) {
   Tasks(rt).Submit(std::move(task));
 }
 
