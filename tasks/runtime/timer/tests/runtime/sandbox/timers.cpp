@@ -191,6 +191,32 @@ TEST_SUITE(SandboxTimers) {
       ASSERT_TRUE(sandbox.IsEmpty());
     }
   }
+
+  SIMPLE_TEST(LongTimer) {
+    runtime::Sandbox sandbox;
+
+    int c = 0;
+
+    runtime::SetTimer(sandbox, 10s, [&] {
+      c = 10;
+    });
+
+    for (int k = 1; k < 10; ++k) {
+      runtime::SetTimer(sandbox, 1s, [&c, k] {
+        c = k;
+      });
+
+      ASSERT_EQ(sandbox.AdvanceClockBy(1s), 1);
+      sandbox.RunTasks();
+      ASSERT_EQ(c, k);
+    }
+
+    ASSERT_FALSE(sandbox.IsEmpty());
+    sandbox.AdvanceClockToNextDeadline();
+    sandbox.RunTasks();
+
+    ASSERT_EQ(c, 10);
+  }
 }
 
 RUN_ALL_TESTS()

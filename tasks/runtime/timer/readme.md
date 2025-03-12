@@ -209,4 +209,6 @@ runtime::Tasks(rt).Submit([] { /* ... */ });
 
 ### Chrono
 
-Используйте часы из Twist: `twist::ed::chrono::`
+Используйте часы из Twist: `twist::ed::std::chrono::`
+
+Используйте `twist::ed::std::this_thread::sleep_for`
