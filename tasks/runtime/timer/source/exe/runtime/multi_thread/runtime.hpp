@@ -5,6 +5,8 @@
 #include "thread_pool.hpp"
 #include "timer_thread.hpp"
 
+#include <optional>
+
 namespace exe::runtime::multi_thread {
 
 class Runtime {
