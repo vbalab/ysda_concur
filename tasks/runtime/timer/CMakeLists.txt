@@ -12,11 +12,11 @@ add_task_playground(play)
 
 ## WaitGroup
 
-add_task_test(wg_unit_tests tests/thread/wait_group/unit.cpp)
-add_task_test(wg_random_tests tests/thread/wait_group/random.cpp)
-add_task_test(wg_futex_tests tests/thread/wait_group/futex.cpp)
-add_task_test(wg_model_tests tests/thread/wait_group/model.cpp)
-add_task_test(wg_storage_tests tests/thread/wait_group/storage.cpp)
+add_task_test(thread_wait_group_unit_tests tests/thread/wait_group/unit.cpp)
+add_task_test(thread_wait_group_random_tests tests/thread/wait_group/random.cpp)
+add_task_test(thread_wait_group_futex_tests tests/thread/wait_group/futex.cpp)
+add_task_test(thread_wait_group_model_tests tests/thread/wait_group/model.cpp)
+add_task_test(thread_wait_group_storage_tests tests/thread/wait_group/storage.cpp)
 
 # Runtime
 
