@@ -2,14 +2,6 @@
 
 namespace exe::runtime::sandbox {
 
-void Runtime::Submit(task::Task /*task*/) {
-  // Not implemented
-}
-
-void Runtime::Set(timer::Duration /*delay*/, timer::Handler) {
-  // Not implemented
-}
-
 // Run
 
 // Tasks
@@ -24,7 +16,7 @@ size_t Runtime::RunTasks() {
 
 // Timers
 
-size_t Runtime::AdvanceClockBy(timer::Duration) {
+size_t Runtime::AdvanceClockBy(timer::Duration /*delta*/) {
   return 0;  // Not implemented
 }
 

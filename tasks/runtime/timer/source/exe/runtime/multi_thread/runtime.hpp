@@ -13,9 +13,9 @@ class Runtime {
  public:
   explicit Runtime(size_t /*workers*/);
 
-  operator View() {  // NOLINT
-    // Not implemented
-    return {nullptr, nullptr};
+  // NOLINTNEXTLINE
+  operator View() {
+    return {nullptr, nullptr};  // Not implemented
   }
 
   Runtime& WithTimers() {
