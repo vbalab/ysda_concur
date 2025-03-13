@@ -147,6 +147,22 @@ void FiberLoop() {
 
 В последующих задачах с помощью вашего `Sandbox` будут тестироваться примитивы синхронизации, которые вы напишите для файберов.
 
+### Пример
+
+```cpp
+void TestYield() {
+  using namespace exe;
+  
+  runtime::Sandbox sandbox;
+  
+  fiber::Go(sandbox, [] {
+    fiber::Yield();
+  });
+  
+  size_t tasks = sandbox.RunTasks();
+  assert(tasks == 2);
+}
+```
 
 ## Дизайн
 
