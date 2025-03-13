@@ -58,8 +58,8 @@ void MultiThreadExample() {
   
   // Задаем число потоков-воркеров
   runtime::MultiThread mt{4};
-  mt.WithTimers();  // Явно включаем поддержку таймеров
-  mt.Start();
+  mt.WithTimers()  // Явно включаем поддержку таймеров
+    .Start();
   
   thread::WaitGroup wg;
   

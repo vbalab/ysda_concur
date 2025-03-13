@@ -38,7 +38,7 @@ void MultiThreadExample() {
 
 ## `Sandbox`
 
-В песочнице для тестирования:
+В песочнице:
 
 ```cpp
 void SandboxExample() {
