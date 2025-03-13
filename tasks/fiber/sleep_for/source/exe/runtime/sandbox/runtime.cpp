@@ -16,7 +16,7 @@ size_t Runtime::RunTasks() {
 
 // Timers
 
-size_t Runtime::AdvanceClockBy(timer::Duration) {
+size_t Runtime::AdvanceClockBy(timer::Duration /*delta*/) {
   return 0;  // Not implemented
 }
 

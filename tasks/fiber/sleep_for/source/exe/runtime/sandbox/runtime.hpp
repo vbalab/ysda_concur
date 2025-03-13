@@ -29,7 +29,7 @@ class Runtime {
 
   // Timers
 
-  size_t AdvanceClockBy(timer::Duration);
+  size_t AdvanceClockBy(timer::Duration delta);
 
   size_t AdvanceClockToNextDeadline();
 
