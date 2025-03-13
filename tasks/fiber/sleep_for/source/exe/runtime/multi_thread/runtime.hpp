@@ -8,9 +8,9 @@ class Runtime {
  public:
   explicit Runtime(size_t /*workers*/);
 
-  operator View() {  // NOLINT
-    // Not implemented
-    return {nullptr, nullptr};
+  // NOLINTNEXTLINE
+  operator View() {
+    return {nullptr, nullptr};  // Not implemented
   }
 
   Runtime& WithTimers() {
@@ -24,7 +24,7 @@ class Runtime {
   bool Here() const;
 
  private:
-  // ThreadPool, TimerThread
+  //
 };
 
 }  // namespace exe::runtime::multi_thread

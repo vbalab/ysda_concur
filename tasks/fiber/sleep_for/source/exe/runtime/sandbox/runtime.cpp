@@ -2,14 +2,6 @@
 
 namespace exe::runtime::sandbox {
 
-void Runtime::Submit(task::Task /*task*/) {
-  // Not implemented
-}
-
-void Runtime::Set(timer::Duration /*delay*/, timer::Handler) {
-  // Not implemented
-}
-
 // Run
 
 // Tasks

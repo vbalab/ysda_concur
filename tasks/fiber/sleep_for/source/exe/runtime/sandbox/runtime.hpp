@@ -2,26 +2,18 @@
 
 #include <exe/runtime/view.hpp>
 
-#include <exe/runtime/task/scheduler.hpp>
-#include <exe/runtime/timer/scheduler.hpp>
+#include <exe/runtime/timer/duration.hpp>
 
 namespace exe::runtime::sandbox {
 
-class Runtime final : public task::IScheduler,
-                      public timer::IScheduler {
+class Runtime {
  public:
   Runtime() = default;
 
-  operator View() {  // NOLINT
-    // Not implemented
-    return {this, this};
+  // NOLINTNEXTLINE
+  operator View() {
+    return {nullptr, nullptr};  // Not implemented
   }
-
-  // task::IScheduler
-  void Submit(task::Task) override;
-
-  // timer::IScheduler
-  void Set(timer::Duration /*delay*/, timer::Handler) override;
 
   // Run
 
