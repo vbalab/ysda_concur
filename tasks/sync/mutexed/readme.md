@@ -95,8 +95,6 @@ Mutexed<int> shared_int{0};
 
 Изучите правила перегрузки оператора `->`: https://en.cppreference.com/w/cpp/language/operators
 
-Не вызывайте методы `lock` и `unlock` у мьютекса вручную. Вместо этого используйте [`std::lock_guard`](https://en.cppreference.com/w/cpp/thread/lock_guard).
-
 ## `Mutexed` in the Wild
 
 - [`Synchronized`](https://github.com/facebook/folly/blob/main/folly/docs/Synchronized.md) из библиотеки `facebook/folly`

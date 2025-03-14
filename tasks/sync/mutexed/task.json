@@ -17,10 +17,6 @@
   "lint_files": ["mutexed.hpp"],
   "censor": [
     {
-      "patterns": ["unlock"],
-      "hint": "Use std::lock_guard"
-    },
-    {
       "patterns": [
         "Define your own OwnerRef"
       ],
