@@ -5,6 +5,8 @@
 #include <exe/fiber/sync/event.hpp>
 #include <exe/fiber/sync/mutex.hpp>
 
+#include <mutex>
+
 // Testing
 
 #include <wheels/test/framework.hpp>
