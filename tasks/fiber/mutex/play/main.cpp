@@ -9,6 +9,8 @@
 
 #include <exe/util/defer.hpp>
 
+#include <mutex>  // std::lock_guard
+
 #include <fmt/core.h>
 
 using namespace exe;  // NOLINT
