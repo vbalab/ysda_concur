@@ -182,7 +182,7 @@ TEST_SUITE(MultiThread) {
     ASSERT_TRUE(cpu_timer.Spent() < 100ms);
   }
 
-  SIMPLE_TEST(Current) {
+  SIMPLE_TEST(Here1) {
     runtime::MultiThread mt{1};
     mt.Start();
 
@@ -199,6 +199,37 @@ TEST_SUITE(MultiThread) {
     wg.Wait();
 
     mt.Stop();
+  }
+
+  SIMPLE_TEST(Here2) {
+    runtime::MultiThread mt1{1};
+    runtime::MultiThread mt2{1};
+
+    mt1.Start();
+    mt2.Start();
+
+    ASSERT_FALSE(mt1.Here());
+    ASSERT_FALSE(mt2.Here());
+
+    thread::WaitGroup wg;
+    wg.Add(2);
+
+    runtime::SubmitTask(mt1, [&] {
+      ASSERT_TRUE(mt1.Here());
+      ASSERT_FALSE(mt2.Here());
+      wg.Done();
+    });
+
+    runtime::SubmitTask(mt2, [&] {
+      ASSERT_FALSE(mt1.Here());
+      ASSERT_TRUE(mt2.Here());
+      wg.Done();
+    });
+
+    wg.Wait();
+
+    mt1.Stop();
+    mt2.Stop();
   }
 
   SIMPLE_TEST(SubmitAfterWait) {
