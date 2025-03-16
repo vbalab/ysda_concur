@@ -2,12 +2,15 @@
 #include <exe/runtime/submit_task.hpp>
 #include <exe/thread/wait_group.hpp>
 
-#include <twist/ed/std/atomic.hpp>
+// Testing
 
 #include <course/test/twist.hpp>
 
+#include <twist/ed/std/atomic.hpp>
+
 #include <twist/test/body/assert.hpp>
 
+#include <twist/assist/preempt.hpp>
 #include <twist/assist/random.hpp>
 
 using namespace exe;  // NOLINT
@@ -76,6 +79,13 @@ TEST_SUITE(RandomizeMultiThreadTasks) {
     }
 
     pool.Stop();
+  }
+
+  TWIST_RANDOMIZE(StartStop, 5s) {
+    runtime::MultiThread mt{4};
+    mt.Start();
+    twist::assist::PreemptionPoint();
+    mt.Stop();
   }
 }
 

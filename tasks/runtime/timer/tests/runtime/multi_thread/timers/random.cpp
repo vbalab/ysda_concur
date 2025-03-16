@@ -3,8 +3,12 @@
 
 #include <exe/thread/wait_group.hpp>
 
+// Testing
+
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
+
+#include <twist/assist/preempt.hpp>
 
 using namespace exe;  // NOLINT
 
@@ -31,6 +35,13 @@ TEST_SUITE(MultiThreadTasks) {
       wg.Wait();
     }
 
+    mt.Stop();
+  }
+
+  TWIST_RANDOMIZE(StartStop, 5s) {
+    runtime::MultiThread mt{4};
+    mt.WithTimers().Start();
+    twist::assist::PreemptionPoint();
     mt.Stop();
   }
 }
