@@ -79,6 +79,4 @@ add_task_test(fiber_sync_wait_group_stress_tests tests/fiber/sync/wait_group/str
 add_task_test(fiber_sync_wait_group_storage_random_tests tests/fiber/sync/wait_group/storage/random.cpp)
 add_task_test(fiber_sync_wait_group_storage_stress_tests tests/fiber/sync/wait_group/storage/stress.cpp)
 
-
-
 end_task()
