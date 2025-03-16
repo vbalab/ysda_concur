@@ -101,7 +101,7 @@ QueueSpinLock spinlock;
 
 * [Correctly implementing a spinlock in C++](https://rigtorp.se/spinlock/) by Erik Rigtorp
 * [A Close Look at a Spinlock](https://blog.regehr.org/archives/2173) by John Regehr
-* [Locking, from traditional to modern](https://www.youtube.com/playlist?list=PLVe-2wcL84b9G9o7KPubp6NO0nqI1a-Qp) by Nir Shavit
+* [Locking, from traditional to modern](https://www.youtube.com/watch?v=FsXB-tKUeUw&list=PLVe-2wcL84b9G9o7KPubp6NO0nqI1a-Qp&index=1) ([плейлист](https://www.youtube.com/playlist?list=PLVe-2wcL84b9G9o7KPubp6NO0nqI1a-Qp)) by Nir Shavit
 
 ## Linux
 
