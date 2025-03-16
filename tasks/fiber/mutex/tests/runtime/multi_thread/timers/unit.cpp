@@ -156,6 +156,8 @@ TEST_SUITE(MultiThreadTimers) {
     mt.Start();
 
     thread::WaitGroup wg;
+
+    wg.Add(kWorkers);
     for (size_t i = 0; i < kWorkers; ++i) {
       runtime::SetTimer(mt, 1s, [&wg] {
         std::this_thread::sleep_for(1s);
