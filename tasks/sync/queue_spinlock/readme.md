@@ -89,11 +89,19 @@ QueueSpinLock spinlock;
 
 ## References
 
+### Hardware
+
 * [Memory Barriers: a Hardware View for Software Hackers](http://www.cs.otago.ac.nz/cosc440/readings/HWMB.pdf) – подробный разбор устройства кэшей, протокола MESI, примеры оптимизаций, которые влияют на упорядочивние обращений к памяти
 * [MESI cache coherence protocol simulator](https://www.scss.tcd.ie/~jones/vivio/caches/ALL%20protocols.htm)
 * [Measuring CPU core-to-core latency](https://github.com/nviennot/core-to-core-latency)
 * [Core to Core Latency Data on Large Systems](https://chipsandcheese.com/2023/11/07/core-to-core-latency-data-on-large-systems/)  
 * [Evaluating the Cost of Atomic Operations on Modern Architectures](https://spcl.inf.ethz.ch/Publications/.pdf/atomic-bench.pdf)
+
+### Spinlock
+
+* [Correctly implementing a spinlock in C++](https://rigtorp.se/spinlock/) by Erik Rigtorp
+* [A Close Look at a Spinlock](https://blog.regehr.org/archives/2173) by John Regehr
+* [Locking, from traditional to modern](https://www.youtube.com/playlist?list=PLVe-2wcL84b9G9o7KPubp6NO0nqI1a-Qp) by Nir Shavit
 
 ## Linux
 
