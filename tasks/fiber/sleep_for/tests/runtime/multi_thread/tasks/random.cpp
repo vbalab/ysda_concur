@@ -29,8 +29,8 @@ TEST_SUITE(RandomizeMultiThreadTasks) {
 
     size_t workers = choice(2, 5);
 
-    runtime::MultiThread pool{workers};
-    pool.Start();
+    runtime::MultiThread mt{workers};
+    mt.Start();
 
     {
       thread::WaitGroup wg;
@@ -40,7 +40,7 @@ TEST_SUITE(RandomizeMultiThreadTasks) {
       for (size_t i = 0; i < tasks; ++i) {
         wg.Add(1);
 
-        runtime::SubmitTask(pool, [&wg] {
+        runtime::SubmitTask(mt, [&wg] {
           wg.Done();
         });
       }
@@ -48,7 +48,7 @@ TEST_SUITE(RandomizeMultiThreadTasks) {
       wg.Wait();
     }
 
-    pool.Stop();
+    mt.Stop();
   }
 
   TWIST_RANDOMIZE(Concurrent, 5s) {
@@ -57,8 +57,8 @@ TEST_SUITE(RandomizeMultiThreadTasks) {
 
     size_t workers = choice(2, 5);
 
-    runtime::MultiThread pool{workers};
-    pool.Start();
+    runtime::MultiThread mt{workers};
+    mt.Start();
 
     {
       thread::WaitGroup wg;
@@ -69,9 +69,9 @@ TEST_SUITE(RandomizeMultiThreadTasks) {
       for (size_t i = 0; i < todo; ++i) {
         wg.Add(1);
 
-        runtime::SubmitTask(pool, [&] {
+        runtime::SubmitTask(mt, [&] {
           wg.Add(1);
-          runtime::SubmitTask(pool, [&] {
+          runtime::SubmitTask(mt, [&] {
             done.fetch_add(1);
             wg.Done();
           });
@@ -85,7 +85,7 @@ TEST_SUITE(RandomizeMultiThreadTasks) {
       TWIST_TEST_ASSERT(done.load() == todo, "Missing tasks");
     }
 
-    pool.Stop();
+    mt.Stop();
   }
 }
 
