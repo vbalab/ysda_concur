@@ -53,7 +53,7 @@ class Sleeper
 
 ////
 
-TEST_SUITE(MultiThreadTasks) {
+TEST_SUITE(MultiThreadTimers) {
   TWIST_STRESS_TEST(Sleepers, 5s) {
     runtime::MultiThread mt{4};
     mt.WithTimers()
