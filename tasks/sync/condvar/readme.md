@@ -73,21 +73,17 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 
 Как и мьютекс, кондвар должен блокировать и будить ждущие потоки. А значит для реализации нам потребуется уже знакомый инструмент – системный вызов [`futex`](https://man7.org/linux/man-pages/man2/futex.2.html), с которым мы работаем через [`futex::Wait` из _Twist_](https://gitlab.com/Lipovsky/twist/-/blob/master/docs/ru/twist/ed/wait/futex.md?ref_type=heads).
 
-### Fifo
+### FIFO
 
-Простая реализация кондвара через фьютекс не будет гарантировать порядок пробуждения потоков из `Wait`.
+Простая реализация кондвара через фьютекс не гарантирует порядок пробуждения потоков из `Wait`.
 
 Нужна ли кондвару гарантия FIFO?
 
 ### ABA
 
-Скорее всего ваша реализация будет подвержена [_ABA problem_](https://en.wikipedia.org/wiki/ABA_problem) из-за переполнения 32-битного счетчика.
+Есть ли в вашей реализации [_ABA problem_](https://en.wikipedia.org/wiki/ABA_problem) из-за переполнения 32-битного счетчика?
 
-Посмотрите, как ABA пытаются решить в [`pthread_cond_wait`](https://github.com/lattera/glibc/blob/895ef79e04a953cac1493863bcae29ad85657ee1/nptl/pthread_cond_wait.c#L193).
-
-Возможны ли ложные пробуждения в этой реализации?
-
-## In the wild
+## Промышленные реализации
 
 ### Pthread
 
@@ -101,7 +97,7 @@ _Condition variable_ или просто _condvar_ (_кондвар_) – при
 
 ### Rust
 
-Rust наоборот пошел по пути упрощения реализации: [Replace Linux Mutex and Condvar with futex based ones](https://github.com/rust-lang/rust/pull/95035)
+Rust (наоборот) пошел по пути упрощения реализации: [Replace Linux Mutex and Condvar with futex based ones](https://github.com/rust-lang/rust/pull/95035)
 
 ## References
 
