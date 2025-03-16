@@ -68,6 +68,8 @@ void SyncExample() {
 }
 ```
 
+См. [play/main.cpp](play/main.cpp)
+
 ### Кондвар?
 
 Несмотря на то, что в Golang есть [`sync.Cond`](https://pkg.go.dev/sync#Cond), мы намеренно не включаем кондвар
