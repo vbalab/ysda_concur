@@ -174,7 +174,6 @@ TEST_SUITE(Mutex) {
     runtime::Sandbox sandbox;
 
     fiber::Mutex mutex;
-    fiber::Event unlock;
 
     fiber::Go(sandbox, [&] {
       mutex.Lock();
