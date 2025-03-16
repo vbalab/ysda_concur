@@ -36,10 +36,10 @@
     "futex_like-src/source",
     "spin_wait-src/source",
     "twist-src/source",
+    "vvv-src/source",
     "tinyfiber-src/source",
     "fmt-src/include",
-    "function2-src/include",
-    "asio-src/asio/include"
+    "function2-src/include"
   ],
   "censor": [
     {

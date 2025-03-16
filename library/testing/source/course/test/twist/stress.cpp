@@ -93,9 +93,9 @@ void Test(TestBody body, Params) {
 
 // threads + fault injection
 
-#include <twist/rt/thr/fault/adversary/adversary.hpp>
+#include <twist/rt/thr/fault/adversary/access.hpp>
 
-#include <twist/rt/thr/logging/logging.hpp>
+#include <twist/trace/runtime.hpp>
 
 namespace course::test::twist {
 namespace stress {
@@ -105,9 +105,15 @@ void Test(TestBody body, Params) {
 
   body();
 
-  ::twist::rt::thr::fault::Adversary()->PrintReport();
+  {
+    auto* adversary = ::twist::rt::thr::fault::Adversary();
+    auto report = adversary->GetReport();
+    fmt::println("Adversary `{}`: {}", adversary->Name(), report.dump());
 
-  ::twist::rt::thr::log::FlushPendingLogMessages();
+    std::cout.flush();
+  }
+
+  ::twist::trace::rt::FlushEvents();
 }
 
 }  // namespace stress

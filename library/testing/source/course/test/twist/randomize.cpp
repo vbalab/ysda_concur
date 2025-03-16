@@ -195,9 +195,9 @@ void Check(TestBody body, Params params) {
 
 // threads + fault injection
 
-#include <twist/rt/thr/fault/adversary/adversary.hpp>
+#include <twist/rt/thr/fault/adversary/access.hpp>
 
-#include <twist/rt/thr/logging/logging.hpp>
+#include <twist/trace/runtime.hpp>
 
 #include <twist/test/body/new_iter.hpp>
 
@@ -211,7 +211,7 @@ std::chrono::milliseconds TestTimeLimit(std::chrono::milliseconds budget) {
 void TestIter(size_t iter, TestBody body, Params) {
   body();
 
-  ::twist::rt::thr::log::FlushPendingLogMessages();
+  ::twist::trace::rt::FlushEvents();
 
   ::twist::rt::thr::fault::Adversary()->Iter(iter);
 }
@@ -228,9 +228,15 @@ void Check(TestBody body, Params params) {
     ++count;
   }
 
-  fmt::println("Executions checked: {}", count);
-  ::twist::rt::thr::fault::Adversary()->PrintReport();
-  std::cout.flush();
+  {
+    fmt::println("Executions checked: {}", count);
+
+    auto* adversary = ::twist::rt::thr::fault::Adversary();
+    auto report = adversary->GetReport();
+    fmt::println("Adversary `{}`: {}", adversary->Name(), report.dump());
+
+    std::cout.flush();
+  }
 }
 
 }  // namespace randomize

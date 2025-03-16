@@ -55,7 +55,7 @@ project_log("FetchContent: sure-stack")
 FetchContent_Declare(
         sure-stack
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure-stack.git
-        GIT_TAG d05110dadb5e15e8fc436a59bd3a8ed99fee6748
+        GIT_TAG 1bad9977061efe7866cf986129dba326c39a888d
 )
 FetchContent_MakeAvailable(sure-stack)
 
@@ -66,7 +66,7 @@ project_log("FetchContent: sure")
 FetchContent_Declare(
         sure
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure.git
-        GIT_TAG de107a1258c57f85e6daf530865833b4f91a09f0
+        GIT_TAG 7a1349d7964fa474bc4d2ae879b477fb57be9a1a
 )
 FetchContent_MakeAvailable(sure)
 
@@ -77,7 +77,7 @@ project_log("FetchContent: futex_like")
 FetchContent_Declare(
         futex_like
         GIT_REPOSITORY https://gitlab.com/Lipovsky/futex_like.git
-        GIT_TAG c7953b32f3138277e71f1d001204974ea055a818
+        GIT_TAG 55810cd99c551fe98e2a835b1bec51ea383dad98
 )
 FetchContent_MakeAvailable(futex_like)
 
@@ -99,9 +99,21 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG d879d2acb1fdd37da57dd5446534e6cc6e5cd21d
+        GIT_TAG e71ce959008bb61b40b2bae47c374a56ede1b90f
 )
 FetchContent_MakeAvailable(twist)
+
+# --------------------------------------------------------------------
+
+project_log("FetchContent: vvv")
+
+FetchContent_Declare(
+        vvv
+        GIT_REPOSITORY https://gitlab.com/Lipovsky/vvv.git
+        GIT_TAG 3c55d2675c152c1b06461fb6cac569a9d6ff70aa
+)
+FetchContent_MakeAvailable(vvv)
+
 
 # --------------------------------------------------------------------
 
@@ -113,20 +125,6 @@ FetchContent_Declare(
         GIT_TAG cc8ba1e98780685599d86869cfc7d93bc0b83c26
 )
 FetchContent_MakeAvailable(tinyfiber)
-
-# --------------------------------------------------------------------
-
-project_log("FetchContent: asio")
-
-FetchContent_Declare(
-        asio
-        GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
-        GIT_TAG asio-1-29-0
-)
-FetchContent_MakeAvailable(asio)
-
-add_library(asio INTERFACE)
-target_include_directories(asio INTERFACE ${asio_SOURCE_DIR}/asio/include)
 
 # --------------------------------------------------------------------
 
