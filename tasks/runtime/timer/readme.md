@@ -219,7 +219,9 @@ runtime::Tasks(rt).Submit([] { /* ... */ });
 
 #### Twist
 
-Используйте `steady_clock` из `twist::ed::std::chrono::`
+Работа со временем должна быть аннотирована для Twist.
+
+Используйте часы из `twist::ed::std::chrono::`
 
 Используйте `sleep_for` из `twist::ed::std::this_thread::`
 
