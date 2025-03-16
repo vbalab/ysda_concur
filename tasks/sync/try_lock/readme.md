@@ -29,7 +29,7 @@
 
 ### References
 
-- https://jepsen.io/consistency/models/linearizable
+- https://jepsen.io/consistency/models
 - [Linearizability: A Correctness Condition for Concurrent Objects](https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf)
 
 ## Weak MM
