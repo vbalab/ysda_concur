@@ -23,22 +23,22 @@ int main() {
   example.Add(1);
 
   fiber::Go(rt, [&example] {
-    fiber::WaitGroup wg;
-
     fiber::Mutex mutex;
     size_t cs = 0;
 
-    for (size_t i = 0; i < 3; ++i) {
+    fiber::WaitGroup wg;
+
+    for (size_t i = 0; i < 123; ++i) {
       wg.Add(1);
 
       fiber::Go([&] {
-        Defer defer([&] {
+        Defer defer([&wg] {
           wg.Done();
         });
 
         for (size_t j = 0; j < 1024; ++j) {
           std::lock_guard guard{mutex};
-          ++cs;
+          ++cs;  // <-- в критической секции
         }
       });
     }
