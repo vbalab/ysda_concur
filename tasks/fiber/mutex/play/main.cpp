@@ -38,7 +38,7 @@ int main() {
 
         for (size_t j = 0; j < 1024; ++j) {
           std::lock_guard guard{mutex};
-          ++cs;  // <-- в критической секции
+          ++cs;
         }
       });
     }
