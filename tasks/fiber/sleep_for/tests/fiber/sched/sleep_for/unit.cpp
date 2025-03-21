@@ -31,7 +31,10 @@ TEST_SUITE(SandboxedFibers) {
 
     ASSERT_FALSE(done);
 
-    sandbox.AdvanceClockBy(2s);
+    {
+      size_t count = sandbox.AdvanceClockBy(2s);
+      ASSERT_EQ(count, 1);
+    }
 
     {
       size_t count = sandbox.RunTasks();
