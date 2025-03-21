@@ -152,5 +152,15 @@
   ],
   "lint_files": ["exe"],
   "submit_files": ["exe"],
-  "censor": []
+  "censor": [
+    {
+      "files": [
+        "exe/fiber"
+      ],
+      "patterns": [
+        "this_thread::yield",
+        "this_thread::sleep_for"
+      ]
+    }
+  ]
 }
