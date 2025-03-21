@@ -348,6 +348,32 @@ TEST_SUITE(MultiThread) {
     mt.Stop();
   }
 
+  SIMPLE_TEST(JoinWorkerThreads) {
+    runtime::MultiThread mt{1};
+    mt.Start();
+
+    bool done = false;
+
+    thread::WaitGroup wg;
+    wg.Add(1);
+
+    runtime::SubmitTask(mt, [&] {
+      wg.Done();
+
+      {
+        // Epilogue
+        std::this_thread::sleep_for(1s);
+        done = true;
+      }
+    });
+
+    wg.Wait();
+
+    mt.Stop();
+
+    ASSERT_TRUE(done);
+  }
+
   SIMPLE_TEST(Racy) {
     runtime::MultiThread mt{4};
 
