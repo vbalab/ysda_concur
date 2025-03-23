@@ -118,7 +118,7 @@ size_t EstimateSize(TestBody body) {
 
 void Check(TestBody body, Params test_params) {
   if (!::twist::sim::DetCheck(body)) {
-    FAIL_TEST("Test routine is not deterministic");
+    FAIL_TEST("The test routine behaves nondeterministically (in a deterministic simulation)");
   }
 
   {
