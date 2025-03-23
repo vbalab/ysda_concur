@@ -44,7 +44,7 @@ static ModelChecker::Params ToModelCheckerParams(model::Params test_params) {
 
     // Print
 
-    static const size_t kReplayIterLimit = 64;
+    static const size_t kReplayIterLimit = 512;
 
     Simulator replay_simulator{simulator.Scheduler()};
 

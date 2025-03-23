@@ -41,7 +41,7 @@ using ::twist::sim::Simulator;
 
     Simulator replay_simulator{simulator.Scheduler()};
 
-    static const size_t kReplayIterLimit = 64;
+    static const size_t kReplayIterLimit = 512;
 
     replay_simulator.Start(body);
     replay_simulator.Silent(true);
@@ -113,7 +113,7 @@ void Check(TestBody body, Params params) {
     ++sim_count;
 
     if (result.Failure()) {
-      static const size_t kNotTooLarge = 256;
+      static const size_t kNotTooLarge = 512;
 
       if (result.iters < kNotTooLarge) {
         auto replay = TryRecord(body, scheduler);
