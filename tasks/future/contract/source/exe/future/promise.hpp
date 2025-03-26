@@ -1,6 +1,6 @@
 #pragma once
 
-#include "shared_state.hpp"
+#include "detail/shared_state.hpp"
 
 #include <cassert>
 
@@ -8,6 +8,8 @@ namespace exe::future {
 
 template <typename T>
 class Promise {
+  using State = detail::SharedState<T>;
+
  public:
   // Move-constructible
   Promise(Promise&&) {
@@ -31,7 +33,7 @@ class Promise {
   }
 
  private:
-  // SharedState<T>*
+  // State*
 };
 
 }  // namespace exe::future

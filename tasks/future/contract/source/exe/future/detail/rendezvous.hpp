@@ -4,6 +4,8 @@
 
 namespace exe::future {
 
+namespace detail {
+
 // Wait-free
 class RendezvousStateMachine {
  public:
@@ -20,5 +22,7 @@ class RendezvousStateMachine {
  private:
   //
 };
+
+}  // namespace detail
 
 }  // namespace exe::future

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "shared_state.hpp"
+#include "detail/shared_state.hpp"
 
 #include <cassert>
 
@@ -8,6 +8,8 @@ namespace exe::future {
 
 template <typename T>
 class Future {
+  using State = detail::SharedState<T>;
+
  public:
   using ValueType = T;
 
@@ -35,7 +37,7 @@ class Future {
   }
 
  private:
-  // SharedState<T>*
+  // State*
 };
 
 }  // namespace exe::future
