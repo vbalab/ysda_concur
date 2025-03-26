@@ -7,7 +7,7 @@
 
 ---
 
-Напишите wait-free реализацию асинхронного one-shot контракта.
+Напишите wait-free реализацию асинхронного one-shot контракта: [`Contract<T>`](source/exe/future/contract.hpp).
 
 ## `Contract`
 
@@ -50,7 +50,3 @@ void ConsumeExample() {
   std::move(p).Set("Hello");
 }
 ``` 
-
-## Задание
-
-Реализуйте [`Contract<T>`](source/exe/future/contract.hpp)
