@@ -111,8 +111,8 @@ RUN_ALL_TESTS()
 #### Параметры
 
 - `max_preempts` – [опционально] ограничение на число вытеснений в исполнении, по умолчанию не ограничено
-- `spurious_failures` – допустимы ли ложные провалы `try_lock` или `compare_exchange_weak`
-- `spurious_wakeups` – допустимы ли ложные пробуждения из `futex::Wake` или `wait` на кондварах
+- `spurious_failures` – допустимы ли spurious failures для `mutex::try_lock` и `atomic<T>::compare_exchange_weak`
+- `spurious_wakeups` – допустимы ли spurious wakeups для `futex::Wait` и `condition_variable::wait`
 
 #### Честность
 
