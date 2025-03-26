@@ -44,7 +44,7 @@ project_log("FetchContent: wheels")
 FetchContent_Declare(
         wheels
         GIT_REPOSITORY https://gitlab.com/Lipovsky/wheels.git
-        GIT_TAG 2aa145331ba280796cbb6d5f8ee47b8f06d96642
+        GIT_TAG ebf329d56a4f78f77de4ad6c3a9bab6a5330f60c
 )
 FetchContent_MakeAvailable(wheels)
 
