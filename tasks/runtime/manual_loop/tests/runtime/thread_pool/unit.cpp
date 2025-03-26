@@ -284,7 +284,7 @@ TEST_SUITE(ThreadPool) {
 
     std::this_thread::sleep_for(500ms);
 
-    ASSERT_EQ(w.use_count(), 1)
+    ASSERT_EQ(w.use_count(), 1);
 
     wg.Wait();
 
