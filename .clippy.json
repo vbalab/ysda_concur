@@ -89,6 +89,12 @@
         "twist::rt::"
       ],
       "hint": "Do not include / use Twist runtime (twist/rt/)"
+    },
+    {
+      "patterns": [
+        "<wheels/"
+      ],
+      "hint": "Wheels library is deprecated"
     }
   ]
 }
