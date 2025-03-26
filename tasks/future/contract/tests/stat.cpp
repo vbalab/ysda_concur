@@ -11,7 +11,7 @@
 
 #include <fmt/core.h>
 
-static_assert(twist::build::IsolatedSim());
+static_assert(twist::build::kIsolatedSim);
 
 TEST_SUITE(ContractStat) {
   SIMPLE_TEST(Set) {

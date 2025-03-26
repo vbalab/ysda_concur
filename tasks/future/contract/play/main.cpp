@@ -19,7 +19,7 @@ void GetSetExample() {
 
   // Consumer
   auto msg = future::Get(std::move(f));
-  fmt::println("message = {}", msg);
+  fmt::println("Message = {}", msg);
 
   producer.join();
 }
@@ -28,7 +28,7 @@ void ConsumeExample() {
   auto [f, p] = future::Contract<std::string>();
 
   std::move(f).Consume([](std::string msg) {
-    fmt::println("{}", msg);
+    fmt::println("Message = {}", msg);
   });
 
   std::move(p).Set("Hello");

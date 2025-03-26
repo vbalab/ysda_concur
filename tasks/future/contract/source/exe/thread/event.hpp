@@ -1,7 +1,6 @@
 #pragma once
 
 #include <twist/ed/std/atomic.hpp>
-#include <twist/ed/wait/futex.hpp>
 
 namespace exe::thread {
 
