@@ -10,6 +10,7 @@
 #include <atomic>
 #include <chrono>
 #include <string>
+#include <system_error>
 #include <thread>
 
 using namespace exe;  // NOLINT
@@ -117,7 +118,7 @@ TEST_SUITE(Contract) {
   }
 
   SIMPLE_TEST(ResultOk) {
-    auto [f, p] = future::Contract<Result<int>>();
+    auto [f, p] = future::Contract<Result<int, std::error_code>>();
 
     std::thread producer([p = std::move(p)] mutable {
       std::move(p).Set(3);
@@ -131,7 +132,7 @@ TEST_SUITE(Contract) {
   }
 
   SIMPLE_TEST(ResultErr) {
-    auto [f, p] = future::Contract<Result<int>>();
+    auto [f, p] = future::Contract<Result<int, std::error_code>>();
 
     std::thread producer([p = std::move(p)] mutable {
       std::move(p).Set(std::unexpected(IoError()));
