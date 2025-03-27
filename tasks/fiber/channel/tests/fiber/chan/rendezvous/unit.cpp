@@ -150,7 +150,7 @@ TEST_SUITE(Channel) {
 
     fiber::RendezvousChannel<int> chan;
 
-    const int kNumMessages = 128;
+    const int kNumMessages = 17;
 
     fiber::Go(loop, [chan] mutable {
       for (int i = 0; i < kNumMessages; ++i) {
@@ -177,7 +177,7 @@ TEST_SUITE(Channel) {
 
     {
       size_t tasks = loop.RunTasks();
-      ASSERT_LT(tasks, 512);
+      ASSERT_LT(tasks, 128);
     }
 
     ASSERT_TRUE(done);

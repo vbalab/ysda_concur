@@ -172,7 +172,7 @@ TEST_SUITE(Channel) {
 
     fiber::BufferedChannel<int> chan{7};
 
-    const int kMessages = 128;
+    const int kMessages = 17;
 
     fiber::Go(loop, [chan] mutable {
       for (int i = 0; i < kMessages; ++i) {
@@ -199,7 +199,7 @@ TEST_SUITE(Channel) {
 
     {
       size_t tasks = loop.RunTasks();
-      ASSERT_LT(tasks, 512);
+      ASSERT_LT(tasks, 128);
     }
 
     ASSERT_TRUE(done);

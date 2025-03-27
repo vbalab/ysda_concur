@@ -6,7 +6,7 @@
 
 ---
 
-## Golang Proverb
+## Go Proverb
 
 > _Do not communicate by sharing memory; instead, share memory by communicating._
 
@@ -27,7 +27,7 @@
 
 [A Tour of Go: Buffered Channels](https://go.dev/tour/concurrency/3)
 
-[`BufferedChannel<T>`](source/exe/fiber/sync/channel/buffered.hpp) – канал с буфером фиксированного размера.
+[`BufferedChannel<T>`](source/exe/fiber/chan/buffered.hpp) – канал с буфером фиксированного размера.
 
 Паттерн доступа – MPMC, порядок доставки сообщений – FIFO.
 
@@ -95,7 +95,7 @@ void BufferedChannelExample() {
 
 [A Tour of Go: (Rendezvous) Channels ](https://go.dev/tour/concurrency/2)
 
-В `RendezvousChannel` нет внутреннего буфера для данных, продьюсер завершает вызов `Send` / консьюмер завершает вызов `Receive` когда состоялось рандеву с симметричной операцией.
+В [`RendezvousChannel`](source/exe/fiber/chan/rendezvous.hpp) нет внутреннего буфера для данных, продьюсер завершает вызов `Send` / консьюмер завершает вызов `Receive` когда состоялось рандеву с симметричной операцией.
 
 Паттерн доступа – MPMC, порядок доставки сообщений – FIFO.
 
