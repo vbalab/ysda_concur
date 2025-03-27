@@ -178,7 +178,7 @@ using View = std::tuple<
 
 namespace exe::fiber {
 
-void fiber::Go(runtime::View rt, Body body);
+void fiber::Go(runtime::View rt, Body user);
 
 }  // namespace exe::fiber
 ```
