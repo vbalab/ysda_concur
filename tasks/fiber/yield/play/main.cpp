@@ -25,7 +25,7 @@ int main() {
         wg.Done();
       });
 
-      for (size_t j = 0; j < 7; ++j) {
+      for (size_t j = 0; j < 1024; ++j) {
         fiber::Yield();
       }
     });
