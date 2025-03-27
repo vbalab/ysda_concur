@@ -33,14 +33,16 @@ TEST_SUITE(Channel) {
   SIMPLE_TEST(MoveOnlyItem) {
     runtime::Sandbox loop;
 
-    fiber::Go(loop, [] {
-      fiber::RendezvousChannel<MoveOnly> chan;
+    fiber::RendezvousChannel<MoveOnly> chan;
 
-      chan.Send({});
-      chan.Send({});
-
+    fiber::Go(loop, [chan] mutable {
       chan.Receive();
       chan.Receive();
+    });
+
+    fiber::Go(loop, [chan] mutable {
+      chan.Send({});
+      chan.Send({});
     });
 
     loop.RunTasks();
@@ -53,12 +55,16 @@ TEST_SUITE(Channel) {
   SIMPLE_TEST(NonDefaultConstructibleItem) {
     runtime::Sandbox loop;
 
-    fiber::Go(loop, [] {
-      fiber::RendezvousChannel<NonDefaultConstructible> chan;
+    fiber::RendezvousChannel<NonDefaultConstructible> chan;
 
-      chan.Send({42});
-
+    fiber::Go(loop, [chan] mutable {
       chan.Receive();
+      chan.Receive();
+    });
+
+    fiber::Go(loop, [chan] mutable {
+      chan.Send({1});
+      chan.Send({2});
     });
 
     loop.RunTasks();
