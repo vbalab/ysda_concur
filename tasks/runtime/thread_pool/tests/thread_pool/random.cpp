@@ -5,7 +5,7 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/random.hpp>
 
 TEST_SUITE(RandomThreadPool) {
@@ -68,7 +68,7 @@ TEST_SUITE(RandomThreadPool) {
 
       wg.Wait();
 
-      TWIST_ASSERT(done.load() == todo, "Missing tasks");
+      TWIST_TEST_ASSERT(done.load() == todo, "Missing tasks");
     }
 
     pool.Stop();

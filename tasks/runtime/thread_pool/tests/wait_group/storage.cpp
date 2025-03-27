@@ -5,7 +5,7 @@
 #include <twist/ed/std/thread.hpp>
 
 #include <twist/assist/shared.hpp>
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 TEST_SUITE(WaitGroup) {
 
@@ -70,7 +70,7 @@ TEST_SUITE(WaitGroup) {
     wg2->Wait();
     bool r2 = f2.Read();
 
-    TWIST_ASSERT(r1 && r2, "Unfinished work");
+    TWIST_TEST_ASSERT(r1 && r2, "Unfinished work");
 
     delete wg1;
     delete wg2;

@@ -2,7 +2,7 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 #include <twist/test/body/wg.hpp>
 #include <twist/test/body/either.hpp>
@@ -27,7 +27,7 @@ TEST_SUITE(RandomFuture) {
     });
 
     wg.Add([f = std::move(f)]() mutable {
-      TWIST_ASSERT(f.Get() == 17, "Unexpected value from producer");
+      TWIST_TEST_ASSERT(f.Get() == 17, "Unexpected value from producer");
     });
 
     wg.Join();
@@ -57,11 +57,11 @@ TEST_SUITE(RandomFuture) {
     // Consumers
 
     wg.Add([f = std::move(f0)]() mutable {
-      TWIST_ASSERT(f.Get() == "Hello", "Unexpected value from producer");
+      TWIST_TEST_ASSERT(f.Get() == "Hello", "Unexpected value from producer");
     });
 
     wg.Add([f = std::move(f1)]() mutable {
-      TWIST_ASSERT(f.Get() == "World", "Unexpected value from producer");
+      TWIST_TEST_ASSERT(f.Get() == "World", "Unexpected value from producer");
     });
 
     wg.Join();

@@ -5,7 +5,7 @@
 #include <twist/test/body/wg.hpp>
 #include <twist/test/body/budget.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/random.hpp>
 
 #include <twist/ed/std/atomic.hpp>
@@ -43,7 +43,7 @@ TEST_SUITE(RandomUnboundedQueue) {
 
     wg.Join();
 
-    TWIST_ASSERT(consumed.load() == producers, "Missing Push-es");
+    TWIST_TEST_ASSERT(consumed.load() == producers, "Missing Push-es");
   }
 }
 

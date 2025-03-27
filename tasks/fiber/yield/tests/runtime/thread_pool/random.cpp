@@ -6,7 +6,7 @@
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/random.hpp>
 
 using namespace exe;  // NOLINT
@@ -71,7 +71,7 @@ TEST_SUITE(RandomThreadPool) {
 
       wg.Wait();
 
-      TWIST_ASSERT(done.load() == todo, "Missing tasks");
+      TWIST_TEST_ASSERT(done.load() == todo, "Missing tasks");
     }
 
     pool.Stop();

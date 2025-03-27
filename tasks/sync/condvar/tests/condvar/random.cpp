@@ -6,7 +6,7 @@
 #include <twist/test/body/either.hpp>
 #include <twist/test/body/wg.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/random.hpp>
 #include <twist/assist/shared.hpp>
 
@@ -177,7 +177,7 @@ TEST_SUITE(RandomCondVar) {
     wg.Add(waiters, [&] {
       event.Wait();
       int r = data.Read();
-      TWIST_ASSERT(r, "Missing write");
+      TWIST_TEST_ASSERT(r, "Missing write");
     });
 
     wg.Join();
@@ -222,7 +222,7 @@ TEST_SUITE(RandomCondVar) {
       sema.Acquire();
 
       size_t l = load.fetch_add(1) + 1;
-      TWIST_ASSERT(l <= limit, "Overload");
+      TWIST_TEST_ASSERT(l <= limit, "Overload");
       load.fetch_sub(1);
 
       sema.Release();
@@ -262,7 +262,7 @@ TEST_SUITE(RandomCondVar) {
 
     wg.Join();
 
-    TWIST_ASSERT(consumed.load() == producers, "Missing Push-es");
+    TWIST_TEST_ASSERT(consumed.load() == producers, "Missing Push-es");
   }
 
   TWIST_RANDOMIZE(Barrier, 5s) {
@@ -289,7 +289,7 @@ TEST_SUITE(RandomCondVar) {
 
         barrier.ArriveAndWait();
 
-        TWIST_ASSERT(leader.Read() == l, "Wrong leader");
+        TWIST_TEST_ASSERT(leader.Read() == l, "Wrong leader");
       }
     });
 

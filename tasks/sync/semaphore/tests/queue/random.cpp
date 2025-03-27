@@ -4,7 +4,7 @@
 
 #include <twist/ed/std/atomic.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/random.hpp>
 
 #include <twist/test/body/wg.hpp>
@@ -49,7 +49,7 @@ TEST_SUITE(RandomQueue) {
 
     wg.Join();
 
-    TWIST_ASSERT(consumed.load() == producers, "Missing items");
+    TWIST_TEST_ASSERT(consumed.load() == producers, "Missing items");
   }
 }
 

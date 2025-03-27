@@ -2,7 +2,7 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/random.hpp>
 #include <twist/assist/shared.hpp>
 
@@ -53,7 +53,7 @@ TEST_SUITE(RandomBarrier) {
 
         barrier.ArriveAndWait();
 
-        TWIST_ASSERT(leader.Read() == l, "Unexpected leader");
+        TWIST_TEST_ASSERT(leader.Read() == l, "Unexpected leader");
       }
     });
 

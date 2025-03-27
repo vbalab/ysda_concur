@@ -8,7 +8,7 @@
 #include <twist/build.hpp>
 
 #include <twist/ed/std/thread.hpp>
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 static_assert(twist::build::IsolatedSim());
 
@@ -81,7 +81,7 @@ TEST_SUITE(WaitGroupFutex) {
 
       size_t wakes = twist::sim::FutexWakeSystemCallCount() - wakes_start;
 
-      TWIST_ASSERT(wakes == 0, "Extra FutexWake system calls");
+      TWIST_TEST_ASSERT(wakes == 0, "Extra FutexWake system calls");
 
       wg.Wait();
     }

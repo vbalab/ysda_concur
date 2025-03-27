@@ -8,7 +8,7 @@
 
 #include <twist/ed/std/thread.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 #include <fmt/core.h>
 
@@ -39,7 +39,7 @@ TEST_SUITE(TicketTryLock) {
 
     {
       size_t yield = ::twist::sim::Simulator::Current()->YieldCount();
-      TWIST_ASSERT(yield < 37, "Don't wait in TryLock");
+      TWIST_TEST_ASSERT(yield < 37, "Don't wait in TryLock");
     }
   }
 }

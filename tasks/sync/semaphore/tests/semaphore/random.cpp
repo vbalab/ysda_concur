@@ -7,7 +7,7 @@
 #include <twist/ed/std/atomic.hpp>
 
 #include <twist/assist/shared.hpp>
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/random.hpp>
 
 TEST_SUITE(RandomSemaphore) {
@@ -27,7 +27,7 @@ TEST_SUITE(RandomSemaphore) {
       sema.Acquire();
 
       size_t l = load.fetch_add(1) + 1;
-      TWIST_ASSERT(l <= limit, "Overload");
+      TWIST_TEST_ASSERT(l <= limit, "Overload");
       load.fetch_sub(1);
 
       sema.Release();

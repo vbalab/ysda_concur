@@ -4,7 +4,7 @@
 
 #include <twist/ed/std/thread.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 TEST_SUITE(ModelFuture) {
   TWIST_MODEL(SetValue, {}) {
@@ -16,7 +16,7 @@ TEST_SUITE(ModelFuture) {
     });
 
     int v = f.Get();
-    TWIST_ASSERT(v == 1, "Unexpected value from producer");
+    TWIST_TEST_ASSERT(v == 1, "Unexpected value from producer");
 
     t.join();
   }

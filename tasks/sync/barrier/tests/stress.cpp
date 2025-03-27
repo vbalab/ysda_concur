@@ -5,7 +5,7 @@
 #include <twist/test/body/wg.hpp>
 
 #include <twist/assist/shared.hpp>
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 
 TEST_SUITE(StressBarrier) {
   TWIST_STRESS_TEST(RotatingLeader, 30s) {
@@ -29,7 +29,7 @@ TEST_SUITE(StressBarrier) {
 
         barrier.ArriveAndWait();
 
-        TWIST_ASSERT(leader.Read() == l, "Unexpected leader");
+        TWIST_TEST_ASSERT(leader.Read() == l, "Unexpected leader");
       }
     });
 

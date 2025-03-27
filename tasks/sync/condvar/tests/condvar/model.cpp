@@ -3,7 +3,7 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/assist/assert.hpp>
+#include <twist/test/body/assert.hpp>
 #include <twist/assist/shared.hpp>
 
 #include <twist/test/body/either.hpp>
@@ -51,7 +51,7 @@ TEST_SUITE(ModelCondVar) {
     wg.Add(2, [&] {
       flag.Wait();
       int d = data.Read();
-      TWIST_ASSERT(d == 42, "Unexpected value");
+      TWIST_TEST_ASSERT(d == 42, "Unexpected value");
     });
 
     wg.Join();
