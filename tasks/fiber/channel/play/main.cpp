@@ -63,13 +63,12 @@ void BufferedChannelExample() {
     wg.Add(2);
 
     // Producer
-    fiber::Go([&wg, messages] mutable {  // Захватываем канал по значению,
-                                         // владение каналом – разделяемое
+    fiber::Go([&wg, messages] mutable {
       for (int i = 0; i < 100'500; ++i) {
         messages.Send(i);
       }
 
-      messages.Send(kPoisonPill);  // ~ Закрываем канал
+      messages.Send(kPoisonPill);
 
       wg.Done();
     });
@@ -81,13 +80,10 @@ void BufferedChannelExample() {
 
         while (true) {
           int v = messages.Receive();
-
           if (v == kPoisonPill) {
             break;
           }
-
           ++count;
-          // fmt::println("Receive -> {}", v);
         }
 
         fmt::println("# messages = {}", count);
