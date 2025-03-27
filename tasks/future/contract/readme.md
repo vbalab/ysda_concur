@@ -25,9 +25,9 @@ void ContractExample() {
 
   // Поток-consumer _обязан_ потребить фьючу (также _ровно один раз_)
   // Синхронно дожидаемся значения с помощью свободной функции future::Get
-  int v = future::Get(std::move(f));
+  int m = future::Get(std::move(f));
   
-  fmt::println("v -> {}", v);
+  fmt::println("Message = {}", m);
   
   producer.join();
 }
@@ -42,8 +42,8 @@ void ConsumeExample() {
   auto [f, p] = future::Contract<std::string>();
 
   // "Подписываемся" на f = потребляем Future
-  std::move(f).Consume([](std::string message) {
-    fmt::println("{}", message);
+  std::move(f).Consume([](std::string m) {
+    fmt::println("Message = {}", m);
   });
 
   // Выполняем контракт (и в данном сценарии вызываем callback)
