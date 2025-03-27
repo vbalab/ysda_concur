@@ -6,3 +6,4 @@ Concurrency / Stackful fibers
 - [Yield](yield)
 - [SleepFor](sleep_for)
 - [Mutex](mutex)
+- [Channel](channel)
