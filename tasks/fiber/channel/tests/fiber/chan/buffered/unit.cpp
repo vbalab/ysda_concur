@@ -14,6 +14,8 @@
 
 #include <fmt/core.h>
 
+#include <atomic>
+
 using namespace exe; // NOLINT
 
 TEST_SUITE(Channel) {
