@@ -11,7 +11,6 @@ class BufferedChannel {
   using State = detail::BufferedChannelState<T>;
 
  public:
-  // Bounded channel, `capacity` > 0
   explicit BufferedChannel(size_t capacity)
       : state_(std::make_shared<State>(capacity)) {
   }
