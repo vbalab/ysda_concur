@@ -117,6 +117,7 @@ void RendezvousChannelExample() {
     fiber::WaitGroup wg;
     wg.Add(2);
     
+    // Producer
     fiber::Go([&wg, messages] mutable {
       messages.Send(7);  // Будет ждать Receive
       // Рандеву состоялось!
@@ -124,6 +125,7 @@ void RendezvousChannelExample() {
       wg.Done();
     });
 
+    // Consumer
     fiber::Go([&wg, messages] mutable {
       auto v = messages.Receive();  // Будет ждать Send
       // Рандеву состоялось!
