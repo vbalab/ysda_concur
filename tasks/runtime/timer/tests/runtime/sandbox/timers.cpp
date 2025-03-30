@@ -22,6 +22,7 @@ TEST_SUITE(SandboxTimers) {
     ASSERT_FALSE(done);
 
     ASSERT_EQ(sandbox.AdvanceClockBy(1s), 1);
+    ASSERT_FALSE(done);
 
     ASSERT_TRUE(sandbox.RunNextTask());
     ASSERT_TRUE(sandbox.IsEmpty());
@@ -51,6 +52,7 @@ TEST_SUITE(SandboxTimers) {
 
     // Clock: 3
     ASSERT_EQ(sandbox.AdvanceClockBy(2s), 1);
+    ASSERT_FALSE(done);
 
     ASSERT_TRUE(sandbox.RunNextTask());
     ASSERT_TRUE(sandbox.IsEmpty());
