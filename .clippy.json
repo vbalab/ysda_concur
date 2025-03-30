@@ -92,7 +92,8 @@
     },
     {
       "patterns": [
-        "<wheels/"
+        "<wheels/",
+        "WHEELS_"
       ],
       "hint": "Wheels library is deprecated"
     }
