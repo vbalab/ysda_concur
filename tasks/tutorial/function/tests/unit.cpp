@@ -6,7 +6,7 @@
 
 #include <vector>
 
-TEST_SUITE(Function) {
+TEST_SUITE(UniqueFunction) {
   SIMPLE_TEST(JustWorks) {
     bool flag = false;
 
