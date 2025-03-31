@@ -21,7 +21,7 @@ TEST_SUITE(Function) {
     ASSERT_TRUE(flag);
   }
 
-  SIMPLE_TEST(Step) {
+  SIMPLE_TEST(InvokeTwice) {
     int count = 0;
 
     UniqueFunction step([&count] {
