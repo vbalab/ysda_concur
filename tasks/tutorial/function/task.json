@@ -8,15 +8,15 @@
       ]
     }
   ],
-  "submit_files": ["function.hpp"],
-  "lint_files": ["function.hpp"],
+  "submit_files": ["unique_function.hpp"],
+  "lint_files": ["unique_function.hpp"],
   "censor": [
     {
       "patterns": [
         "std::function",
         "fu2::"
       ],
-      "hint": "Implement your own Function"
+      "hint": "Implement your own UniqueFunction"
     }
   ]
 }

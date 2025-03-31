@@ -1,4 +1,4 @@
-#include "../source/function.hpp"
+#include "../source/unique_function.hpp"
 
 #include <wheels/test/framework.hpp>
 
@@ -13,6 +13,8 @@ TEST_SUITE(Function) {
     UniqueFunction f([&flag] {
       flag = true;
     });
+
+    ASSERT_FALSE(flag);
 
     f();
 
