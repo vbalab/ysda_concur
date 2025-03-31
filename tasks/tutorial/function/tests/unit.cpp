@@ -4,6 +4,7 @@
 
 #include <fmt/core.h>
 
+#include <memory>
 #include <vector>
 
 TEST_SUITE(UniqueFunction) {
@@ -71,6 +72,18 @@ TEST_SUITE(UniqueFunction) {
 
   SIMPLE_TEST(DoNotInvoke) {
     UniqueFunction f([] {});
+  }
+
+  SIMPLE_TEST(MoveOnly) {
+    auto v = std::make_unique<int>(42);
+
+    UniqueFunction f([v = std::move(v)] {
+      fmt::println("{}", *v);
+    });
+
+    auto h = std::move(f);
+
+    h();
   }
 
   SIMPLE_TEST(TaskQueue) {
