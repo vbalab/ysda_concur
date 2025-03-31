@@ -26,8 +26,8 @@ class UniqueFunction {
   }
 
   // Non-copyable
-  UniqueFunction(const UniqueFunction&&) = delete;
-  UniqueFunction& operator=(const UniqueFunction&&) = delete;
+  UniqueFunction(const UniqueFunction&) = delete;
+  UniqueFunction& operator=(const UniqueFunction&) = delete;
 
   void operator()() {
     // Not implemented
