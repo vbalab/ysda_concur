@@ -69,6 +69,10 @@ TEST_SUITE(Function) {
     ASSERT_TRUE(flag);
   }
 
+  SIMPLE_TEST(DoNotInvoke) {
+    UniqueFunction f([] {});
+  }
+
   SIMPLE_TEST(TaskQueue) {
     using Task = UniqueFunction;
 
