@@ -6,12 +6,12 @@
 #include <exe/future/make/value.hpp>
 #include <exe/future/make/return.hpp>
 #include <exe/future/make/just.hpp>
-// #include <exe/future/make/after.hpp>
 
 #include <exe/future/combine/seq/map.hpp>
 #include <exe/future/combine/seq/flatten.hpp>
 #include <exe/future/combine/seq/flat_map.hpp>
 #include <exe/future/combine/seq/via.hpp>
+#include <exe/future/combine/seq/after.hpp>
 
 #include <exe/future/terminate/get.hpp>
 #include <exe/future/terminate/detach.hpp>
