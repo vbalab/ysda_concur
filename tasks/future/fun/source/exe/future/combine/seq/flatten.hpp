@@ -26,6 +26,7 @@ struct [[nodiscard]] Flatten {
  * Collapse nested Future-s
  *
  * LTL: ♢♢phi = ♢phi
+ * https://lamport.azurewebsites.net/tla/science.pdf
  *
  * Monadic join
  * https://wiki.haskell.org/Typeclassopedia

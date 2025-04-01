@@ -37,9 +37,9 @@ struct [[nodiscard]] OrElse {
 }  // namespace pipe
 
 /*
- * Asynchronous try-catch
+ * Asynchronous catch
  *
- * TryFuture<T> -> (Error -> TryFuture<T>) -> TryFuture<T>
+ * TryFuture<T, E> -> (E -> TryFuture<T, E>) -> TryFuture<T, E>
  *
  */
 
