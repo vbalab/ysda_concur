@@ -20,7 +20,7 @@
 `Future<T>` представляет будущее (в общем случае – еще не готовое) **значение**, вычислямое асинхронной операцией. 
 
 За фьючей может стоять
-- [вычисление в пуле потоков](source/exe/future/make/submit.hpp),
+- [вычисление в пуле потоков](source/exe/future/make/spawn.hpp),
 - [RPC](https://capnproto.org/cxxrpc.html),  
 - [IO](https://tokio.rs/tokio/tutorial/io),
 - [ожидание на семафоре](https://github.com/twitter/util/blob/143adbdf5bc6dc55eddb9248c597eeb11a799094/util-core/src/main/scala/com/twitter/concurrent/AsyncSemaphore.scala#L141),
