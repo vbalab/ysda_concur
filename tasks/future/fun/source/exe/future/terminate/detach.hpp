@@ -6,7 +6,7 @@
 
 namespace exe::future {
 
-// Consume Future, ignore value
+// Consume Future, ignore its value
 // Considered harmful
 
 template <typename T>

@@ -10,7 +10,7 @@
 namespace exe::future {
 
 /*
- * Unwrap Future synchronously (blocks current thread)
+ * Unwrap Future synchronously (blocking current thread)
  *
  * Usage:
  *
