@@ -2,7 +2,7 @@
 
 #include <exe/future/type/future.hpp>
 
-#include <exe/future/state/contract.hpp>
+#include <exe/future/detail/contract_state.hpp>
 
 #include <cassert>
 #include <cstdlib>  // std::abort

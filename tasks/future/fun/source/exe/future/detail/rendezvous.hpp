@@ -2,7 +2,9 @@
 
 #include <twist/ed/std/atomic.hpp>
 
-namespace exe::future::state {
+namespace exe::future {
+
+namespace detail {
 
 class RendezvousStateMachine {
  public:
@@ -20,4 +22,6 @@ class RendezvousStateMachine {
   //
 };
 
-}  // namespace exe::future::state
+}  // namespace detail
+
+}  // namespace exe::future
