@@ -37,11 +37,9 @@ add_task_test(runtime_multi_thread_timers_unit_tests tests/runtime/multi_thread/
 add_task_test(runtime_multi_thread_timers_random_tests tests/runtime/multi_thread/timers/random.cpp)
 add_task_test(runtime_multi_thread_timers_stress_tests tests/runtime/multi_thread/timers/stress.cpp)
 
-
 # Future
 
 add_task_test(future_unit_tests tests/future/unit.cpp)
 add_task_test(future_stress_tests tests/future/stress.cpp)
-
 
 end_task()
