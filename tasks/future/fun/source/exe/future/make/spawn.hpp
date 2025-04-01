@@ -4,6 +4,7 @@
 
 #include <exe/runtime/view.hpp>
 
+#include <cstdlib>  // std::abort
 #include <type_traits>
 
 namespace exe::future {

@@ -10,9 +10,9 @@ namespace exe::future {
 namespace pipe {
 
 struct [[nodiscard]] After {
-  std::chrono::milliseconds delay;
+  std::chrono::microseconds delay;
 
-  explicit After(std::chrono::milliseconds d)
+  explicit After(std::chrono::microseconds d)
       : delay(d) {
   }
 
@@ -28,13 +28,13 @@ struct [[nodiscard]] After {
 }  // namespace pipe
 
 /*
- * Delays computation
+ * Delays asynchronous computation
  *
  * Future<T> -> std::chrono::microseconds -> Future<T>
  *
  */
 
-inline auto After(std::chrono::milliseconds delay) {
+inline auto After(std::chrono::microseconds delay) {
   return pipe::After{delay};
 }
 

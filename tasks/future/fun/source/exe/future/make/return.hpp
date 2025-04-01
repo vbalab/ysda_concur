@@ -7,7 +7,7 @@
 namespace exe::future {
 
 /*
- * return for Future monad
+ * Monadic return
  * https://wiki.haskell.org/Typeclassopedia
  *
  * Synonym for Ready

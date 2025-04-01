@@ -6,8 +6,12 @@
 
 namespace exe::future {
 
-// Consume Future, ignore its value
-// Considered harmful
+/*
+ * Consumes Future, ignores value
+ *
+ * Considered harmful
+ *
+ */
 
 template <typename T>
 void Detach(Future<T>) {

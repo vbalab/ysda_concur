@@ -7,7 +7,7 @@ namespace exe::runtime {
 namespace {
 
 struct InlineExecutor final : task::IScheduler {
-  void Submit(Task task) override {
+  void Submit(task::Task task) override {
     task();
   }
 };

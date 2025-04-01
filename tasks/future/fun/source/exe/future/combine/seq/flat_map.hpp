@@ -35,7 +35,7 @@ struct [[nodiscard]] FlatMap {
 }  // namespace pipe
 
 /*
- * Composes asynchronous actions sequentially
+ * Asynchronous step
  *
  * Monadic bind
  * https://wiki.haskell.org/Typeclassopedia

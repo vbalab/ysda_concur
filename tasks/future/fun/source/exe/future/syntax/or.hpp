@@ -2,6 +2,8 @@
 
 #include <exe/future/combine/concur/first.hpp>
 
+#include <utility>
+
 /*
  * Syntactic sugar for future::First combinator
  *

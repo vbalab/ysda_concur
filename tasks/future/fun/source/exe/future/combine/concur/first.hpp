@@ -2,6 +2,8 @@
 
 #include <exe/future/type/future.hpp>
 
+#include <cstdlib>  // std::abort
+
 namespace exe::future {
 
 template <typename T>

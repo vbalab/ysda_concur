@@ -8,15 +8,14 @@ namespace exe::future {
 
 /*
  * Ready unit value
+ *
  * https://en.wikipedia.org/wiki/Unit_type
  *
  * Usage:
  *
  * auto f = future::Just()
  *          | future::Via(runtime)
- *          | future::Map([](Unit) {
- *              return 42;
- *            });
+ *          | future::Map([](Unit) { return 5; });
  *
  */
 

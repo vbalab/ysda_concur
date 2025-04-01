@@ -2,6 +2,8 @@
 
 #include <exe/future/type/result.hpp>
 
+#include <cstdlib>  // std::abort
+
 namespace exe::future {
 
 // First success / last error

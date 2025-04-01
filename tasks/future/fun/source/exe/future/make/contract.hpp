@@ -49,8 +49,10 @@ class Promise {
  *
  * auto [f, p] = future::Contract<int>();
  *
- * // Producer
- * std::move(p).Set(7);
+ * std::thread producer([p = std::move(p)] mutable {
+ *   // Producer
+ *   std::move(p).Set(7);
+ * });
  *
  * // Consumer
  * auto v = future::Get(std::move(f));  // 7

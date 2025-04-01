@@ -23,13 +23,13 @@ struct [[nodiscard]] Flatten {
 }  // namespace pipe
 
 /*
- * Collapse nested Future-s
- *
- * LTL: ♢♢phi = ♢phi
- * https://lamport.azurewebsites.net/tla/science.pdf
+ * Collapses nested Future-s
  *
  * Monadic join
  * https://wiki.haskell.org/Typeclassopedia
+ *
+ * LTL: ♢♢phi = ♢phi
+ * https://lamport.azurewebsites.net/tla/science.pdf
  *
  * Future<Future<T>> -> Future<T>
  *

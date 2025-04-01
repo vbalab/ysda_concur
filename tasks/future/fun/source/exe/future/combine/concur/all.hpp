@@ -2,6 +2,7 @@
 
 #include <exe/future/type/future.hpp>
 
+#include <cstdlib>  // std::abort
 #include <tuple>
 
 namespace exe::future {

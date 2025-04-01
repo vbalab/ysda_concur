@@ -2,6 +2,8 @@
 
 #include <exe/future/combine/concur/all.hpp>
 
+#include <utility>
+
 /*
  * Syntactic sugar for future::Both combinator
  *

@@ -4,12 +4,12 @@ namespace exe::thread {
 
 class Event {
  public:
-  // One-shot
-  void Fire() {
+  void Wait() {
     // Not implemented
   }
 
-  void Wait() {
+  // One-shot
+  void Fire() {
     // Not implemented
   }
 

@@ -37,9 +37,9 @@ struct [[nodiscard]] AndThen {
 }  // namespace pipe
 
 /*
- * Asynchronous try-catch
+ * Asynchronous try-catch / happy path
  *
- * TryFuture<T> -> (T -> TryFuture<U>) -> TryFuture<U>
+ * TryFuture<T, E> -> (T -> TryFuture<U, E>) -> TryFuture<U, E>
  *
  */
 
