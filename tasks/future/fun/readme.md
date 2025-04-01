@@ -40,7 +40,7 @@
 Фьючи, т.е. стоящие за ними асинхронные операции, мы будем комбинировать в функциональном стиле:
 
 ```cpp
-future::TryFuture<Response, Failure> Hedge(Request request) {
+future::TryFuture<Response, Error> Hedge(Request request) {
   // primary – сбойная фьюча, представляющая удаленный вызов к некоторому сервису
   auto primary = Rpc(request);
 
