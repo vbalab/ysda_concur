@@ -136,7 +136,7 @@ if((CMAKE_BUILD_TYPE MATCHES Release) AND NOT TWIST_FAULTY)
     FetchContent_Declare(
             mimalloc
             GIT_REPOSITORY https://github.com/microsoft/mimalloc
-            GIT_TAG master
+            GIT_TAG main
     )
     FetchContent_MakeAvailable(mimalloc)
 
