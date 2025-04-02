@@ -425,7 +425,7 @@ auto f = future::Value(1)
 
 Сигнатура: `TryFuture<T, E>` → (`T` → `U`) → `TryFuture<U, E>`
 
-Вариация `Map` для успешного пути в сбойной фьюче:
+Вариация `Map` для успешного пути в сбойном вычислении:
 
 ```cpp
 auto f = future::Ready(result::Ok<int, int>(1))
@@ -450,8 +450,8 @@ auto f = future::Ready(result::Ok<int, int>(1))
 auto timeout = future:::Just() 
     | future::Via(rt) 
     | future::After(1s) 
-    | future::Map([](Unit) -> Result<int, std::error_code> {
-        return result::Err(TimeoutError());
+    | future::Map([](Unit) {
+        return result::Err<int, std::error_code>(TimeoutError());
       });
 
 auto compute = future::Spawn(rt, [] {
@@ -527,7 +527,7 @@ _Терминаторы_ завершают асинхронные цепочк�
 
 Заголовок: [`terminate/get.hpp`](source/exe/future/terminate/get.hpp)
 
-Терминатор `Get` блокирует текущий поток до готовности значения фьючи:
+Терминатор `Get` блокирует текущий поток до выполнения фьючи:
 
 ```cpp
 // Планируем задачу в рантайм
@@ -563,7 +563,7 @@ auto r = future::Spawn(rt, [] { return 7; })
 ```cpp
 // Завершение вычисления нас не интересует
 future::Spawn(rt, [] { /* ... */ }) 
-    | future::Detach();
+    | future::Detach();  // Considered harmful!
 ```
 
 ## Операторы
@@ -615,7 +615,8 @@ auto r = result::Ok<int, int>(42);  // Значение 42
 Заголовок: [`result/make/err.hpp`](source/exe/result/make/err.hpp)
 
 ```cpp
-auto r = result::Err<int, int>(15);  // Ошибка с кодом 15
+auto r = result::Err<int, std::error_code>(
+    std::make_error_code(std::errc::timed_out));
 ```
 
 ### Комбинаторы
