@@ -54,7 +54,7 @@ future::TryFuture<Response, Error> Hedge(Request request) {
 }
 ``` 
 
-На этом небольшом примере с _хэджированием_ (_hedging_) запросов (см. статью [Tail at Scale](https://www.barroso.org/publications/TheTailAtScale.pdf)) хорошо видны преимущества функционального подхода в приложении к concurrency:
+На этом небольшом примере с _хэджированием_ RPC (см. статью [Tail at Scale](https://www.barroso.org/publications/TheTailAtScale.pdf)) хорошо видны преимущества функционального подхода в приложении к concurrency:
 
 Разработчик описывает **что** и **когда** он хочет сделать, а за реализацию этого плана (и за всю сопряженную с ним синхронизацию) отвечают комбинаторы.
 
