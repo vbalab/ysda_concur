@@ -105,11 +105,11 @@ void FuturesExample() {
       | future::Map([](Unit) {  // <- комбинатор
           fmt::println("Running on thread pool");
           return 42;
-        }) 
+        })
+      | future::After(1s)
       | future::FlatMap([](int) {
           return future::Err<int, std::error_code>(TimeoutError());
       })
-      | future::After(1s)
       | future::OrElse([](Error) {
           return future::Ok(7);  // Fallback
         })
