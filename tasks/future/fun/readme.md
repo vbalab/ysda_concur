@@ -216,7 +216,7 @@ auto f = future::Run(rt, [] {
 
 Фьюча, представляющая готовое значение.
 
-Темпоральная константа
+Темпоральная константа.
 
 ```cpp
 auto f = future::Ready(result::Ok<int, std::error_code>(2));
