@@ -15,6 +15,7 @@
 #include <exe/future/combine/seq/flatten.hpp>
 #include <exe/future/combine/seq/flat_map.hpp>
 #include <exe/future/combine/seq/via.hpp>
+#include <exe/future/combine/seq/after.hpp>
 
 #include <exe/future/combine/seq/result/map_ok.hpp>
 #include <exe/future/combine/seq/result/and_then.hpp>
@@ -200,13 +201,190 @@ TEST_SUITE(Futures) {
     ASSERT_EQ(v, 2);
   }
 
+  SIMPLE_TEST(MapSandbox) {
+    runtime::Sandbox loop;
+
+    bool done = false;
+
+    auto f = future::Spawn(loop, [] { return 1; });
+    auto g = std::move(f)
+             | future::Map([&](int v) {
+                 done = true;
+                 return v + 2;
+               });
+
+    future::Detach(std::move(g));
+
+    size_t tasks = loop.RunTasks();
+    ASSERT_LE(tasks, 2);
+
+    ASSERT_TRUE(done);
+  }
+
+  SIMPLE_TEST(MapMultiThread) {
+    runtime::MultiThread mt{1};
+    mt.Start();
+
+    auto f = future::Spawn(mt, [&mt] {
+      ASSERT_TRUE(mt.Here());
+      return 1;
+    });
+
+    auto g = std::move(f)
+             | future::Map([&mt](int v) {
+                 ASSERT_TRUE(mt.Here());
+                 return v + 2;
+               });
+
+    future::Get(std::move(g));
+
+    mt.Stop();
+  }
+
+  SIMPLE_TEST(MoveMap) {
+    runtime::MultiThread mt{4};
+    mt.Start();
+
+    auto f = future::Spawn(mt, [&mt] {
+      ASSERT_TRUE(mt.Here());
+      return 1;
+    });
+
+    auto ff = std::move(f);
+
+    auto g = std::move(ff)
+             | future::Map([&mt](int v) {
+                 ASSERT_TRUE(mt.Here());
+                 return v + 2;
+               });
+
+    future::Get(std::move(g));
+
+    mt.Stop();
+  }
+
+  SIMPLE_TEST(Via1) {
+    runtime::Sandbox loop1;
+    runtime::Sandbox loop2;
+
+    size_t steps = 0;
+
+    future::Just()
+        | future::Via(loop1)
+        | future::Map([&](Unit) {
+            ++steps;
+            return unit;
+          })
+        | future::Map([](Unit) {
+            return unit;
+          })
+        | future::Via(loop2)
+        | future::Map([&](Unit) {
+            ++steps;
+            return unit;
+          })
+        | future::Map([&](Unit) {
+            ++steps;
+            return unit;
+          })
+        | future::Via(loop1)
+        | future::Map([&](Unit) {
+            ++steps;
+            return unit;
+          })
+        | future::Map([&](Unit) {
+            ++steps;
+            return 1;
+          })
+        | future::Map([&](int v) {
+            ASSERT_EQ(v, 1);
+            ++steps;
+            return unit;
+          })
+        | future::Detach();
+
+    ASSERT_EQ(loop1.RunTasks(), 2);
+    ASSERT_EQ(steps, 1);
+    ASSERT_GE(loop2.RunTasks(), 2);
+    ASSERT_EQ(steps, 3);
+    ASSERT_GE(loop1.RunTasks(), 3);
+    ASSERT_EQ(steps, 6);
+  }
+
+  SIMPLE_TEST(AfterMap) {
+    runtime::Sandbox sandbox;
+
+    bool done = false;
+
+    auto f = future::Value(2)
+             | future::Via(sandbox)
+             | future::After(2s)
+             | future::Map([&](int v) {
+                 done = true;
+                 return v + 1;
+               });
+
+    future::Detach(std::move(f));
+
+    sandbox.RunTasks();
+
+    ASSERT_FALSE(done);
+
+    ASSERT_EQ(sandbox.AdvanceClockBy(1s), 0);
+    ASSERT_EQ(sandbox.AdvanceClockBy(1s), 1);
+
+    ASSERT_FALSE(done);
+
+    ASSERT_GT(sandbox.RunTasks(), 0);
+
+    ASSERT_TRUE(done);
+  }
+
+  SIMPLE_TEST(AfterMapMultiThread) {
+    runtime::MultiThread mt{4};
+    mt.WithTimers().Start();
+
+    auto f = future::Value(2)
+             | future::Via(mt)
+             | future::After(2s)
+             | future::Map([&](int v) {
+                 ASSERT_TRUE(mt.Here());
+                 return v + 1;
+               });
+
+    auto v = future::Get(std::move(f));
+    ASSERT_EQ(v, 3);
+
+    mt.Stop();
+  }
+
+  SIMPLE_TEST(AfterMapMultiThread2) {
+    runtime::MultiThread mt{4};
+    mt.WithTimers().Start();
+
+    auto f = future::Value(2)
+             | future::Via(mt)
+             | future::After(1s);
+
+    std::this_thread::sleep_for(2s);
+
+    auto g = std::move(f)
+             | future::Map([&](int v) {
+                 ASSERT_TRUE(mt.Here());
+                 return v + 1;
+               });
+
+    auto v = future::Get(std::move(g));
+    ASSERT_EQ(v, 3);
+
+    mt.Stop();
+  }
+
   SIMPLE_TEST(Flatten) {
     runtime::Sandbox loop;
 
-    runtime::View rt = loop;
-
-    auto ff = future::Spawn(rt, [rt] {
-      return future::Spawn(rt, [] {
+    auto ff = future::Spawn(loop, [&] {
+      return future::Spawn(loop, [] {
         return 7;
       });
     });
@@ -255,6 +433,29 @@ TEST_SUITE(Futures) {
 
     ASSERT_TRUE(ok);
   }
+
+  SIMPLE_TEST(MoveOnly2) {
+    auto f = future::Value(MoveOnly{})
+             | future::Map([](MoveOnly v) {
+                 return v;
+               })
+             | future::FlatMap([](MoveOnly v) {
+                 return future::Value(std::move(v));
+               })
+             | future::Map([](MoveOnly v) {
+                 return v;
+               });
+
+    future::Get(std::move(f));
+  }
+
+  struct Widget {
+    int x;
+  };
+
+  struct Gadget {
+    int y;
+  };
 
   SIMPLE_TEST(MapOk) {
     {
@@ -352,7 +553,54 @@ TEST_SUITE(Futures) {
     ASSERT_EQ(*r, 18);
   }
 
-  SIMPLE_TEST(Via) {
+  SIMPLE_TEST(ValueTypes) {
+    runtime::MultiThread mt{4};
+    mt.Start();
+
+    auto f = future::Value(Widget{1})
+             | future::Map([](Widget w) {
+                 return Gadget{w.x};
+               })
+             | future::FlatMap([](Gadget g) {
+                 return future::Value(Widget{g.y});
+               })
+             | future::Map([](Widget w) {
+                 return result::Ok<Widget, Gadget>(std::move(w));
+               })
+             | future::AndThen([](Widget w) {
+                 return future::Err<Widget, Gadget>(Gadget{w.x});
+               })
+             | future::OrElse([](Gadget g) {
+                 return future::Ok<Widget, Gadget>(Widget{g.y});
+               })
+             | future::MapOk([](Widget w) {
+                 return Widget{w.x + 1};
+               });
+
+    auto r = future::Get(std::move(f));
+    ASSERT_TRUE(r);
+    auto w = *r;
+    ASSERT_EQ(w.x, 2);
+
+    mt.Stop();
+  }
+
+  SIMPLE_TEST(MoveOnly3) {
+    auto f = future::Ok<MoveOnly, int>({})
+             | future::MapOk([](MoveOnly) {
+                 return MoveOnly{};
+               })
+             | future::AndThen([](MoveOnly) {
+                 return future::Err<MoveOnly, int>({});
+               })
+             | future::OrElse([](int) {
+                 return future::Ok<MoveOnly, int>({});
+               });
+
+    future::Get(std::move(f));
+  }
+
+  SIMPLE_TEST(Via2) {
     runtime::Sandbox loop1;
     runtime::Sandbox loop2;
 
@@ -398,6 +646,28 @@ TEST_SUITE(Futures) {
     ASSERT_EQ(steps, 3);
     ASSERT_GE(loop1.RunTasks(), 3);
     ASSERT_EQ(steps, 6);
+  }
+
+  SIMPLE_TEST(Move) {
+    runtime::MultiThread mt{4};
+    mt.Start();
+
+    auto f = future::Just() | future::Via(mt) | future::Map([](Unit) {
+      return 7;
+    });
+
+    auto ff = std::move(f);
+
+    auto fff = std::move(ff);
+
+    auto g = std::move(fff) | future::Map([&mt](int) {
+      ASSERT_TRUE(mt.Here());
+      return unit;
+    });
+
+    future::Get(std::move(g));
+
+    mt.Stop();
   }
 
   SIMPLE_TEST(First1) {
