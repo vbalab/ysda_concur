@@ -101,7 +101,7 @@ void FuturesExample() {
   rt.Start();
   
   auto pipeline = future::Just()  // <- конструктор, начинает цепочку
-      | future::Via(r) 
+      | future::Via(rt) 
       | future::Map([](Unit) {  // <- комбинатор
           fmt::println("Running on thread pool");
           return 42;
@@ -110,14 +110,15 @@ void FuturesExample() {
       | future::FlatMap([](int) {
           return future::Err<int, std::error_code>(TimeoutError());
       })
-      | future::OrElse([](Error) {
-          return future::Ok(7);  // Fallback
+      | future::OrElse([](std::error_code) {
+          return future::Ok<int, std::error_code>(7);  // Fallback
         })
       | future::MapOk([](int v) {
           return v + 1;
         })
       | future::MapOk([](int v) {
           fmt::println("{}", v);
+          return unit;
         });
       
   future::Get(std::move(pipeline));  // <- терминатор
