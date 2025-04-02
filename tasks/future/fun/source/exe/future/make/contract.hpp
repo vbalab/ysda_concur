@@ -57,6 +57,8 @@ class Promise {
  * // Consumer
  * auto v = future::Get(std::move(f));  // 7
  *
+ * producer.join();
+ *
  */
 
 template <typename T>
