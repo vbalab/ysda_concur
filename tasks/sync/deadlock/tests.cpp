@@ -3,12 +3,13 @@
 #include <tf/rt/scheduler.hpp>
 
 #include <wheels/test/framework.hpp>
-#include <wheels/system/quick_exit.hpp>
+
+#include <cstdlib>
 
 void ReadyToDeadLock() {
   tf::rt::Scheduler::Current()->SetDeadlockHandler([] {
     std::cout << "Deadlock detected" << std::endl;
-    wheels::QuickExit(0);  // World is broken, leave it ASAP
+    std::exit(0);  // World is broken, leave it ASAP
   });
 }
 

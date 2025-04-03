@@ -4,7 +4,7 @@
 
 #include <tf/rt/scheduler.hpp>
 
-#include <wheels/system/quick_exit.hpp>
+#include <cstdlib>
 
 TEST_SUITE(LiveLock) {
   TEST(Sim, wheels::test::TestOptions().ForceFork()) {
@@ -14,7 +14,7 @@ TEST_SUITE(LiveLock) {
     scheduler.Run([] { LiveLock(); }, /*fuel=*/123456);
 
     // World is broken, leave it ASAP
-    wheels::QuickExit(0);
+    std::exit(0);
   }
 }
 
