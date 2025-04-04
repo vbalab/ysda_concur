@@ -6,11 +6,11 @@
 
 ---
 
-## Go Proverb
+## Go
 
 > _Do not communicate by sharing memory; instead, share memory by communicating._
 
-[Share Memory By Communicating](https://go.dev/blog/codelab-share)
+[Go Concurrency Patterns](https://www.youtube.com/watch?v=f6kdp27TYZs) by Rob Pike (+ [слайды](https://go.dev/talks/2012/concurrency.slide#1))
 
 ## Канал
 
@@ -148,6 +148,7 @@ void RendezvousChannelExample() {
 
 ## Задание
 
+0) Посмотрите [Go Concurrency Patterns](https://www.youtube.com/watch?v=f6kdp27TYZs)
 1) Реализуйте [`RendezvousChannel`](source/exe/fiber/chan/rendezvous.hpp)
 2) Реализуйте [`BufferedChannel`](source/exe/fiber/chan/buffered.hpp)
 
