@@ -17,6 +17,14 @@
         "FaultyThreadTSan",
         "Release"
       ]
+    },
+    {
+      "targets": [
+        "future_model_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
     }
   ]
 }
