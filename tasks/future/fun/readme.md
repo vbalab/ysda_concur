@@ -607,7 +607,7 @@ future::Spawn(rt, [] { /* ... */ })
 Заголовок: [`result/make/ok.hpp`](source/exe/result/make/ok.hpp)
 
 ```cpp
-auto r = result::Ok<int, int>(42);  // Значение 42
+auto r = result::Ok<int, std::error_code>(42);  // Значение 42
 ```
 
 #### `Err`
