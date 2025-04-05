@@ -2,8 +2,6 @@
 
 #include <exe/future/syntax/pipe.hpp>
 
-#include <type_traits>
-
 #include <cstdlib>  // std::abort
 #include <type_traits>
 #include <utility>  // std::move

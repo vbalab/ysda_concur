@@ -2,7 +2,7 @@
 
 #include <exe/future/combine/concur/first.hpp>
 
-#include <utility>
+#include <utility>  // std::move
 
 /*
  * Syntactic sugar for future::First combinator

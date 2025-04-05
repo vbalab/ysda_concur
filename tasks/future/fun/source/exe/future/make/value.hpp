@@ -4,7 +4,6 @@
 
 #include <exe/result/trait/is_result.hpp>
 
-#include <cassert>
 #include <utility>  // std::move
 
 namespace exe::future {
