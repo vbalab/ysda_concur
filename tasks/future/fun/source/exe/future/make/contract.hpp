@@ -49,7 +49,7 @@ class Promise {
  *
  * auto [f, p] = future::Contract<int>();
  *
- * std::thread producer([p = std::move(p)] mutable {
+ * std::thread producer([p = std::move(p)] mutable {  // clippy-no-censor
  *   // Producer
  *   std::move(p).Set(7);
  * });
