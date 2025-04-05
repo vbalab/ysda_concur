@@ -649,11 +649,11 @@ result::Ok<int, ExampleError>(1)
    3) Конкурентные комбинаторы
 4) [Познакомьтесь с языком Haskell](https://www.haskell.org/tutorial/)
 5) Подумайте над эффективной реализацией фьюч
-6) Изучите каталоги комбинаторов в разных языках / фреймворках, попробуйте составить свой собственный каталог
+6) Изучите каталоги / языки комбинаторов в разных PL / фреймворках:
    - [com.twitter.util.Future](https://twitter.github.io/util/docs/com/twitter/util/Future.html)
    - [Rust Futures](https://docs.rs/futures/latest/futures/)
    - [cats.effect.IO](https://typelevel.org/cats-effect/api/3.x/cats/effect/IO.html)
-
+7) Составьте собственный язык (комбинаторов = программирования)!
 ### Дополнительно
 
 #### Файберы
