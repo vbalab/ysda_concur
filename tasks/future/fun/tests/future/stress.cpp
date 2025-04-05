@@ -3,11 +3,17 @@
 #include <exe/future/make/contract.hpp>
 #include <exe/future/make/spawn.hpp>
 
+#include <exe/result/make/err.hpp>
+#include <exe/result/make/ok.hpp>
+
 #include <exe/future/combine/seq/map.hpp>
 #include <exe/future/combine/seq/via.hpp>
 
 #include <exe/future/combine/concur/all.hpp>
 #include <exe/future/combine/concur/first.hpp>
+
+#include <exe/future/combine/concur/result/all.hpp>
+#include <exe/future/combine/concur/result/first.hpp>
 
 #include <exe/future/terminate/get.hpp>
 
@@ -156,6 +162,67 @@ void StressTestFirst() {
 
 //////////////////////////////////////////////////////////////////////
 
+void StressTestFirstOk() {
+  runtime::MultiThread mt{4};
+  mt.Start();
+
+  size_t iter = 0;
+
+  course::test::TimeBudget budget;
+
+  while (budget) {
+    size_t i = iter;
+
+    std::atomic<size_t> done{0};
+
+    auto f = future::Spawn(mt, [&, i] -> Result<int, std::error_code> {
+      Result<int, std::error_code> result;
+      if (i % 3 == 0) {
+        result = result::Err<int>(TimeoutError());
+      } else {
+        result = result::Ok<int, std::error_code>(1);
+      }
+      ++done;
+      return result;
+    });
+
+    auto g = future::Spawn(mt, [&, i] -> Result<int, std::error_code> {
+      Result<int, std::error_code> result;
+      if (i % 4 == 0) {
+        result = result::Err<int>(TimeoutError());
+      } else {
+        result = result::Ok<int, std::error_code>(2);
+      }
+      ++done;
+      return result;
+    });
+
+    auto first = future::FirstOk(std::move(f), std::move(g));
+
+    auto r = future::Get(std::move(first));
+
+    if (i % 12 != 0) {
+      ASSERT_TRUE(r);
+      ASSERT_TRUE((*r == 1) || (*r == 2));
+    } else {
+      ASSERT_FALSE(r);
+    }
+
+    // Barrier
+    while (done.load() != 2) {
+      twist::ed::std::this_thread::yield();
+    }
+
+    ++iter;
+  }
+
+  fmt::println("Iterations: {}", iter);
+
+  mt.Stop();
+}
+
+//////////////////////////////////////////////////////////////////////
+
 void StressTestBoth() {
   runtime::MultiThread mt{4};
   mt.Start();
@@ -190,6 +257,55 @@ void StressTestBoth() {
 
 //////////////////////////////////////////////////////////////////////
 
+void StressTestBothOk() {
+  runtime::MultiThread mt{4};
+  mt.Start();
+
+  size_t iter = 0;
+
+  course::test::TimeBudget budget;
+
+  while (budget) {
+    size_t i = iter;
+
+    auto f = future::Spawn(mt, [i] -> Result<int, std::error_code> {
+      if (i % 7 == 5) {
+        return result::Err<int>(TimeoutError());
+      } else {
+        return result::Ok<int, std::error_code>(1);
+      }
+    });
+
+    auto g = future::Spawn(mt, [i]() -> Result<int, std::error_code> {
+      if (i % 7 == 6) {
+        return result::Err<int>(TimeoutError());
+      } else {
+        return result::Ok<int, std::error_code>(2);
+      }
+    });
+
+    auto both = future::BothOk(std::move(f), std::move(g));
+
+    auto r = future::Get(std::move(both));
+
+    if (i % 7 < 5) {
+      auto [x, y] = *r;
+      ASSERT_EQ(x, 1);
+      ASSERT_EQ(y, 2);
+    } else {
+      ASSERT_FALSE(r);
+    }
+
+    ++iter;
+  }
+
+  fmt::println("Iterations: {}", iter);
+
+  mt.Stop();
+}
+
+//////////////////////////////////////////////////////////////////////
+
 TEST_SUITE(StressFutures) {
   TWIST_STRESS_TEST(Contract, 5s) {
     StressTestContract();
@@ -203,8 +319,16 @@ TEST_SUITE(StressFutures) {
     StressTestFirst();
   }
 
+  TWIST_STRESS_TEST(FirstOk, 5s) {
+    StressTestFirstOk();
+  }
+
   TWIST_STRESS_TEST(Both, 5s) {
     StressTestBoth();
+  }
+
+  TWIST_STRESS_TEST(BothOk, 5s) {
+    StressTestBothOk();
   }
 }
 

@@ -24,6 +24,9 @@
 #include <exe/future/combine/concur/first.hpp>
 #include <exe/future/combine/concur/all.hpp>
 
+#include <exe/future/combine/concur/result/first.hpp>
+#include <exe/future/combine/concur/result/all.hpp>
+
 #include <exe/future/terminate/get.hpp>
 #include <exe/future/terminate/detach.hpp>
 
@@ -717,6 +720,104 @@ TEST_SUITE(Futures) {
     std::move(p1).Set(1);
   }
 
+  SIMPLE_TEST(FirstOk1) {
+    auto [f1, p1] = future::Contract<Result<int, std::error_code>>();
+    auto [f2, p2] = future::Contract<Result<int, std::error_code>>();
+
+    auto first = future::FirstOk(std::move(f1), std::move(f2));
+
+    bool ok = false;
+
+    std::move(first) 
+      | future::MapOk([&ok](int v) {
+          ASSERT_EQ(v, 2);
+          ok = true;
+          return unit;
+        }) 
+      | future::Detach();
+
+    std::move(p2).Set(result::Ok<int, std::error_code>(2));
+
+    ASSERT_TRUE(ok);
+
+    std::move(p1).Set(result::Ok<int, std::error_code>(1));
+  }
+
+  SIMPLE_TEST(FirstOk2) {
+    auto [f1, p1] = future::Contract<Result<int, std::error_code>>();
+    auto [f2, p2] = future::Contract<Result<int, std::error_code>>();
+
+    auto first = future::FirstOk(std::move(f1), std::move(f2));
+
+    bool ok = false;
+
+    std::move(first) 
+      | future::MapOk([&ok](int v) {
+          ASSERT_EQ(v, 29);
+          ok = true;
+          return unit;
+        }) 
+      | future::Detach();
+
+    std::move(p1).Set(result::Err<int>(TimeoutError()));
+
+    ASSERT_FALSE(ok);
+
+    std::move(p2).Set(result::Ok<int, std::error_code>(29));
+
+    ASSERT_TRUE(ok);
+  }
+
+  SIMPLE_TEST(FirstOk3) {
+    auto [f1, p1] = future::Contract<Result<int, std::error_code>>();
+    auto [f2, p2] = future::Contract<Result<int, std::error_code>>();
+
+    auto first = future::FirstOk(std::move(f1), std::move(f2));
+
+    bool ok = false;
+
+    std::move(first) 
+        | future::MapOk([&ok](int v) {
+            ASSERT_EQ(v, 31);
+            ok = true;
+            return unit;
+          }) 
+        | future::Detach();
+
+    std::move(p2).Set(result::Err<int>(IoError()));
+
+    ASSERT_FALSE(ok);
+
+    std::move(p1).Set(result::Ok<int, std::error_code>(31));
+
+    ASSERT_TRUE(ok);
+  }
+
+  SIMPLE_TEST(FirstFailure) {
+    auto [f1, p1] = future::Contract<Result<int, std::error_code>>();
+    auto [f2, p2] = future::Contract<Result<int, std::error_code>>();
+
+    auto first = future::FirstOk(std::move(f1), std::move(f2));
+
+    bool fail = false;
+
+    std::move(first) 
+        | future::OrElse([&](std::error_code e) -> future::TryFuture<int, std::error_code> {
+            ASSERT_EQ(e, TimeoutError());
+            fail = true;
+            return future::Err<int>(e);
+          }) 
+        | future::Detach();
+
+    std::move(p2).Set(result::Err<int>(IoError()));
+
+    ASSERT_FALSE(fail);
+
+    std::move(p1).Set(result::Err<int>(TimeoutError()));
+
+    ASSERT_TRUE(fail);
+  }
+
   SIMPLE_TEST(Both) {
     auto [f1, p1] = future::Contract<int>();
     auto [f2, p2] = future::Contract<int>();
@@ -736,7 +837,112 @@ TEST_SUITE(Futures) {
         | future::Detach();
 
     std::move(p2).Set(2);
+
+    ASSERT_FALSE(ok);
+
     std::move(p1).Set(1);
+
+    ASSERT_TRUE(ok);
+  }
+
+  SIMPLE_TEST(BothOk) {
+    auto [f1, p1] = future::Contract<Result<int, std::error_code>>();
+    auto [f2, p2] = future::Contract<Result<int, std::error_code>>();
+
+    auto both = future::BothOk(std::move(f1), std::move(f2));
+
+    bool ok = false;
+
+    std::move(both) 
+        | future::MapOk([&ok](auto tuple) {
+            auto [x, y] = tuple;
+            ASSERT_EQ(x, 2);
+            ASSERT_EQ(y, 1);
+            ok = true;
+            return unit;
+          }) 
+        | future::Detach();
+
+    std::move(p2).Set(result::Ok<int, std::error_code>(1));
+
+    ASSERT_FALSE(ok);
+
+    std::move(p1).Set(result::Ok<int, std::error_code>(2));
+
+    ASSERT_TRUE(ok);
+  }
+
+  SIMPLE_TEST(BothFailure1) {
+    auto [f1, p1] = future::Contract<Result<int, std::error_code>>();
+    auto [f2, p2] = future::Contract<Result<int, std::error_code>>();
+
+    auto both = future::BothOk(std::move(f1), std::move(f2));
+
+    bool fail = false;
+
+    std::move(both) 
+        | future::OrElse([&fail](std::error_code e) {
+            ASSERT_EQ(e, TimeoutError());
+            fail = true;
+            return future::Err<std::tuple<int, int>>(e);
+          }) 
+        | future::Detach();
+
+    std::move(p1).Set(result::Err<int>(TimeoutError()));
+
+    ASSERT_TRUE(fail);
+
+    std::move(p2).Set(result::Ok<int, std::error_code>(7));
+  }
+
+  SIMPLE_TEST(BothFailure2) {
+    auto [f1, p1] = future::Contract<Result<int, std::error_code>>();
+    auto [f2, p2] = future::Contract<Result<int, std::error_code>>();
+
+    auto both = future::BothOk(std::move(f1), std::move(f2));
+
+    bool fail = false;
+
+    std::move(both) 
+        | future::OrElse([&fail](std::error_code e) {
+            ASSERT_EQ(e, IoError());
+            fail = true;
+            return future::Err<std::tuple<int, int>>(e);
+          }) 
+        | future::Detach();
+
+    std::move(p2).Set(result::Err<int>(IoError()));
+
+    ASSERT_TRUE(fail);
+
+    std::move(p1).Set(result::Ok<int, std::error_code>(4));
+  }
+
+  SIMPLE_TEST(BothTypes) {
+    auto [f1, p1] = future::Contract<std::string>();
+    auto [f2, p2] = future::Contract<std::tuple<int, int>>();
+
+    auto both = future::Both(std::move(f1), std::move(f2));
+
+    bool ok = false;
+
+    std::move(both) 
+        | future::Map([&ok](auto tuple) {
+            auto [x, y] = tuple;
+
+            ASSERT_EQ(x, "3");
+
+            std::tuple<int, int> t = {1, 2};
+
+            ASSERT_TRUE(y == t);
+
+            ok = true;
+            return unit;
+          }) 
+        | future::Detach();
+
+    std::move(p2).Set({1, 2});
+    std::move(p1).Set("3");
 
     ASSERT_TRUE(ok);
   }
