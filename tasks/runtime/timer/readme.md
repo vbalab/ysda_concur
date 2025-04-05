@@ -224,9 +224,11 @@ runtime::Tasks(rt).Submit([] { /* ... */ });
 
 Работа со временем должна быть аннотирована для Twist.
 
-Используйте часы из `twist::ed::std::chrono::`
+Вам доступны:
 
-Используйте `sleep_for` из `twist::ed::std::this_thread::`
+- часы из `twist::ed::std::chrono::`
+- `wait_for` / `wait_until` у `twist::ed::std::condition_variable`
+- `sleep_for` из `twist::ed::std::this_thread::`
 
 #### Лок-фри `TimerThread`
 
