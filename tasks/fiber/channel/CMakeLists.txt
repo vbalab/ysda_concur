@@ -33,7 +33,7 @@ add_task_test(runtime_multi_thread_tasks_unit_tests tests/runtime/multi_thread/t
 add_task_test(runtime_multi_thread_tasks_random_tests tests/runtime/multi_thread/tasks/random.cpp)
 add_task_test(runtime_multi_thread_tasks_stress_tests tests/runtime/multi_thread/tasks/stress.cpp)
 
-### Threads
+### Timers
 
 add_task_test(runtime_multi_thread_timers_unit_tests tests/runtime/multi_thread/timers/unit.cpp)
 add_task_test(runtime_multi_thread_timers_random_tests tests/runtime/multi_thread/timers/random.cpp)
@@ -81,13 +81,13 @@ add_task_test(fiber_sync_wait_group_storage_stress_tests tests/fiber/sync/wait_g
 
 ## Chan
 
-## RendezvousChannel
+### RendezvousChannel
 
 add_task_test(fiber_chan_rendezvous_unit_tests tests/fiber/chan/rendezvous/unit.cpp)
 add_task_test(fiber_chan_rendezvous_random_tests tests/fiber/chan/rendezvous/random.cpp)
 add_task_test(fiber_chan_rendezvous_stress_tests tests/fiber/chan/rendezvous/stress.cpp)
 
-## BufferedChannel
+### BufferedChannel
 
 add_task_test(fiber_chan_buffered_unit_tests tests/fiber/chan/buffered/unit.cpp)
 add_task_test(fiber_chan_buffered_random_tests tests/fiber/chan/buffered/random.cpp)
