@@ -622,7 +622,7 @@ TEST_SUITE(Futures) {
                  return future::Err<MoveOnly, std::error_code>(TimeoutError());
                })
              | future::OrElse([m = MoveOnly{}](std::error_code) mutable {
-                 return future::Ok<MoveOnly, int>(std::move(m));
+                 return future::Ok<MoveOnly, std::error_code>(std::move(m));
                });
 
     future::Get(std::move(f));
