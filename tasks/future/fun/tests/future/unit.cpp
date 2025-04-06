@@ -603,6 +603,31 @@ TEST_SUITE(Futures) {
     future::Get(std::move(f));
   }
 
+  SIMPLE_TEST(MoveOnly4) {
+    auto f = future::Value<MoveOnly>({})
+             | future::Map([m = MoveOnly{}](MoveOnly) mutable {
+                 return std::move(m);
+               })
+             | future::FlatMap([m = MoveOnly{}](MoveOnly) mutable {
+                 return future::Value(std::move(m));
+               })
+             | future::Map([](MoveOnly m) {
+                 return result::Ok<MoveOnly, std::error_code>(std::move(m));
+               })
+             | future::MapOk([m = MoveOnly{}](MoveOnly) mutable {
+                 return std::move(m);
+               })
+             | future::AndThen([m = MoveOnly{}](MoveOnly) mutable {
+                 [[maybe_unused]] auto u = std::move(m);
+                 return future::Err<MoveOnly, std::error_code>(TimeoutError());
+               })
+             | future::OrElse([m = MoveOnly{}](std::error_code) mutable {
+                 return future::Ok<MoveOnly, int>(std::move(m));
+               });
+
+    future::Get(std::move(f));
+  }
+
   SIMPLE_TEST(Via2) {
     runtime::Sandbox loop1;
     runtime::Sandbox loop2;
