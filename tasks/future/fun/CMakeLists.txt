@@ -41,5 +41,6 @@ add_task_test(runtime_multi_thread_timers_stress_tests tests/runtime/multi_threa
 
 add_task_test(future_unit_tests tests/future/unit.cpp)
 add_task_test(future_stress_tests tests/future/stress.cpp)
+add_task_test(future_model_tests tests/future/model.cpp)
 
 end_task()
