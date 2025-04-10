@@ -22,7 +22,7 @@
         "fiber_sync_wait_group_stress_tests"
       ],
       "profiles": [
-        "Release",
+        "FaultyThread",
         "FaultyThreadASan",
         "FaultyThreadTSan",
         "Fiber"

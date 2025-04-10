@@ -11,6 +11,10 @@
     "CMAKE_BUILD_TYPE=Release",
     "SURE_EXCEPTIONS=OFF"
   ],
+  "FaultyThread": [
+    "CMAKE_BUILD_TYPE=RelWithDebInfo",
+    "TWIST_FAULTY=ON"
+  ],
   "FaultyThreadASan": [
     "CMAKE_BUILD_TYPE=RelWithDebInfo",
     "TWIST_FAULTY=ON",

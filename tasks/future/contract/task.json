@@ -13,7 +13,7 @@
       "profiles": [
         "FaultyThreadASan",
         "FaultyThreadTSan",
-        "Release"
+        "FaultyThread"
       ]
     },
     {

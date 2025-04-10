@@ -11,7 +11,7 @@
     {
       "targets": ["condvar_stress_tests"],
       "profiles": [
-        "Release",
+        "FaultyThread",
         "FaultyThreadASan",
         "FaultyThreadTSan",
         "Fiber"

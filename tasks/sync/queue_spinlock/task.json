@@ -11,7 +11,7 @@
     {
       "targets": ["stress_tests"],
       "profiles": [
-        "Release",
+        "FaultyThread",
         "FaultyThreadTSan",
         "FaultyThreadASan",
         "Matrix"

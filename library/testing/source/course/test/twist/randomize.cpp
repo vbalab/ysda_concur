@@ -195,11 +195,13 @@ void Check(TestBody body, Params params) {
 
 // threads + fault injection
 
-#include <twist/rt/thr/fault/adversary/access.hpp>
+#include <twist/rt/thread/fault/adversary/access.hpp>
 
 #include <twist/trace/runtime.hpp>
 
 #include <twist/test/body/new_iter.hpp>
+
+#include <fmt/core.h>
 
 namespace course::test::twist {
 namespace randomize {
@@ -213,11 +215,11 @@ void TestIter(size_t iter, TestBody body, Params) {
 
   ::twist::trace::rt::FlushEvents();
 
-  ::twist::rt::thr::fault::Adversary()->Iter(iter);
+  ::twist::rt::thread::fault::Adversary()->Iter(iter);
 }
 
 void Check(TestBody body, Params params) {
-  ::twist::rt::thr::fault::Adversary()->Reset();
+  ::twist::rt::thread::fault::Adversary()->Reset();
 
   course::test::TimeBudget time_budget{params.time_budget};
 
@@ -231,9 +233,9 @@ void Check(TestBody body, Params params) {
   {
     fmt::println("Executions checked: {}", count);
 
-    auto* adversary = ::twist::rt::thr::fault::Adversary();
+    auto* adversary = ::twist::rt::thread::fault::Adversary();
     auto report = adversary->GetReport();
-    fmt::println("Adversary `{}`: {}", adversary->Name(), report.dump());
+    ::fmt::println("Adversary `{}`: {}", adversary->Name(), report.dump());
 
     std::cout.flush();
   }

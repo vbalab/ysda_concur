@@ -35,7 +35,7 @@
     "sure-stack-src/source",
     "futex_like-src/source",
     "spin_wait-src/source",
-    "twist-src/source",
+    "twist-src/library/thread/plain/source",
     "vvv-src/source",
     "tinyfiber-src/source",
     "fmt-src/include",

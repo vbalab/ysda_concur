@@ -44,7 +44,7 @@ project_log("FetchContent: wheels")
 FetchContent_Declare(
         wheels
         GIT_REPOSITORY https://gitlab.com/Lipovsky/wheels.git
-        GIT_TAG ebf329d56a4f78f77de4ad6c3a9bab6a5330f60c
+        GIT_TAG 97de8bf57c2b0c8e6d590a0c7458d1731fe0b8fe
 )
 FetchContent_MakeAvailable(wheels)
 
@@ -55,7 +55,7 @@ project_log("FetchContent: sure-stack")
 FetchContent_Declare(
         sure-stack
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure-stack.git
-        GIT_TAG 1bad9977061efe7866cf986129dba326c39a888d
+        GIT_TAG 9b719cadb2b87d9cb15a5f6f6291903154bad6d8
 )
 FetchContent_MakeAvailable(sure-stack)
 
@@ -66,7 +66,7 @@ project_log("FetchContent: sure")
 FetchContent_Declare(
         sure
         GIT_REPOSITORY https://gitlab.com/Lipovsky/sure.git
-        GIT_TAG 7a1349d7964fa474bc4d2ae879b477fb57be9a1a
+        GIT_TAG 3deee6d66d40909fe1f468d9b75cd8ff8c0d57db
 )
 FetchContent_MakeAvailable(sure)
 
@@ -99,7 +99,7 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG e961dc0ba409abb66d54a02a2bc185c43e813b53
+        GIT_TAG 7bf45ba3748acb5ecdc811bbebb65c383dc7681a
 )
 FetchContent_MakeAvailable(twist)
 
@@ -122,7 +122,7 @@ project_log("FetchContent: tinyfiber")
 FetchContent_Declare(
         tinyfiber
         GIT_REPOSITORY https://gitlab.com/Lipovsky/tinyfiber.git
-        GIT_TAG cc8ba1e98780685599d86869cfc7d93bc0b83c26
+        GIT_TAG ce3d8ee6d943f4100490d2131e3b46afbdbfc3c9
 )
 FetchContent_MakeAvailable(tinyfiber)
 
