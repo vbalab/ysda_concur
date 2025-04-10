@@ -36,6 +36,8 @@
     "futex_like-src/source",
     "spin_wait-src/source",
     "twist-src/library/thread/plain/source",
+    "twist-src/library/trace/source",
+    "twist-src/library/wheels/source",
     "vvv-src/source",
     "tinyfiber-src/source",
     "fmt-src/include",
