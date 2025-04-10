@@ -2,11 +2,15 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "bin")
 
 # --------------------------------------------------------------------
 
-set(LIBS_LIST "twist;sure;vvv;course-testing;fmt;function2")
+set(LIBS_LIST "twist;sure;vvv;fmt;function2")
 
 if((CMAKE_BUILD_TYPE MATCHES Release) AND NOT TWIST_FAULTY)
     list(APPEND LIBS_LIST "mimalloc")
 endif()
+
+# --------------------------------------------------------------------
+
+set(TESTING_LIBS_LIST "wheels;course-testing")
 
 # --------------------------------------------------------------------
 
@@ -117,10 +121,11 @@ endfunction()
 # Playground
 
 function(add_task_playground DIR_NAME)
-    get_task_target(PLAY_TARGET_NAME ${DIR_NAME})
+    get_task_target(PLAY_TARGET_NAME playground)
     project_log("Add task playground: ${PLAY_TARGET_NAME}")
 
     add_task_dir_target(playground ${DIR_NAME})
+    target_link_libraries(${PLAY_TARGET_NAME} ${TESTING_LIBS_LIST})
 endfunction()
 
 # --------------------------------------------------------------------
@@ -132,6 +137,7 @@ function(add_task_test BINARY_NAME)
 
     prepend(TEST_SOURCES "${TASK_DIR}/" ${ARGN})
     add_task_executable(${TEST_NAME} ${TEST_SOURCES})
+    target_link_libraries(${TEST_NAME} ${TESTING_LIBS_LIST})
 
     # Append test to TEST_LIST
     list(APPEND TEST_LIST ${TEST_NAME})
@@ -152,6 +158,7 @@ function(add_task_test_dir DIR_NAME)
     file(GLOB_RECURSE TEST_CXX_SOURCES ${TEST_DIR}/*.cpp)
 
     add_task_executable(${TEST_NAME} ${TEST_CXX_SOURCES})
+    target_link_libraries(${TEST_NAME} ${TESTING_LIBS_LIST})
 
     # Append test to TEST_LIST
     list(APPEND TEST_LIST ${TEST_NAME})
