@@ -45,7 +45,7 @@ _Мутатором_ (_mutator_) в алгоритмах [garbage collection](ht
 - защищает объекты в памяти от удаления и
 - планирует удаление объектов.
 
-Мутатор владеет (фиксированным) набором HP (которые представлены в виде структур `PtrRecord`).
+Мутатор владеет ([статическим](source/gc/hazard/limits.hpp)) массивом HP (которые представлены в виде структур [`PtrRecord`](source/gc/hazard/record.hpp)).
 
 Мутаторы поддерживаются сборщиком мусора, для каждого потока создается отдельный `Mutator`. 
 
@@ -58,11 +58,19 @@ _Мутатором_ (_mutator_) в алгоритмах [garbage collection](ht
 
 (Как можно заметить, `Mutator` – еще один планировщик!)
 
+#### `PtrRecord`
+
+Заголовок: [`gc/hazard/record.hpp`](source/gc/hazard/record.hpp)
+
+Hazard pointer.
+
+Пользователь получает доступ к HP через `Mutator` в виде `PtrOwner`.
+
 #### `PtrOwner`
 
 Заголовок: [`gc/hazard/owner.hpp`](source/gc/hazard/owner.hpp)
 
-`PtrOwner` – (тред-локальный) HP, находящийся во владении текущей операции
+`PtrOwner` – (тред-локальный) HP, находящийся во владении текущей операции.
 
 Методы:
 - `T* Protect(atomic<T*>& atomic_ptr)` – **атомарно** 
