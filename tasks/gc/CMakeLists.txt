@@ -1,0 +1,2 @@
+add_subdirectory(hazard_ptr)
+add_subdirectory(atomic_shared_ptr)

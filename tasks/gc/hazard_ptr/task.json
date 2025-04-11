@@ -1,0 +1,71 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "stack_unit_tests"
+      ],
+      "profiles": [
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "stack_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "stack_stress_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "FaultyThread"
+      ]
+    },
+    {
+      "targets": [
+        "queue_unit_tests"
+      ],
+      "profiles": [
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "queue_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "queue_stress_lf_gc_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "FaultyThread"
+      ]
+    }
+  ],
+  "lint_files": [
+    "gc",
+    "lock_free_queue.hpp",
+    "lock_free_stack.hpp"
+  ],
+  "submit_files": [
+    "gc",
+    "lock_free_queue.hpp",
+    "lock_free_stack.hpp"
+  ],
+  "censor": [
+    {
+      "patterns": ["mutex"]	    
+    }
+  ]
+}

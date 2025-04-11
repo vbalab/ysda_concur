@@ -1,0 +1,98 @@
+#pragma once
+
+#include <twist/ed/std/atomic.hpp>
+
+#include <cstdlib>  // std::abort
+
+namespace gc {
+
+//////////////////////////////////////////////////////////////////////
+
+template <typename T>
+class SharedPtr {
+ public:
+  SharedPtr() {
+    // Not implemented
+  }
+
+  SharedPtr(const SharedPtr<T>& /*that*/) {
+    // Not implemented
+  }
+
+  SharedPtr<T>& operator=(const SharedPtr<T>& /*that*/) {
+    return *this;  // Not implemented
+  }
+
+  SharedPtr(SharedPtr<T>&& /*that*/) {
+    // Not implemented
+  }
+
+  SharedPtr<T>& operator=(SharedPtr<T>&& /*that*/) {
+    return *this;  // Not implemented
+  }
+
+  T* operator->() const {
+    return nullptr;  // Not implemented
+  }
+
+  T& operator*() const {
+    std::abort();  // Not implemented
+  }
+
+  explicit operator bool() const {
+    return true;  // Not implemented
+  }
+
+  void Reset() {
+    // Not implemented
+  }
+
+  ~SharedPtr() {
+    Reset();
+  }
+
+ private:
+  // ???
+};
+
+template <typename T, typename... Args>
+SharedPtr<T> MakeShared(Args&&... /*args*/) {
+  std::abort();  // Not implemented
+}
+
+//////////////////////////////////////////////////////////////////////
+
+template <typename T>
+class AtomicSharedPtr {
+ public:
+  // nullptr
+  AtomicSharedPtr() {
+    // Not implemented
+  }
+
+  ~AtomicSharedPtr() {
+    // Not implemented
+  }
+
+  SharedPtr<T> Load() {
+    std::abort();  // Not implemented
+  }
+
+  void Store(SharedPtr<T> /*target*/) {
+    // Not implemented
+  }
+
+  explicit operator SharedPtr<T>() {
+    return Load();
+  }
+
+  bool CompareExchangeWeak(SharedPtr<T>& /*expected*/,
+                           SharedPtr<T> /*desired*/) {
+    return false;  // Not implemented
+  }
+
+ private:
+  // ???
+};
+
+}  // namespace gc

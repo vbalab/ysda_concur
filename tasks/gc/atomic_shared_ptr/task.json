@@ -1,0 +1,75 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "shared_ptr_unit_tests"
+      ],
+      "profiles": [
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "shared_ptr_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "shared_ptr_stress_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "FaultyThread"
+      ]
+    },
+    {
+      "targets": [
+        "stack_unit_tests"
+      ],
+      "profiles": [
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "stack_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "stack_stress_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "FaultyThread"
+      ]
+    },
+    {
+      "targets": [
+        "stack_model_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    }
+  ],
+  "lint_files": [
+    "gc"
+  ],
+  "submit_files": [
+    "gc"
+  ],
+  "censor": [
+    {
+      "patterns": ["mutex"]
+    }
+  ]
+}
