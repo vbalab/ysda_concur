@@ -24,8 +24,13 @@ function(add_task_executable BINARY_NAME)
     set(BINARY_SOURCES ${ARGN})
 
     add_executable(${BINARY_NAME} ${BINARY_SOURCES} ${TASK_SOURCES})
-    target_link_libraries(${BINARY_NAME} pthread ${LIBS_LIST})
+    target_link_libraries(${BINARY_NAME} PUBLIC pthread ${LIBS_LIST})
     add_dependencies(${BINARY_NAME} ${LIBS_LIST})
+endfunction()
+
+function(link_task_testing_libs TARGET_NAME)
+    target_link_libraries(${TARGET_NAME} PUBLIC ${TESTING_LIBS_LIST})
+    add_dependencies(${TARGET_NAME} ${TESTING_LIBS_LIST})
 endfunction()
 
 # --------------------------------------------------------------------
@@ -90,7 +95,8 @@ function(add_task_library DIR_NAME)
         add_library(${LIB_TARGET} STATIC ${LIB_CXX_SOURCES} ${LIB_HEADERS})
         target_include_directories(${LIB_TARGET} PUBLIC ${LIB_INCLUDE_DIR})
         project_log("Include dir: ${LIB_INCLUDE_DIR}")
-        target_link_libraries(${LIB_TARGET} ${LIBS_LIST})
+        target_link_libraries(${LIB_TARGET} PUBLIC ${LIBS_LIST})
+        add_dependencies(${LIB_TARGET} ${LIBS_LIST})
     else()
         # header-only library
         add_library(${LIB_TARGET} INTERFACE)
@@ -125,7 +131,7 @@ function(add_task_playground DIR_NAME)
     project_log("Add task playground: ${PLAY_TARGET_NAME}")
 
     add_task_dir_target(playground ${DIR_NAME})
-    target_link_libraries(${PLAY_TARGET_NAME} ${TESTING_LIBS_LIST})
+    link_task_testing_libs(${PLAY_TARGET_NAME})
 endfunction()
 
 # --------------------------------------------------------------------
@@ -137,7 +143,7 @@ function(add_task_test BINARY_NAME)
 
     prepend(TEST_SOURCES "${TASK_DIR}/" ${ARGN})
     add_task_executable(${TEST_NAME} ${TEST_SOURCES})
-    target_link_libraries(${TEST_NAME} ${TESTING_LIBS_LIST})
+    link_task_testing_libs(${TEST_NAME})
 
     # Append test to TEST_LIST
     list(APPEND TEST_LIST ${TEST_NAME})
@@ -158,7 +164,7 @@ function(add_task_test_dir DIR_NAME)
     file(GLOB_RECURSE TEST_CXX_SOURCES ${TEST_DIR}/*.cpp)
 
     add_task_executable(${TEST_NAME} ${TEST_CXX_SOURCES})
-    target_link_libraries(${TEST_NAME} ${TESTING_LIBS_LIST})
+    link_task_testing_libs(${TEST_NAME})
 
     # Append test to TEST_LIST
     list(APPEND TEST_LIST ${TEST_NAME})

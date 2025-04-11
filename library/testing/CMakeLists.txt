@@ -17,4 +17,4 @@ endif()
 add_library(course-testing STATIC ${SOURCES})
 
 target_include_directories(course-testing PUBLIC source)
-target_link_libraries(course-testing twist wheels)
+target_link_libraries(course-testing PUBLIC twist wheels)
