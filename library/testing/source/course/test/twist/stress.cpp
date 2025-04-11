@@ -105,6 +105,9 @@ namespace stress {
 void Test(TestBody body, Params) {
   ::twist::rt::thread::fault::Adversary()->Reset();
 
+  // TODO: Workaround
+  ::twist::trace::rt::GetGlobalDomain();
+
   body();
 
   {
