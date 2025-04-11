@@ -22,7 +22,9 @@ class Mutator {
   }
 
   template <typename T>
-  void Retire(Managed<T>* /*obj*/) {
+  void Retire(T* /*obj*/) {
+    static_assert(IsManaged<T>);
+
     // Not implemented
   }
 

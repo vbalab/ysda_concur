@@ -2,6 +2,7 @@
 
 #include "record.hpp"
 #include "reset_guard.hpp"
+#include "managed.hpp"
 
 #include <twist/trace/scope.hpp>
 
@@ -18,12 +19,16 @@ class PtrOwner {
   template <typename T>
   T* Protect(twist::ed::std::atomic<T*>& /*atomic_ptr*/,
              twist::trace::Scope = twist::trace::Scope(owner, "Protect")) {
+    static_assert(IsManaged<T>);
+
     return nullptr;  // Not implemented
   }
 
   template <typename T>
   void Set(T* /*obj*/,
            twist::trace::Scope = twist::trace::Scope(owner, "Set")) {
+    static_assert(IsManaged<T>);
+
     // Not implemented
   }
 
