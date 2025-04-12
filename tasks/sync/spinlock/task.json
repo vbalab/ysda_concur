@@ -6,7 +6,7 @@
     },
     {
       "targets": ["stress_tests"],
-      "profiles": ["Debug"]
+      "profiles": ["FaultyThread"]
     }
   ],
   "lint_files": ["atomic.hpp", "spinlock.hpp"],

@@ -60,9 +60,9 @@
     {
       "targets": ["runtime_tp_stress_tests"],
       "profiles": [
-        "Debug",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "FaultyThread"
       ]
     },
     {
@@ -75,9 +75,9 @@
     {
       "targets": ["fiber_sched_tp_stress_tests"],
       "profiles": [
-        "Debug",
         "FaultyThreadTSan",
-        "FaultyThreadASan"
+        "FaultyThreadASan",
+        "FaultyThread"
       ]
     }
   ],
