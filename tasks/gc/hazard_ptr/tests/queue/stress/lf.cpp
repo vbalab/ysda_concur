@@ -55,9 +55,6 @@ void StressTest(size_t threads, size_t batch_size_limit) {
   // Statistics
   std::atomic_size_t ops = 0;
 
-  // Hard limit on number of alive objects
-  const size_t kAliveMessagesHardLimit = 1024;
-
   // Run threads
 
   twist::test::body::WaitGroup wg;
