@@ -1,0 +1,68 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "runtime_sandbox_tasks_intrusive_tests"
+      ],
+      "profiles": [
+        "DebugAsan"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_sandbox_tasks_alloc_tests"
+      ],
+      "profiles": [
+        "DebugAsan"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_sandbox_timers_intrusive_tests"
+      ],
+      "profiles": [
+        "DebugAsan"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_intrusive_tests"
+      ],
+      "profiles": [
+        "DebugAsan"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_alloc_tests"
+      ],
+      "profiles": [
+        "DebugAsan"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_timers_intrusive_tests"
+      ],
+      "profiles": [
+        "DebugAsan"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sched_yield_alloc_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sched_sleep_for_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    }
+  ]
+}
