@@ -13,8 +13,7 @@ TEST_SUITE(Sandbox) {
 
     bool flag = false;
 
-    class SetFlag : public runtime::task::TaskBase {
-     public:
+    struct SetFlag final : runtime::task::TaskBase {
       explicit SetFlag(bool& flag)
           : flag_(flag) {
       }

@@ -17,7 +17,7 @@ using namespace exe;  // NOLINT
 
 using namespace std::chrono_literals;  // NOLINT
 
-TEST_SUITE(SleepFor) {
+TEST_SUITE(Yield) {
   TWIST_SIMULATION(SandboxNoAllocations, "Fair") {
     runtime::Sandbox loop;
 
@@ -33,7 +33,6 @@ TEST_SUITE(SleepFor) {
 
     size_t alloc_count_1 = twist::sim::stat::AllocationCount();
 
-    // Run loop
     loop.RunTasks();
 
     size_t alloc_count_2 = twist::sim::stat::AllocationCount();
@@ -58,6 +57,8 @@ TEST_SUITE(SleepFor) {
         wg.Done();
       });
     }
+
+    wg.Wait();
 
     size_t alloc_count_2 = twist::sim::stat::AllocationCount();
 

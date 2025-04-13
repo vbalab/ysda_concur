@@ -15,8 +15,7 @@ TEST_SUITE(Sandbox) {
 
     bool flag = false;
 
-    class SetFlag : public runtime::timer::TimerBase {
-     public:
+    struct SetFlag final : runtime::timer::TimerBase {
       explicit SetFlag(bool& flag)
           : flag_(flag) {
       }
@@ -32,7 +31,7 @@ TEST_SUITE(Sandbox) {
     {
       SetFlag set{flag};
 
-      runtime::Timers(sandbox).Submit(1s, &set);
+      runtime::Timers(sandbox).Set(1s, &set);
 
       ASSERT_FALSE(flag);
       ASSERT_FALSE(sandbox.RunNextTask());

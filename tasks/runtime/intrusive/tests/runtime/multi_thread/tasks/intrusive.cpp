@@ -13,8 +13,7 @@ TEST_SUITE(MultiThread) {
     runtime::MultiThread mt{4};
     mt.Start();
 
-    class Work : public runtime::task::TaskBase {
-     public:
+    struct Work final : runtime::task::TaskBase {
       explicit Work(thread::WaitGroup& wg)
           : wg_(wg) {
       }

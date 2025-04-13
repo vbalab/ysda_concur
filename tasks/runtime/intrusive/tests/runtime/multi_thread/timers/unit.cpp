@@ -115,6 +115,32 @@ TEST_SUITE(MultiThreadTimers) {
     mt.Stop();
   }
 
+  SIMPLE_TEST(PriorityQueue) {
+    runtime::MultiThread mt{1};
+    mt.WithTimers();
+    mt.Start();
+
+    static constexpr size_t kTimers = 5;
+
+    size_t c = 0;
+
+    thread::WaitGroup wg;
+
+    wg.Add(kTimers);
+
+    for (size_t t = 1; t <= kTimers; ++t) {
+      runtime::SetTimer(mt, 1s * t, [&wg, &c, t] {
+        ASSERT_EQ(c, t - 1);
+        c = t;
+        wg.Done();
+      });
+    }
+
+    wg.Wait();
+
+    mt.Stop();
+  }
+
   SIMPLE_TEST(RunTimerInPool) {
     runtime::MultiThread mt{1};
     mt.WithTimers();

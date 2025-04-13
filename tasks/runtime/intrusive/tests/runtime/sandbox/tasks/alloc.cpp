@@ -16,8 +16,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(Sandbox) {
 
-  class SetFlag final : runtime::task::TaskBase {
-   public:
+  struct SetFlag final : runtime::task::TaskBase {
     explicit SetFlag(bool& done)
         : done_(done) {
     }
@@ -29,7 +28,7 @@ TEST_SUITE(Sandbox) {
 
    private:
     bool& done_;
-    char buf_[128];
+    [[maybe_unused]] char buf_[128];
   };
 
   TWIST_SIMULATION(NoAllocations1, "Fair") {
@@ -54,8 +53,7 @@ TEST_SUITE(Sandbox) {
     TWIST_TEST_ASSERT(alloc_count_2 == alloc_count_1, "Too many dynamic memory allocations");
   }
 
-  class JustTask final : runtime::task::TaskBase {
-   public:
+  struct JustTask final : runtime::task::TaskBase {
     JustTask() = default;
 
     // runtime::task::ITask

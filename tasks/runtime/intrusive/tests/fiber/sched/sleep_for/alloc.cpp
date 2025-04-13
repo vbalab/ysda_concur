@@ -62,6 +62,8 @@ TEST_SUITE(SleepFor) {
       });
     }
 
+    wg.Wait();
+
     size_t alloc_count_2 = twist::sim::stat::AllocationCount();
 
     mt.Stop();

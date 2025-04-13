@@ -16,8 +16,7 @@ using namespace exe;  // NOLINT
 
 TEST_SUITE(MultiThread) {
 
-  class Work final : runtime::task::TaskBase {
-   public:
+  struct Work final : runtime::task::TaskBase {
     Work(thread::WaitGroup& wg)
         : wg_(wg) {
     }

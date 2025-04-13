@@ -14,8 +14,7 @@ TEST_SUITE(MultiThread) {
     runtime::MultiThread mt{4};
     mt.WithTimers().Start();
 
-    class Work : public runtime::timer::TimerBase {
-     public:
+    struct Work final : runtime::timer::TimerBase {
       explicit Work(thread::WaitGroup& wg)
           : wg_(wg) {
       }

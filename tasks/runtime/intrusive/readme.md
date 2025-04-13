@@ -119,7 +119,7 @@ struct IScheduler {
 void IntrusiveTask() {
   using namespace exe;
   
-  struct HelloTask final : task::TaskBase {
+  struct HelloTask final : runtime::task::TaskBase {
     void Run() noexcept override {
       fmt::println("Hello");
     }

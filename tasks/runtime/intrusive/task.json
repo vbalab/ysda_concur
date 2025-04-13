@@ -154,7 +154,7 @@
         "runtime_sandbox_tasks_intrusive_tests"
       ],
       "profiles": [
-        "DebugAsan"
+        "DebugASan"
       ]
     },
     {
@@ -162,7 +162,7 @@
         "runtime_sandbox_tasks_alloc_tests"
       ],
       "profiles": [
-        "DebugAsan"
+        "Matrix"
       ]
     },
     {
@@ -170,7 +170,7 @@
         "runtime_sandbox_timers_intrusive_tests"
       ],
       "profiles": [
-        "DebugAsan"
+        "DebugASan"
       ]
     },
     {
@@ -178,7 +178,7 @@
         "runtime_multi_thread_tasks_intrusive_tests"
       ],
       "profiles": [
-        "DebugAsan"
+        "DebugASan"
       ]
     },
     {
@@ -186,7 +186,7 @@
         "runtime_multi_thread_tasks_alloc_tests"
       ],
       "profiles": [
-        "DebugAsan"
+        "Matrix"
       ]
     },
     {
@@ -194,7 +194,7 @@
         "runtime_multi_thread_timers_intrusive_tests"
       ],
       "profiles": [
-        "DebugAsan"
+        "DebugASan"
       ]
     },
     {
@@ -207,7 +207,7 @@
     },
     {
       "targets": [
-        "fiber_sched_sleep_for_tests"
+        "fiber_sched_sleep_for_alloc_tests"
       ],
       "profiles": [
         "Matrix"
