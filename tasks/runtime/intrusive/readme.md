@@ -91,7 +91,7 @@ struct TaskBase
 
 ### `IScheduler`
 
-Метод `Submit` у `IScheduler` будет принимать `TaskBase*`:
+Метод `Submit` у `IScheduler` будет получать задачу пользователя в виде `TaskBase*`:
 
 ```cpp
 // exe/runtime/task/scheduler.hpp
@@ -106,6 +106,8 @@ struct IScheduler {
 
 }  // namespace exe::runtime::task
 ```
+
+См. [`task::IScheduler`](source/exe/runtime/task/scheduler.hpp)
 
 Таким образом, планировщик больше **не владеет** задачами!
 
@@ -181,7 +183,7 @@ fiber::Go(runtime, [] {
 });
 ```
 
-В вызове `fiber::SleepFor(1s)` будет заведен таймер, но до запуска обработчика таймера синхронный вызов `SleepFor` не завершится,
+В вызове `fiber::SleepFor(1s)` будет заведен таймер, но до запуска обработчика таймера сам системный вызов не завершится,
 а значит динамическая аллокация для его обслуживания не требуется.
 
 Так что таймеры тоже следует сделать интрузивными.
