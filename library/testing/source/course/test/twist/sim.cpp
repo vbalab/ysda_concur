@@ -4,6 +4,9 @@
 
 #include <twist/sim.hpp>
 
+#include <wheels/core/panic.hpp>
+#include <wheels/test/framework.hpp>
+
 namespace course::test::twist {
 
 namespace sim {
@@ -16,7 +19,7 @@ static auto MakeScheduler(std::string type) -> std::unique_ptr<::twist::sim::ISc
   } else if (type == "Coop") {
     return std::make_unique<::twist::sim::sched::CoopScheduler>();
   } else {
-    // Panic
+    WHEELS_PANIC("Unexpected scheduler type" << type);
   }
 }
 
@@ -26,8 +29,10 @@ void RunSimulation(TestBody body, Params params) {
   }
 
   auto scheduler = MakeScheduler(params.scheduler);
+  ::twist::sim::Simulator sim{scheduler.get()};
 
-  auto result = ::twist::sim::Simulator sim{scheduler.get()};
+
+  auto result = sim.Run(body);
 
   ASSERT_TRUE_M(result.Ok(), result.std_err);
 

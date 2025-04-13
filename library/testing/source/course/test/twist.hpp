@@ -62,4 +62,4 @@
       TwistSimulationBody##name(); \
     }, {scheduler});                    \
   }                                     \
-  void TwistRandomCheckBody##name()
+  void TwistSimulationBody##name()

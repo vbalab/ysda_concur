@@ -10,7 +10,8 @@ if (TWIST_SIM)
 
     if (TWIST_SIM_ISOLATION)
         list(APPEND SOURCES
-                source/course/test/twist/model.cpp)
+                source/course/test/twist/model.cpp
+                source/course/test/twist/sim.cpp)
     endif()
 endif()
 
