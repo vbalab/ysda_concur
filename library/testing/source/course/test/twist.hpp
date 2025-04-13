@@ -3,6 +3,7 @@
 #include "twist/stress.hpp"
 #include "twist/model.hpp"
 #include "twist/randomize.hpp"
+#include "twist/sim.hpp"
 
 #include <chrono>
 
@@ -37,7 +38,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-// Randomized checking
+// Randomized testing
 
 #define TWIST_RANDOMIZE(name, time_budget) \
   void TwistRandomCheckBody##name();        \
@@ -46,5 +47,19 @@
     ::course::test::twist::randomize::Check([] {                \
       TwistRandomCheckBody##name(); \
     }, {time_budget});                    \
+  }                                     \
+  void TwistRandomCheckBody##name()
+
+////////////////////////////////////////////////////////////////////////////////
+
+// Just deterministic simulation
+
+#define TWIST_SIMULATION(name, scheduler) \
+  void TwistSimulationBody##name();        \
+  SIMPLE_TEST(name) { \
+    static_assert(::course::test::twist::sim::IsBuildSupported());              \
+    ::course::test::twist::sim::RunSimulation([] {                \
+      TwistSimulationBody##name(); \
+    }, {scheduler});                    \
   }                                     \
   void TwistRandomCheckBody##name()
