@@ -99,7 +99,7 @@ project_log("FetchContent: twist")
 FetchContent_Declare(
         twist
         GIT_REPOSITORY https://gitlab.com/Lipovsky/twist.git
-        GIT_TAG 98e708a23c79aff092b58a049bf8709278c7125d
+        GIT_TAG 32a7d4b9e3deee3ac249e9cc0f012541d7fc193c
 )
 FetchContent_MakeAvailable(twist)
 
@@ -110,7 +110,7 @@ project_log("FetchContent: vvv")
 FetchContent_Declare(
         vvv
         GIT_REPOSITORY https://gitlab.com/Lipovsky/vvv.git
-        GIT_TAG 3c55d2675c152c1b06461fb6cac569a9d6ff70aa
+        GIT_TAG 6acc274f94a81cf618dd5b47b6f52a83503a66e0
 )
 FetchContent_MakeAvailable(vvv)
 
