@@ -11,7 +11,6 @@ struct ITask {
   ~ITask() = default;
 };
 
-// Intrusive task
 struct TaskBase : ITask,
                   vvv::IntrusiveListNode<TaskBase> {
   //
