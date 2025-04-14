@@ -121,6 +121,7 @@ TEST_SUITE(MultiThreadTimers) {
     mt.Start();
 
     static constexpr size_t kTimers = 5;
+    std::array<size_t, kTimers> delays = {5, 2, 3, 1, 4};
 
     size_t c = 0;
 
@@ -128,7 +129,7 @@ TEST_SUITE(MultiThreadTimers) {
 
     wg.Add(kTimers);
 
-    for (size_t t = 1; t <= kTimers; ++t) {
+    for (auto t : delays) {
       runtime::SetTimer(mt, 1s * t, [&wg, &c, t] {
         ASSERT_EQ(c, t - 1);
         c = t;
