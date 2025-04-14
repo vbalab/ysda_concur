@@ -1,6 +1,6 @@
 #include "philosopher.hpp"
 
-#include <twist/test/body/inject_fault.hpp>
+#include <twist/assist/preempt.hpp>
 
 namespace dining {
 
@@ -36,7 +36,7 @@ void Philosopher::ReleaseForks() {
 
 void Philosopher::Think() {
   // Random pause or context switch
-  twist::test::body::InjectFault();
+  twist::assist::PreemptionPoint();
 }
 
 }  // namespace dining
