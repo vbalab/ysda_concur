@@ -41,7 +41,7 @@ TEST_SUITE(StressRendezvousChannel) {
 
   ///
 
-  TWIST_RANDOMIZE(SingleProducerSingleConsumer, 10s) {
+  TWIST_STRESS_TEST(SingleProducerSingleConsumer, 10s) {
     runtime::MultiThread mt{4};
     mt.Start();
 
@@ -112,7 +112,7 @@ TEST_SUITE(StressRendezvousChannel) {
 
   ///
 
-  TWIST_RANDOMIZE(MultipleProducersMultupleConsumers, 10s) {
+  TWIST_STRESS_TEST(MultipleProducersMultupleConsumers, 10s) {
     const size_t num_producers = 1 + twist::test::body::Choose(5);
     const size_t num_consumers = 1 + twist::test::body::Choose(5);
 

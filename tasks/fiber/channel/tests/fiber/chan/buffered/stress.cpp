@@ -41,7 +41,7 @@ TEST_SUITE(StressBufferedChannel) {
 
   ///
 
-  TWIST_RANDOMIZE(SingleProducerSingleConsumer, 10s) {
+  TWIST_STRESS_TEST(SingleProducerSingleConsumer, 10s) {
     const size_t buffer_size = 1 + twist::test::body::Choose(5);
 
     runtime::MultiThread mt{4};
@@ -114,7 +114,7 @@ TEST_SUITE(StressBufferedChannel) {
 
   ///
 
-  TWIST_RANDOMIZE(MultipleProducersMultupleConsumers, 10s) {
+  TWIST_STRESS_TEST(MultipleProducersMultupleConsumers, 10s) {
     const size_t num_producers = 1 + twist::test::body::Choose(5);
     const size_t num_consumers = 1 + twist::test::body::Choose(5);
     const size_t buffer_size = 1 + twist::test::body::Choose(5);
