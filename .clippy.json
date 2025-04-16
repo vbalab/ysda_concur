@@ -35,6 +35,7 @@
     "sure-stack-src/source",
     "futex_like-src/source",
     "spin_wait-src/source",
+    "twist-src/library/build/source",
     "twist-src/library/thread/plain/source",
     "twist-src/library/trace/source",
     "twist-src/library/wheels/source",
