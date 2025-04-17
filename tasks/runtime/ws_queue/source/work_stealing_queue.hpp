@@ -3,8 +3,6 @@
 #include <array>
 #include <span>
 
-// Single-Producer / Multi-Consumer Ring Buffer
-
 template <typename Task, size_t Capacity>
 class WorkStealingQueue {
   struct Slot {
