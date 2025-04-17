@@ -1,6 +1,6 @@
 # Work-Stealing Queue
 
-Реализуйте [`WorkStealingQueue`](source/work_stealing_queue.hpp), которая послужит локальной очередью задач для потоков-воркеров шардированного пула потоков.
+Реализуйте [`WorkStealingQueue`](source/work_stealing_queue.hpp), которая будет служить локальной очередью задач для потоков-воркеров шардированного пула потоков.
 
 ## Данные
 
