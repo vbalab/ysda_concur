@@ -229,6 +229,7 @@ runtime::Tasks(rt).Submit([] { /* ... */ });
 - часы из `twist::ed::std::chrono::`
 - `wait_for` / `wait_until` у `twist::ed::std::condition_variable`
 - `sleep_for` из `twist::ed::std::this_thread::`
+- `WaitTimed` из `twist::ed::futex`
 
 #### Лок-фри `TimerThread`
 
