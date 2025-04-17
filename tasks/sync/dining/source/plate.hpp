@@ -11,14 +11,14 @@ class Plate {
  public:
   void Access() {
     // Enter
-    [[maybe_unused]] bool exclusive = exclusive_.exchange(true);
+    [[maybe_unused]] bool exclusive = !accessing_.exchange(true);
     TWIST_ASSERT_M(exclusive, "Mutual exclusion violated");
     // Exit
-    exclusive_.store(false);
+    accessing_.store(false);
   }
 
  private:
-  twist::ed::std::atomic<bool> exclusive_ = false;
+  twist::ed::std::atomic<bool> accessing_{false};
 };
 
 }  // namespace dining
