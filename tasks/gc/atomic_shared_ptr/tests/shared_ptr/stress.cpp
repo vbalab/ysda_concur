@@ -8,30 +8,30 @@
 using namespace gc;  // NOLINT
 
 TEST_SUITE(StressAtomicSharedPtr) {
-  void Race() {
+  TWIST_STRESS_TEST(StoreLoad, 10s) {
     AtomicSharedPtr<std::string> asp;
 
     asp.Store(MakeShared<std::string>("Initial"));
 
     twist::ed::std::thread reader([&] {
-      auto sp = asp.Load();
-      ASSERT_TRUE(sp);
+      course::test::TimeBudget budget;
+
+      while (budget) {
+        auto sp = asp.Load();
+        ASSERT_TRUE(sp);
+      }
     });
 
     twist::ed::std::thread writer([&] {
-      asp.Store(MakeShared<std::string>("Rewritten"));
+      course::test::TimeBudget budget;
+
+      while (budget) {
+        asp.Store(MakeShared<std::string>("Writer"));
+      }
     });
 
     reader.join();
     writer.join();
-  }
-
-  TWIST_STRESS_TEST(StoreLoad, 10s) {
-    course::test::TimeBudget budget;
-
-    while (budget) {
-      Race();
-    }
   }
 }
 
