@@ -24,7 +24,7 @@
       "profiles": [
         "FaultyThreadASan",
         "FaultyThreadTSan",
-        "Fiber"
+        "Matrix"
       ]
     },
     {
@@ -67,7 +67,7 @@
       "profiles": [
         "FaultyThreadASan",
         "FaultyThreadTSan",
-        "Fiber"
+        "Matrix"
       ]
     }
   ]

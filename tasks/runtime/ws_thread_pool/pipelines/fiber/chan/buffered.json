@@ -23,7 +23,8 @@
       ],
       "profiles": [
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Matrix"
       ]
     }
   ]
