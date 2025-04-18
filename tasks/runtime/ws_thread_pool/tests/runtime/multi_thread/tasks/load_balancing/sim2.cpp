@@ -3,8 +3,8 @@
 
 #include <exe/thread/wait_group.hpp>
 
-#include <concur/test/twist.hpp>
-#include <concur/test/time_budget.hpp>
+#include <course/test/twist.hpp>
+#include <course/test/time_budget.hpp>
 
 #include <twist/build.hpp>
 
@@ -51,7 +51,7 @@ void ExternalSubmits() {
   runtime::MultiThread pool{kThreads};
   pool.Start();
 
-  concur::test::TimeBudget time_budget;
+  course::test::TimeBudget time_budget;
   size_t iter = 0;
 
   while (time_budget) {
@@ -90,7 +90,7 @@ void InternalSubmits() {
   runtime::MultiThread pool{kThreads};
   pool.Start();
 
-  concur::test::TimeBudget time_budget;
+  course::test::TimeBudget time_budget;
   size_t iter = 0;
 
   while (time_budget) {
@@ -136,7 +136,7 @@ void MixedSubmits() {
   runtime::MultiThread pool{6};
   pool.Start();
 
-  concur::test::TimeBudget time_budget;
+  course::test::TimeBudget time_budget;
   size_t iter = 0;
 
   while (time_budget) {
