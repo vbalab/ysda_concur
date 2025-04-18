@@ -6,6 +6,7 @@
 - [fiber/channel](/tasks/fiber/channel)  
 - [runtime/intrusive](/tasks/runtime/intrusive)
 - [runtime/ws_queue](/tasks/runtime/ws_queue)
+- [рекомендуется] [gc/hazard_ptr](/tasks/gc/hazard_ptr)
 
 ----
 
@@ -261,10 +262,14 @@ Bird's-eye view
 
 #### Maintenance
 
+##### GC
+
 (опционально)
 
-Воркер, который не нашел задач для исполнения, может заняться [сборкой мусора](https://github.com/golang/go/blob/9effeeab27de2a8f75a1050ce879ba8db3abb406/src/runtime/proc.go#L3297): почистить тред-локальный список запланированных
-на удаление объектов в менеджере памяти [hazard pointers](/tasks/gc/hazard_ptr).
+Воркер, который не нашел задач для исполнения, может заняться [сборкой мусора](https://github.com/golang/go/blob/9effeeab27de2a8f75a1050ce879ba8db3abb406/src/runtime/proc.go#L3297), в случае HP – почистить локальный список запланированных
+на удаление объектов.
+
+Состояние GC в HP уже шардировано, так что каждому компоненту найдется подходящее место в пуле потоков.
 
 #### Idle
 
