@@ -290,7 +290,7 @@ Bird's-eye view
 ### Work Stealing
 
 - [Scheduling Multithreaded Computations by Work Stealing](https://dl.acm.org/doi/10.1145/324133.324234)
-- https://en.wikipedia.org/wiki/Work_stealing
+- [Taskflow: A Lightweight Parallel and Heterogeneous Task Graph Computing System](https://taskflow.github.io/papers/tpds21-taskflow.pdf)
 
 ### Дизайн
 
