@@ -99,7 +99,7 @@ Bird's-eye view
 
 #### Локальная очередь
 
-[`WorkStealingQueue`](source/exe/runtime/tp/fast/queues/work_stealing_queue.hpp)
+[`WorkStealingQueue`](source/exe/runtime/multi_thread/v2/ws/work_stealing_queue.hpp)
 
 Циклический буфер фиксированной емкости для локального планирования задач.
 
@@ -118,13 +118,15 @@ Bird's-eye view
 
 #### Глобальная очередь
 
-[`GlobalQueue`](source/exe/runtime/tp/fast/queues/global_queue.hpp)
+[`GlobalQueue`](source/exe/runtime/multi_thread/v2/ws/global_queue.hpp)
 
 Разделяемая очередь задач неограниченной емкости
 - принимает задачи от `Submit` из внешних потоков,
 - помогает балансировать задачи между воркерами.
 
 #### Координатор
+
+[`Coordinator`](source/exe/runtime/multi_thread/v2/ws/coordinator.hpp)
 
 Компонент, координирующий воровство задач, парковку простаивающих без задач воркеров в `PickNext` и пробуждение воркеров в `Submit`.
 
