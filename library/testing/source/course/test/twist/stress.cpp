@@ -38,7 +38,7 @@ void Test(TestBody body, Params) {
   auto result = simulator.Run(body);
 
   if (result.Failure()) {
-    static const size_t kNotTooLarge = 256;
+    static const size_t kNotTooLarge = 4096;
 
     if (result.iters < kNotTooLarge) {
       auto replay = TryRecord(body, scheduler);
@@ -47,9 +47,10 @@ void Test(TestBody body, Params) {
       }
 
       ::twist::sim::Print(body, replay.schedule);
-
-      FAIL_TEST(sim::FormatFailure(result));
     }
+
+    FAIL_TEST(sim::FormatFailure(result));
+
   } else {
     // Report
     fmt::println("Context switches injected: {}", scheduler.PreemptCount());
