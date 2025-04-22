@@ -110,7 +110,7 @@ project_log("FetchContent: vvv")
 FetchContent_Declare(
         vvv
         GIT_REPOSITORY https://gitlab.com/Lipovsky/vvv.git
-        GIT_TAG 6acc274f94a81cf618dd5b47b6f52a83503a66e0
+        GIT_TAG 9889f40c587b9498ccfcdcf6c4e305173fffb50b
 )
 FetchContent_MakeAvailable(vvv)
 
