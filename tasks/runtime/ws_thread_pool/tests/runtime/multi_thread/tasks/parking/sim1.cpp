@@ -5,18 +5,13 @@
 
 #include <course/test/twist.hpp>
 
-#include <twist/build.hpp>
 #include <twist/sim.hpp>
 
 #include <twist/ed/std/chrono.hpp>
 #include <twist/ed/std/random.hpp>
-#include <twist/ed/std/thread.hpp>
 
 #include <twist/test/body/assert.hpp>
 #include <twist/test/body/choose.hpp>
-
-#include <fmt/core.h>
-#include <fmt/std.h>
 
 #include <chrono>
 
