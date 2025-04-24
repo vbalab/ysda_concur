@@ -346,12 +346,8 @@
       ]
     }
   ],
-  "lint_files": [
-    "exe"
-  ],
-  "submit_files": [
-    "exe"
-  ],
+  "lint_files": ["exe"],
+  "submit_files": ["exe"],
   "do_not_change_files": [
     "exe/runtime/multi_thread.hpp"
   ],
