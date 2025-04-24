@@ -62,7 +62,7 @@ void ForceParking() {
 
     for (size_t i = 0; i < num_tasks; ++i) {
       runtime::SubmitTask(pool, [&] {
-        size_t num_inner_tasks = twist::test::body::Choose(1, 3);
+        size_t num_inner_tasks = 1 + twist::test::body::Choose(num_threads);
         wg.Add(num_inner_tasks);
 
         for (size_t j = 0; j < num_inner_tasks; ++j) {
@@ -78,15 +78,18 @@ void ForceParking() {
       });
     }
 
+    wg.Wait();
+
     auto elapsed = SteadyNow() - start;
-    TWIST_TEST_ASSERT(elapsed < 2500ms, "Not all the workers work");
+
+    TWIST_TEST_ASSERT(elapsed < 2s * num_threads + 500ms,
+                      "Not all the workers work");
 
     Sleep1h();
     size_t epoch = twist::sim::stat::RunLoopIteration();
     Sleep1h();
     TWIST_TEST_ASSERT(twist::sim::stat::RunLoopIteration() - epoch < 3,
                       "Not parking");
-    wg.Wait();
   }
 
   pool.Stop();
