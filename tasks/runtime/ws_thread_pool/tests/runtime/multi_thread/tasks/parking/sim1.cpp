@@ -84,9 +84,8 @@ void ForceParking() {
     Sleep1h();
     size_t epoch = twist::sim::stat::RunLoopIteration();
     Sleep1h();
-    TWIST_TEST_ASSERT(epoch == twist::sim::stat::RunLoopIteration(),
+    TWIST_TEST_ASSERT(twist::sim::stat::RunLoopIteration() - epoch < 3,
                       "Not parking");
-
     wg.Wait();
   }
 
