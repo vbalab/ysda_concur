@@ -106,6 +106,14 @@
     },
     {
       "targets": [
+        "runtime_multi_thread_tasks_parking_1_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "runtime_multi_thread_timers_unit_tests"
       ],
       "profiles": [
@@ -338,11 +346,14 @@
       ]
     }
   ],
-  "lint_files": ["exe"],
-  "submit_files": ["exe"],
+  "lint_files": [
+    "exe"
+  ],
+  "submit_files": [
+    "exe"
+  ],
   "do_not_change_files": [
     "exe/runtime/multi_thread.hpp"
   ],
-  "censor": [
-  ]
+  "censor": []
 }
