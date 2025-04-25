@@ -31,7 +31,7 @@ services:
 
 ### Шаг 1
 
-`perf` - это утилита Linux, позволяющая получать подробную информацию об исполнении программы.
+`perf` – это утилита Linux, позволяющая получать подробную информацию об исполнении программы.
 
 В этом шаге мы установим `perf` внутрь докер-контейнера.
 
@@ -94,22 +94,22 @@ stackcollapse-perf out.perf > out.folded
 
 Для визуализации можно использовать следующие инструменты:
 
-- `flamegraph` - уже установленная в контейнер утилита. Генерирует SVG по сжатым данным
+- `flamegraph` – уже установленная в контейнер утилита. Генерирует SVG по сжатым данным
 
   ```bash
   flamegraph out.folded > flame.svg
   ```
 
-- [Speedscope](https://www.speedscope.app) - веб-приложение для отрисовки flame graph'ов. Поддерживает как исходные, так и сжатые данные
+- [Speedscope](https://www.speedscope.app) – веб-приложение для отрисовки flame graph'ов. Поддерживает как исходные, так и сжатые данные
 
-- `perf script record flamegraph` - встроенная в `perf` команда. Генерирует HTML по исходным данным
+- `perf script record flamegraph` – встроенная в `perf` команда. Генерирует HTML по исходным данным
 
 ## Советы
 
 - При работе с `perf` и `stackcollapse-perf` данные переходят из одной формы в другую. Используйте следующие соглашения, чтобы понимать что к чему относится:
-  - `<filename>.raw` - результат `perf record`
-  - `<filename>.perf` - результат `perf script`
-  - `<filename>.folded` - результат `stackcollapse-perf`
+  - `<filename>.raw` – результат `perf record`
+  - `<filename>.perf` – результат `perf script`
+  - `<filename>.folded` – результат `stackcollapse-perf`
 
 ## Полезные ссылки
 
