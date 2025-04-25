@@ -37,7 +37,7 @@ TEST_SUITE(RandomizeLockFreeQueue) {
   };
 
   TWIST_RANDOMIZE(Chan, 10s) {
-    const size_t num_pushes = twist::test::body::Choose(1, 6);
+    const size_t num_pushes = twist::test::body::Choose(1, 10);
 
     LockFreeQueue<TestMessage> messages;
 
@@ -80,7 +80,7 @@ TEST_SUITE(RandomizeLockFreeQueue) {
 
   TWIST_RANDOMIZE(PushPop, 30s) {
     const size_t num_threads = twist::test::body::Choose(2, 6);
-    const size_t num_pushes = twist::test::body::Choose(1, 5);
+    const size_t num_pushes = twist::test::body::Choose(1, 10);
 
     LockFreeQueue<TestMessage> messages;
 
