@@ -45,6 +45,10 @@ add_task_test(runtime_multi_thread_tasks_load_balancing_2_tests tests/runtime/mu
 
 add_task_test(runtime_multi_thread_tasks_parking_1_tests tests/runtime/multi_thread/tasks/parking/sim1.cpp)
 
+#### Fairness
+
+add_task_test(runtime_multi_thread_tasks_fairness_tests tests/runtime/multi_thread/tasks/fairness.cpp)
+
 ### Timers
 
 add_task_test(runtime_multi_thread_timers_unit_tests tests/runtime/multi_thread/timers/unit.cpp)

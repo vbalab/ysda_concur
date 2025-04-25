@@ -2,15 +2,6 @@
   "tests": [
     {
       "targets": [
-        "runtime_multi_thread_tasks_unit_tests"
-      ],
-      "profiles": [
-        "Debug",
-        "DebugASan"
-      ]
-    },
-    {
-      "targets": [
         "runtime_multi_thread_tasks_load_balancing_1_tests"
       ],
       "profiles": [
