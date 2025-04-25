@@ -827,7 +827,7 @@ TEST_SUITE(Futures) {
     bool fail = false;
 
     std::move(first) 
-        | future::OrElse([&](std::error_code e) -> future::TryFuture<int, std::error_code> {
+        | future::OrElse([&](std::error_code e) {
             ASSERT_EQ(e, TimeoutError());
             fail = true;
             return future::Err<int>(e);
