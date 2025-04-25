@@ -24,17 +24,28 @@ class TimeBudget {
     start_ = Clock::now();
   }
 
+  TimeBudget(Units budget, Units margin)
+      : budget_(budget), safe_margin_(margin) {
+    start_ = Clock::now();
+  }
+
   TimeBudget()
       : TimeBudget(::wheels::test::TestTimeLeft()) {
   }
 
-  bool KeepRunning() {
-    static const Units kSafeMargin = std::chrono::milliseconds(250);
+  static TimeBudget TimeBudgetWithMargin(Units budget, Units margin) {
+    return TimeBudget(budget, margin);
+  }
 
+  static TimeBudget TimeBudgetWithMargin(Units margin) {
+    return TimeBudget(::wheels::test::TestTimeLeft(), margin);
+  }
+
+  bool KeepRunning() {
     ++count_;
     if (count_ == batch_) {
       Adapt();
-      return TimeLeft() > kSafeMargin;
+      return TimeLeft() > safe_margin_;
     } else {
       return true;
     }
@@ -75,6 +86,7 @@ class TimeBudget {
 
  private:
   const Units budget_;
+  const Units safe_margin_{std::chrono::milliseconds(250)};
   Clock::time_point start_;
 
   ::wheels::StopWatch<> batch_timer_;

@@ -64,7 +64,7 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 
     ValueGenerator values{index};
 
-    course::test::TimeBudget budget;
+    auto budget = course::test::TimeBudget::TimeBudgetWithMargin(1s);
 
     for (size_t iter = 0; budget; ++iter) {
       // Choose batch size
@@ -105,19 +105,19 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 //////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(StressLockFreeQueue) {
-  TWIST_STRESS_TEST(Stress1, 5s) {
+  TWIST_STRESS_TEST(Stress1, 6s) {
     StressTest(2, 2);
   }
 
-  TWIST_STRESS_TEST(Stress2, 5s) {
+  TWIST_STRESS_TEST(Stress2, 6s) {
     StressTest(5, 1);
   }
 
-  TWIST_STRESS_TEST(Stress3, 5s) {
+  TWIST_STRESS_TEST(Stress3, 6s) {
     StressTest(5, 3);
   }
 
-  TWIST_STRESS_TEST(Stress4, 5s) {
+  TWIST_STRESS_TEST(Stress4, 6s) {
     StressTest(5, 5);
   }
 }
