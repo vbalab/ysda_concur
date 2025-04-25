@@ -30,7 +30,7 @@ using ::twist::sim::sched::RandomScheduler;
 using ::twist::sim::sched::PctScheduler;
 using ::twist::sim::Simulator;
 
-::twist::sim::Result RunWithLimit(Simulator& simulator, TestBody body, size_t limit = 4096) {
+::twist::sim::Result RunWithLimit(Simulator& simulator, TestBody body, size_t limit) {
   simulator.Start(body);
   size_t iters = simulator.RunFor(limit);
 
@@ -41,7 +41,7 @@ using ::twist::sim::Simulator;
 
     Simulator replay_simulator{simulator.Scheduler()};
 
-    static const size_t kReplayIterLimit = 512;
+    static const size_t kReplayIterLimit = 1024;
 
     replay_simulator.Start(body);
     replay_simulator.Silent(true);
@@ -65,10 +65,12 @@ using ::twist::sim::Simulator;
   }
 }
 
+static const size_t kTestSizeLimit = 16'384;
+
 size_t EstimateSize(TestBody body) {
   ::twist::sim::sched::RandomScheduler scheduler;
   ::twist::sim::Simulator simulator{&scheduler};
-  auto result = RunWithLimit(simulator, body);
+  auto result = RunWithLimit(simulator, body, kTestSizeLimit);
   return result.iters;
 };
 
@@ -90,8 +92,6 @@ void Check(TestBody body, Params params) {
   }
 
   {
-    static const size_t kTestSizeLimit = 10'000;
-
     if (EstimateSize(body) > kTestSizeLimit) {
       FAIL_TEST("Test is too large for randomized testing: >" << kTestSizeLimit << " steps");
     }
@@ -108,12 +108,12 @@ void Check(TestBody body, Params params) {
   do {
     Simulator simulator{&scheduler};
 
-    auto result = RunWithLimit(simulator, body);
+    auto result = RunWithLimit(simulator, body, kTestSizeLimit);
 
     ++sim_count;
 
     if (result.Failure()) {
-      static const size_t kNotTooLarge = 512;
+      static const size_t kNotTooLarge = 1024;
 
       if (result.iters < kNotTooLarge) {
         auto replay = TryRecord(body, scheduler);
