@@ -18,27 +18,29 @@ class TimeBudget {
 
   static constexpr Units kBatchThreshold = std::chrono::milliseconds(10);
 
+  static constexpr Units kDefaultSafeMargin = std::chrono::milliseconds(250);
+
  public:
-  TimeBudget(Units budget)
-      : budget_(budget) {
-    start_ = Clock::now();
-  }
+  // Constructors
 
-  TimeBudget(Units budget, Units margin)
-      : budget_(budget), safe_margin_(margin) {
-    start_ = Clock::now();
-  }
-
+  // Default: inherit current test time limit
   TimeBudget()
-      : TimeBudget(::wheels::test::TestTimeLeft()) {
+      : TimeBudget(GetCurrentTestTimeLimit(), kDefaultSafeMargin) {
   }
 
-  static TimeBudget TimeBudgetWithMargin(Units budget, Units margin) {
-    return TimeBudget(budget, margin);
+  // Explicit test budget (=> default safe margin)
+  explicit TimeBudget(Units budget)
+      : TimeBudget(budget, kDefaultSafeMargin) {
   }
 
-  static TimeBudget TimeBudgetWithMargin(Units margin) {
-    return TimeBudget(::wheels::test::TestTimeLeft(), margin);
+  // Static constructors
+
+  static TimeBudget Set(Units budget) {
+    return TimeBudget(budget, kDefaultSafeMargin);
+  }
+
+  static TimeBudget TestTimeLimitWithMargin(Units safe_margin) {
+    return TimeBudget(GetCurrentTestTimeLimit(), safe_margin);
   }
 
   bool KeepRunning() {
@@ -56,6 +58,15 @@ class TimeBudget {
   }
 
  private:
+  TimeBudget(Units budget, Units safe_margin)
+      : budget_(budget), safe_margin_(safe_margin) {
+    start_ = Clock::now();
+  }
+
+  static Units GetCurrentTestTimeLimit() {
+    return ::wheels::test::TestTimeLeft();
+  }
+
   void Adapt() {
     auto elapsed = batch_timer_.Elapsed();
 
@@ -86,7 +97,7 @@ class TimeBudget {
 
  private:
   const Units budget_;
-  const Units safe_margin_{std::chrono::milliseconds(250)};
+  const Units safe_margin_;
   Clock::time_point start_;
 
   ::wheels::StopWatch<> batch_timer_;

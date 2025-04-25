@@ -64,7 +64,7 @@ void StressTest(size_t threads, size_t batch_size_limit) {
 
     ValueGenerator values{index};
 
-    auto budget = course::test::TimeBudget::TimeBudgetWithMargin(1s);
+    auto budget = course::test::TimeBudget::TestTimeLimitWithMargin(1s);
 
     for (size_t iter = 0; budget; ++iter) {
       // Choose batch size
