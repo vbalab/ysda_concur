@@ -32,6 +32,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <ranges>
 
 using namespace exe;
 using namespace std::chrono_literals;
@@ -86,21 +87,22 @@ void StressTestPipeline() {
     std::atomic_size_t counter2 = 0;
     std::atomic_size_t counter3 = 0;
 
-    std::vector<future::Future<Unit>> futs;
-
-    for (size_t j = 0; j < pipelines; ++j) {
-      auto f = future::Spawn(mt, [&] { ++counter1; return unit; })
-               | future::Map([&](Unit) {
-                   ++counter2;
-                   return unit;
-                 })
-               | future::Map([&](Unit) {
-                   ++counter3;
-                   return unit;
-                 });
-
-      futs.push_back(std::move(f));
-    }
+    auto futs = std::views::iota(0ul, pipelines)
+                | std::views::transform([&](size_t) {
+                    return future::Spawn(mt, [&] {
+                        ++counter1;
+                        return unit;
+                      })
+                    | future::Map([&](Unit) {
+                        ++counter2;
+                        return unit;
+                      })
+                    | future::Map([&](Unit) {
+                        ++counter3;
+                        return unit;
+                      });
+                  })
+                | std::ranges::to<std::vector>();
 
     for (auto&& f : futs) {
       future::Get(std::move(f));
