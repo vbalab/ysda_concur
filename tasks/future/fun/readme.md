@@ -749,6 +749,7 @@ auto f = future::Just() | future::Via(rt) | future::Map([] {
 
 - https://www.haskell.org/
 - [A Gentle Introduction to Haskell](https://www.haskell.org/tutorial/)
+- [The Evolution of a Haskell Programmer](https://people.willamette.edu/~fruehr/haskell/evolution.html)
 
 ### Linear types
 
