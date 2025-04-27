@@ -1055,7 +1055,7 @@ TEST_SUITE(Futures) {
         | future::Via(loop)
         | future::FlatMap([&](Unit) {
             flat_map = true;
-            return future::Value(unit);
+            return future::Just();
           })
         | future::Map([&](Unit u) {
             map1 = true;
