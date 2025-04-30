@@ -116,9 +116,9 @@ void QuitExample() {
     fiber::RendezvousChannel<int> nums;
     fiber::RendezvousChannel<Quit> quit;
 
-    // Producers
-
     example.Add(2);
+
+    // Producer
 
     fiber::Go([&example, nums, quit] mutable {
       Defer defer([&] {
@@ -136,12 +136,12 @@ void QuitExample() {
       }
     });
 
-    {
-      // Producer
+    // Consumer
 
+    {
       for (size_t i = 0; i < 10; ++i) {
-        int v = nums.Receive();
-        fmt::println("v = {}", v);
+        int n = nums.Receive();
+        fmt::println("n = {}", n);
       }
 
       quit.Send({});
