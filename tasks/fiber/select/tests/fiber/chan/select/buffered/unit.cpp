@@ -10,8 +10,6 @@
 
 #include <wheels/test/framework.hpp>
 
-#include <tuple>
-
 #include <fmt/core.h>
 
 using namespace exe; // NOLINT
@@ -556,8 +554,13 @@ TEST_SUITE(BufferedChannelSelect) {
     fiber::BufferedChannel<MoveOnly> ys{1};
 
     fiber::Go(loop, [xs, ys] mutable {
-      xs.Receive();
-      ys.Receive();
+      fiber::Select(
+          xs.ReceiveClause(),
+          ys.ReceiveClause());
+
+      fiber::Select(
+          xs.ReceiveClause(),
+          ys.ReceiveClause());
     });
 
     fiber::Go(loop, [xs, ys] mutable {
@@ -616,8 +619,13 @@ TEST_SUITE(BufferedChannelSelect) {
     fiber::BufferedChannel<NonDefaultConstructible> ys{1};
 
     fiber::Go(loop, [xs, ys] mutable {
-      xs.Receive();
-      ys.Receive();
+      fiber::Select(
+          xs.ReceiveClause(),
+          ys.ReceiveClause());
+
+      fiber::Select(
+          xs.ReceiveClause(),
+          ys.ReceiveClause());
     });
 
     fiber::Go(loop, [xs, ys] mutable {

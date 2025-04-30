@@ -25,8 +25,6 @@
 #include <utility>
 #include <vector>
 
-static_assert(twist::build::kIsolatedSim);
-
 using namespace exe;  // NOLINT
 
 TEST_SUITE(StressBufferedChannelsSelect) {
