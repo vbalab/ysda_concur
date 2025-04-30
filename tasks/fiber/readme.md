@@ -7,3 +7,4 @@ Concurrency / Stackful fibers
 - [SleepFor](sleep_for)
 - [Mutex](mutex)
 - [Channel](channel)
+- [Select](select)
