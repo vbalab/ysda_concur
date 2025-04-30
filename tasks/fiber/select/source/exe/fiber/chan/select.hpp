@@ -5,8 +5,8 @@
 
 namespace exe::fiber {
 
-template <typename L, typename R>
-std::variant<typename L::ReturnType, typename R::ReturnType> Select(L, R) {
+template <typename LeftClause, typename RightClause>
+auto Select(LeftClause, RightClause) -> std::variant<typename LeftClause::ReturnType, typename RightClause::ReturnType> {
   std::abort();  // Not implemented
 }
 
