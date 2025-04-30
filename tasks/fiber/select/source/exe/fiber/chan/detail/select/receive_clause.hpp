@@ -6,7 +6,7 @@ namespace detail {
 
 template <typename T>
 struct ReceiveClause {
-  using ValueType = T;
+  using ReturnType = T;
 };
 
 }  // namespace detail

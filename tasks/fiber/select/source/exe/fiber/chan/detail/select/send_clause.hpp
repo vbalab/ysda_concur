@@ -1,12 +1,14 @@
 #pragma once
 
+#include <exe/unit.hpp>
+
 namespace exe::fiber {
 
 namespace detail {
 
 template <typename T>
 struct SendClause {
-  using ValueType = T;
+  using ReturnType = Unit;
 
   T& value;
 };
