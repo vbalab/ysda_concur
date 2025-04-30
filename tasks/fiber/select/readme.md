@@ -56,11 +56,11 @@ auto s = fiber::Select(
 
 Операция `Select` должна поддерживать произвольную комбинацию операций:
 
-- _Receive_ x _Receive_
-- _Receive_ x _Send_
-- _Send_ x _Send_
+- _Receive_ × _Receive_
+- _Receive_ × _Send_
+- _Send_ × _Send_
 
-Операция `Select` должна поддерживать произвольную комбинацию типов каналов (сейчас – `RendezvousChannel` и `BufferedChannel`)
+Операция `Select` должна поддерживать произвольную комбинацию типов каналов (сейчас – `RendezvousChannel` × `BufferedChannel`)
 
 Вместе с `Select` пользователь может выполнять `Send` и `Receive` напрямую над каналами.
 
