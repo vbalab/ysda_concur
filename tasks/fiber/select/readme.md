@@ -78,3 +78,7 @@ auto s = fiber::Select(
 Если `Select` выбрал другую альтернативу, то значение должно остаться нетронутым.
 
 Тип возвращаемого значения для `SendClause` – `Unit`.
+
+## Задание
+
+Реализуйте [`Select`](source/exe/fiber/chan/select.hpp).
