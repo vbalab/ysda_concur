@@ -113,11 +113,22 @@ TEST_SUITE(StressBufferedChannelsSelect) {
           auto v = values.Next();
           auto m = TwistMessage::New(v);
 
-          if (twist::test::body::Either()) {
-            std::swap(xs, ys);
-          }
+          size_t either = twist::test::body::Either(5);
 
-          fiber::Select(xs.SendClause(m), ys.SendClause(m));
+          switch (either) {
+            case 0:
+              xs.Send(std::move(m));
+              break;
+            case 1:
+              ys.Send(std::move(m));
+              break;
+            case 2:
+            case 3:
+              std::swap(xs, ys);
+            default:
+              fiber::Select(xs.SendClause(m),
+                            ys.SendClause(m));
+          }
 
           checksum.Produce(v);
         }
