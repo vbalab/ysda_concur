@@ -3,6 +3,7 @@
 ## Пререквизиты
 
 - [fiber/channel](/tasks/fiber/select)
+- [рекомендуется] [runtime/ws_thread_pool](/tasks/runtime/ws_thread_pool)
 
 ---
 
@@ -56,9 +57,9 @@ auto s = fiber::Select(
 
 Операция `Select` должна поддерживать произвольную комбинацию операций:
 
-- _Receive_ × _Receive_
-- _Receive_ × _Send_
-- _Send_ × _Send_
+- `ReceiveClause` × `ReceiveClause`
+- `ReceiveClause` × `SendClause`
+- `SendClause` × `SendClause`
 
 Операция `Select` должна поддерживать произвольную комбинацию типов каналов (сейчас – `RendezvousChannel` × `BufferedChannel`)
 
@@ -84,4 +85,4 @@ auto s = fiber::Select(
 
 #### Аллокации
 
-Реализация `Select` не должна выполнять динамических аллокаций памяти
+Реализация `Select` не должна выполнять динамических аллокаций памяти.
