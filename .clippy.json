@@ -95,6 +95,12 @@
     },
     {
       "patterns": [
+        "<twist/wheels/"
+      ],
+      "hint": "Do not include / use Twist internals"
+    },
+    {
+      "patterns": [
         "<wheels/",
         "WHEELS_"
       ],
