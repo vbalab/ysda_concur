@@ -184,6 +184,86 @@ TEST_SUITE(StressRendezvousChannelsSelect) {
     mt.Stop();
   }
 
+  TWIST_STRESS_TEST(SelectRecvSendVsSelectRecvSend, 10s) {
+    const size_t kNumPairs = 3;
+
+    runtime::MultiThread mt{4};
+    mt.Start();
+
+    fiber::RendezvousChannel<TwistMessage> xs;
+    fiber::RendezvousChannel<TwistMessage> ys;
+
+    twist::test::body::CheckSum<Value> checksum;
+
+    thread::WaitGroup wg;
+
+    Countdown countdown{kNumPairs * 2};
+    twist::ed::std::atomic_bool shutdown{false};
+
+    auto participant = [&](auto xs, auto ys) {
+      ValueGenerator values;
+
+      course::test::TimeBudget budget;
+
+      while (true) {
+        auto vy = values.Next();
+        auto my = TwistMessage::New(vy);
+
+        if (!budget) {
+          if (!shutdown.exchange(true)) {
+            countdown.Down();
+            ys.Send(TwistMessage::New(kPoisonPill));
+            break;
+          }
+        }
+
+        auto s = fiber::Select(xs.ReceiveClause(),
+                               ys.SendClause(my));
+
+        if (s.index() == 0) {
+          // ReceiveClause
+
+          auto mx = std::get<0>(std::move(s));
+          auto vx = mx.Read();
+
+          if (vx != kPoisonPill) {
+            // Value
+            checksum.Consume(vx);
+          } else {
+            // Poison pill
+            if (!countdown.Down()) {
+              ys.Send(TwistMessage::New(kPoisonPill));
+            }
+            break;
+          }
+        } else {
+          // SendClause
+          checksum.Produce(vy);
+        }
+      }
+
+      wg.Done();
+    };
+
+    wg.Add(2 * kNumPairs);
+
+    for (size_t i = 0; i < kNumPairs; ++i) {
+      fiber::Go(mt, [&, xs, ys] mutable {
+        participant(xs, ys);
+      });
+
+      fiber::Go(mt, [&, xs, ys] mutable {
+        participant(ys, xs);
+      });
+    }
+
+    wg.Wait();
+
+    TWIST_TEST_ASSERT(checksum.Validate(), "Checksum mismatch");
+
+    mt.Stop();
+  }
+
   auto ChooseTwo(size_t alts) -> std::tuple<size_t, size_t> {
     size_t i = twist::test::body::Either(alts);
 

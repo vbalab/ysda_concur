@@ -421,6 +421,63 @@ TEST_SUITE(RandomizeRendezvousChannelsSelect) {
     mt.Stop();
   }
 
+  TWIST_RANDOMIZE(SelectRecvSendVsSelectRecvSend, 10s) {
+    const size_t num_pairs = twist::test::body::Choose(1, 5);
+    const size_t num_rounds = twist::test::body::Choose(1, 5);
+
+    runtime::MultiThread mt{4};
+    mt.Start();
+
+    fiber::RendezvousChannel<TwistMessage> xs;
+    fiber::RendezvousChannel<TwistMessage> ys;
+
+    twist::test::body::CheckSum<Value> checksum;
+
+    thread::WaitGroup wg;
+
+    auto participant = [&](auto xs, auto ys) {
+      ValueGenerator values;
+
+      for (size_t r = 0; r < num_rounds; ++r) {
+        auto vy = values.Next();
+        auto my = TwistMessage::New(vy);
+
+        auto s = fiber::Select(xs.ReceiveClause(),
+                               ys.SendClause(my));
+
+        if (s.index() == 0) {
+          // ReceiveClause
+          auto mx = std::get<0>(std::move(s));
+          auto vx = mx.Read();
+          checksum.Consume(vx);
+        } else {
+          // SendClause
+          checksum.Produce(vy);
+        }
+      }
+
+      wg.Done();
+    };
+
+    wg.Add(2 * num_pairs);
+
+    for (size_t i = 0; i < num_pairs; ++i) {
+      fiber::Go(mt, [&, xs, ys] mutable {
+        participant(xs, ys);
+      });
+
+      fiber::Go(mt, [&, xs, ys] mutable {
+        participant(ys, xs);
+      });
+    }
+
+    wg.Wait();
+
+    TWIST_TEST_ASSERT(checksum.Validate(), "Checksum mismatch");
+
+    mt.Stop();
+  }
+
   auto ChooseTwo(size_t alts) -> std::tuple<size_t, size_t> {
     size_t i = twist::test::body::Either(alts);
 
