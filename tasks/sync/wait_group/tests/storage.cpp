@@ -7,6 +7,8 @@
 #include <twist/assist/shared.hpp>
 #include <twist/test/body/assert.hpp>
 
+#include <vector>
+
 TEST_SUITE(WaitGroup) {
 
   /*
@@ -77,6 +79,29 @@ TEST_SUITE(WaitGroup) {
 
     t1.join();
     t2.join();
+  }
+
+  TWIST_RANDOMIZE(TwoDone, 5s) {
+    std::vector<twist::ed::std::thread> ts;
+  
+    WaitGroup* wg = new WaitGroup{};
+  
+    static constexpr size_t kNumTasks = 2;
+  
+    for (size_t i = 0; i < kNumTasks; ++i) {
+      wg->Add(1);
+  
+      ts.emplace_back([&wg] {
+        wg->Done();
+      });
+    }
+  
+    wg->Wait();
+    delete wg;
+  
+    for (auto& t : ts) {
+      t.join();
+    }
   }
 }
 
