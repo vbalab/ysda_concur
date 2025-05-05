@@ -3,7 +3,6 @@
 ## Пререквизиты
 
 - [runtime/intrusive](/tasks/runtime/intrusive)
-- [fiber/mutex](/tasks/fiber/mutex) 
 - [future/fun](/tasks/future/fun)
 
 ---
@@ -12,6 +11,7 @@
 
 ```cpp
 void GetExample() {
+  // Ленивая фьюча без явно установленного рантайма
   auto f = future::Just() 
             | future::After(1s) 
             | future::Map([](Unit) {
@@ -19,7 +19,7 @@ void GetExample() {
                 return unit;
               });
   
-  future::Get(std::move(f));
+  future::Get(std::move(f));  // Запускаем вычисление в рантайме текущего потока
   // <- Через 1s напечатано `Hello`
 }
 ```
@@ -67,9 +67,9 @@ void FiberExample() {
 
 ## Задание
 
-- Перенесите интрузивные `MultiThread` и `Sandbox`
-- Перенесите реализацию файберов и примитивы синхронизации для них
-- Реализуйте `RunLoop`
+1) Перенесите интрузивные `MultiThread` и `Sandbox`
+2) Перенесите файберы
+3) Реализуйте `RunLoop`
 
 ### Требования
 
