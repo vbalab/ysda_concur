@@ -53,6 +53,7 @@ add_task_test(runtime_multi_thread_timers_stress_tests tests/runtime/multi_threa
 add_task_test(runtime_run_loop_unit_tests tests/runtime/run_loop/unit.cpp)
 add_task_test(runtime_run_loop_intrusive_tests tests/runtime/run_loop/intrusive.cpp)
 add_task_test(runtime_run_loop_random_tests tests/runtime/run_loop/random.cpp)
+add_task_test(runtime_run_loop_stress_tests tests/runtime/run_loop/stress.cpp)
 add_task_test(runtime_run_loop_sim_tests tests/runtime/run_loop/sim.cpp)
 
 # Fibers

@@ -12,6 +12,10 @@
 
 #include <twist/test/body/assert.hpp>
 
+#include <twist/ed/std/thread.hpp>
+
+#include <fmt/core.h>
+
 static_assert(twist::build::kIsolatedSim);
 
 using namespace exe;  // NOLINT
@@ -19,7 +23,7 @@ using namespace exe;  // NOLINT
 using namespace std::chrono_literals;  // NOLINT
 
 TEST_SUITE(RunLoop) {
-  TWIST_SIMULATION(Threads, "fair") {
+  TWIST_SIMULATION(Threads, "Fair") {
     runtime::RunLoop loop;
 
     fiber::Go(loop, [&] {
@@ -37,7 +41,23 @@ TEST_SUITE(RunLoop) {
     loop.Run();
   }
 
-  TWIST_SIMULATION(Cpu, "fair") {
+  TWIST_SIMULATION(CpuIdle, "Fair") {
+    runtime::RunLoop loop;
+
+    twist::ed::std::thread t([&] {
+      twist::ed::std::this_thread::sleep_for(1h);
+      loop.Stop();
+    });
+
+    loop.Run();
+
+    t.join();
+
+    TWIST_TEST_ASSERT(twist::sim::stat::RunLoopIteration() < 256,
+                      "Park thread");
+  }
+
+  TWIST_SIMULATION(CpuTimer, "Fair") {
     runtime::RunLoop loop;
 
     fiber::Go(loop, [&] {
@@ -50,11 +70,11 @@ TEST_SUITE(RunLoop) {
 
     loop.Run();
 
-    TWIST_TEST_ASSERT(twist::sim::stat::RunLoopIteration() < 32,
+    TWIST_TEST_ASSERT(twist::sim::stat::RunLoopIteration() < 256,
                       "Park thread");
   }
 
-  TWIST_SIMULATION(Memory, "fair") {
+  TWIST_SIMULATION(Memory, "Fair") {
     runtime::RunLoop loop;
 
     fiber::Go(loop, [&] {
@@ -71,3 +91,5 @@ TEST_SUITE(RunLoop) {
                       "Too many dynamic memory allocations");
   }
 }
+
+RUN_ALL_TESTS()

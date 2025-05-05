@@ -29,6 +29,24 @@ TEST_SUITE(RunLoop) {
     ASSERT_TRUE(done);
   }
 
+  SIMPLE_TEST(Go2) {
+    runtime::RunLoop loop;
+
+    bool done = false;
+
+    fiber::Go(loop, [&] {
+      done = true;
+    });
+
+    loop.Stop();
+
+    ASSERT_FALSE(done);
+
+    loop.Run();
+
+    ASSERT_TRUE(done);
+  }
+
   SIMPLE_TEST(Yield) {
     runtime::RunLoop loop;
 
@@ -91,12 +109,16 @@ TEST_SUITE(RunLoop) {
       for (size_t i = 0; i < 5; ++i) {
         fiber::SleepFor(1s);
       }
+      done = true;
+      loop.Stop();
     });
 
     ASSERT_FALSE(done);
 
-    loop.Stop();
+    loop.Run();
 
     ASSERT_TRUE(done);
   }
 }
+
+RUN_ALL_TESTS()

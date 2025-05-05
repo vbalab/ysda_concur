@@ -28,6 +28,15 @@
     },
     {
       "targets": [
+        "runtime_run_loop_stress_tests"
+      ],
+      "profiles": [
+        "FaultyThreadTSan",
+        "FaultyThreadASan"
+      ]
+    },
+    {
+      "targets": [
         "runtime_run_loop_sim_tests"
       ],
       "profiles": [
