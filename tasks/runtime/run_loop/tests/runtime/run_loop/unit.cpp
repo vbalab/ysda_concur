@@ -8,8 +8,13 @@
 
 #include <wheels/test/framework.hpp>
 
+#include <chrono>
+#include <thread>
 
 using namespace exe;  // NOLINT
+
+using namespace std::chrono_literals;  // NOLINT
+
 
 TEST_SUITE(RunLoop) {
   SIMPLE_TEST(Go) {
@@ -34,17 +39,22 @@ TEST_SUITE(RunLoop) {
 
     bool done = false;
 
-    fiber::Go(loop, [&] {
-      done = true;
-    });
-
-    loop.Stop();
-
     ASSERT_FALSE(done);
+
+    std::thread t([&] {
+      std::this_thread::sleep_for(1s);
+
+      fiber::Go(loop, [&] {
+        done = true;
+        loop.Stop();
+      });
+    });
 
     loop.Run();
 
     ASSERT_TRUE(done);
+
+    t.join();
   }
 
   SIMPLE_TEST(Yield) {
