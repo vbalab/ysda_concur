@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_fairness_tests"
+      ],
+      "profiles": [
+        "Debug"
+      ]
+    }
+  ]
+}
