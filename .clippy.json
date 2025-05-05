@@ -105,6 +105,12 @@
         "WHEELS_"
       ],
       "hint": "Wheels library is deprecated"
+    },
+    {
+      "patterns": [
+        "std::atomic_thread_fence"
+      ],
+      "hint": "std::atomic_thread_fence is not supported by ThreadSanitizer"
     }
   ]
 }
