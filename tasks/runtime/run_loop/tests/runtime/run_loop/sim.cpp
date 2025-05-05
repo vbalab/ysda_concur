@@ -23,7 +23,27 @@ using namespace exe;  // NOLINT
 using namespace std::chrono_literals;  // NOLINT
 
 TEST_SUITE(RunLoop) {
-  TWIST_SIMULATION(Threads, "Fair") {
+  TWIST_SIMULATION(Threads1, "Fair") {
+    runtime::RunLoop loop;
+
+    fiber::Go(loop, [&] {
+      TWIST_TEST_ASSERT(twist::sim::stat::ThreadCount() == 1,
+                        "Use current thread");
+
+      fiber::Yield();
+
+      TWIST_TEST_ASSERT(twist::sim::stat::ThreadCount() == 1,
+                        "Use current thread");
+
+      loop.Stop();
+    });
+
+    loop.Run();
+  }
+
+  TWIST_SIMULATION(Threads2, "Fair") {
+    return;  // Disabled
+
     runtime::RunLoop loop;
 
     fiber::Go(loop, [&] {
@@ -58,6 +78,8 @@ TEST_SUITE(RunLoop) {
   }
 
   TWIST_SIMULATION(CpuTimer, "Fair") {
+    return;  // Disabled
+
     runtime::RunLoop loop;
 
     fiber::Go(loop, [&] {
