@@ -2,8 +2,6 @@
 
 namespace exe::runtime::run_loop {
 
-// Run
-
 void Runtime::Run() {
   // Not implemented
 }
