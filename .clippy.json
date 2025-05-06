@@ -42,7 +42,8 @@
     "vvv-src/source",
     "tinyfiber-src/source",
     "fmt-src/include",
-    "function2-src/include"
+    "function2-src/include",
+    "json-src/include"
   ],
   "censor": [
     {
