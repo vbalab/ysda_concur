@@ -12,6 +12,7 @@ add_task_playground(play)
 add_task_test(shared_ptr_unit_tests tests/shared_ptr/unit.cpp)
 add_task_test(shared_ptr_random_tests tests/shared_ptr/random.cpp)
 add_task_test(shared_ptr_stress_tests tests/shared_ptr/stress.cpp)
+add_task_test(shared_ptr_model_tests tests/shared_ptr/model.cpp)
 
 ## Stack
 add_task_test(stack_unit_tests tests/stack/unit.cpp)
