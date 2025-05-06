@@ -2,7 +2,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "bin")
 
 # --------------------------------------------------------------------
 
-set(LIBS_LIST "twist;sure;vvv;fmt;function2")
+set(LIBS_LIST "twist;sure;vvv;fmt;function2;nlohmann_json::nlohmann_json")
 
 if((CMAKE_BUILD_TYPE MATCHES Release) AND NOT TWIST_FAULTY)
     list(APPEND LIBS_LIST "mimalloc")
