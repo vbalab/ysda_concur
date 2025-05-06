@@ -28,6 +28,14 @@
     },
     {
       "targets": [
+        "shared_ptr_model_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "stack_unit_tests"
       ],
       "profiles": [
