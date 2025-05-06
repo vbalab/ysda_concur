@@ -10,7 +10,7 @@
 В этой задаче мы напишем служебный рантайм для `future::Get`:
 
 ```cpp
-void GetExample() {
+void FutureGetExample() {
   // Ленивая фьюча без явно установленного рантайма
   auto f = future::Just() 
             | future::After(1s) 
