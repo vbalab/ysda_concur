@@ -25,6 +25,14 @@
         "FaultyThreadTSan",
         "FaultyThread"
       ]
+    },
+    {
+      "targets": [
+        "shared_ptr_model_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
     }
   ]
 }

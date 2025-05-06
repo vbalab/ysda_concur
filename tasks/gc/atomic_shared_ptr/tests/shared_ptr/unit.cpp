@@ -132,6 +132,32 @@ TEST_SUITE(SharedPtr) {
     ASSERT_EQ(sp->datum, 33);
     auto sp2 = sp;
   }
+
+  struct SetFlagOnDestroy {
+    bool& flag;
+
+    explicit SetFlagOnDestroy(bool& flag)
+        : flag(flag) {
+    }
+
+    ~SetFlagOnDestroy() {
+      flag = true;
+    }
+  };
+
+  SIMPLE_TEST(Dtor) {
+    bool dtor = false;
+    {
+      auto sp = MakeShared<SetFlagOnDestroy>(dtor);
+      {
+        auto sp2 = sp;
+        ASSERT_FALSE(dtor);
+      }
+      ASSERT_FALSE(dtor);
+    }
+    // object deleted
+    ASSERT_TRUE(dtor);
+  }
 }
 
 TEST_SUITE(AtomicSharedPtr) {
