@@ -327,9 +327,9 @@ while (!sandbox.IsEmpty()) {
 - Реализуйте `Flatten` и `FlatMap`
 - Реализуйте `Sequence`
 - Реализуйте `MapOk`, `AndThen` и `OrElse` для `TryFuture`
-- Реализуйте `Contract`
 - Реализуйте `Both` и `First`
-- Реализуйте `Box`, `Start`  
+- Реализуйте `Box`, `Start`
+- Реализуйте `Contract`
 - (опционально) Реализуйте `FirstOk` и `BothOk`
 
 ### Дополнительно
