@@ -215,6 +215,8 @@ auto f = future::Just()
 
 Синоним: `future::Force()`
 
+Заданный рантайм наследуется далее.
+
 Энергичная фьюча – это пусть и необычный, но thunk, и его можно строить дальше:
 
 ```cpp
@@ -243,6 +245,69 @@ auto f = future::Sequence(
 // Выполнить сначала f, затем g
 auto h = std::move(f) >> std::move(g);
 ```
+
+## Runtime
+
+Ключевой инвариант: 
+
+> код пользователя всегда запускается внутри рантайма
+
+### Терминаторы
+
+Ленивую фьючу (материализованное вычисление) можно стартовать только явно задав среду исполнения.
+
+#### 👉 `Get`
+
+Заголовок: [`future/run/get.hpp`](source/exe/future/run/get.hpp)
+
+Терминатор `Get` предоставляет фьюче рантайм по умолчанию, который встраивается в текущий поток: `runtime::RunLoop`.
+
+```cpp
+auto f = future::Just() 
+          | future::Map([](Unit) { 
+              fmt::println("Hello"); 
+              return unit; 
+            });
+
+future::Get(std::move(f));  // Get "крутит" RunLoop::Run
+                            // fmt::println исполняется в задаче внутри RunLoop
+```
+
+#### 👉 `Sandbox`
+
+Заголовок: [`future/run/sandbox.hpp`](source/exe/future/run/sandbox.hpp)
+
+Терминатор `Sandbox` будет выполнять фьючу в тестовом окружении `runtime::Sandbox`:
+
+```cpp
+auto f = future::Just() 
+          | future::After(1s) 
+          | future::Map([](Unit) {
+              return 42;  
+            });
+
+auto v = future::Sandbox(std::move(f));  // 42
+```
+
+Синоним: `future::Test(Future)`
+
+Цикл для `Sandbox` можно написать по-разному. Предлагается использовать следующую форму:
+
+```cpp
+// Внутри future::Sandbox
+
+while (!sandbox.IsEmpty()) {
+  sandbox.RunTasks();
+  sandbox.AdvanceToNextDeadline();
+}
+```
+
+### Propagation
+
+Рантайм должен автомагически передаваться во все запускаемые фьючи:
+
+- в `Sequence`
+- в `Flatten` / `FlatMap`
 
 ## References
 
