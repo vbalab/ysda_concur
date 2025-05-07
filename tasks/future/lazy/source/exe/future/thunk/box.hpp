@@ -11,7 +11,7 @@ namespace thunk {
 template <typename V>
 struct Box {
   template <Thunk Producer>
-  explicit Box(Producer&&) {
+  Box(Producer&&) {  // NOLINT
     // Not implemented
   }
 
