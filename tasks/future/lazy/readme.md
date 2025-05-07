@@ -312,7 +312,7 @@ while (!sandbox.IsEmpty()) {
 ## References
 
 - [Zero-cost futures in Rust](https://aturon.github.io/tech/2016/08/11/futures/), [Designing futures for Rust](https://aturon.github.io/tech/2016/09/07/futures-design/)
-- [Senders (`std::execution`)](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2300r9.html)
+- [Senders (`std::execution`)](ttps://wg21.link/P2300)
 
 ---
 
