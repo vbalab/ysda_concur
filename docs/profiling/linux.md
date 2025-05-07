@@ -62,7 +62,7 @@ cd /workspace/concurrency-course
 Исполните следующую команду:
 
 ````bash
-./docker/profililng/install_perf.sh
+./docker/profiling/install_perf.sh
 ````
 
 Когда команда отработает успешно, перезайдите в докер-контейнер как обычный пользователь (`docker/client/bin/login`).
