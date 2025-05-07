@@ -205,14 +205,23 @@ struct IAsyncReader {
 Форсирует санк / трансформирует ленивую фьючу в энергичную / стартует асинхронную операцию.
 
 ```cpp
-future::Future<int> auto f = future::Just() | future::Map([](Unit) {
-  return 7;
-}) | future::Start(rt);  // <- Отправляем задачу в рантайм
+// f – энергичная фьюча
+auto f = future::Just()
+          | future::Map([](Unit) { return 7; }) 
+          | future::Start(rt);  // <- Отправляем задачу в рантайм
 
 // <- Задача уже запланирована в рантайм
 ```
 
 Синоним: `future::Force()`
+
+Энергичная фьюча – это пусть и необычный, но thunk, и его можно строить дальше:
+
+```cpp
+// g – ленивая фьюча
+auto g = std::move(f) 
+          | future::Map([](int v) { return v + 1; });
+```
 
 ---
 
