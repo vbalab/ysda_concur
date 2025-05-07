@@ -2,11 +2,10 @@
 
 #include <exe/future/type/future.hpp>
 #include <exe/future/syntax/pipe.hpp>
+#include <exe/future/trait/value_of.hpp>
 #include <exe/future/thunk/stub.hpp>
 
 #include <exe/runtime/view.hpp>
-
-#include <cstdlib>  // std::abort
 
 namespace exe::future {
 

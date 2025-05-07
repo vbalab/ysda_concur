@@ -2,6 +2,8 @@
 
 #include <exe/future/model/thunk.hpp>
 
+#include <cstdlib>  // std::abort
+
 namespace exe::future {
 
 namespace thunk {

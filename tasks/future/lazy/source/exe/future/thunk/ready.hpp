@@ -22,12 +22,12 @@ struct [[nodiscard]] Ready {
 
   // Computation
   template <Continuation<V> Consumer>
-  struct ComputeValueFor {
-    Consumer consumer;
+  struct Compute {
     V value;
+    Consumer consumer;
 
-    void Start(runtime::View) {
-      consumer.Continue(std::move(value), State{});
+    void Start(runtime::View rt) {
+      consumer.Continue(std::move(value), State{rt});
     }
   };
 
@@ -37,8 +37,8 @@ struct [[nodiscard]] Ready {
 
   template <Continuation<V> Consumer>
   Computation auto Materialize(Consumer&& c) {
-    return ComputeValueFor<Consumer>{std::forward<Consumer>(c),
-                                     std::move(value)};
+    return Compute<Consumer>{std::move(value),
+                             std::forward<Consumer>(c)};
   }
 };
 

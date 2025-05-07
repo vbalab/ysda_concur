@@ -5,7 +5,6 @@
 #include <exe/future/trait/value_of.hpp>
 #include <exe/future/thunk/stub.hpp>
 
-#include <cstdlib>  // std::abort
 #include <type_traits>
 #include <utility>  // std::move
 
