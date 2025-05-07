@@ -192,7 +192,7 @@ struct IAsyncReader {
   virtual ~IAsyncReader() = default;
   
   // Не можем использовать концепт Future<size_t>, должны указать конкретный тип
-  virtual exe::future::BoxedFuture<Result<size_t>> ReadSome(std::span<std::byte> buffer) = 0;
+  virtual exe::future::BoxedFuture<exe::Result<size_t, IoError>> ReadSome(std::span<std::byte> buffer) = 0;
 };
 ```
 
