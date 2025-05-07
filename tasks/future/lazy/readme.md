@@ -4,6 +4,7 @@
 
 - [future/fun](/tasks/future/fun)
 - [runtime/intrusive](/tasks/runtime/intrusive)
+- [runtime/run_loop](/tasks/runtime/run_loop)
 - [рекомендуется] [runtime/ws_thread_pool](/tasks/runtime/ws_thread_pool)
 
 ---
@@ -112,15 +113,17 @@ future::Future<int> auto f = future::Just()
 
 Терминатор – это шаг, на котором форсируется вычисление санка / запускается асинхронная операция.
 
-Поэтому в ленивой реализации мы переименуем `exe/future/terminate` в `exe/future/run`.
+Поэтому в ленивой реализации мы переименуем `exe/future/terminate` → `exe/future/run`.
 
 ### Оптимизации
 
 #### Storage
 
-**Интрузивность** в планировщиках позволяет пользователю (в данном контексте – фьючам) выбирать сторадж (стек или куча) для задачи (например, в `Spawn` – сторадж для лямбды с кодом пользователя).
+**Интрузивность** в планировщиках позволяет пользователю (в данном контексте – фьючам) выбирать сторадж (стек или куча) для задачи (например, для `Spawn`).
 
 **Лень** позволяет реализации фьюч отложить выбор стораджа для задачи до того момента, когда этот выбор можно будет сделать оптимально, т.е. до применения терминатора!
+
+**Линейность** требует, чтобы этот терминатор непременно был в программе.
 
 ##### `Get`
 
@@ -161,7 +164,7 @@ future::Future<int> auto f = future::Just()
 
 ---
 
-### 👉  `Box`
+### 👉 `Box`
 
 Заголовок: [`combine/seq/box.hpp`](source/exe/future/combine/seq/box.hpp)
 
@@ -195,7 +198,7 @@ struct IAsyncReader {
 
 ---
 
-### 👉  `Start`
+### 👉 `Start`
 
 Заголовок: [`combine/seq/start.hpp`](source/exe/future/combine/seq/start.hpp)
 
@@ -211,17 +214,25 @@ future::Future<int> auto f = future::Just() | future::Map([](Unit) {
 
 Синоним: `future::Force()`
 
-#### Bang (!)
+---
 
-Заголовок: [`syntax/bang.hpp`](source/exe/future/syntax/bang.hpp)
+### 👉 `Sequence`
 
-По аналогии с [bang patterns в Haskell](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/strict.html), поддержим для фьюч [оператор `!` (_bang_)](source/exe/future/syntax/bang.hpp):
+Заголовок: [`combine/seq/sequence.hpp`](source/exe/future/combine/seq/sequence.hpp)
+
+Последовательно выполняет две (серию) фьюч, возвращает результат последней.
 
 ```cpp
-// !f читается как "bang f", означает f | Force()
-auto f = !future::Spawn(rt, [] {
-  return 7;
-});
+auto f = future::Sequence(
+    future::Just() | future::After(1s), 
+    future::Return(7));
+```
+
+Поддержим для `Sequence` специальный синтаксис:
+
+```cpp
+// Выполнить сначала f, затем g
+auto h = std::move(f) >> std::move(g);
 ```
 
 ## References
@@ -240,6 +251,7 @@ auto f = !future::Spawn(rt, [] {
 - Реализуйте `After` 
 - Реализуйте `Sandbox` (~ `Test`)
 - Реализуйте `Flatten` и `FlatMap`
+- Реализуйте `Sequence`
 - Реализуйте `MapOk`, `AndThen` и `OrElse` для `TryFuture`
 - Реализуйте `Contract`
 - Реализуйте `Both` и `First`

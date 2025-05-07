@@ -18,6 +18,7 @@
 #include <exe/future/combine/seq/after.hpp>
 #include <exe/future/combine/seq/box.hpp>
 #include <exe/future/combine/seq/start.hpp>
+#include <exe/future/combine/seq/sequence.hpp>
 
 #include <exe/future/combine/seq/result/map_ok.hpp>
 #include <exe/future/combine/seq/result/and_then.hpp>
@@ -47,11 +48,37 @@
 using namespace exe;  // NOLINT
 
 TEST_SUITE(LazyFutures) {
+  struct MoveOnly {
+    MoveOnly() = default;
+
+    // Movable
+    MoveOnly(MoveOnly&&) = default;
+    MoveOnly& operator=(MoveOnly&&) = default;
+
+    // Non-copyable
+    MoveOnly(const MoveOnly&) = delete;
+    MoveOnly& operator=(const MoveOnly&) = delete;
+  };
+
+  struct NonDefaultConstructible {
+    NonDefaultConstructible(int) {};
+  };
+
   SIMPLE_TEST(Value) {
     auto f = future::Value(std::string("Hello"));
     auto s = future::Get(std::move(f));
 
     ASSERT_EQ(s, "Hello");
+  }
+
+  SIMPLE_TEST(ValueMoveOnly) {
+    auto f = future::Value(MoveOnly{});
+    [[maybe_unused]] auto v = future::Get(std::move(f));
+  }
+
+  SIMPLE_TEST(ValueNonDefaultConstructible) {
+    auto f = future::Value(NonDefaultConstructible{1});
+    [[maybe_unused]] auto v = future::Get(std::move(f));
   }
 
   SIMPLE_TEST(Return) {
@@ -72,6 +99,24 @@ TEST_SUITE(LazyFutures) {
 
     {
       auto f = future::Spawn(mt, [&] {
+        ASSERT_TRUE(mt.Here());
+        return 42;
+      });
+
+      auto v = future::Get(std::move(f));
+
+      ASSERT_EQ(v, 42);
+    }
+
+    mt.Stop();
+  }
+
+  SIMPLE_TEST(Run) {
+    runtime::MultiThread mt{4};
+    mt.Start();
+
+    {
+      auto f = future::Run(mt, [&] {
         ASSERT_TRUE(mt.Here());
         return 42;
       });
@@ -174,7 +219,7 @@ TEST_SUITE(LazyFutures) {
   SIMPLE_TEST(Sandbox1) {
     auto f = future::Just();
 
-    Unit u = future::Sandbox(std::move(f));
+    [[maybe_unused]] Unit u = future::Sandbox(std::move(f));
   }
 
   SIMPLE_TEST(Sandbox2) {
@@ -255,6 +300,44 @@ TEST_SUITE(LazyFutures) {
     ASSERT_EQ(v, 8);
   }
 
+  SIMPLE_TEST(Sequence1) {
+    auto f = future::Sequence(
+                future::Just() | future::After(1s),
+                future::Return(42));
+
+    auto v = future::Sandbox(std::move(f));
+
+    ASSERT_EQ(v, 42);
+  }
+
+  SIMPLE_TEST(Sequence2) {
+    bool first = false;
+
+    auto f = future::Sequence(
+        future::Just() | future::Map([&](Unit) { first = true; return unit; }),
+        future::Return(42));
+
+    auto v = future::Sandbox(std::move(f));
+
+    ASSERT_TRUE(first);  // Side effect
+    ASSERT_EQ(v, 42);
+  }
+
+  SIMPLE_TEST(MoveOnly2) {
+    auto f = future::Value(MoveOnly{})
+             | future::Map([](MoveOnly v) {
+                 return v;
+               })
+             | future::FlatMap([](MoveOnly v) {
+                 return future::Value(std::move(v));
+               })
+             | future::Map([](MoveOnly v) {
+                 return v;
+               });
+
+    future::Get(std::move(f));
+  }
+
   const auto kTimeoutError =
       std::make_error_code(std::errc::timed_out);
 
@@ -318,6 +401,46 @@ TEST_SUITE(LazyFutures) {
     ASSERT_EQ(*r, "fallback");
   }
 
+  SIMPLE_TEST(MoveOnly3) {
+    auto f = future::Ok<MoveOnly, int>({})
+             | future::MapOk([](MoveOnly) {
+                 return MoveOnly{};
+               })
+             | future::AndThen([](MoveOnly) {
+                 return future::Err<MoveOnly, int>({});
+               })
+             | future::OrElse([](int) {
+                 return future::Ok<MoveOnly, int>({});
+               });
+
+    future::Get(std::move(f));
+  }
+
+  SIMPLE_TEST(MoveOnly4) {
+    auto f = future::Value<MoveOnly>({})
+             | future::Map([m = MoveOnly{}](MoveOnly) mutable {
+                 return std::move(m);
+               })
+             | future::FlatMap([m = MoveOnly{}](MoveOnly) mutable {
+                 return future::Value(std::move(m));
+               })
+             | future::Map([](MoveOnly m) {
+                 return result::Ok<MoveOnly, std::error_code>(std::move(m));
+               })
+             | future::MapOk([m = MoveOnly{}](MoveOnly) mutable {
+                 return std::move(m);
+               })
+             | future::AndThen([m = MoveOnly{}](MoveOnly) mutable {
+                 [[maybe_unused]] auto u = std::move(m);
+                 return future::Err<MoveOnly, std::error_code>(kTimeoutError);
+               })
+             | future::OrElse([m = MoveOnly{}](std::error_code) mutable {
+                 return future::Ok<MoveOnly, std::error_code>(std::move(m));
+               });
+
+    future::Get(std::move(f));
+  }
+
   SIMPLE_TEST(First1) {
     auto fast = future::Just()
                 | future::Map([](Unit) { return 1; });
@@ -331,6 +454,19 @@ TEST_SUITE(LazyFutures) {
     auto v = future::Sandbox(std::move(first));
 
     ASSERT_EQ(v, 1);
+  }
+
+  SIMPLE_TEST(FirstMoveOnly) {
+    auto fast = future::Just()
+                | future::Map([](Unit) { return MoveOnly{}; });
+
+    auto slow = future::Just()
+                | future::After(3s)
+                | future::Map([](Unit) { return MoveOnly{}; });
+
+    auto first = future::First(std::move(fast), std::move(slow));
+
+    [[maybe_unused]] auto v = future::Sandbox(std::move(first));
   }
 
   SIMPLE_TEST(First2) {
@@ -362,6 +498,19 @@ TEST_SUITE(LazyFutures) {
 
     ASSERT_EQ(x, 1);
     ASSERT_EQ(y, 2);
+  }
+
+  SIMPLE_TEST(BothMoveOnly) {
+    auto fast = future::Just()
+                | future::Map([](Unit) { return MoveOnly{}; });
+
+    auto slow = future::Just()
+                | future::After(3s)
+                | future::Map([](Unit) { return MoveOnly{}; });
+
+    auto both = future::Both(std::move(fast), std::move(slow));
+
+    [[maybe_unused]] auto [x, y] = future::Sandbox(std::move(both));
   }
 
   SIMPLE_TEST(Box) {
@@ -430,4 +579,20 @@ TEST_SUITE(LazyFutures) {
 
     ASSERT_EQ(v, 4);
   }
+
+  SIMPLE_TEST(ContractMoveOnlyValue) {
+    auto [f, p] = future::Contract<MoveOnly>();
+
+    std::move(p).Set(MoveOnly{});
+    [[maybe_unused]] auto v = future::Get(std::move(f));
+  }
+
+  SIMPLE_TEST(ContractNonDefaultConstructibleValue) {
+    auto [f, p] = future::Contract<NonDefaultConstructible>();
+
+    std::move(p).Set({128});
+    future::Get(std::move(f));
+  }
 }
+
+RUN_ALL_TESTS()
