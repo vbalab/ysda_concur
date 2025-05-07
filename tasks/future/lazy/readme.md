@@ -289,7 +289,7 @@ auto f = future::Just()
 auto v = future::Sandbox(std::move(f));  // 42
 ```
 
-Синоним: `future::Test(Future)`
+Синоним: `future::Test(SomeFuture)`
 
 Цикл для `Sandbox` можно написать по-разному. Предлагается использовать следующую форму:
 
