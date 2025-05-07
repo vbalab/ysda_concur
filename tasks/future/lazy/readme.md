@@ -254,13 +254,13 @@ auto h = std::move(f) >> std::move(g);
 
 ### Терминаторы
 
-Ленивую фьючу (материализованное вычисление) можно стартовать только явно задав среду исполнения.
+Ленивую фьючу (материализованное вычисление) можно стартовать только явно задав рантайм.
 
 #### 👉 `Get`
 
 Заголовок: [`future/run/get.hpp`](source/exe/future/run/get.hpp)
 
-Терминатор `Get` предоставляет фьюче рантайм по умолчанию, который встраивается в текущий поток: `runtime::RunLoop`.
+Терминатор `Get` предоставляет фьюче рантайм по умолчанию, который задействует текущий поток: `runtime::RunLoop`.
 
 ```cpp
 auto f = future::Just() 
@@ -298,7 +298,7 @@ auto v = future::Sandbox(std::move(f));  // 42
 
 while (!sandbox.IsEmpty()) {
   sandbox.RunTasks();
-  sandbox.AdvanceToNextDeadline();
+  sandbox.AdvanceClockToNextDeadline();
 }
 ```
 
