@@ -16,6 +16,9 @@ template <typename T>
 class Promise {
  public:
   // Promise
+  Promise(/* ??? */) {
+    // Not implemented
+  }
 
   // Move-constructible
   Promise(Promise&&) {
