@@ -94,7 +94,7 @@ fmt::println("v = {}", v);  // Печатает 7
 ```cpp
 // В типе фьючи f закодированы все шаги вычисления: ~ Map<Map<Via<Just>>>
 future::Future<int> auto f = future::Just()
-    | future::Via(pool)
+    | future::Via(rt)
     | future::Map([](Unit) {
         return 1;
       })
@@ -171,7 +171,7 @@ future::Future<int> auto f = future::Just()
 Стирает конкретный тип санка до типа `BoxedFuture<T>`.
 
 ```cpp
-auto f = future::Spawn(pool, [] {
+auto f = future::Spawn(rt, [] {
   return 42;
 }) | future::Box();
 ```
