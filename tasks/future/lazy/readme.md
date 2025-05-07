@@ -105,7 +105,7 @@ future::Future<int> auto f = future::Just()
 
 #### Fallible
 
-Как и раньше, мы добавим `SomeTryFuture` + `TryFuture<T>` для сбойных операций.
+Как и раньше, мы добавим `SomeTryFuture` + `TryFuture<T, E>` для сбойных операций.
 
 ### Терминаторы
 
@@ -213,7 +213,7 @@ auto f = future::Just()
 // <- Задача уже запланирована в рантайм
 ```
 
-Синоним: `future::Force()`
+Синоним: `future::Force`
 
 Заданный рантайм наследуется далее.
 
