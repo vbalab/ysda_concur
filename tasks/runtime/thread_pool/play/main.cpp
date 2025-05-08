@@ -8,6 +8,7 @@ int main() {
   pool.Start();
 
   WaitGroup wg;
+  wg.Add(1);
 
   pool.Submit([&wg] {
     fmt::println("Running on thread pool");
