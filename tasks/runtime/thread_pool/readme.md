@@ -22,7 +22,7 @@
 Пул потоков будет _статическим_ – число потоков фиксируется при создании пула и не меняется до его остановки.
 
 ```cpp
-ThreadPool pool{/*threads=*/4};
+ThreadPool pool{/*num_threads=*/4};
 ```
 
 Обратите внимание на функцию [`std::hardware_concurrency`](https://en.cppreference.com/w/cpp/thread/thread/hardware_concurrency).
@@ -70,7 +70,6 @@ pool.Submit([] {
 ### Пример
 ```cpp
 ThreadPool pool{4};
-
 pool.Start();
 
 pool.Submit([] {
@@ -97,15 +96,18 @@ pool.Submit([] {
 ThreadPool pool{4};
 pool.Start();
 
-WaitGroup wg;
-for (size_t i = 0; i < 128; ++i) {
-  wg.Add(1);
-  pool.Submit([&wg] {
-    wg.Done();
-  });
-}
+{
+  WaitGroup wg;
 
-wg.Wait();
+  for (size_t i = 0; i < 128; ++i) {
+    wg.Add(1);
+    pool.Submit([&wg] {
+      wg.Done();
+    });
+  }
+
+  wg.Wait();
+}  
 
 pool.Stop();
 ```
@@ -120,16 +122,18 @@ pool.Stop();
 ThreadPool pool{4};
 pool.Start();
 
-// Контракт
-Promise<int> p;
-auto f = p.MakeFuture();
+{
+  // Контракт
+  Promise<int> p;
+  auto f = p.MakeFuture();
 
-pool.Submit([p = std::move(p)]() mutable {
-  std::move(p).SetValue(42);  // Исполняем контракт
-});
+  pool.Submit([p = std::move(p)]() mutable {
+    std::move(p).SetValue(42);  // Исполняем контракт
+  });
 
-int v = f.Get();  // Блокируем поток до исполнения контракта
-fmt::println("v = {}", v);
+  int v = f.Get();  // Блокируем поток до исполнения контракта
+  fmt::println("v = {}", v);
+}
 
 pool.Stop();
 ```
