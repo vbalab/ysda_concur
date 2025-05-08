@@ -171,9 +171,8 @@ future::Future<int> auto f = future::Just()
 Стирает конкретный тип санка до типа `BoxedFuture<T>`.
 
 ```cpp
-auto f = future::Spawn(rt, [] {
-  return 42;
-}) | future::Box();
+future::BoxedFuture<int> f = future::Spawn(rt, [] { return 42; })
+                                | future::Box();
 ```
 
 Или
