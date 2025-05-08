@@ -19,7 +19,8 @@ void FutureGetExample() {
                 return unit;
               });
   
-  future::Get(std::move(f));  // Запускаем вычисление в рантайме _текущего потока_ – RunLoop
+  future::Get(std::move(f));  // Запускаем вычисление в рантайме, который обслуживает текущий поток
+                              // "Крутим" цикл RunLoop::Run
   // <- Через 1s напечатано `Hello`
 }
 ```
