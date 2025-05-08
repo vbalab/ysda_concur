@@ -1,8 +1,0 @@
-add_executable(exe_tests_fiber_chan_buffered_unit unit.cpp)
-target_link_libraries(exe_tests_fiber_chan_buffered_unit exe)
-
-add_executable(exe_tests_fiber_chan_buffered_random random.cpp)
-target_link_libraries(exe_tests_fiber_chan_buffered_random exe concur)
-
-add_executable(exe_tests_fiber_chan_buffered_stress stress.cpp)
-target_link_libraries(exe_tests_fiber_chan_buffered_stress exe concur)

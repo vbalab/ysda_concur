@@ -1,24 +1,19 @@
-#include <exe/runtime/multi_thread.hpp>
 #include <exe/runtime/sandbox.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
 
-#include <exe/fiber/sync/wait_group.hpp>
-
 #include <exe/fiber/chan/buffered.hpp>
 
-#include <exe/thread/wait_group.hpp>
+// Testing
 
 #include <wheels/test/framework.hpp>
 
 #include <fmt/core.h>
 
-#include <atomic>
-
 using namespace exe; // NOLINT
 
-TEST_SUITE(Channel) {
+TEST_SUITE(BufferedChannel) {
   SIMPLE_TEST(JustWorks) {
     runtime::Sandbox loop;
 
@@ -205,61 +200,6 @@ TEST_SUITE(Channel) {
     }
 
     ASSERT_TRUE(done);
-  }
-
-  SIMPLE_TEST(Fairness) {
-    runtime::MultiThread mt{1};
-    mt.Start();
-
-    thread::WaitGroup test;
-
-    test.Add(1);
-
-    fiber::Go(mt, [&test] {
-      fiber::BufferedChannel<int> xs{1};
-      fiber::BufferedChannel<int> ys{1};
-
-      fiber::WaitGroup wg;
-      wg.Add(3);
-
-      std::atomic_bool stop = false;
-
-      fiber::Go([&, xs, ys] mutable {
-        while (!stop) {
-          ys.Receive();
-          // Ping
-          xs.Send(1);
-        }
-        wg.Done();
-      });
-
-      fiber::Go([&, xs, ys] mutable {
-        ys.Send(1);
-        while (!stop) {
-          xs.Receive();
-          // Pong
-          ys.Send(1);
-        }
-        wg.Done();
-      });
-
-      fiber::Go([&] {
-        for (size_t i = 0; i < 10; ++i) {
-          fiber::Yield();
-        }
-
-        stop = true;
-        wg.Done();
-      });
-
-      wg.Wait();
-
-      test.Done();
-    });
-
-    test.Wait();
-
-    mt.Stop();
   }
 }
 

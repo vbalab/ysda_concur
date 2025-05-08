@@ -1,14 +1,11 @@
-#include <exe/runtime/multi_thread.hpp>
 #include <exe/runtime/sandbox.hpp>
 
 #include <exe/fiber/sched/go.hpp>
 #include <exe/fiber/sched/yield.hpp>
 
-#include <exe/fiber/sync/wait_group.hpp>
-
 #include <exe/fiber/chan/rendezvous.hpp>
 
-#include <exe/thread/wait_group.hpp>
+// Testing
 
 #include <wheels/test/framework.hpp>
 
@@ -16,7 +13,32 @@
 
 using namespace exe; // NOLINT
 
-TEST_SUITE(Channel) {
+TEST_SUITE(RendezvousChannel) {
+  SIMPLE_TEST(JustWorks) {
+    runtime::Sandbox loop;
+
+    bool done = false;
+
+    fiber::RendezvousChannel<int> chan;
+
+    fiber::Go(loop, [chan] mutable {
+      chan.Send(1);
+      chan.Send(2);
+      chan.Send(3);
+    });
+
+    fiber::Go(loop, [chan, &done] mutable {
+      ASSERT_EQ(chan.Receive(), 1);
+      ASSERT_EQ(chan.Receive(), 2);
+      ASSERT_EQ(chan.Receive(), 3);
+
+      done = true;
+    });
+
+    loop.RunTasks();
+
+    ASSERT_TRUE(done);
+  }
 
   struct MoveOnly {
     MoveOnly() = default;
