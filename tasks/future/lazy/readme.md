@@ -168,14 +168,16 @@ future::Future<int> auto f = future::Just()
 
 Заголовок: [`combine/seq/box.hpp`](source/exe/future/combine/seq/box.hpp)
 
-Стирает конкретный тип санка до типа `BoxedFuture<T>`.
+Стирает конкретный тип санка до `BoxedFuture<T>`.
+
+Явно:
 
 ```cpp
 future::BoxedFuture<int> f = future::Spawn(rt, [] { return 42; })
                                 | future::Box();
 ```
 
-Или
+Автоматически:
 
 ```cpp
 // Auto-boxing
@@ -315,7 +317,7 @@ while (!sandbox.IsEmpty()) {
 ## References
 
 - [Zero-cost futures in Rust](https://aturon.github.io/tech/2016/08/11/futures/), [Designing futures for Rust](https://aturon.github.io/tech/2016/09/07/futures-design/)
-- [Senders (`std::execution`)](ttps://wg21.link/P2300)
+- [Senders (`std::execution`)](https://wg21.link/P2300)
 
 ---
 
