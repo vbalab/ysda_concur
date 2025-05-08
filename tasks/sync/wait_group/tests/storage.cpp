@@ -31,7 +31,7 @@ TEST_SUITE(WaitGroup) {
    * pool.Stop();
    */
 
-  TWIST_RANDOMIZE(Storage, 5s) {
+  TWIST_RANDOMIZE(Task, 5s) {
     WaitGroup* wg = new WaitGroup{};
 
     wg->Add(1);
@@ -45,9 +45,32 @@ TEST_SUITE(WaitGroup) {
     t.join();
   }
 
-  TWIST_RANDOMIZE(TwoWaits, 5s) {
-    auto* wg1 = new WaitGroup();
-    auto* wg2 = new WaitGroup();
+  TWIST_RANDOMIZE(TwoTasks, 5s) {
+    std::vector<twist::ed::std::thread> ts;
+
+    WaitGroup* wg = new WaitGroup{};
+
+    static constexpr size_t kNumTasks = 2;
+
+    for (size_t i = 0; i < kNumTasks; ++i) {
+      wg->Add(1);
+
+      ts.emplace_back([&wg] {
+        wg->Done();
+      });
+    }
+
+    wg->Wait();
+    delete wg;
+
+    for (auto& t : ts) {
+      t.join();
+    }
+  }
+
+  TWIST_RANDOMIZE(TwoWgs, 5s) {
+    auto* wg1 = new WaitGroup{};
+    auto* wg2 = new WaitGroup{};
 
     twist::assist::Shared<bool> f1{false};
     twist::assist::Shared<bool> f2{false};
@@ -79,29 +102,6 @@ TEST_SUITE(WaitGroup) {
 
     t1.join();
     t2.join();
-  }
-
-  TWIST_RANDOMIZE(TwoDone, 5s) {
-    std::vector<twist::ed::std::thread> ts;
-  
-    WaitGroup* wg = new WaitGroup{};
-  
-    static constexpr size_t kNumTasks = 2;
-  
-    for (size_t i = 0; i < kNumTasks; ++i) {
-      wg->Add(1);
-  
-      ts.emplace_back([&wg] {
-        wg->Done();
-      });
-    }
-  
-    wg->Wait();
-    delete wg;
-  
-    for (auto& t : ts) {
-      t.join();
-    }
   }
 }
 
