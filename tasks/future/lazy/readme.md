@@ -230,7 +230,7 @@ auto g = std::move(f)
 
 Заголовок: [`combine/seq/sequence.hpp`](source/exe/future/combine/seq/sequence.hpp)
 
-Последовательно выполняет две (серию) фьюч, возвращает результат последней.
+Последовательно выполняет две (в общем случае – серию) фьюч, возвращает результат последней.
 
 ```cpp
 auto f = future::Sequence(
