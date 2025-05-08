@@ -63,7 +63,7 @@ int main() {
   }
 
   {
-    // Spawn - synonym for Run
+    // Spawn (Run)
 
     auto f = future::Spawn(rt, [] {
       fmt::println("Running on thread pool");
@@ -265,7 +265,7 @@ int main() {
                 | future::Via(rt)
                 | future::Map([](Unit) {
                     return 2;
-                });
+                  });
 
     // auto first = future::First(std::move(slow), std::move(fast));
     auto first = std::move(slow) or std::move(fast);
