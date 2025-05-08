@@ -241,6 +241,26 @@ TEST_SUITE(AtomicSharedPtr) {
       sps.push_back(asp.Load());
     }
   }
+
+  struct ListNode {
+    ListNode() = default;
+
+    explicit ListNode(SharedPtr<ListNode> next_node) {
+      next.Store(next_node);
+    }
+
+    AtomicSharedPtr<ListNode> next;
+  };
+
+  SIMPLE_TEST(List) {
+    SharedPtr<ListNode> head;
+    {
+      auto n1 = MakeShared<ListNode>();
+      auto n2 = MakeShared<ListNode>(n1);
+      auto n3 = MakeShared<ListNode>(n2);
+      head = n3;
+    }
+  }
 }
 
 RUN_ALL_TESTS()
