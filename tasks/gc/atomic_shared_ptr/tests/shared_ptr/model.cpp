@@ -9,6 +9,7 @@
 #include <twist/test/body/assert.hpp>
 #include <twist/test/body/lock_free.hpp>
 #include <twist/test/body/message.hpp>
+#include <twist/test/body/wg.hpp>
 
 
 static_assert(twist::build::kIsolatedSim);
