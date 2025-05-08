@@ -382,6 +382,27 @@ auto f = future::Value(1)
 
 ---
 
+#### 👉 `After`
+
+Заголовок: [`combine/seq/after.hpp`](source/exe/future/combine/seq/after.hpp)
+
+Сигнатура: `Future<T>` → `std::chrono::microseconds` → `Future<T>`
+
+Задерживает следующий шаг на заданное время.
+
+Асинхронный аналог `SleepFor`.
+
+```cpp
+auto f = future::Just()
+    | future::Via(rt)
+    | future::After(1s)
+    | future::Map([](Unit) {
+        return 7;
+      });
+```
+
+---
+
 #### `TryFuture<T, E>`
 
 Комбинаторы для `TryFuture<T, E>`, представляющей сбойные операции.
