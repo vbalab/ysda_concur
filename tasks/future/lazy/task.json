@@ -183,5 +183,18 @@
   ],
   "lint_files": ["exe"],
   "submit_files": ["exe"],
-  "censor": []
+  "censor": [
+    {
+      "patterns": [
+        "Inline"
+      ],
+      "hint": "Considered harmful"
+    },
+    {
+      "patterns": [
+        "Detach"
+      ],
+      "hint": "Considered harmful"
+    }
+  ]
 }
