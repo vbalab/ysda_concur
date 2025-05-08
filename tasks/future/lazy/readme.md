@@ -276,7 +276,7 @@ future::Get(std::move(f));  // Get "крутит" RunLoop::Run
 
 Заголовок: [`future/run/sandbox.hpp`](source/exe/future/run/sandbox.hpp)
 
-Терминатор `Sandbox` будет выполнять фьючу в тестовом окружении `runtime::Sandbox`:
+Терминатор `Sandbox` выполняет фьючу в тестовом окружении `runtime::Sandbox`:
 
 ```cpp
 auto f = future::Just() 
