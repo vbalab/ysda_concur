@@ -238,6 +238,10 @@ auto f = future::Sequence(
     future::Return(7));
 ```
 
+#### `>>`
+
+Заголовок: [`syntax/seq.hpp`](source/exe/future/syntax/seq.hpp)
+
 Поддержим для `Sequence` специальный синтаксис:
 
 ```cpp
