@@ -5,10 +5,13 @@
 
 #include <exe/thread/wait_group.hpp>
 
+// Testing
+
 #include <course/test/twist.hpp>
 #include <course/test/time_budget.hpp>
 
 #include <twist/ed/std/atomic.hpp>
+#include <twist/ed/std/random.hpp>
 
 #include <twist/test/body/choose.hpp>
 #include <twist/test/body/assert.hpp>
@@ -22,20 +25,38 @@ using namespace exe;  // NOLINT
 TEST_SUITE(StressBufferedChannel) {
 
   using Value = int64_t;
+
+  static constexpr Value kPoisonPill = -1;
+
   using TwistMessage = twist::test::body::Message<Value>;
 
   class ValueGenerator {
    public:
-    ValueGenerator(size_t seed = 42)
+    ValueGenerator(size_t seed)
         : twister_(seed) {
     }
 
+    ValueGenerator()
+        : ValueGenerator(RandomSeed()) {
+    }
+
     Value Next() {
-      return next_(twister_);
+      Value next;
+
+      do {
+        next = next_(twister_);
+      } while (next == kPoisonPill);
+
+      return next;
     }
 
    private:
-    std::mt19937 twister_;
+    static uint64_t RandomSeed() {
+      return twist::ed::std::random_device()();
+    }
+
+   private:
+    std::mt19937_64 twister_;
     std::uniform_int_distribution<Value> next_;
   };
 
@@ -48,8 +69,6 @@ TEST_SUITE(StressBufferedChannel) {
     mt.Start();
 
     fiber::BufferedChannel<TwistMessage> messages{buffer_size};
-
-    static constexpr Value kPoisonPill = -1;
 
     twist::test::body::CheckSum<Value> checksum;
 
@@ -114,7 +133,7 @@ TEST_SUITE(StressBufferedChannel) {
 
   ///
 
-  TWIST_STRESS_TEST(MultipleProducersMultupleConsumers, 10s) {
+  TWIST_STRESS_TEST(MultipleProducersMultipleConsumers, 10s) {
     const size_t num_producers = 1 + twist::test::body::Choose(5);
     const size_t num_consumers = 1 + twist::test::body::Choose(5);
     const size_t buffer_size = 1 + twist::test::body::Choose(5);
@@ -123,8 +142,6 @@ TEST_SUITE(StressBufferedChannel) {
     mt.Start();
 
     fiber::BufferedChannel<TwistMessage> messages{buffer_size};
-
-    static constexpr Value kPoisonPill = -1;
 
     Countdown producers{num_producers};
 
