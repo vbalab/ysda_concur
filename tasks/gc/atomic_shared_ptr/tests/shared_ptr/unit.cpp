@@ -3,9 +3,20 @@
 #include <wheels/test/framework.hpp>
 
 struct Widget {
-  explicit Widget(int v) : data(v) {}
+  int datum;
 
-  int data;
+  // Non-default-constructible
+  Widget(int d)
+      : datum(d) {
+  }
+
+  // Non-copyable
+  Widget(const Widget&) = delete;
+  Widget& operator=(const Widget&) = delete;
+
+  // Non-movable
+  Widget(Widget&&) = delete;
+  Widget& operator=(Widget&&) = delete;
 };
 
 using namespace gc;  // NOLINT
@@ -16,8 +27,8 @@ TEST_SUITE(SharedPtr) {
 
     ASSERT_TRUE(sp);
     // Access data
-    ASSERT_EQ((*sp).data, 7);
-    ASSERT_EQ(sp->data, 7);
+    ASSERT_EQ((*sp).datum, 7);
+    ASSERT_EQ(sp->datum, 7);
 
     sp.Reset();
     ASSERT_FALSE(sp);
@@ -28,12 +39,12 @@ TEST_SUITE(SharedPtr) {
     auto sp2 = sp1;
 
     ASSERT_TRUE(sp2);
-    ASSERT_EQ(sp2->data, 3);
+    ASSERT_EQ(sp2->datum, 3);
 
     SharedPtr<Widget> sp3(sp2);
 
     ASSERT_TRUE(sp3);
-    ASSERT_EQ(sp3->data, 3);
+    ASSERT_EQ(sp3->datum, 3);
   }
 
   SIMPLE_TEST(Move) {
@@ -41,7 +52,7 @@ TEST_SUITE(SharedPtr) {
     auto sp2 = std::move(sp1);
     ASSERT_FALSE(sp1);
     ASSERT_TRUE(sp2);
-    ASSERT_EQ(sp2->data, 2);
+    ASSERT_EQ(sp2->datum, 2);
   }
 
   SIMPLE_TEST(Share) {
@@ -49,20 +60,20 @@ TEST_SUITE(SharedPtr) {
     auto sp2 = sp1;
 
     ASSERT_TRUE(sp2);
-    ASSERT_EQ(sp2->data, 3);
+    ASSERT_EQ(sp2->datum, 3);
 
     auto sp3 = std::move(sp1);
 
     ASSERT_TRUE(sp3);
     ASSERT_FALSE(sp1);
 
-    ASSERT_EQ(sp3->data, 3);
+    ASSERT_EQ(sp3->datum, 3);
 
     auto sp4 = sp3;
     sp3.Reset();
 
     ASSERT_TRUE(sp4);
-    ASSERT_EQ(sp4->data, 3);
+    ASSERT_EQ(sp4->datum, 3);
   }
 
   SIMPLE_TEST(NullPtrs) {
@@ -80,7 +91,7 @@ TEST_SUITE(SharedPtr) {
   struct ListNode {
     ListNode() = default;
 
-    explicit ListNode(SharedPtr<ListNode> _next) : next(_next) {
+    explicit ListNode(SharedPtr<ListNode> n) : next(n) {
     }
 
     SharedPtr<ListNode> next;
@@ -97,6 +108,7 @@ TEST_SUITE(SharedPtr) {
 
   SIMPLE_TEST(List) {
     SharedPtr<ListNode> head;
+
     {
       auto n1 = MakeShared<ListNode>();
       auto n2 = MakeShared<ListNode>(n1);
@@ -106,26 +118,6 @@ TEST_SUITE(SharedPtr) {
 
     ASSERT_EQ(ListLength(head), 3);
   }
-
-  // Non-default-constructible
-  // Non-copyable
-  // Non-movable
-
-  struct Widget {
-    int datum;
-
-    Widget(int d)
-        : datum(d) {
-    }
-
-    // Non-copyable
-    Widget(const Widget&) = delete;
-    Widget& operator=(const Widget&) = delete;
-
-    // Non-movable
-    Widget(Widget&&) = delete;
-    Widget& operator=(Widget&&) = delete;
-  };
 
   SIMPLE_TEST(Widget) {
     auto sp = MakeShared<Widget>(33);
@@ -176,7 +168,7 @@ TEST_SUITE(AtomicSharedPtr) {
     ASSERT_TRUE(sp1);
     ASSERT_TRUE(sp2);
 
-    ASSERT_EQ(sp2->data, 8);
+    ASSERT_EQ(sp2->datum, 8);
 
     auto sp3 = MakeShared<Widget>(9);
 
@@ -184,14 +176,14 @@ TEST_SUITE(AtomicSharedPtr) {
     ASSERT_TRUE(success);
 
     auto sp4 = asp.Load();
-    ASSERT_EQ(sp4->data, sp3->data);
+    ASSERT_EQ(sp4->datum, sp3->datum);
 
     auto sp5 = MakeShared<Widget>(7);
     bool failure = asp.CompareExchangeWeak(sp1, sp5);
     ASSERT_FALSE(failure);
 
     auto sp6 = asp.Load();
-    ASSERT_EQ(sp6->data, sp3->data);
+    ASSERT_EQ(sp6->datum, sp3->datum);
   }
 
   SIMPLE_TEST(Dtor) {
@@ -215,8 +207,8 @@ TEST_SUITE(AtomicSharedPtr) {
     auto sp2 = asp1.Load();
     auto sp3 = asp2.Load();
 
-    ASSERT_EQ(sp2->data, sp1->data);
-    ASSERT_EQ(sp3->data, sp2->data);
+    ASSERT_EQ(sp2->datum, sp1->datum);
+    ASSERT_EQ(sp3->datum, sp2->datum);
   }
 
   SIMPLE_TEST(CompareExchangeSamePtrs) {
@@ -243,17 +235,18 @@ TEST_SUITE(AtomicSharedPtr) {
   }
 
   struct ListNode {
+    AtomicSharedPtr<ListNode> next;
+
     ListNode() = default;
 
-    explicit ListNode(SharedPtr<ListNode> next_node) {
-      next.Store(next_node);
+    explicit ListNode(SharedPtr<ListNode> n) {
+      next.Store(n);
     }
-
-    AtomicSharedPtr<ListNode> next;
   };
 
   SIMPLE_TEST(List) {
     SharedPtr<ListNode> head;
+
     {
       auto n1 = MakeShared<ListNode>();
       auto n2 = MakeShared<ListNode>(n1);
