@@ -5,7 +5,7 @@
 
 using namespace exe;  // NOLINT
 
-struct HelloTask final : runtime::task::TaskBase {
+struct ExampleTask final : runtime::task::TaskBase {
   void Run() noexcept override {
     fmt::println("No allocations!");
   }
@@ -15,9 +15,9 @@ int main() {
   runtime::Sandbox loop;
 
   {
-    HelloTask hello;
+    ExampleTask example;
 
-    runtime::Tasks(loop).Submit(&hello);
+    runtime::Tasks(loop).Submit(&example);
 
     loop.RunTasks();
   }
