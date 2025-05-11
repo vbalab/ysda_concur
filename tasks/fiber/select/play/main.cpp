@@ -89,8 +89,6 @@ void MultiplexExample() {
         }
       }
     }
-
-    example.Done();
   });
 
   example.Wait();
@@ -99,6 +97,8 @@ void MultiplexExample() {
 }
 
 void QuitExample() {
+  // https://go.dev/talks/2012/concurrency.slide#37
+
   runtime::MultiThread rt{4};
   rt.Start();
 
@@ -116,14 +116,14 @@ void QuitExample() {
     fiber::RendezvousChannel<int> nums;
     fiber::RendezvousChannel<Quit> quit;
 
-    example.Add(2);
-
-    // Producer
+    example.Add(1);
 
     fiber::Go([&example, nums, quit] mutable {
       Defer defer([&] {
         example.Done();
       });
+
+      // Producer
 
       for (int v = 1; true; ++v) {
         auto s = fiber::Select(
@@ -136,9 +136,9 @@ void QuitExample() {
       }
     });
 
-    // Consumer
-
     {
+      // Consumer
+
       for (size_t i = 0; i < 10; ++i) {
         int n = nums.Receive();
         fmt::println("n = {}", n);
@@ -146,8 +146,6 @@ void QuitExample() {
 
       quit.Send({});
     }
-
-    example.Done();
   });
 
   example.Wait();
