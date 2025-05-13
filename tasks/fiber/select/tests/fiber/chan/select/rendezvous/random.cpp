@@ -355,7 +355,7 @@ TEST_SUITE(RandomizeRendezvousChannelsSelect) {
     wg.Add(num_producers + num_consumers);
 
     for (size_t i = 0; i < num_producers; ++i) {
-      fiber::Go(mt, [&] mutable {
+      fiber::Go(mt, [&, xs, ys] mutable {
         ValueGenerator values;
 
         while (budget.TryWithdraw()) {
