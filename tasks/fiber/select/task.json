@@ -355,6 +355,14 @@
     },
     {
       "targets": [
+        "fiber_chan_select_buffered_fairness_tests"
+      ],
+      "profiles": [
+        "Debug"
+      ]
+    },
+    {
+      "targets": [
         "fiber_chan_select_buffered_random_tests"
       ],
       "profiles": [
