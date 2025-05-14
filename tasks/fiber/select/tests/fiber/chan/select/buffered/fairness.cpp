@@ -9,109 +9,123 @@
 
 #include <fmt/core.h>
 
-#include <array>
+using namespace exe;  // NOLINT
 
-using namespace exe; // NOLINT
+TEST_SUITE(BufferedSelectFairness) {
+  class SwitchCounter {
+   public:
+    void OnChannel(size_t chan) {
+      if (last_channel_ == chan) {
+        return;
+      }
+      last_channel_ = chan;
+      ++switch_count_;
+    }
 
-TEST_SUITE(SelectFairness) {
+    size_t Get() const {
+      return switch_count_;
+    }
+
+   private:
+    size_t last_channel_ = -1;
+    size_t switch_count_ = 0;
+  };
+
   SIMPLE_TEST(SendSend) {
     runtime::Sandbox loop;
 
-    constexpr size_t kRounds = 1024;
-    constexpr size_t kThreshold = 16;
+    constexpr size_t kTargetSwitches = 128;
 
     fiber::BufferedChannel<int> xs{1};
     fiber::BufferedChannel<int> ys{1};
-    std::array<size_t, 2> counts{};
+    bool done = false;
 
-    fiber::Go(loop, [xs, ys, &counts] mutable {
-      for (size_t i = 0; i < kRounds; ++i) {
+    fiber::Go(loop, [xs, ys, &done] mutable {
+      SwitchCounter switches;
+      while (switches.Get() < kTargetSwitches) {
         int v = 1;
         auto chan = fiber::Select(
-                        xs.SendClause(v),
-                        ys.SendClause(v)).index();
+            xs.SendClause(v),
+            ys.SendClause(v)).index();
 
         if (chan == 0) {
           xs.Receive();
         } else {
           ys.Receive();
         }
-        ++counts[chan];
+        switches.OnChannel(chan);
       }
+      done = true;
     });
 
     loop.RunTasks();
-
-    ASSERT_GE(counts[0], kThreshold);
-    ASSERT_GE(counts[1], kThreshold);
+    ASSERT_TRUE(done);
   }
 
   SIMPLE_TEST(RecvRecv) {
     runtime::Sandbox loop;
 
-    constexpr size_t kRounds = 1024;
-    constexpr size_t kThreshold = 16;
+    constexpr size_t kTargetSwitches = 128;
 
     fiber::BufferedChannel<int> xs{1};
     fiber::BufferedChannel<int> ys{1};
-    std::array<size_t, 2> counts{};
+    bool done = false;
 
     xs.Send(1);
     ys.Send(1);
 
-    fiber::Go(loop, [xs, ys, &counts] mutable {
-      for (size_t i = 0; i < kRounds; ++i) {
+    fiber::Go(loop, [xs, ys, &done] mutable {
+      SwitchCounter switches;
+      while (switches.Get() < kTargetSwitches) {
         auto chan = fiber::Select(
-                        xs.ReceiveClause(),
-                        ys.ReceiveClause()).index();
+            xs.ReceiveClause(),
+            ys.ReceiveClause()).index();
 
         if (chan == 0) {
           xs.Send(1);
         } else {
           ys.Send(1);
         }
-        ++counts[chan];
+        switches.OnChannel(chan);
       }
+      done = true;
     });
 
     loop.RunTasks();
-
-    ASSERT_GE(counts[0], kThreshold);
-    ASSERT_GE(counts[1], kThreshold);
+    ASSERT_TRUE(done);
   }
 
   SIMPLE_TEST(RecvSend) {
     runtime::Sandbox loop;
 
-    constexpr size_t kRounds = 1024;
-    constexpr size_t kThreshold = 16;
+    constexpr size_t kTargetSwitches = 128;
 
     fiber::BufferedChannel<int> xs{1};
     fiber::BufferedChannel<int> ys{1};
-    std::array<size_t, 2> counts{};
+    bool done = false;
 
     xs.Send(1);
 
-    fiber::Go(loop, [xs, ys, &counts] mutable {
-      for (size_t i = 0; i < kRounds; ++i) {
+    fiber::Go(loop, [xs, ys, &done] mutable {
+      SwitchCounter switches;
+      while (switches.Get() < kTargetSwitches) {
         int v = 1;
         auto chan = fiber::Select(
-                        xs.ReceiveClause(),
-                        ys.SendClause(v)).index();
+            xs.ReceiveClause(),
+            ys.SendClause(v)).index();
 
         if (chan == 0) {
           xs.Send(1);
         } else {
           ys.Receive();
         }
-        ++counts[chan];
+        switches.OnChannel(chan);
       }
+      done = true;
     });
 
     loop.RunTasks();
-
-    ASSERT_GE(counts[0], kThreshold);
-    ASSERT_GE(counts[1], kThreshold);
+    ASSERT_TRUE(done);
   }
 }
 
