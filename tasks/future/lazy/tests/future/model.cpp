@@ -40,7 +40,7 @@ TEST_SUITE(ModelLazyFutures) {
     t.join();
   }
 
-  TWIST_MODEL(First, {}) {
+  TWIST_MODEL(First, {.max_preempts = 8}) {
     auto [f1, p1] = future::Contract<TestMessage>();
     auto [f2, p2] = future::Contract<TestMessage>();
 
