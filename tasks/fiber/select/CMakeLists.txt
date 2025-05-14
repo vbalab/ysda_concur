@@ -98,6 +98,7 @@ add_task_test(fiber_chan_buffered_stress_tests tests/fiber/chan/buffered/stress.
 #### Rendezvous
 
 add_task_test(fiber_chan_select_rendezvous_unit_tests tests/fiber/chan/select/rendezvous/unit.cpp)
+add_task_test(fiber_chan_select_rendezvous_fairness_tests tests/fiber/chan/select/rendezvous/fairness.cpp)
 add_task_test(fiber_chan_select_rendezvous_random_tests tests/fiber/chan/select/rendezvous/random.cpp)
 add_task_test(fiber_chan_select_rendezvous_stress_tests tests/fiber/chan/select/rendezvous/stress.cpp)
 
