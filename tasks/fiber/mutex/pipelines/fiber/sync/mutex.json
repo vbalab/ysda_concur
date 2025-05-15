@@ -27,6 +27,22 @@
         "FaultyThreadTSan",
         "Fiber"
       ]
+    },
+    {
+      "targets": [
+        "fiber_sync_mutex_fork_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "fiber_sync_mutex_stack_overflow_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan"
+      ]
     }
   ]
 }
