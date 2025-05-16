@@ -11,6 +11,14 @@
     },
     {
       "targets": [
+        "fiber_sync_mutex_fork_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
         "fiber_sync_mutex_random_tests"
       ],
       "profiles": [
@@ -30,18 +38,11 @@
     },
     {
       "targets": [
-        "fiber_sync_mutex_fork_tests"
-      ],
-      "profiles": [
-        "Matrix"
-      ]
-    },
-    {
-      "targets": [
         "fiber_sync_mutex_stack_overflow_tests"
       ],
       "profiles": [
-        "FaultyThreadASan"
+        "FaultyThreadASan",
+        "FiberASan"
       ]
     }
   ]
