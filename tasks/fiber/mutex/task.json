@@ -171,10 +171,9 @@
         "fiber_sync_event_stress_tests"
       ],
       "profiles": [
-        "FaultyThread",
         "FaultyThreadASan",
         "FaultyThreadTSan",
-        "Fiber"
+        "Matrix"
       ]
     },
     {
@@ -223,10 +222,9 @@
         "fiber_sync_mutex_stress_tests"
       ],
       "profiles": [
-        "FaultyThread",
         "FaultyThreadASan",
         "FaultyThreadTSan",
-        "Fiber"
+        "Matrix"
       ]
     },
     {
@@ -260,10 +258,9 @@
         "fiber_sync_wait_group_stress_tests"
       ],
       "profiles": [
-        "FaultyThread",
         "FaultyThreadASan",
         "FaultyThreadTSan",
-        "Fiber"
+        "Matrix"
       ]
     },
     {

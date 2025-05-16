@@ -22,7 +22,6 @@
         "fiber_sync_event_stress_tests"
       ],
       "profiles": [
-        "FaultyThread",
         "FaultyThreadASan",
         "FaultyThreadTSan",
         "Matrix"
