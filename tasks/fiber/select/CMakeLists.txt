@@ -69,6 +69,8 @@ add_task_test(fiber_sync_event_storage_stress_tests tests/fiber/sync/event/stora
 add_task_test(fiber_sync_mutex_unit_tests tests/fiber/sync/mutex/unit.cpp)
 add_task_test(fiber_sync_mutex_random_tests tests/fiber/sync/mutex/random.cpp)
 add_task_test(fiber_sync_mutex_stress_tests tests/fiber/sync/mutex/stress.cpp)
+add_task_test(fiber_sync_mutex_fork_tests tests/fiber/sync/mutex/fork.cpp)
+add_task_test(fiber_sync_mutex_stack_overflow_tests tests/fiber/sync/mutex/stack_overflow.cpp)
 
 ### WaitGroup
 
