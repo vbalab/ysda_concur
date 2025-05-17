@@ -21,9 +21,9 @@
         "queue_stress_tests"
       ],
       "profiles": [
-        "Fiber",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Matrix"
       ]
     }
   ]

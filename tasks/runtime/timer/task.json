@@ -82,9 +82,9 @@
         "runtime_multi_thread_tasks_stress_tests"
       ],
       "profiles": [
-        "Fiber",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Matrix"
       ]
     },
     {
@@ -108,9 +108,9 @@
         "runtime_multi_thread_timers_stress_tests"
       ],
       "profiles": [
-        "Fiber",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Matrix"
       ]
     }
   ],

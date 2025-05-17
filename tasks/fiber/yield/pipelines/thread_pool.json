@@ -21,9 +21,9 @@
         "runtime_tp_stress_tests"
       ],
       "profiles": [
-        "Fiber",
         "FaultyThreadASan",
-        "FaultyThreadTSan"
+        "FaultyThreadTSan",
+        "Matrix"
       ]
     }
   ]
