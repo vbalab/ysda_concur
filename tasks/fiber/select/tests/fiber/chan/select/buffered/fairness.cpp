@@ -71,10 +71,10 @@ TEST_SUITE(BufferedSelectFairness) {
     fiber::BufferedChannel<int> ys{1};
     bool done = false;
 
-    xs.Send(1);
-    ys.Send(1);
-
     fiber::Go(loop, [xs, ys, &done] mutable {
+      xs.Send(1);
+      ys.Send(1);
+
       SwitchCounter switches;
       while (switches.Get() < kTargetSwitches) {
         auto chan = fiber::Select(
@@ -104,9 +104,9 @@ TEST_SUITE(BufferedSelectFairness) {
     fiber::BufferedChannel<int> ys{1};
     bool done = false;
 
-    xs.Send(1);
-
     fiber::Go(loop, [xs, ys, &done] mutable {
+      xs.Send(1);
+
       SwitchCounter switches;
       while (switches.Get() < kTargetSwitches) {
         int v = 1;
