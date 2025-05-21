@@ -16,7 +16,6 @@ apt install -y \
 
 # Packages to have all perf's capabilities
 apt install -y \
-    libunwind8-dev \
     libdwarf-dev \
     libelf-dev \
     libdw-dev \
