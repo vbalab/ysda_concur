@@ -19,7 +19,37 @@ using namespace exe;  // NOLINT
 using namespace std::chrono_literals;  // NOLINT
 
 TEST_SUITE(StressMutex) {
-  TWIST_STRESS_TEST(StackOverflow, 10s) {
+  TWIST_STRESS_TEST(StackOverflowSingleFiber, 3s) {
+    runtime::MultiThread mt{3};
+    mt.Start();
+
+    thread::WaitGroup wg;
+
+    fiber::Mutex mutex;
+    twist::test::body::Plate plate;
+
+    wg.Add(1);
+
+    fiber::Go(mt, [&] {
+      course::test::TimeBudget time_budget;
+
+      while (time_budget) {
+        mutex.Lock();
+        plate.Access();
+        mutex.Unlock();
+      }
+
+      wg.Done();
+    });
+
+    wg.Wait();
+
+    fmt::println("# cs = {}", plate.AccessCount());
+
+    mt.Stop();
+  }
+
+  TWIST_STRESS_TEST(StackOverflowManyFibers, 10s) {
     runtime::MultiThread mt{3};
     mt.Start();
 
