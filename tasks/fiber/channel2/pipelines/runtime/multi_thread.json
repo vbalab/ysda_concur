@@ -1,0 +1,90 @@
+{
+  "tests": [
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_stress_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_load_balancing_1_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_load_balancing_2_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_parking_1_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_tasks_fairness_tests"
+      ],
+      "profiles": [
+        "Debug"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_timers_unit_tests"
+      ],
+      "profiles": [
+        "Debug",
+        "DebugASan"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_timers_random_tests"
+      ],
+      "profiles": [
+        "Matrix"
+      ]
+    },
+    {
+      "targets": [
+        "runtime_multi_thread_timers_stress_tests"
+      ],
+      "profiles": [
+        "FaultyThreadASan",
+        "FaultyThreadTSan",
+        "Matrix"
+      ]
+    }
+  ]
+}

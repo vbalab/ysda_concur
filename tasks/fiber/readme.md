@@ -8,3 +8,4 @@ Concurrency / Stackful fibers
 - [Mutex](mutex)
 - [Channel](channel)
 - [Select](select)
+- [Channel2](channel2)
