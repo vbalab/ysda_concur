@@ -157,11 +157,12 @@ TEST_SUITE(RendezvousChannel) {
     bool sent = false;
 
     // Sender
-    fiber::Go(loop, [&sent, chan] mutable {
+    fiber::Go(loop, [&] mutable {
       chan.emplace();
 
       chan->Send(kMessage);
 
+      chan.reset();
       sent = true;
     });
 
@@ -171,11 +172,10 @@ TEST_SUITE(RendezvousChannel) {
       ASSERT_FALSE(sent);
     }
 
-    chan.reset();
     bool done = false;
 
     // Receiver
-    fiber::Go(loop, [&done, chan] mutable {
+    fiber::Go(loop, [&] mutable {
       {
         int v = chan->Receive();  // <-- Resume suspended sender
         ASSERT_EQ(v, kMessage);

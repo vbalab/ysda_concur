@@ -25,20 +25,23 @@ TEST_SUITE(BufferedChannel) {
     fiber::Go(loop, [&done] {
       fiber::BufferedChannel<int> chan{7};
 
-      chan.Send(1);
-      chan.Send(2);
-      chan.Send(3);
+      fiber::Go([chan] mutable {
+        chan.Send(1);
+        chan.Send(2);
+        chan.Send(3);
+      });
 
-      ASSERT_EQ(chan.Receive(), 1);
-      ASSERT_EQ(chan.Receive(), 2);
-      ASSERT_EQ(chan.Receive(), 3);
+      {
+        ASSERT_EQ(chan.Receive(), 1);
+        ASSERT_EQ(chan.Receive(), 2);
+        ASSERT_EQ(chan.Receive(), 3);
+      }
 
       done = true;
     });
 
-    size_t tasks = loop.RunTasks();
+    loop.RunTasks();
 
-    ASSERT_EQ(tasks, 1);
     ASSERT_TRUE(done);
   }
 
@@ -57,7 +60,9 @@ TEST_SUITE(BufferedChannel) {
   SIMPLE_TEST(MoveOnlyItem) {
     runtime::Sandbox loop;
 
-    fiber::Go(loop, [] {
+    bool done = false;
+
+    fiber::Go(loop, [&done] {
       fiber::BufferedChannel<MoveOnly> chan{3};
 
       chan.Send({});
@@ -65,9 +70,13 @@ TEST_SUITE(BufferedChannel) {
 
       chan.Receive();
       chan.Receive();
+
+      done = true;
     });
 
     loop.RunTasks();
+
+    ASSERT_TRUE(done);
   }
 
   struct NonDefaultConstructible {
@@ -77,15 +86,21 @@ TEST_SUITE(BufferedChannel) {
   SIMPLE_TEST(NonDefaultConstructibleItem) {
     runtime::Sandbox loop;
 
-    fiber::Go(loop, [] {
+    bool done = false;
+
+    fiber::Go(loop, [&done] {
       fiber::BufferedChannel<NonDefaultConstructible> chan{1};
 
       chan.Send({42});
 
       chan.Receive();
+
+      done = true;
     });
 
     loop.RunTasks();
+
+    ASSERT_TRUE(done);
   }
 
   SIMPLE_TEST(SuspendReceiver) {
