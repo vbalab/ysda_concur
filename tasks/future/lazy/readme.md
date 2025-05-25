@@ -330,8 +330,7 @@ while (!sandbox.IsEmpty()) {
 - Реализуйте `Via`, `Map`, перепишите `Spawn`
 - Реализуйте `After` 
 - Реализуйте `Sandbox` (~ `Test`)
-- Реализуйте `Flatten` и `FlatMap`
-- Реализуйте `Sequence`
+- Реализуйте `Flatten`, `FlatMap` и `Sequence`
 - Реализуйте `MapOk`, `AndThen` и `OrElse` для `TryFuture`
 - Реализуйте `First` и `Both`
 - Реализуйте `Box`, `Start`
