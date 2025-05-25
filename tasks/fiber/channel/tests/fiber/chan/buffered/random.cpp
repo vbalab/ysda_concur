@@ -33,7 +33,7 @@ TEST_SUITE(RandomizeBufferedChannel) {
 
   class ValueGenerator {
    public:
-    ValueGenerator(size_t seed)
+    explicit ValueGenerator(size_t seed)
         : twister_(seed) {
     }
 

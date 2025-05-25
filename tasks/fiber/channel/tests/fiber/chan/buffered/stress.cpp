@@ -13,7 +13,6 @@
 #include <twist/ed/std/atomic.hpp>
 #include <twist/ed/std/random.hpp>
 
-#include <twist/test/body/choose.hpp>
 #include <twist/test/body/assert.hpp>
 #include <twist/test/body/message.hpp>
 #include <twist/test/body/checksum.hpp>
@@ -32,7 +31,7 @@ TEST_SUITE(StressBufferedChannel) {
 
   class ValueGenerator {
    public:
-    ValueGenerator(size_t seed)
+    explicit ValueGenerator(size_t seed)
         : twister_(seed) {
     }
 
@@ -63,12 +62,12 @@ TEST_SUITE(StressBufferedChannel) {
   ///
 
   TWIST_STRESS_TEST(SingleProducerSingleConsumer, 10s) {
-    const size_t buffer_size = 1 + twist::test::body::Choose(5);
+    static constexpr size_t kBufferSize = 4;
 
     runtime::MultiThread mt{4};
     mt.Start();
 
-    fiber::BufferedChannel<TwistMessage> messages{buffer_size};
+    fiber::BufferedChannel<TwistMessage> messages{kBufferSize};
 
     twist::test::body::CheckSum<Value> checksum;
 
@@ -134,25 +133,25 @@ TEST_SUITE(StressBufferedChannel) {
   ///
 
   TWIST_STRESS_TEST(MultipleProducersMultipleConsumers, 10s) {
-    const size_t num_producers = 1 + twist::test::body::Choose(5);
-    const size_t num_consumers = 1 + twist::test::body::Choose(5);
-    const size_t buffer_size = 1 + twist::test::body::Choose(5);
+    static constexpr size_t kNumProducers = 7;
+    static constexpr size_t kNumConsumers = 7;
+    static constexpr size_t kBufferSize = 4;
 
     runtime::MultiThread mt{4};
     mt.Start();
 
-    fiber::BufferedChannel<TwistMessage> messages{buffer_size};
+    fiber::BufferedChannel<TwistMessage> messages{kBufferSize};
 
-    Countdown producers{num_producers};
+    Countdown producers{kNumProducers};
 
     twist::test::body::CheckSum<Value> checksum;
 
     thread::WaitGroup wg;
-    wg.Add(num_producers + num_consumers);
+    wg.Add(kNumProducers + kNumConsumers);
 
     // Producers
 
-    for (size_t i = 0; i < num_producers; ++i) {
+    for (size_t i = 0; i < kNumProducers; ++i) {
       fiber::Go(mt, [&, i, messages] mutable {
         course::test::TimeBudget budget;
         ValueGenerator values{i};
@@ -165,7 +164,7 @@ TEST_SUITE(StressBufferedChannel) {
 
         if (producers.Down()) {
           // Last producer
-          for (size_t j = 0; j < num_consumers; ++j) {
+          for (size_t j = 0; j < kNumConsumers; ++j) {
             messages.Send(TwistMessage::New(kPoisonPill));
           }
         }
@@ -176,7 +175,7 @@ TEST_SUITE(StressBufferedChannel) {
 
     // Consumers
 
-    for (size_t j = 0; j < num_consumers; ++j) {
+    for (size_t j = 0; j < kNumConsumers; ++j) {
       fiber::Go(mt, [&, messages] mutable {
         while (true) {
           auto message = messages.Receive();
