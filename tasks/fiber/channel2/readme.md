@@ -30,3 +30,13 @@
 1) Реализуйте [`kotlin_like::RendezvousChannel`](source/exe/fiber/chan/kotlin_like/rendezvous.hpp)
 2) Реализуйте [`kotlin_like::BufferedChannel`](source/exe/fiber/chan/kotlin_like/buffered.hpp)
 3) [Бонусный уровень] Реализуйте (fast & scalable) [`Semaphore`](source/exe/fiber/sync/semaphore.hpp)
+
+## Тестирование
+
+### Размер сегмента
+
+Для тестов установите маленький размер сегмента:
+
+```cpp
+static constexpr size_t kSegmentSize = twist::build::kTwisted ? 2 : /*Arbitrary*/ 128;
+```
