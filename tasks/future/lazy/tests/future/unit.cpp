@@ -384,6 +384,21 @@ TEST_SUITE(LazyFutures) {
     ASSERT_EQ(*r, "okay");
   }
 
+  SIMPLE_TEST(AndThen2) {
+    auto f = future::Ok<std::string, std::error_code>(std::string("ok"))
+             | future::AndThen([](std::string s) {
+                 return future::Just()
+                        | future::Map([s](Unit) mutable {
+                            return result::Ok<std::string, std::error_code>(std::move(s));
+                          });
+               });
+
+    auto r = future::Get(std::move(f));
+
+    ASSERT_TRUE(r);
+    ASSERT_EQ(*r, "ok");
+  }
+
   SIMPLE_TEST(OrElse) {
     auto failure = [] {
       return future::Err<std::string, std::error_code>(kIoError);
@@ -393,6 +408,26 @@ TEST_SUITE(LazyFutures) {
              | future::OrElse([](std::error_code e) {
                  ASSERT_EQ(e, kIoError);
                  return future::Ok<std::string, std::error_code>(std::string("fallback"));
+               });
+
+    auto r = future::Get(std::move(f));
+
+    ASSERT_TRUE(r);
+    ASSERT_EQ(*r, "fallback");
+  }
+
+  SIMPLE_TEST(OrElse2) {
+    auto failure = [] {
+      return future::Err<std::string, std::error_code>(kIoError);
+    };
+
+    auto f = failure()
+             | future::OrElse([](std::error_code e) {
+                 ASSERT_EQ(e, kIoError);
+                 return future::Just()
+                        | future::Map([](Unit) {
+                            return result::Ok<std::string, std::error_code>(std::string("fallback"));
+                          });
                });
 
     auto r = future::Get(std::move(f));
