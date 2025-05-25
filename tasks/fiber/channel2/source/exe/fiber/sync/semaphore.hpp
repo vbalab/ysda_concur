@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstddef>
+
 namespace exe::fiber {
 
 class Semaphore {
