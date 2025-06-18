@@ -64,8 +64,8 @@ void BufferedChannelExample() {
 
     // Producer
     fiber::Go([&wg, messages] mutable {
-      for (int i = 0; i < 100'500; ++i) {
-        messages.Send(i);
+      for (int v = 0; v < 100'500; ++v) {
+        messages.Send(v);
       }
 
       messages.Send(kPoisonPill);
