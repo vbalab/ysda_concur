@@ -29,13 +29,15 @@ Y y = /* ... */;
 // s – std::variant<X, Unit>
 auto s = fiber::Select(
             xs.ReceiveClause(), 
-            ys.SendClause(y));
+            ys.SendClause(y));  // по ссылке (Y&)
 ```
 
 Операция `Select` получает на вход набор операций над отдельными каналами, останавливает текущий файбер
 до выполнения одной (первой доступной) из них и возвращает ее результат.
 
-Входы (операции) для `Select` строятся с помощью специальных методов каналов: `SendClause` для отправки сообщения и `ReceiveClause` для получения ([Clause](https://en.wikipedia.org/wiki/Clause_(logic))).
+Входы (операции) для `Select` строятся с помощью специальных методов каналов:
+- `SendClause` для отправки сообщения и 
+- `ReceiveClause` для получения сообщения ([Clause](https://en.wikipedia.org/wiki/Clause_(logic))).
 
 Входы для `Select` должны относиться к разным каналам.
 
@@ -43,7 +45,9 @@ auto s = fiber::Select(
 
 `Select` выполняет **ровно одну** операцию из набора.
 
-`Select` возвращает `std::variant` с альтернативой для каждого входа: `T` для `ReceiveClause` и `Unit` для `SendClause`.
+`Select` возвращает `std::variant` с альтернативой для каждого входа:
+- `T` для `ReceiveClause` и 
+- `Unit` для `SendClause`.
 
 См. примеры в [Playground](play/main.cpp)
 
@@ -55,10 +59,10 @@ auto s = fiber::Select(
 
 ### Комбинации
 
-Операция `Select` должна поддерживать произвольную комбинацию операций:
+Операция `Select` должна поддерживать произвольную комбинацию типов операций:
 
 - `ReceiveClause` × `ReceiveClause`
-- `ReceiveClause` × `SendClause`
+- `ReceiveClause` × `SendClause` (в любом порядке)
 - `SendClause` × `SendClause`
 
 Операция `Select` должна поддерживать произвольную комбинацию типов каналов (сейчас – `RendezvousChannel` × `BufferedChannel`)
@@ -71,7 +75,7 @@ auto s = fiber::Select(
 
 ### `SendClause`
 
-В отличие от операции `Send`, в которую пользователь передает сообщение в виде значения (`T`), `SendClause` получает **ссылку** на значение (`T&`)
+В отличие от операции `Send`, в которую пользователь передает сообщение по значению (`T`), `SendClause` получает **ссылку** на сообщение (`T&`)
 
 Если `Select` выполнил `SendClause`, то сообщение было перемещено в канал / получателю.
 
