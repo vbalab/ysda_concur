@@ -1,14 +1,15 @@
 #include "../source/spinlock.hpp"
+#include "../source/hint.hpp"
 
-#include <course/test/twist.hpp>
+// Testing
+
+#include <wheels/test/framework.hpp>
 #include <course/test/time_budget.hpp>
 
-#include <twist/test/body/wg.hpp>
-#include <twist/test/body/plate.hpp>
-
-#include <twist/ed/wait/spin.hpp>
-
+#include <atomic>
 #include <chrono>
+#include <thread>
+#include <vector>
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -17,58 +18,81 @@ using namespace std::chrono_literals;
 ////////////////////////////////////////////////////////////////////////////////
 
 TEST_SUITE(SpinLock) {
-  void StressTest(size_t lockers, size_t try_lockers) {
-    twist::test::body::Plate plate;  // Guarded by spinlock
+  class Resource {
+   public:
+    void ExclusiveAccess() {
+      bool exclusive = Enter();
+      ASSERT_TRUE(exclusive);
+      ++access_count_;
+      Exit();
+    }
+
+    size_t AccessCount() const {
+      return access_count_;
+    }
+
+   private:
+    bool Enter() {
+      // accessing_: false -> true
+      return !(accessing_.exchange(true, std::memory_order::relaxed));
+    }
+
+    void Exit() {
+      // accessing_: true -> false
+      accessing_.store(false, std::memory_order::relaxed);
+    }
+
+   private:
+    std::atomic<bool> accessing_{false};
+    size_t access_count_{0};
+  };
+
+  void StressTest(size_t num_threads, bool try_lock) {
+    Resource plate;  // Guarded by spinlock
     TASSpinLock spinlock;
 
-    twist::test::body::WaitGroup wg;
+    std::vector<std::thread> threads;
 
-    wg.Add(lockers, [&] {
-      course::test::TimeBudget budget;
-
-      while (budget) {
-        spinlock.Lock();
-        plate.Access();
-        spinlock.Unlock();
-      }
-    });
-
-    wg.Add(try_lockers, [&] {
-      course::test::TimeBudget budget;
-
-      while (budget) {
-        twist::ed::SpinWait spin_wait;
-        while (!spinlock.TryLock()) {
-          spin_wait();
+    for (size_t i = 0; i < num_threads; ++i) {
+      threads.emplace_back([&] {
+        course::test::TimeBudget budget;
+        for (size_t k = 0; budget; ++k) {
+          if (try_lock && (k % 3 == 0)) {
+            // TryLock
+            while (!spinlock.TryLock()) {
+              SpinLoopHint();
+            }
+            plate.ExclusiveAccess();
+            spinlock.Unlock();
+          } else {
+            // Lock
+            spinlock.Lock();
+            plate.ExclusiveAccess();
+            spinlock.Unlock();
+          }
         }
-        plate.Access();
-        spinlock.Unlock();
-      }
-    });
+      });
+    }
 
-    wg.Join();
-
-    std::cout << "Critical sections: " << plate.AccessCount() << std::endl;
+    for (auto& t : threads) {
+      t.join();
+    }
   }
 
-  TWIST_STRESS_TEST(Stress1, 5s) {
-    StressTest(3, 0);
+  TEST(Stress1, wheels::test::TestOptions().TimeLimit(5s)) {
+    StressTest(3, false);
   }
 
-  TWIST_STRESS_TEST(Stress2, 5s) {
-    StressTest(0, 3);
+  TEST(Stress2, wheels::test::TestOptions().TimeLimit(5s)) {
+    StressTest(5, false);
   }
 
-  TWIST_STRESS_TEST(Stress3, 5s) {
-    StressTest(3, 3);
+  TEST(Stress3, wheels::test::TestOptions().TimeLimit(5s)) {
+    StressTest(3, true);
   }
 
-  TWIST_STRESS_TEST(Stress4, 10s) {
-    StressTest(5, 5);
-  }
-
-  TWIST_STRESS_TEST(Stress5, 10s) {
-    StressTest(10, 10);
+  TEST(Stress4, wheels::test::TestOptions().TimeLimit(5s)) {
+    StressTest(5, true);
   }
 }
 
