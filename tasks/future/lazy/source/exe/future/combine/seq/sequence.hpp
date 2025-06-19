@@ -13,7 +13,7 @@ namespace exe::future {
  */
 
 template <SomeFuture First, SomeFuture Second>
-Future<trait::ValueOf<Second>> auto Sequence(First /*f*/, Second s) {
+Future<trait::ValueOf<Second>> auto Sequence(First /*f*/, Second /*s*/) {
   return thunk::Stub<trait::ValueOf<Second>>{};
 }
 
