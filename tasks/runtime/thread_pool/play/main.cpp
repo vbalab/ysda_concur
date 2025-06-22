@@ -4,7 +4,7 @@
 #include <fmt/core.h>
 
 int main() {
-  ThreadPool pool{/*workers=*/4};
+  ThreadPool pool{/*num_threads=*/4};
   pool.Start();
 
   WaitGroup wg;

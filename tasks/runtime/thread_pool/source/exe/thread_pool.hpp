@@ -9,7 +9,7 @@
 
 class ThreadPool {
  public:
-  explicit ThreadPool(size_t threads);
+  explicit ThreadPool(size_t num_threads);
   ~ThreadPool();
 
   // Non-copyable

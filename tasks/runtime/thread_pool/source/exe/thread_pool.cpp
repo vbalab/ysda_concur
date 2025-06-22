@@ -2,7 +2,7 @@
 
 #include <twist/ed/static/thread_local/ptr.hpp>
 
-ThreadPool::ThreadPool(size_t /*threads*/) {
+ThreadPool::ThreadPool(size_t /*num_threads*/) {
   // Not implemented
 }
 
