@@ -20,7 +20,7 @@ size_t Runtime::AdvanceClockBy(timer::Duration /*delta*/) {
   return 0;  // Not implemented
 }
 
-size_t AdvanceClockToNextDeadline() {
+size_t Runtime::AdvanceClockToNextDeadline() {
   return 0;  // Not implemented
 }
 
