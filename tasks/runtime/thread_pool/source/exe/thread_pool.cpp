@@ -2,8 +2,6 @@
 
 #include <twist/ed/static/thread_local/ptr.hpp>
 
-#include <wheels/core/panic.hpp>
-
 ThreadPool::ThreadPool(size_t /*threads*/) {
   // Not implemented
 }
