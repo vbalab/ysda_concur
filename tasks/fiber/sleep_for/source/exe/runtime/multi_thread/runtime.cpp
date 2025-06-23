@@ -2,7 +2,7 @@
 
 namespace exe::runtime::multi_thread {
 
-Runtime::Runtime(size_t /*workers*/) {
+Runtime::Runtime(size_t /*num_workers*/) {
   // Not implemented
 }
 

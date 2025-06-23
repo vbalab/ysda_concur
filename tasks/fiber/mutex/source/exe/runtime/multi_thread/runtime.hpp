@@ -6,7 +6,7 @@ namespace exe::runtime::multi_thread {
 
 class Runtime {
  public:
-  explicit Runtime(size_t /*workers*/);
+  explicit Runtime(size_t /*num_workers*/);
 
   // NOLINTNEXTLINE
   operator View() {

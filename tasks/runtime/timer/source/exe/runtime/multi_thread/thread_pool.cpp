@@ -2,7 +2,7 @@
 
 namespace exe::runtime::multi_thread {
 
-ThreadPool::ThreadPool(size_t /*threads*/) {
+ThreadPool::ThreadPool(size_t /*num_threads*/) {
   // Not implemented
 }
 

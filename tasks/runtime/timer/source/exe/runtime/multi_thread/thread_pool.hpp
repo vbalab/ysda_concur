@@ -6,7 +6,7 @@ namespace exe::runtime::multi_thread {
 
 class ThreadPool final : public task::IScheduler {
  public:
-  explicit ThreadPool(size_t threads);
+  explicit ThreadPool(size_t num_threads);
   ~ThreadPool();
 
   // Non-copyable
