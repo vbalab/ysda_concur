@@ -5,6 +5,8 @@
 
 #include <twist/ed/std/thread.hpp>
 
+#include <cstddef>
+
 // Fixed-size pool of worker threads
 
 class ThreadPool {

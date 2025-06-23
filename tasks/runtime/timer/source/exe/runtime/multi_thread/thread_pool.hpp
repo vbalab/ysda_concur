@@ -2,6 +2,8 @@
 
 #include <exe/runtime/task/scheduler.hpp>
 
+#include <cstddef>
+
 namespace exe::runtime::multi_thread {
 
 class ThreadPool final : public task::IScheduler {

@@ -2,6 +2,8 @@
 
 #include <exe/runtime/view.hpp>
 
+#include <cstddef>
+
 namespace exe::runtime::multi_thread {
 
 class Runtime {

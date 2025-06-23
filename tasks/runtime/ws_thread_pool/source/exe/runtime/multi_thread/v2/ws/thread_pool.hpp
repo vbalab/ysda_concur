@@ -9,6 +9,7 @@
 // std::random_device
 #include <twist/ed/std/random.hpp>
 
+#include <cstddef>
 #include <deque>
 
 namespace exe::runtime::multi_thread::v2 {
