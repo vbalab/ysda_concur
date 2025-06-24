@@ -8,7 +8,7 @@ namespace exe::runtime {
 
 // Single-threaded task queue
 
-class ManualLoop : public task::IScheduler {
+class ManualLoop final : public task::IScheduler {
  public:
   ManualLoop() = default;
 

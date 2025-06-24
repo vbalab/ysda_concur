@@ -6,7 +6,7 @@
 
 namespace exe::runtime {
 
-class ThreadPool : public task::IScheduler {
+class ThreadPool final : public task::IScheduler {
  public:
   explicit ThreadPool(size_t num_threads);
   ~ThreadPool();
