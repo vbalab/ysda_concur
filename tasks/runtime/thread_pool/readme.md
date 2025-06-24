@@ -15,7 +15,7 @@
 
 ## Схема работы
 
-![Thread pool](images/thread_pool.png)
+![Thread pool](https://gitlab.com/Lipovsky/concurrency-course-media/-/raw/main/tasks/runtime/thread_pool/thread_pool.png)
 
 ## Static
 
