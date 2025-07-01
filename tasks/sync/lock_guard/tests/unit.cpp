@@ -8,6 +8,12 @@
 TEST_SUITE(LockGuard) {
   class TestMutex {
    public:
+    TestMutex() = default;
+
+    ~TestMutex() {
+      ASSERT_FALSE(locked_);
+    }
+
     void Lock() {
       ASSERT_FALSE(locked_);
       locked_ = true;
